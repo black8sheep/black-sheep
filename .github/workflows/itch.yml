@@ -22,5 +22,5 @@ jobs:
         run: |
           curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d butler && chmod +x butler/butler
-          mkdir -p build && cp -r index.html fonts build/
+          mkdir -p build && cp -r index.html fonts icons build/
           ./butler/butler push build "$ITCH_TARGET:html" --userversion "$(date +%Y-%m-%d)-${GITHUB_SHA::7}"
