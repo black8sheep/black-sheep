@@ -95,7 +95,6 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .snd{min-height:40px;padding:0 12px;font-size:15px;background:var(--panel);color:var(--ink);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge)}
 .snd:hover{background:var(--track)}
 #wake.arm{background:var(--gold);color:#151d2e}
-.snd[aria-pressed=false]{color:var(--mute)}
 .sharecard{position:relative;background:linear-gradient(160deg,#22355a,#111a2c 72%);box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold),0 10px 0 var(--shadow);padding:18px 18px 16px;margin:4px}
 .sharecard.rem{background:linear-gradient(160deg,#2c4570,#18264a 55%,#2e2a52)}
 .sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 14px/1.4 "Pixelify Sans",system-ui,sans-serif;color:var(--mute)}
@@ -115,6 +114,32 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .bubble-cap{margin:16px 4px 0;font-size:15px;color:var(--mute)}
 .copybtn{flex:1 1 200px}
 .note{font-size:15px;color:var(--mute);margin:0}
+/* phone: a full-screen game. The scene takes most of the screen, the controls sit inside it, and only the prompt panel scrolls */
+.rv{border-bottom:2px dashed #2c3d5c;padding:8px 0}
+.rv summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:16px}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary b{font-weight:400;color:var(--mute);white-space:nowrap}
+.rv summary::after{content:'+';color:var(--gold)}.rv[open] summary::after{content:'−'}
+.rv .list{max-height:none}
+.sbtns{display:none;position:absolute;right:10px;top:110px;z-index:3;width:128px}
+.sbtns .snd{margin:0;flex:1;min-height:28px;padding:0 4px;font-size:11px;letter-spacing:.02em;background:rgba(13,21,38,.82);box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge)}
+@media(max-width:620px){
+ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+ .band{height:100vh;height:100dvh;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+ .game{height:100%;display:flex;flex-direction:column;gap:10px}
+ header,.note{display:none}
+ .scene{flex:1 1 0;min-height:0;height:auto;margin:4px}
+ .sbtns{display:flex}
+ #card{flex:0 1 auto;max-height:40%;overflow-y:auto;overscroll-behavior:contain;gap:14px;padding:4px 0 8px}
+ .px{padding:12px 14px}
+ .q{font-size:20px;margin:4px 0 6px}
+ .vig{margin-bottom:10px}
+ .timer{margin-top:10px}
+ .toast{max-width:min(60%,260px)}
+ .px.main{display:flex;flex-direction:column}.px.main .row{order:1;margin-top:10px}.px.main .pearl{order:2}
+ .px.main .timer{order:-1;margin:0 0 10px}
+ .toast{padding:6px 9px}.toast b{font-size:14px}.toast span{font-size:12px;line-height:1.3}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -129,7 +154,6 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
   </div>
   <div class="chips">
    <button class="snd" id="wake" title="Start the night over">WAKE UP</button>
-   <button class="snd" id="snd" aria-pressed="true" title="Sound">SOUND ON</button>
    <div class="chip"><b id="mScore">0</b><span>points</span></div>
    <div class="chip"><b id="mStage">WAKE</b><span id="mNext">N1 at 30</span></div>
   </div>
@@ -139,6 +163,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
   <canvas id="cv"></canvas>
   <div class="tag"><b id="tagN">WAKE · GRAZING</b><span id="tagW">EEG: beta, eyes open</span></div>
   <div class="hud"><canvas id="hyp" width="328" height="156"></canvas><p id="hudP">0 of 30 to N1</p><div class="pb"><i id="hudB" style="width:0%"></i></div></div>
+  <div class="sbtns" id="sbtns"></div>
   <div class="toast" id="toast" hidden><b id="tB"></b><span id="tS"></span></div>
  </div>
 
@@ -364,8 +389,8 @@ const LOOKN={cotton:'COTTON CANDY',gold:'GOLDEN FLEECE',gunner:'GUNNER'};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- sound: a tiny synthesized bleat and chime ---------- */
-let AC=null,muted=false;try{muted=localStorage.getItem('bs_mute')==='1'}catch(e){}
-function audio(){if(muted)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+let AC=null; // sound is always on; players use their device volume
+function audio(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
 function note(a,f,t0,dur,type,vol){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
 function bleat(a,f,t0,dur,fall){const o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*(fall||.92),t0+dur);
@@ -380,11 +405,13 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='correct'){bleat(a,500+n*35,t0,.38,.95);[1047,1319,1568,2093].slice(0,n+1).forEach((f,i)=>note(a,f,t0+.34+i*.09,.5,'sine',.09))}
  if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
  if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
-function sndUI(){const b=$('snd');b.textContent=muted?'SOUND OFF':'SOUND ON';b.setAttribute('aria-pressed',String(!muted))}
+const MQ=matchMedia('(max-width:620px)');
+function placeBtns(){const home=MQ.matches?$('sbtns'):document.querySelector('.chips');home.prepend($('wake'))}
+MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(){clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();ask();scrollTo({top:0,behavior:'smooth'})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
-$('snd').onclick=()=>{muted=!muted;try{localStorage.setItem('bs_mute',muted?'1':'0')}catch(e){}sndUI();if(!muted)sfx('blip')};sndUI();
+
 
 /* mini hypnogram: rows in clinical order, REM sits up near Wake */
 const ROW={0:0,4:1,1:2,2:3,3:4},RN=['W','REM','N1','N2','N3'];
@@ -441,17 +468,28 @@ function answer(txt){
  if(r.k<0)sfx('miss');else sfx('correct',tierOf(r.pct));
  if(stA>stB)setTimeout(()=>sfx(stA===4?'rem':'stage'),850);
  if(stA>stB)toast(stA===4?'ASCEND':STAGES[stA].n.toUpperCase(),STAGES[stA].toast,stA===4);
- else if(r.look&&r.look!=='plain')toast(LOOKN[r.look],LOOK[r.look],r.look==='gunner');
+ else if(r.look&&r.look!=='plain'&&!MQ.matches)toast(LOOKN[r.look],LOOK[r.look],r.look==='gunner');
  show()}
 
+// every answer for a prompt, most common first, with the player's own highlighted
+function answerList(p,k){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k?'you':''}"><span>${esc(a[0])}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
+const yours=(r,i)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0]);
+function showQuiet(p,r){ // phone reveal: just lock the answer in; points, rarity and the pearl wait for the end screen
+ const last=S.i===P.length-1;
+ card.innerHTML=`<div class="px main"><p class="qn">Prompt ${S.i+1} of ${P.length}</p><p class="q" style="font-size:20px">${esc(p.q)}</p>
+ <p class="verdict${r.k<0?' miss':''}">${r.k<0?(r.t?'NOT IN THE BANK':'TIME RAN OUT'):'LOCKED IN'}</p><p class="vsub">${r.k<0?'No points this round.':yours(r,S.i)+'. See how rare it was in the morning.'}</p>
+ <div class="row"><button id="nx">${last?'MORNING':'NEXT'}</button></div></div>`;
+ $('nx').onclick=()=>{if(last){S.phase='end';end()}else{S.i++;S.phase='ask';ask()}};
+ setTimeout(()=>{const n=$('nx');if(n&&S.phase==='show')n.focus({preventScroll:true})},450)}
 function show(){
- const p=P[S.i],r=S.res[S.i];const max=Math.max(...p.a.map(a=>a[1]));const c=cur();
+ const p=P[S.i],r=S.res[S.i];const c=cur();
+ if(MQ.matches)return showQuiet(p,r); // phones keep the rarity a secret until morning
  const head=r.k<0?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">${r.t?`"${esc(r.t)}" is not in the answer bank. Flagged for review.`:'Time ran out.'}</p>`
   :`<p class="verdict">+${r.p} · ${TIERS[tierOf(r.pct)][0].toUpperCase()}</p><p class="vsub">${esc(p.a[r.k][0])}: ${p.a[r.k][1]}% of players${r.look&&LOOK[r.look]?'. '+LOOK[r.look]:''}</p>`;
  const last=S.i===P.length-1;
  card.innerHTML=`<div class="px main"><p class="qn">Prompt ${S.i+1} of ${P.length} · now in ${STAGES[c].n}${c<4?`, ${T[c+1]-total()} to ${STAGES[c+1].n}`:''}</p><p class="q" style="font-size:21px">${esc(p.q)}</p>${head}
  <p class="pearl">${esc(p.pearl)}</p><div class="row"><button id="nx">${last?'MORNING':'NEXT'}</button></div></div>
- <div class="px"><p class="h3">Every answer, most common first</p><ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===r.k?'you':''}"><span>${esc(a[0])}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul></div>`;
+ <div class="px"><p class="h3">Every answer, most common first</p>${answerList(p,r.k)}</div>`;
  $('nx').onclick=()=>{if(last){S.phase='end';end()}else{S.i++;S.phase='ask';ask()}};
  // Enter moves on, after a beat so a double-tapped Enter can't skip the reveal
  setTimeout(()=>{const n=$('nx');if(n&&S.phase==='show')n.focus({preventScroll:true})},450)}
@@ -480,7 +518,9 @@ function end(){
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">PLAY AGAIN</button></div>
  <p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
- <div class="px"> <p class="h3">Your night</p><ul class="list">${S.res.map((r,i)=>`<li><span>${r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0])}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></li>`).join('')}</ul></div>`;
+ ${MQ.matches?`<div class="px"><p class="h3">Your night, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
+  <p class="vsub">${esc(P[i].q)}</p><p class="pearl">${esc(P[i].pearl)}</p>${answerList(P[i],r.k)}</details>`).join('')}</div>`
+ :`<div class="px"> <p class="h3">Your night</p><ul class="list">${S.res.map((r,i)=>`<li><span>${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></li>`).join('')}</ul></div>`}`;
  drawHyp($('scH'));
  $('cp').onclick=async()=>{const b=$('cp');let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
@@ -637,7 +677,7 @@ function bWake(yo){
  for(let i=0;i<3;i++){const bx=wrap(w*(.55+i*.18)+Math.sin(t*.7+i*2)*20,w),by=g-14-Math.sin(t*1.3+i)*6-i*4,fl=Math.sin(t*14+i)>0;const c=['#ffffff','#ffe066','#ff9ec4'][i];fr(bx,by,1,2,'#3a2a4a');fr(bx-(fl?2:1),by-(fl?1:0),fl?2:1,fl?2:2,c);fr(bx+1,by-(fl?1:0),fl?2:1,2,c)}}
 
 function whiteFlock(g,mo){ // the white flock ambling about the hill: walk, stop to graze, turn, walk back
- [[.62,0],[.69,2],[.74,-1],[.8,1],[.85,0],[.9,2],[.95,-1],[.72,5]].forEach(([fx,dy],i)=>{
+ (w<330?[[.62,0],[.76,2],[.9,-1]]:w<520?[[.62,0],[.72,2],[.82,-1],[.92,1],[.78,5]]:[[.62,0],[.69,2],[.74,-1],[.8,1],[.85,0],[.9,2],[.95,-1],[.72,5]]).forEach(([fx,dy],i)=>{ // fewer sheep on narrow screens so the hill doesn't crowd
   const am=amble(t+i*5.3,22+i*2.5,w*.03),d=WFX[i]===undefined?0:Math.abs(am.x-WFX[i]);WFX[i]=am.x;WFP[i]=(WFP[i]||0)+d/1.7;WFA[i]=(WFA[i]||0)+(Math.min(1,d/FDT/1.2)-(WFA[i]||0))*.2;
   const x=fx*w-mo*.9+am.x;if(x<-20||x>w+20)return;
   const feet=g-h*.1-(Math.sin((x+mo)*.018)*4+Math.sin((x+mo)*.043+2)*2)+1+dy*.4,y=feet-30*.42*.5;
