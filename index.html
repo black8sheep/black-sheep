@@ -448,7 +448,7 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 function ask(){
  const p=P[S.i];left=25;if(!p){card.innerHTML='<div class="px main"><p class="q">No prompts in the bank today.</p></div>';return}
  card.innerHTML=`<div class="px main"${S.i?' style="grid-column:1/-1"':''}><p class="qn">Prompt ${S.i+1} of ${P.length}</p><p class="q">${esc(p.q)}</p><p class="vig">${esc(p.v)}</p>
- <form id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
+ <form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p>
  <div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>
  ${S.i===0?`<div class="px"><p class="h3">How deep the sheep sleeps</p>Every correct answer moves the sheep, and rarer answers move it further. Points stack across all seven prompts. One guess each, 25 seconds.
