@@ -1,0 +1,6 @@
+// Cloudflare: serve this folder as a static site
+{
+  "name": "black-sheep",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./" }
+}
