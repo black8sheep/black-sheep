@@ -394,6 +394,11 @@ function suggest(input,ans){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- state ---------- */
+// a new day starts at midnight on the player's clock: a page left open picks up the new prompts on the start page right away,
+// or as soon as a night in progress ends (Play again / Wake up)
+const newDay=()=>{const d=new Date();return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`!==TODAY};
+setInterval(()=>{if(newDay()&&S.phase==='start')location.reload()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&(S.phase==='start'||S.phase==='end'))location.reload()});
 const fresh=()=>({v:5,day:TODAY,i:0,res:[],phase:'start'}); // a saved night only carries over within the same day's prompts
 let S=window.claude?.hot?.data??{};
 if(S.v!==5||S.day!==TODAY)S=fresh();
@@ -430,7 +435,7 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
 const MQ=matchMedia('(max-width:620px)');
 function placeBtns(){const home=MQ.matches?$('sbtns'):document.querySelector('.chips');home.prepend($('wake'))}
 MQ.addEventListener?.('change',placeBtns);placeBtns();
-function restart(again){clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
+function restart(again){if(newDay()){location.reload();return}clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
 // the start page: tonight's number, how it works, and nothing runs until the player is ready
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ ${t}</a>`;
 function intro(){clearInterval(tick);
