@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Black Sheep</title>
+<meta name="description" content="A daily psychiatry trivia game. Rarer answers send a black sheep deeper into sleep, from Wake to REM.">
+<link rel="preload" href="fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Pixelify Sans, SIL Open Font License 1.1, see fonts/OFL.txt */
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pixelify-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/pixelify-sans-500.woff2) format('woff2')}
+@font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format('woff2')}
+</style>
+<style>
+/* VOICE occasion, a daily arcade game
+   IDEA down, then dream: the sheep's night follows a real hypnogram, sinking to N3 then breaking up into REM
+   PICTURE wide pixel side-scroller, one scene per stage: sunset hilltop, still lake at dusk, misty forest, glowing cave, dream ocean.
+     One art rule for every scene: solid pixels on a half-unit grid, light from the sun or moon, dithering only in sun and moon halos
+   COLOUR navy UI, warm amber accent, muted teal and rose secondaries; each scene carries its own palette
+   TYPE Pixelify Sans throughout, ligatures off
+   LAYOUT title row, full-width scene band with stage tag and mini hypnogram, then prompt and answers side by side; phone stacks */
+:root{color-scheme:dark;--bg:#111a2c;--panel:#19253d;--edge:#34496b;--shadow:#0b1220;--ink:#e9eef6;--mute:#a3b1c8;--gold:#f0c674;--pink:#e3a0b8;--mint:#86c5be;--red:#e07a6e;--deep:#0d1526;--track:#24324d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.015em;font-variant-ligatures:none;overflow-x:clip}
+.band{padding-block:clamp(16px,3vw,30px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.game{max-width:1180px;margin:0 auto;display:grid;gap:22px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px}
+h1{font:600 clamp(34px,4.4vw,46px)/1.1 "Pixelify Sans",system-ui,sans-serif;margin:0;color:var(--gold);letter-spacing:.02em;text-shadow:0 3px 0 #0a101c}
+.sub{margin:10px 0 0;color:var(--mute)}
+.chips{display:flex;gap:14px;flex-wrap:wrap}
+.chip{background:var(--panel);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge);padding:8px 12px;text-align:center;margin:4px}
+.chip b{display:block;font:500 21px/1.15 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);white-space:nowrap}
+.chip span{font-size:15px;color:var(--mute);white-space:nowrap}
+.scene{position:relative;height:clamp(340px,42vw,500px);margin:4px;box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),0 10px 0 var(--shadow);background:#142036;overflow:hidden}
+.scene canvas#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.tag{position:absolute;left:10px;top:10px;background:rgba(13,21,38,.72);padding:8px 10px;z-index:2}
+.tag b{display:block;font:500 15px/1.3 "Pixelify Sans",system-ui,sans-serif;color:var(--gold)}
+.tag span{font-size:15px;color:var(--mint)}
+.hud{position:absolute;right:10px;top:10px;background:rgba(13,21,38,.72);padding:8px 10px 10px;z-index:2;width:184px}
+.hud canvas{display:block;width:164px;height:78px}
+.hud p{margin:6px 0 4px;font-size:14px;color:var(--mute);white-space:nowrap}
+.hud .pb{height:6px;background:var(--track)}
+.hud .pb i{display:block;height:100%;background:var(--gold);transition:width .8s}
+.toast{position:absolute;left:10px;bottom:10px;z-index:3;pointer-events:none;max-width:min(62%,420px);background:rgba(13,21,38,.82);padding:8px 12px;box-shadow:inset 3px 0 0 var(--gold);animation:tin .35s ease-out}
+.toast b{display:block;font:500 17px/1.2 "Pixelify Sans",system-ui,sans-serif;color:#fff;letter-spacing:.04em}
+.toast.rem b{color:#f6d697}
+.toast span{display:block;margin-top:2px;font-size:15px;line-height:1.35;color:var(--mute)}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+@media(max-width:620px){.hud{width:128px;padding:6px}.hud canvas{width:116px;height:56px}.hud p{font-size:11px}.tag b{font-size:13px}.tag span{font-size:12px}.tag{max-width:46%}}
+#card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:780px){#card{grid-template-columns:minmax(0,1fr)}}
+.px{background:var(--panel);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),0 10px 0 var(--shadow);padding:18px 20px;margin:4px}
+body.rem .px.main{box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold),0 10px 0 var(--shadow)}
+.qn{margin:0;color:var(--mute);font-size:16px}
+.q{font:500 clamp(23px,2.4vw,28px)/1.2 "Pixelify Sans",system-ui,sans-serif;margin:6px 0 10px}
+.vig{margin:0 0 14px;color:var(--mute)}
+form{display:flex;gap:12px;flex-wrap:wrap}
+input{flex:1 1 200px;font:18px "Pixelify Sans",system-ui,sans-serif;padding:12px 14px;border:0;background:var(--deep);color:var(--ink);box-shadow:inset 0 0 0 3px var(--edge);margin:2px}
+input:focus{outline:none;box-shadow:inset 0 0 0 3px var(--gold)}
+button{font:500 16px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.05em;min-height:46px;padding:0 18px;border:0;background:var(--gold);color:#151d2e;cursor:pointer;margin:4px;box-shadow:0 -4px 0 #b48f4c,0 4px 0 #b48f4c,-4px 0 0 #b48f4c,4px 0 0 #b48f4c,0 8px 0 var(--shadow)}
+button:hover{background:#f6d697}
+button:active{transform:translateY(4px);box-shadow:0 -4px 0 #b48f4c,0 4px 0 #b48f4c,-4px 0 0 #b48f4c,4px 0 0 #b48f4c}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:6px}
+button.ghost{background:var(--panel);color:var(--ink);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),0 8px 0 var(--shadow)}
+.timer{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin-top:16px}
+.timer i{height:10px;background:var(--mint)}
+.timer i.off{background:var(--track)}
+.timer.low i:not(.off){background:var(--red)}
+.verdict{font:500 clamp(22px,2.6vw,28px)/1.3 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);margin:6px 0}
+.verdict.miss{color:var(--mute)}
+.verdict.rem{color:#f6d697}
+.vsub{margin:0;color:var(--mute)}
+.pearl{background:var(--deep);padding:10px 12px;margin:14px 0 4px;box-shadow:inset 4px 0 0 var(--mint)}
+.h3{margin:0 0 10px;font:500 19px/1.3 "Pixelify Sans",system-ui,sans-serif}
+.list{list-style:none;margin:0;padding:0 4px 0 0;max-height:380px;overflow:auto}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:6px 0;border-bottom:2px dashed #2c3d5c;font-size:17px}
+.list li .bar{grid-column:1/-1;height:6px;background:var(--track)}
+.list li .bar i{display:block;height:100%;background:var(--mint)}
+.list li.you{color:var(--gold)}
+.list li.you .bar i{background:var(--gold)}
+.list li b{font-weight:400;color:var(--mute);white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px;margin-top:12px;font-size:15px}
+.legend span{background:var(--deep);padding:6px 8px}
+.legend span b{color:var(--gold);font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.ac{margin:10px 2px 0;font-size:15px;color:var(--mint)}
+.ac b{color:var(--gold);font-weight:600}
+.ac kbd{font:500 13px "Pixelify Sans",system-ui,sans-serif;background:var(--deep);padding:3px 6px;box-shadow:inset 0 0 0 2px var(--edge);color:var(--ink)}
+input.pend{box-shadow:inset 0 0 0 3px var(--mint)}
+.shake{animation:shake .4s}
+input.bad{box-shadow:inset 0 0 0 3px var(--red)}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.snd{min-height:40px;padding:0 12px;font-size:15px;background:var(--panel);color:var(--ink);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge)}
+.snd:hover{background:var(--track)}
+#wake.arm{background:var(--gold);color:#151d2e}
+.snd[aria-pressed=false]{color:var(--mute)}
+.sharecard{position:relative;background:linear-gradient(160deg,#22355a,#111a2c 72%);box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold),0 10px 0 var(--shadow);padding:18px 18px 16px;margin:4px}
+.sharecard.rem{background:linear-gradient(160deg,#2c4570,#18264a 55%,#2e2a52)}
+.sc-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 14px/1.4 "Pixelify Sans",system-ui,sans-serif;color:var(--mute)}
+.sc-top b{color:var(--gold);font-size:17px}
+.sc-big{font:500 clamp(26px,3vw,34px)/1.2 "Pixelify Sans",system-ui,sans-serif;color:#fff;margin:16px 0 6px;text-shadow:0 3px 0 rgba(5,12,26,.6)}
+.sharecard.rem .sc-big{color:#f6d697}
+.sc-pts{color:var(--mute);margin:0 0 14px}
+.sc-pts b{color:var(--gold)}
+.sc-joke{margin:-8px 0 14px;color:var(--ink);font-style:italic}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+@media(max-width:620px){.tiles div small{display:none}}
+.tiles div{padding:9px 0 7px;text-align:center;font:500 16px/1.35 "Pixelify Sans",system-ui,sans-serif;color:#151d2e}
+.tiles div small{display:block;font:12px/1.2 "Pixelify Sans",system-ui,sans-serif;opacity:.85;margin-top:2px}
+.sc-low{margin-top:16px}
+.sc-low canvas.h{display:block;width:100%;height:auto}
+.bubble{background:var(--deep);padding:12px 14px;white-space:pre-wrap;font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;box-shadow:inset 0 0 0 2px #2c3d5c;margin:16px 4px 0;user-select:all}
+.bubble-cap{margin:16px 4px 0;font-size:15px;color:var(--mute)}
+.copybtn{flex:1 1 200px}
+.note{font-size:15px;color:var(--mute);margin:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="band">
+<div class="game">
+ <header>
+  <div>
+   <h1>BLACK SHEEP</h1>
+   <p class="sub">Be the answer nobody else gave. Seven psych prompts; rarer answers send the sheep deeper into sleep. Sink to N3, then break through to REM.</p>
+  </div>
+  <div class="chips">
+   <button class="snd" id="wake" title="Start the night over">WAKE UP</button>
+   <button class="snd" id="snd" aria-pressed="true" title="Sound">SOUND ON</button>
+   <div class="chip"><b id="mScore">0</b><span>points</span></div>
+   <div class="chip"><b id="mStage">WAKE</b><span id="mNext">N1 at 30</span></div>
+  </div>
+ </header>
+
+ <div class="scene" id="scene" role="img" aria-label="A pixel sheep falling asleep, one scene per sleep stage">
+  <canvas id="cv"></canvas>
+  <div class="tag"><b id="tagN">WAKE · GRAZING</b><span id="tagW">EEG: beta, eyes open</span></div>
+  <div class="hud"><canvas id="hyp" width="328" height="156"></canvas><p id="hudP">0 of 30 to N1</p><div class="pb"><i id="hudB" style="width:0%"></i></div></div>
+  <div class="toast" id="toast" hidden><b id="tB"></b><span id="tS"></span></div>
+ </div>
+
+ <div id="card"></div>
+ <p class="note">Seven prompts a day. Player percentages are hand-seeded estimates for now. Not medical advice.</p>
+</div>
+</div>
+
+<script type="text/plain" id="bank">
+# BLACK SHEEP QUESTION BANK
+# Each prompt starts with a Q: line. The lines under it:
+#   CASE:  one-line vignette shown under the prompt
+#   PEARL: teaching point shown after answering
+#   DATE:  optional, YYYY-MM-DD. Pins the prompt to that day and hides it until then.
+#   - Answer | % of players who give it | other accepted spellings, comma separated
+# Each day the game serves 7: prompts dated today first, then a rotation of the rest,
+# the same 7 for everyone on the same date. Lines starting with # are ignored.
+
+Q: Name a medical cause of new-onset psychosis.
+CASE: 24F, 2 weeks of paranoia and disorganized speech. No psychiatric history.
+PEARL: Young woman with new psychosis plus seizures, dyskinesias or autonomic instability: think anti-NMDAR encephalitis and look for an ovarian teratoma.
+- Substance or drug-induced | 30 | substance, drug induced, drugs, cannabis, marijuana, meth, methamphetamine, amphetamine, cocaine, pcp, phencyclidine, lsd, k2, spice, synthetic cannabinoid
+- Delirium | 12 | delirium
+- Anti-NMDA receptor encephalitis | 11 | anti nmda, nmda, nmdar, anti nmdar encephalitis, autoimmune encephalitis
+- Steroid-induced | 6 | steroids, corticosteroids, prednisone, steroid psychosis
+- Temporal lobe epilepsy | 5 | temporal lobe epilepsy, tle, epilepsy, seizure, complex partial seizures
+- Brain tumor | 4 | brain tumor, tumor, mass, glioma, meningioma, frontal lobe tumor
+- Hyperthyroidism | 4 | hyperthyroidism, thyrotoxicosis, graves, thyroid storm
+- SLE (neuropsychiatric lupus) | 4 | sle, lupus, lupus cerebritis, neuropsychiatric lupus, npsle
+- Neurosyphilis | 3 | neurosyphilis, syphilis, general paresis
+- HIV | 3 | hiv, hiv associated, aids
+- Cushing syndrome | 3 | cushing, cushings, hypercortisolism
+- Stroke | 2 | stroke, cva
+- B12 deficiency | 2 | b12, b12 deficiency, vitamin b12, pernicious anemia, cobalamin
+- Wilson disease | 1.5 | wilson, wilsons, wilson disease, hepatolenticular degeneration
+- Huntington disease | 1.5 | huntington, huntingtons
+- Creutzfeldt-Jakob disease | 1 | cjd, creutzfeldt jakob, prion, prion disease
+- Hashimoto encephalopathy (SREAT) | 1 | hashimoto encephalopathy, sreat, hashimotos encephalopathy
+- Acute intermittent porphyria | 1 | porphyria, aip, acute intermittent porphyria
+- Hypercalcemia | 1 | hypercalcemia, hyperparathyroidism
+- Pellagra (niacin deficiency) | 0.5 | pellagra, niacin, niacin deficiency, b3
+- Niemann-Pick type C | 0.5 | niemann pick, niemann pick type c, npc
+- Metachromatic leukodystrophy | 0.4 | metachromatic leukodystrophy, mld
+
+Q: Name a cause of catatonia.
+CASE: Mute, posturing, waxy flexibility on exam.
+PEARL: Catatonia is most often due to a mood disorder. Lorazepam challenge first; ECT if it fails or if malignant catatonia.
+- Schizophrenia | 26 | schizophrenia, schizoaffective, psychosis, psychotic disorder
+- Bipolar disorder / mania | 17 | bipolar, mania, manic, bipolar disorder
+- Major depression | 15 | depression, mdd, major depression, major depressive disorder, psychotic depression
+- Anti-NMDA receptor encephalitis | 8 | anti nmda, nmda, nmdar, autoimmune encephalitis
+- Neuroleptic malignant syndrome | 6 | nms, neuroleptic malignant syndrome, neuroleptic malignant
+- Benzodiazepine withdrawal | 5 | benzodiazepine withdrawal, benzo withdrawal, benzodiazepines
+- Autism spectrum disorder | 4 | autism, asd, autism spectrum disorder
+- Nonconvulsive status epilepticus | 3 | ncse, nonconvulsive status, non convulsive status epilepticus, nonconvulsive status epilepticus, seizure
+- SLE | 2 | sle, lupus
+- Clozapine withdrawal | 1.5 | clozapine withdrawal, clozapine
+- Hepatic encephalopathy | 1 | hepatic encephalopathy, liver failure
+- Wilson disease | 1 | wilson, wilsons, wilson disease
+- Hyponatremia | 1 | hyponatremia, low sodium
+- Down syndrome regression disorder | 0.6 | down syndrome, down syndrome regression, dsrd, trisomy 21
+- Prader-Willi syndrome | 0.5 | prader willi, pws
+
+Q: Name a medication or substance that can precipitate mania.
+CASE: 38M started on something new 10 days ago. Now sleeping 2 hours a night.
+PEARL: Steroid-induced mania is dose related, typically at or above 40 mg/day of prednisone. Antidepressant monotherapy in bipolar I is the classic Step 2 trap.
+- Antidepressants (SSRIs, SNRIs, TCAs) | 34 | antidepressant, antidepressants, ssri, ssris, snri, tca, tricyclic, sertraline, fluoxetine, escitalopram, citalopram, paroxetine, venlafaxine, duloxetine, bupropion
+- Corticosteroids | 21 | steroids, corticosteroids, prednisone, dexamethasone, methylprednisolone
+- Stimulants | 12 | stimulants, amphetamine, adderall, methylphenidate, ritalin, methamphetamine
+- Cocaine | 6 | cocaine, crack
+- Levodopa / dopamine agonists | 4 | levodopa, l dopa, carbidopa levodopa, sinemet, pramipexole, ropinirole, dopamine agonist
+- Anabolic steroids / testosterone | 4 | anabolic steroids, testosterone, anabolic
+- Cannabis | 3 | cannabis, marijuana, thc, weed
+- Thyroid hormone | 2 | levothyroxine, thyroid hormone, synthroid, liothyronine, t3
+- Ketamine / esketamine | 1.5 | ketamine, esketamine, spravato
+- Caffeine | 1 | caffeine, energy drinks
+- Dextromethorphan | 1 | dextromethorphan, dxm
+- St John's wort | 1 | st johns wort, st john wort, hypericum
+- Isoniazid | 0.8 | isoniazid, inh
+- Efavirenz | 0.5 | efavirenz
+- Baclofen withdrawal | 0.3 | baclofen, baclofen withdrawal
+
+Q: Name something you monitor in a patient on lithium.
+CASE: Started on lithium for bipolar I, now at maintenance.
+PEARL: Lithium monitoring: level, renal function, TSH, and calcium. Thiazides, NSAIDs and ACE inhibitors raise lithium levels.
+- Lithium level | 24 | lithium level, serum lithium, level, trough, li level, drug level
+- Creatinine / renal function | 24 | creatinine, renal function, kidney function, bmp, egfr, bun, cr, renal
+- TSH | 23 | tsh, thyroid, thyroid function, tfts, tft
+- Calcium / PTH | 9 | calcium, pth, parathyroid, ca
+- Sodium / electrolytes | 6 | sodium, electrolytes, na, bmp electrolytes
+- ECG | 5 | ecg, ekg, electrocardiogram, qtc
+- Pregnancy test | 3 | pregnancy, hcg, beta hcg, pregnancy test, upt
+- Weight | 2 | weight, bmi
+- Urine osmolality / polyuria | 1.5 | urine osmolality, urine osm, polyuria, urine specific gravity, nephrogenic di, diabetes insipidus
+- Tremor / neuro exam | 1 | tremor, neuro exam, neurologic exam, ataxia
+- CBC (leukocytosis) | 1 | cbc, wbc, leukocytosis, white count
+
+Q: Name an indication for ECT.
+CASE: Inpatient unit, treatment team meeting.
+PEARL: No absolute contraindications to ECT. Highest risk: recent MI, recent stroke, raised intracranial pressure.
+- Treatment-resistant depression | 42 | treatment resistant depression, trd, depression, mdd, major depression, refractory depression
+- Catatonia | 15 | catatonia, malignant catatonia
+- Psychotic depression | 9 | psychotic depression, depression with psychotic features, mdd with psychotic features
+- Acute suicidality | 8 | suicidality, suicidal, acute suicidality, suicide risk
+- Mania | 5 | mania, bipolar mania, treatment resistant mania
+- Clozapine-resistant schizophrenia | 4 | schizophrenia, clozapine resistant, treatment resistant schizophrenia, ultra treatment resistant schizophrenia, clozapine augmentation
+- Not eating or drinking | 3 | not eating, food refusal, refusing food, poor oral intake, inanition, not drinking
+- Neuroleptic malignant syndrome | 3 | nms, neuroleptic malignant syndrome
+- Severe depression in pregnancy | 2.5 | pregnancy, depression in pregnancy, pregnant, perinatal depression
+- Delirious mania | 1.5 | delirious mania, bell mania, bells mania
+- Self-injury in autism | 1 | autism, self injurious behavior, sib, autism self injury, asd
+- Parkinson disease | 1 | parkinson, parkinsons, parkinson disease
+- Refractory status epilepticus | 0.5 | status epilepticus, refractory status epilepticus, super refractory status
+
+Q: Name a side effect of clozapine.
+CASE: Treatment-resistant schizophrenia, starting clozapine next week.
+PEARL: Clozapine: check the ANC at baseline and during treatment. Myocarditis usually appears in the first two months. Constipation can progress to fatal ileus, so screen for it every visit.
+- Agranulocytosis / neutropenia | 34 | agranulocytosis, neutropenia, low anc, low wbc, leukopenia, severe neutropenia
+- Weight gain / metabolic syndrome | 12 | weight gain, metabolic syndrome, metabolic, diabetes, hyperglycemia, dyslipidemia, hyperlipidemia, insulin resistance
+- Hypersalivation (sialorrhea) | 10 | hypersalivation, sialorrhea, drooling, salivation
+- Seizures | 9 | seizure, seizures, lowered seizure threshold
+- Myocarditis | 9 | myocarditis, carditis
+- Constipation / ileus | 7 | constipation, ileus, gastrointestinal hypomotility, gi hypomotility, bowel obstruction
+- Sedation | 5 | sedation, sedating, drowsiness, somnolence
+- Orthostatic hypotension | 4 | orthostatic hypotension, orthostasis, hypotension, syncope
+- Tachycardia | 3 | tachycardia, sinus tachycardia
+- Fever | 1.5 | fever, benign fever, hyperthermia
+- Neuroleptic malignant syndrome | 1.5 | nms, neuroleptic malignant syndrome
+- Cardiomyopathy | 1 | cardiomyopathy, dilated cardiomyopathy, heart failure
+- Nocturnal enuresis | 1 | enuresis, nocturnal enuresis, urinary incontinence, bedwetting
+- Hepatitis / transaminitis | 0.8 | hepatitis, transaminitis, elevated lfts, elevated liver enzymes, hepatotoxicity
+- Venous thromboembolism | 0.5 | vte, pe, dvt, pulmonary embolism, venous thromboembolism, blood clot
+- Pancreatitis | 0.4 | pancreatitis
+- Interstitial nephritis | 0.3 | interstitial nephritis, nephritis, ain
+
+Q: Name a medication used to treat alcohol use disorder.
+CASE: 45M wants to stop drinking. Completed detox last week.
+PEARL: Naltrexone is contraindicated with opioid use and acute hepatitis or liver failure. Acamprosate is renally cleared, so it is a good pick in liver disease. Disulfiram works only with supervised adherence.
+- Naltrexone | 40 | naltrexone, revia, vivitrol, oral naltrexone, extended release naltrexone
+- Acamprosate | 20 | acamprosate, campral
+- Disulfiram | 18 | disulfiram, antabuse
+- Gabapentin | 8 | gabapentin, neurontin
+- Topiramate | 8 | topiramate, topamax
+- Baclofen | 3 | baclofen
+- Nalmefene | 1.5 | nalmefene
+- Varenicline | 1 | varenicline, chantix
+- Ondansetron | 0.5 | ondansetron, zofran
+- Sodium oxybate | 0.5 | sodium oxybate, oxybate, ghb, xyrem
+</script>
+
+<script>
+{
+const STAGES=[
+ {n:'Wake',name:'grazing',wave:'beta, eyes open',col:'#ecd3a0',toast:''},
+ {n:'N1',name:'drifting off',wave:'theta waves',col:'#e3b3c6',toast:'Drifting off. Out over the still lake.'},
+ {n:'N2',name:'light sleep',wave:'spindles and K-complexes',col:'#a7d6e0',toast:'Light sleep. Into the misty forest.'},
+ {n:'N3',name:'deep sleep',wave:'delta waves',col:'#9bb0dc',toast:'Slow-wave sleep. The deepest point of the night.'},
+ {n:'REM',name:'dreaming',wave:'sawtooth waves',col:'#e3a0b8',toast:'Paradoxical sleep. The brain lights up and the sheep rises into the dream.'}];
+const T=[0,30,100,180,300];
+const TIERS=[['Common',20],['Uncommon',6],['Rare',2],['Very rare',0]];
+const tierOf=p=>TIERS.findIndex(([,m])=>p>=m);
+const pts=p=>Math.round(30+70*(1-Math.sqrt(Math.min(p,45)/45)));
+const stageOfScore=s=>{let i=0;while(i<4&&s>=T[i+1])i++;return i};
+
+/* ---------- question bank: plain text in the #bank block above, seven prompts a day ---------- */
+function parseBank(txt){const out=[];let cur=null;
+ for(const raw of txt.split('\n')){const line=raw.trim();if(!line||line[0]==='#')continue;
+  const m=line.match(/^(Q|CASE|PEARL|DATE)\s*:\s*(.*)$/i);
+  if(m){const k=m[1].toUpperCase();if(k==='Q'){cur={q:m[2],v:'',pearl:'',date:'',a:[]};out.push(cur)}else if(cur)cur[{CASE:'v',PEARL:'pearl',DATE:'date'}[k]]=m[2];continue}
+  if(line[0]==='-'&&cur){const [n,p,al]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n&&pct>=0)cur.a.push([n,pct,(al||'').split(',').map(s=>s.trim()).filter(Boolean)])}}
+ return out.filter(p=>p.q&&p.a.length>1)}
+const pad2=n=>String(n).padStart(2,'0'),TODAY=(d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`)(new Date());
+const DAYN=Math.max(1,Math.round((new Date(TODAY+'T12:00')-new Date('2026-11-27T12:00'))/864e5)+1); // Black Sheep #1 was 27 Nov 2026
+const strHash=s=>{let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);return x>>>0};
+function pickDay(bank){ // prompts dated today first, then a rotation of the undated and past-dated ones, the same for everyone that day
+ const pinned=bank.filter(p=>p.date===TODAY),pool=bank.filter(p=>!p.date||p.date<TODAY).sort((x,y)=>strHash(x.q)-strHash(y.q));
+ const out=pinned.slice(0,7),start=pool.length?((DAYN-1)*7)%pool.length:0;
+ for(let i=0;out.length<7&&i<pool.length;i++){const p=pool[(start+i)%pool.length];if(!out.includes(p))out.push(p)}
+ return out}
+const P=pickDay(parseBank(document.getElementById('bank')?.textContent||''));
+
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+function match(input,ans){
+ const x=norm(input);if(x.length<2)return -1;
+ let best=-1,bs=9;
+ ans.forEach(([name,,al],i)=>{[norm(name),...al.map(norm)].forEach(a=>{
+  let s=9;
+  if(x===a)s=0;
+  else if(a.length>=4&&(` ${x} `).includes(` ${a} `))s=1;
+  else if(x.length>=6&&a.length>=6&&lev(x,a)<=(a.length>10?2:1))s=2;
+  if(s<bs||(s===bs&&best>=0&&ans[i][1]<ans[best][1])){bs=s;best=i}})});
+ return bs<9?best:-1}
+// autocorrect: finds the closest answer in the bank; exact hits need no confirmation
+function suggest(input,ans){
+ const x=norm(input);if(x.length<2)return{k:-1};
+ let best=-1,bs=9;
+ ans.forEach(([name,,al],i)=>{[norm(name),...al.map(norm)].forEach(a=>{
+  let sc=9;
+  if(x===a)sc=0;
+  else if(a.length>=4&&(` ${x} `).includes(` ${a} `))sc=1;
+  else if(x.length>=4&&a.length>=4&&lev(x,a)<=Math.max(1,Math.round(Math.min(x.length,a.length)*.3)))sc=2;
+  else if(x.length>=4&&a.startsWith(x))sc=3;
+  if(sc<bs||(sc===bs&&best>=0&&ans[i][1]<ans[best][1])){bs=sc;best=i}})});
+ return best<0?{k:-1}:{k:best,exact:bs===0}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- state ---------- */
+const fresh=()=>({v:5,day:TODAY,i:0,res:[],phase:'ask'}); // a saved night only carries over within the same day's prompts
+let S=window.claude?.hot?.data??{};
+if(S.v!==5||S.day!==TODAY)S=fresh();
+window.claude?.hot?.snapshot?.(()=>S);
+const $=id=>document.getElementById(id);
+const card=$('card');
+let tick=null,left=25;
+const total=()=>S.res.reduce((t,r)=>t+r.p,0);
+const cur=()=>stageOfScore(total());
+// the sheep's look follows the rarity of its latest answer: common plain, uncommon cotton candy, rare gold, very rare gunner
+const lookOf=pct=>['plain','cotton','gold','gunner'][tierOf(pct)];
+const skinNow=()=>{const r=S.res[S.res.length-1];return r&&r.k>=0?lookOf(r.pct):'plain'};
+const LOOK={plain:'',cotton:'Its fleece turns to cotton candy.',gold:'Its fleece turns gold.',gunner:'Gunner mode. Strapped and ready to pimp the attending back.'};
+const LOOKN={cotton:'COTTON CANDY',gold:'GOLDEN FLEECE',gunner:'GUNNER'};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sound: a tiny synthesized bleat and chime ---------- */
+let AC=null,muted=false;try{muted=localStorage.getItem('bs_mute')==='1'}catch(e){}
+function audio(){if(muted)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+function note(a,f,t0,dur,type,vol){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+function bleat(a,f,t0,dur,fall){const o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
+ o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*(fall||.92),t0+dur);
+ lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
+ flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+.03);g.gain.setValueAtTime(.16,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ o.connect(flt).connect(g).connect(a.destination);o.start(t0);lf.start(t0);o.stop(t0+dur+.05);lf.stop(t0+dur+.05)}
+function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
+ if(kind==='blip'){note(a,880,t0,.08,'sine',.08);note(a,1320,t0+.05,.08,'sine',.06)}
+ if(kind==='miss')bleat(a,300,t0,.55,.8);
+ if(kind==='nope'){bleat(a,260,t0,.16,.85);bleat(a,220,t0+.17,.24,.8)}
+ if(kind==='correct'){bleat(a,500+n*35,t0,.38,.95);[1047,1319,1568,2093].slice(0,n+1).forEach((f,i)=>note(a,f,t0+.34+i*.09,.5,'sine',.09))}
+ if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
+ if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
+function sndUI(){const b=$('snd');b.textContent=muted?'SOUND OFF':'SOUND ON';b.setAttribute('aria-pressed',String(!muted))}
+function restart(){clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();ask();scrollTo({top:0,behavior:'smooth'})}
+$('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
+ b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
+$('snd').onclick=()=>{muted=!muted;try{localStorage.setItem('bs_mute',muted?'1':'0')}catch(e){}sndUI();if(!muted)sfx('blip')};sndUI();
+
+/* mini hypnogram: rows in clinical order, REM sits up near Wake */
+const ROW={0:0,4:1,1:2,2:3,3:4},RN=['W','REM','N1','N2','N3'];
+function drawHyp(c=$('hyp')){
+ const big=c.width>500,x=c.getContext('2d'),W=c.width,H=c.height,L=big?96:58,R=big?24:10,Tp=big?22:12,B=big?22:12,rh=(H-Tp-B)/4;
+ x.clearRect(0,0,W,H);x.font=(big?'400 32px':'400 22px')+' "Pixelify Sans",system-ui,sans-serif';x.textBaseline='middle';
+ RN.forEach((n,i)=>{const y=Tp+i*rh;x.fillStyle=i===1?'#e3a0b8':'#a3b1c8';x.fillText(n,4,y);x.fillStyle='#2c3d5c';for(let xx=L;xx<W-R;xx+=10)x.fillRect(xx,y,5,2)});
+ const xs=i=>L+i*(W-L-R)/P.length;let s=0;const seq=[0];S.res.forEach(r=>{s+=r.p;seq.push(stageOfScore(s))});
+ x.lineWidth=big?8:5;x.lineJoin='miter';
+ for(let i=0;i<seq.length;i++){const y=Tp+ROW[seq[i]]*rh;x.strokeStyle=seq[i]===4?'#e3a0b8':'#f0c674';x.beginPath();
+  if(i>0){const py=Tp+ROW[seq[i-1]]*rh;x.moveTo(xs(i),py);x.lineTo(xs(i),y)}else x.moveTo(xs(0),y);
+  x.lineTo(xs(i)+(i<seq.length-1?(W-L-R)/P.length:14),y);x.stroke()}
+ const ly=Tp+ROW[seq[seq.length-1]]*rh;x.fillStyle='#fff';x.fillRect(xs(seq.length-1)+12,ly-6,12,12)}
+
+function meta(){
+ const tot=total(),c=cur();
+ $('mScore').textContent=tot;$('mStage').textContent=STAGES[c].n.toUpperCase();
+ $('mNext').textContent=c<4?`${STAGES[c+1].n} at ${T[c+1]}`:'dreaming';
+ $('hudP').textContent=c<4?`${tot} of ${T[c+1]} to ${STAGES[c+1].n}`:`${tot} points · REM`;
+ $('hudB').style.width=(c<4?Math.min(100,(tot-T[c])/(T[c+1]-T[c])*100):100)+'%';
+ document.body.classList.toggle('rem',c===4);
+ drawHyp();
+ if(still&&w){db=c;tr=null;amp=0;draw()}} // reduced motion: no animation loop, so jump straight to the new stage
+function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textContent=s;t.classList.toggle('rem',!!rem);t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3600)}
+
+function ask(){
+ const p=P[S.i];left=25;if(!p){card.innerHTML='<div class="px main"><p class="q">No prompts in the bank today.</p></div>';return}
+ card.innerHTML=`<div class="px main"${S.i?' style="grid-column:1/-1"':''}><p class="qn">Prompt ${S.i+1} of ${P.length}</p><p class="q">${esc(p.q)}</p><p class="vig">${esc(p.v)}</p>
+ <form id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
+ <p class="ac" id="ac" aria-live="polite" hidden></p>
+ <div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>
+ ${S.i===0?`<div class="px"><p class="h3">How deep the sheep sleeps</p>Every correct answer moves the sheep, and rarer answers move it further. Points stack across all seven prompts. One guess each, 25 seconds.
+ <div class="legend">${[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]}</span>`).join('')}</div>
+ <p class="vsub" style="margin-top:12px">Each answer changes the sheep\'s look: common keeps it plain, uncommon turns it cotton candy, rare turns it gold, very rare makes it a gunner.</p></div>`:''}`;
+ const inp=$('ans');inp.focus({preventScroll:true});
+ let pend=null;const ac=$('ac');
+ const clearPend=()=>{pend=null;ac.hidden=true;inp.classList.remove('pend');$('go').textContent='DESCEND'};
+ inp.addEventListener('input',()=>{if(pend&&norm(inp.value)!==norm(pend))clearPend()});
+ $('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;
+  if(pend&&norm(v)===norm(pend)){answer(v);return}
+  const m=suggest(v,p.a);
+  if(m.k<0){const g=$('go');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');inp.classList.add('bad');setTimeout(()=>inp.classList.remove('bad'),500);sfx('nope');return}
+  if(m.k>=0&&!m.exact){pend=p.a[m.k][0];inp.value=pend;inp.classList.add('pend');$('go').textContent='CONFIRM';
+   ac.innerHTML=`Autocorrected to <b>${esc(pend)}</b>. Press <kbd>ENTER</kbd> again to confirm, or edit it.`;ac.hidden=false;sfx('blip');return}
+  answer(v)};
+ clearInterval(tick);tick=setInterval(()=>{left-=1;const tm=$('tm');if(tm){[...tm.children].forEach((c,i)=>c.classList.toggle('off',i>=left));tm.classList.toggle('low',left<=6)}if(left<=0)answer(pend||'')},1000)}
+
+function answer(txt){
+ clearInterval(tick);const p=P[S.i];const k=txt?match(txt,p.a):-1;
+ const r=k<0?{t:txt,k:-1,p:0,pct:100}:{t:txt,k,pct:p.a[k][1],p:pts(p.a[k][1])};
+ const before=skinNow(),stB=cur();
+ S.res.push(r);S.phase='show';meta();
+ const after=skinNow(),stA=cur();r.look=after!==before?after:null;
+ if(r.k<0)sfx('miss');else sfx('correct',tierOf(r.pct));
+ if(stA>stB)setTimeout(()=>sfx(stA===4?'rem':'stage'),850);
+ if(stA>stB)toast(stA===4?'ASCEND':STAGES[stA].n.toUpperCase(),STAGES[stA].toast,stA===4);
+ else if(r.look&&r.look!=='plain')toast(LOOKN[r.look],LOOK[r.look],r.look==='gunner');
+ show()}
+
+function show(){
+ const p=P[S.i],r=S.res[S.i];const max=Math.max(...p.a.map(a=>a[1]));const c=cur();
+ const head=r.k<0?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">${r.t?`"${esc(r.t)}" is not in the answer bank. Flagged for review.`:'Time ran out.'}</p>`
+  :`<p class="verdict">+${r.p} · ${TIERS[tierOf(r.pct)][0].toUpperCase()}</p><p class="vsub">${esc(p.a[r.k][0])}: ${p.a[r.k][1]}% of players${r.look&&LOOK[r.look]?'. '+LOOK[r.look]:''}</p>`;
+ const last=S.i===P.length-1;
+ card.innerHTML=`<div class="px main"><p class="qn">Prompt ${S.i+1} of ${P.length} · now in ${STAGES[c].n}${c<4?`, ${T[c+1]-total()} to ${STAGES[c+1].n}`:''}</p><p class="q" style="font-size:21px">${esc(p.q)}</p>${head}
+ <p class="pearl">${esc(p.pearl)}</p><div class="row"><button id="nx">${last?'MORNING':'NEXT'}</button></div></div>
+ <div class="px"><p class="h3">Every answer, most common first</p><ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===r.k?'you':''}"><span>${esc(a[0])}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul></div>`;
+ $('nx').onclick=()=>{if(last){S.phase='end';end()}else{S.i++;S.phase='ask';ask()}};
+ // Enter moves on, after a beat so a double-tapped Enter can't skip the reveal
+ setTimeout(()=>{const n=$('nx');if(n&&S.phase==='show')n.focus({preventScroll:true})},450)}
+
+const SLEEPQ=['Lay awake replaying an awkward conversation from 2014.',
+ 'Dozed off, then did the falling-off-a-cliff jolt.',
+ 'A respectable nap. Woke up unsure what year it is.',
+ 'Slept like a rock. Pillow drool achieved.',
+ 'Chased your unconscious desires all night. Still out of reach. Always will be.'];
+function end(){
+ const tot=total(),c=cur();
+ const day=DAYN;
+ const SQ=['🟨','🟧','🟪','⬛'],sq=S.res.map(r=>r.k<0?'⬜':SQ[tierOf(r.pct)]).join('');
+ let acc=0;const path=['W'];S.res.forEach(r=>{acc+=r.p;const st=stageOfScore(acc);const n=st===0?'W':STAGES[st].n;if(path[path.length-1]!==n)path.push(n)});
+ const txt=`Black Sheep #${day} 🐑\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'} · ${tot} pts\n${sq}\n${path.join(' → ')}\n${SLEEPQ[c]}`;
+ const TT=['#ecd3a0','#e3a983','#a8a0d8','#161e30'];
+ card.innerHTML=`<div>
+ <div class="sharecard ${c===4?'rem':''}">
+  <div class="sc-top"><b>BLACK SHEEP #${day}</b><span>${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
+  <p class="sc-big">${c===4?'REACHED REM':'REACHED '+STAGES[c].n.toUpperCase()}</p>
+  <p class="sc-pts"><b>${tot}</b> points</p><p class="sc-joke">${SLEEPQ[c]}</p>
+  <div class="tiles">${S.res.map(r=>r.k<0?`<div style="background:#24324d;color:#a3b1c8">0<small>miss</small></div>`:`<div style="background:${TT[tierOf(r.pct)]};${tierOf(r.pct)===3?'color:#f0c674;box-shadow:inset 0 0 0 2px #f0c674':''}">+${r.p}<small>${TIERS[tierOf(r.pct)][0].toLowerCase()}</small></div>`).join('')}</div>
+  <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
+ </div>
+ <p class="bubble-cap">What your friends will see</p>
+ <div class="bubble" id="bub">${esc(txt)}</div>
+ <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">PLAY AGAIN</button></div>
+ <p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
+ <div class="px"> <p class="h3">Your night</p><ul class="list">${S.res.map((r,i)=>`<li><span>${r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0])}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></li>`).join('')}</ul></div>`;
+ drawHyp($('scH'));
+ $('cp').onclick=async()=>{const b=$('cp');let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+  if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
+  if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent='COPY RESULT',2000)}
+  else{const r=document.createRange();r.selectNodeContents($('bub'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}};
+ $('rs').onclick=restart}
+
+/* ---------- sheep: drawn at double detail, body and head cached as sprites ---------- */
+const FACE={face:'#1b1922',fl:'#2e2a38',ear:'#a3587e'};
+const SK={
+ plain:{w:'#4b455c',wm:'#5a5372',wl:'#6c6482',ws:'#3a3549',ol:'#100e15',...FACE},
+ cotton:{w:'#ffc2dc',wm:'#ffd6e8',wl:'#fff0f7',ws:'#c8a8f0',ol:'#6a3a7a',...FACE},
+ gold:{w:'#f2c14e',wm:'#f9d77a',wl:'#fff0b0',ws:'#d39a2c',ol:'#6e4410',...FACE},
+ gunner:{w:'#4b455c',wm:'#5a5372',wl:'#6c6482',ws:'#3a3549',ol:'#100e15',...FACE},
+ white:{w:'#f7f4ff',wm:'#ffffff',wl:'#ffffff',ws:'#d9d3ee',ol:'#5f5888',face:'#3b3550',fl:'#524a6c',ear:'#d07a9a'}};
+const BW=76,BH=56,BCX=38,BCY=28;
+const PUFF=[[0,0,15],[-14,-6,10],[-4,-12,10],[8,-12,10],[18,-6,10],[22,4,9.2],[14,12,10],[2,14,10],[-10,14,10],[-20,6,9.6]];
+const SPRITES={};
+function spriteCanvas(key,W,H,fn){if(SPRITES[key])return SPRITES[key];const c=document.createElement('canvas');c.width=W;c.height=H;fn(c.getContext('2d'));return SPRITES[key]=c}
+function painter(c,k){ // pixel helpers bound to one context, in sprite units
+ const P=(a,b,col)=>{c.fillStyle=col;c.fillRect(Math.round(a),Math.round(b),1,1)};
+ const R=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(a),Math.round(b),w,h)};
+ const E=(cx,cy,rx,ry,col,rot)=>{const cs=Math.cos(rot||0),sn=Math.sin(rot||0),m=Math.ceil(Math.max(rx,ry))+1;c.fillStyle=col;
+  for(let b=-m;b<=m;b++)for(let a=-m;a<=m;a++){const u=a*cs+b*sn,v=-a*sn+b*cs;if((u/rx)**2+(v/ry)**2<=1)c.fillRect(Math.round(cx)+a,Math.round(cy)+b,1,1)}};
+ const EO=(cx,cy,rx,ry,col,rot)=>{E(cx,cy,rx+1,ry+1,k.ol,rot);E(cx,cy,rx,ry,col,rot)};
+ return {P,R,E,EO}}
+const CANDY_LIT={'#ffd8e8':'#ffe8f2','#ffc2dc':'#ffd6e8','#e0b4ec':'#ecc8f4','#c8a8f0':'#d8c0f6'}; // cotton candy bands, one step lighter
+function bodySprite(skin){return spriteCanvas('b'+skin,BW,BH,x=>{const k=SK[skin];
+ const inside=(a,b)=>PUFF.some(([px,py,r])=>(a-BCX-px)**2+(b-BCY-py)**2<=r*r);
+ for(let b=0;b<BH;b++)for(let a=0;a<BW;a++){const X=a+.5,Y=b+.5;let col=null;
+  if(inside(X,Y)){const yy=Y-BCY,xx=X-BCX,rim=PUFF.some(([px,py,r])=>r<14&&py<6&&Math.hypot(X-BCX-px,Y-BCY-py)>r-2.6&&Y-BCY-py<-r*.3&&!inside(X,Y-3));
+   // soft light on top: the upper puffs catch a broad lighter patch, the way the clouds do
+   const lit=!rim&&yy<=17&&PUFF.some(([px,py,r])=>py<=0&&(X-BCX-px+r*.1)**2+(Y-BCY-py+r*.38)**2<=(r*.66)**2);
+   col=rim?k.wl:yy>17?k.ws:lit?k.wm:k.w;
+   if(skin==='cotton'){const f=Math.max(0,Math.min(1,(yy+14)/30+Math.sin(xx*.2)*.08));col=rim?'#fff0f7':f>.75?'#c8a8f0':f>.5?'#e0b4ec':f>.25?'#ffc2dc':'#ffd8e8';if(lit)col=CANDY_LIT[col]}}
+  else if(inside(X+1,Y)||inside(X-1,Y)||inside(X,Y+1)||inside(X,Y-1))col=k.ol;
+  if(col){x.fillStyle=col;x.fillRect(a,b,1,1)}}})}
+function headSprite(skin){ // the head drawn once per look, centred at (32,34); eyes are always the sleepy u's (gold stars for the gunner)
+ return spriteCanvas('h'+skin,64,64,c=>{const k=SK[skin],{P,R,E,EO}=painter(c,k),hx=32,hy=34;
+  EO(hx+12,hy-6,5.5,2.8,k.face,-.5);EO(hx-13,hy-2,7,3.4,k.face,.45);E(hx-13,hy-2,4,1.6,k.ear,.45);
+  const inH=(a,b)=>(a/12)**2+(b/11)**2<=1||((a-5)/8)**2+((b-5)/6.5)**2<=1;
+  for(let b=-13;b<=13;b++)for(let a=-14;a<=15;a++){if(inH(a,b))P(hx+a,hy+b,((a+5)**2+(b+5)**2<22)?k.fl:k.face);else if(inH(a+1,b)||inH(a-1,b)||inH(a,b+1)||inH(a,b-1))P(hx+a,hy+b,k.ol)}
+  const TUFT=[[-6,-9,6.5],[0,-11.5,7],[6,-9.5,5.5]];
+  TUFT.forEach(([dx,dy,r])=>E(hx+dx,hy+dy,r+1,r+1,k.ol));TUFT.forEach(([dx,dy,r])=>E(hx+dx,hy+dy,r,r,k.w));
+  TUFT.forEach(([dx,dy,r])=>{for(let a=-2.6;a<-.5;a+=.18)P(hx+dx+Math.cos(a)*(r-1.3),hy+dy+Math.sin(a)*(r-1.3),k.wl)});
+  const closed=(ex,ey)=>{for(let i=-3;i<=3;i++){const yy=ey+1.5-Math.round(.16*i*i);P(ex+i,yy,'#cfc6e6');if(Math.abs(i)<3)P(ex+i,yy+1,'#cfc6e6')}};
+  [[hx-2,hy],[hx+7,hy-1]].forEach(([ex,ey])=>{if(skin==='gunner'){const cy=ey+1;R(ex,cy-3,1,7,'#ffd54a');R(ex-3,cy,7,1,'#ffd54a');R(ex,cy-1,1,3,'#fff6c8');R(ex-1,cy,3,1,'#fff6c8');P(ex,cy,'#ffffff')}else closed(ex,ey)});
+})}
+function drawSheep(c,x,y,o){
+ // x,y = body centre in scene units. o: skin, graze 0..1, legs 'stand'|'drag', gp/ga walk phase and amount, tw (time), scale, flip
+ const skin=o.skin||'plain',k=SK[skin],sc=o.scale||1,tw=o.tw||0;
+ c.save();c.translate(Math.round(x*2)/2,Math.round(y*2)/2);c.scale(.5*sc*(o.flip?-1:1),.5*sc);
+ const {P,R,E}=painter(c,k);
+ if(o.legs&&o.legs!=='none'){
+  if(o.legs==='drag')[-17,-7,7,17].forEach((lx,i)=>{const far=i%2===1,top=far?18:19,len=7;
+   const sw=r=>Math.round(-r*.5+Math.sin(tw*7+i*1.3)*(r/len)*1.4);
+   for(let r=0;r<len-2;r++){const x0=lx+sw(r);R(x0-1,top+r,8,1,k.ol);R(x0,top+r,6,1,far?'#221f2a':'#2a2634');if(!far)R(x0+1,top+r,1,1,'#3e3850')}
+   const hx0=lx+3+sw(len-1),hy0=top+len-1.5;E(hx0,hy0,4,3,k.ol);E(hx0,hy0,3.2,2.2,'#121016');P(hx0-1.5,hy0-1,'#3a3446')});
+  else{ // classic two-frame walk: diagonal pairs shuffle forward and back, the leading pair lifts a pixel
+   const ga=o.ga||0,fm=Math.floor((o.gp||0)*2)%2;
+   [[-7,1,0],[17,1,1],[-17,0,1],[7,0,0]].forEach(([lx,far,pair])=>{const top=far?18:19,step=ga>.25?(pair===fm?2:-2):0,lift=step>0?1:0,len=10-lift,x0=lx+step;
+    for(let r=0;r<len-2;r++){R(x0-1,top+r,8,1,k.ol);R(x0,top+r,6,1,far?'#221f2a':'#2a2634');if(!far)R(x0+1,top+r,1,1,'#3e3850')}
+    const hx0=x0+3,hy0=top+len-1.5;E(hx0,hy0,4,3,k.ol);E(hx0,hy0,3.2,2.2,'#121016');P(hx0-1.5,hy0-1,'#3a3446')})}}
+ c.drawImage(bodySprite(skin),-BCX,-BCY);
+ const g=o.graze||0;c.drawImage(headSprite(skin),30+Math.round(g*4)-32,-14+Math.round(g*24)-34);
+ if(skin==='gold')[[-22,-12],[6,-17],[-8,2],[16,-4]].forEach(([a,b],i)=>{const on=Math.sin(tw*1.8+i*2.4);if(on>.4){P(a,b,'#ffffff');[[-1,0],[1,0],[0,-1],[0,1]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'));if(on>.8)[[-2,0],[2,0],[0,-2],[0,2]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'))}});
+ if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k,tw)}
+ c.restore()}
+function drawKit(c,k,tw){ // flag planted in the fleece, sling over the back, a big rifle along its side
+ const {P,R,E}=painter(c,k);
+ R(-19,-68,2.5,58,'#5a3a24');R(-18.5,-68,1,58,'#8a6a4a');E(-18,-69,2,2,'#ffd54a');R(-22,-15,8.5,3,'#4a3020');R(-22,-15,8.5,1,'#6a4630');
+ const wave=q=>Math.round(Math.sin(q*.25-tw*5)*1.6*(q/54));
+ for(let q=0;q<54;q++){const wv=wave(q),fx=-20-q;R(fx,-67+wv,1,18,q%2?'#d83a3a':'#c83030');R(fx,-67+wv,1,1,'#ff6a5a');R(fx,-50+wv,1,1,'#8a1e1e')}
+ c.font='600 11px "Pixelify Sans",system-ui,sans-serif';c.textBaseline='middle';c.fillStyle='#ffffff';
+ {const word='GUNNER';let lx=-47-c.measureText(word).width/2;for(const ch of word){const cw=c.measureText(ch).width;c.fillText(ch,Math.round(lx),-57.5+wave(-20-(lx+cw/2)));lx+=cw}}
+ for(let a=0;a<=1;a+=.015){const px=-28+a*38,py=-1-Math.sin(a*Math.PI)*21;R(px,py,2.5,2.5,'#5a3a24');P(px,py,'#7a5236')}
+ R(-29,-2,3,4,'#8a8f98');R(9,-3,3,4,'#8a8f98');
+ c.drawImage(rifleSprite(k),-33,-5)}
+function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c.scale(2,2);
+ const r2=v=>Math.max(.5,Math.round(v*.7*2)/2),W='#a0623a',M='#3a3f4a';
+ const parts=[[0,1,10,4,W],[10,0,12,5,M],[15,5,3,4,W],[16,8,3,2,W],[19,5,4,3,M],[20,8,4,3,M],[21,11,4,2,M],[22,1,9,3,W],[22,0,9,1,M],[31,1.5,10,1.5,M],[37,-1,1,2.5,M],[40,1,2,2.5,M]].map(([a,b,w,h,col])=>[r2(a),r2(b)+.5,r2(w),r2(h),col]);
+ parts.forEach(([a,b,w,h])=>{c.fillStyle=k.ol;c.fillRect(a-.5,b-.5,w+1,h+1)});parts.forEach(([a,b,w,h,col])=>{c.fillStyle=col;c.fillRect(a,b,w,h)});
+ c.fillStyle='#c88450';c.fillRect(0,1,7,.5);c.fillRect(15.5,1,6.5,.5);c.fillStyle='#646c7c';c.fillRect(7,.5,8.5,.5);c.fillStyle='#1a1d24';c.fillRect(9,2,1.5,.5)})}
+
+/* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
+const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
+let w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
+const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
+function amble(T,P,A){const q=(((T%P)+P)%P)/P*4,ph=Math.floor(q),f=q-ph,sm=f*f*(3-2*f),graze=Math.min(1,f*5,(1-f)*5);
+ return ph===0?{x:-A+2*A*sm,gz:0,face:1}:ph===1?{x:A,gz:graze,face:1}:ph===2?{x:A-2*A*sm,gz:0,face:-1}:{x:-A,gz:graze,face:-1}}
+const hex=s=>[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)];
+const css=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mixc=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];
+const hsh=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const BAY4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],PATS={};
+function dpat(col,a){const lv=Math.max(1,Math.min(16,Math.round(a*16)));const key=col+'|'+lv;if(PATS[key])return PATS[key];
+ const pc=document.createElement('canvas');pc.width=4;pc.height=4;const px=pc.getContext('2d');px.fillStyle=col;BAY4.forEach((v,i)=>{if(v<lv)px.fillRect(i%4,i>>2,1,1)});
+ const p=mainCtx.createPattern(pc,'repeat');try{p.setTransform(new DOMMatrix([.5,0,0,.5,0,0]))}catch(e){}return PATS[key]=p}
+const SPLIT=new Map();function splitAlpha(c){if(typeof c!=='string')return [c,1];const hit=SPLIT.get(c);if(hit)return hit;const r=splitAlpha0(c);if(SPLIT.size>4000)SPLIT.clear();SPLIT.set(c,r);return r}
+function splitAlpha0(c){const m=c.match(/^(rgba|hsla)\((.*),\s*([\d.]+)\)$/);if(!m)return [c,1];return [(m[1]==='rgba'?'rgb(':'hsl(')+m[2]+')',parseFloat(m[3])]}
+const fr=(x,y,ww,hh,c)=>{const [col,ca]=splitAlpha(c),a=ctx.globalAlpha*ca;
+ if(a<.97){if(a<.04)return;const ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=dpat(col,a);ctx.fillRect(Math.round(x*2)/2,Math.round(y*2)/2,Math.ceil(ww*2)/2,Math.ceil(hh*2)/2);ctx.globalAlpha=ga;return}
+ ctx.fillStyle=col;ctx.fillRect(Math.round(x*2)/2,Math.round(y*2)/2,Math.ceil(ww*2)/2,Math.ceil(hh*2)/2)};
+function disc(cx,cy,r,c){r=Math.round(r*2)/2;for(let y=-r;y<=r;y+=.5){const hw=Math.floor(Math.sqrt(Math.max(0,r*r-y*y))*2)/2;fr(cx-hw,cy+y,hw*2+.5,.5,c)}}
+const wrap=(v,s)=>((v%s)+s)%s;
+const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
+function grad(c0,c1,y0,y1,n){n*=3;const a=hex(c0),b=hex(c1);for(let i=0;i<n;i++){const ya=y0+(y1-y0)*i/n;fr(0,ya,w,(y1-y0)/n+.5,css(mixc(a,b,i/(n-1))))}}
+// one art rule: glows, fades and reflections are solid colours pre-mixed with what sits behind them; only sun and moon halos are dithered
+const MIXC=new Map();
+function mix(a,b,f){f=Math.round(Math.max(0,Math.min(1,f))*32)/32;const k=a+b+f;let v=MIXC.get(k);if(!v){v=css(mixc(hex(a),hex(b),f));if(MIXC.size>4000)MIXC.clear();MIXC.set(k,v)}return v}
+const gradAt=(c0,c1,y0,y1,y)=>mix(c0,c1,(y-y0)/(y1-y0));
+function halo(x,y,r,R,col,a0,a1,n){for(let i=0;i<n;i++){const f=i/(n-1);ctx.globalAlpha=a0+(a1-a0)*f;disc(x,y,R-(R-r)*f,col)}ctx.globalAlpha=1}
+// static pieces (sun, moon, clouds) are painted once into a sprite, then stamped on the half-unit grid
+let STAMP={};
+function stamp(key,ox,oy,W,H,fn,x,y){const c=STAMP[key]||(STAMP[key]=offscreen(W,H,()=>{ctx.translate(ox,oy);fn()}));ctx.drawImage(c,Math.round((x-ox)*2)/2,Math.round((y-oy)*2)/2,W,H)}
+// stepped terrain: sample a curve once per half-unit column, then fill it as one path instead of a rect per column
+function cols(f){const a=new Float32Array(Math.ceil(w*2));for(let i=0;i<a.length;i++)a[i]=Math.round(f(i/2)*2)/2;return a}
+function sil(ys,y1,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,y1);for(let i=0;i<ys.length;i++){ctx.lineTo(i/2,ys[i]);ctx.lineTo(i/2+.5,ys[i])}ctx.lineTo(ys.length/2,y1);ctx.closePath();ctx.fill()}
+function lip(ys,th,col,keep){ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<ys.length;i++)if(!keep||keep(i))ctx.rect(i/2,ys[i],.5,th);ctx.fill()}
+// a thin leaning stem (reed, seaweed) drawn as a few vertical runs rather than pixel by pixel
+function stem(x,base,ht,lean,c0,c1,split){const n=Math.ceil(ht*2);let j0=0,px=0,pc='';
+ for(let j=0;j<=n;j++){const k=j/2,X=j<n?Math.round((x+lean*k/ht)*2)/2:NaN,C=k<ht*split?c0:c1;
+  if(j===n||j>0&&(X!==px||C!==pc)){fr(px,base-(j-1)/2,.5,(j-j0)/2,pc);j0=j}px=X;pc=C}}
+const ridge=X=>Math.sin(X*.012)+Math.sin(X*.029+1)*.6+Math.abs(Math.sin(X*.061))*.4;
+function pines(base,X0,sp,h0,h1,col,hi,seed){for(let i=Math.floor(X0/sp)-2;i<(X0+w)/sp+2;i++){const tx=Math.round((i*sp+hsh(i+seed)*sp*.5-X0)*2)/2,th=h0+hsh(i*2.3+seed)*(h1-h0);
+ for(let k=0;k<th;k+=.5){const ww=.5+Math.floor(((k%3.5)*.55+k*.3)*2)/2;fr(tx-ww,base-th+k,ww*2+.5,.5,col);if(hi)fr(tx-ww,base-th+k,.5+(k%3.5<1?.5:0),.5,hi)}fr(tx-.5,base,1.5,2.5,col)}}
+function stars(yo,y1,n,a,seed){for(let i=0;i<n;i++){const x=hsh(i*3.1+seed)*w,y=yo+hsh(i*7.7+seed)*y1,ph=hsh(i*1.9+seed),b=a*(.4+.6*((Math.sin(t*2+ph*30)+1)/2));if(b<.28)continue; // twinkle by stepping colour, not by dithering
+ const sz=ph>.8?1:.5,c=b>.6?(ph>.85?'#ffe9a8':'#ffffff'):b>.42?'#c8d0f0':'#8494c4';fr(x,y,sz,sz,c);if(ph>.95&&b>.42){fr(x-1,y+.25,.5,.5,'#8494c4');fr(x+1.5,y+.25,.5,.5,'#8494c4');fr(x+.25,y-1,.5,.5,'#8494c4');fr(x+.25,y+1.5,.5,.5,'#8494c4')}}}
+function grass(g,c1,c2,flowers,X0){const o=Math.floor(X0*2);for(let q=0;q<w*2;q++){const X=q+o,x=q/2-(X0*2-o)/2,v=hsh(X*.37),bl=v>.5?Math.floor(v*6)/2:0;if(bl)fr(x,g-bl,.5,bl,v>.85?c2:c1);
+ if(flowers&&v>.975){const fc=flowers[Math.floor(hsh(X*5)*flowers.length)];fr(x,g-3,.5,2.5,c1);fr(x-.5,g-3.5,1.5,1,fc);fr(x,g-4,.5,.5,fc)}if(v<.05)fr(x,g+2+hsh(X*3)*(h*.16),.5,.5,c1)}}
+
+/* WAKE: sunset hilltop meadow. The sun sets on the left, the way the moon will travel all night */
+const SUNSET=['#d8a8a4','#f4c9b4','#ffe4d0','#fff6ee'],DREAMSKY=['#a6c8f2','#dcecff','#f4f9ff','#ffffff'];
+function bWake(yo){
+ const g=G+yo,hz=g-h*.18,mid=yo+(hz-yo)*.55;grad('#1a3466','#6f9fd4',yo,mid,12);grad('#6f9fd4','#ffd9ab',mid,hz,10);fr(0,hz,w,h*.18,'#ffd9ab');
+ {const p=Math.max(0,Math.min(1,moonP)),r=Math.round((h*.065+2)*2)/2,R=Math.ceil(r+h*.23); // sinks behind the hills as the night sweeps in
+  stamp('sun'+r,R+1,R+1,R*2+2,R*2+2,()=>{halo(0,0,r+2,R,'#ffe2b4',.06,.3,6);disc(0,0,r+1,'#fff0c8');disc(0,0,r,'#fff7de');disc(-r*.2,-r*.2,r*.7,'#fffbec')},w*(.16-.04*p),g-h*.25+p*h*.13)}
+ for(let i=0;i<5;i++){const x=wrap(hsh(i)*w*1.5-t*1.5-gx*.05,w*1.5)-w*.25,y=yo+h*(.1+hsh(i+9)*.26);dawnCloud(x,y,.7+hsh(i+3)*.7,i,SUNSET)}
+ {const ys=cols(x=>g-h*.24-ridge(x+gx*.08)*h*.06),lit=i=>(ys[i-3]??ys[i])>(ys[i+3]??ys[i]),dim=i=>!lit(i); // slopes facing the sun catch the light
+  sil(ys,g,'#5d76a6');lip(ys,2.5,'#7e98c6',lit);lip(ys,2.5,'#6880ae',dim);lip(ys,.5,'#d2e0f5',lit);lip(ys,.5,'#9fb4d8',dim)}
+ {const ys=cols(x=>g-h*.16-Math.sin((x+gx*.15)*.05)*1.5-Math.sin((x+gx*.15)*.13)*.8);sil(ys,g,'#7a92ba');lip(ys,.5,'#9fb4d6')}
+ const mo=gx*.3,hill=X=>g-h*.1-(Math.sin(X*.018)*4+Math.sin(X*.043+2)*2);
+ {const ys=cols(x=>Math.round(hill(x+mo)));sil(ys,g,'#4f7a4f');lip(ys,1,'#7aa35c')}
+ for(let i=Math.floor(mo/22)-2;i<(mo+w)/22+2;i++){const tx=i*22+hsh(i)*10-mo;if(hsh(i*1.7)<.45)continue;pines(Math.round(hill(tx+mo))+2,-tx,999,6,6+hsh(i*2.3)*7,'#2f5a3a','#447a48',i)}
+ {const hx=wrap(w*.6-mo,w*2.2)-w*.5;if(hx>-30&&hx<w+10)house(hx,Math.round(hill(hx+mo+8))+1,true)}
+ {const bx=wrap(w*.97-mo,w*2.2)-w*.5;if(bx>-60&&bx<w+10)barn(bx,Math.round(hill(bx+mo+16))+2.5,1.6)}
+ whiteFlock(g,mo);
+ // weathered fence, then the lone tree beside the black sheep
+ {const fx0=w*.06-gx*.9;[-10.5,-5.5].forEach(dy=>{fr(fx0-2,g+dy,52,1.5,'#a07048');fr(fx0-2,g+dy,52,.5,'#d0a070');fr(fx0-2,g+dy+1.5,52,.5,'#6a4430');for(let q=2;q<50;q+=7)fr(fx0+q,g+dy+.5,1.5,.5,'#8a5c3a')});
+  for(let n=0;n<4;n++){const fx=fx0+n*16;fr(fx,g-12,2.5,12,'#8a5a3c');fr(fx,g-12,.5,12,'#c99a6a');fr(fx+2,g-12,.5,12,'#6a4430');fr(fx-.5,g-12.5,3.5,1,'#6e4630');fr(fx+.5,g-8,1,.5,'#6a4430')}}
+ loneTree(w*.24-gx*.9,g);
+ meadow(g,yo,gx,FIELD);rocks(g,gx);grass(g,'#5fa04a','#a6d86e',['#ff6b8a','#ffe066','#ffffff','#b48aff'],gx);
+ for(let i=0;i<3;i++){const bx=wrap(w*(.55+i*.18)+Math.sin(t*.7+i*2)*20,w),by=g-14-Math.sin(t*1.3+i)*6-i*4,fl=Math.sin(t*14+i)>0;const c=['#ffffff','#ffe066','#ff9ec4'][i];fr(bx,by,1,2,'#3a2a4a');fr(bx-(fl?2:1),by-(fl?1:0),fl?2:1,fl?2:2,c);fr(bx+1,by-(fl?1:0),fl?2:1,2,c)}}
+
+function whiteFlock(g,mo){ // the white flock ambling about the hill: walk, stop to graze, turn, walk back
+ [[.62,0],[.69,2],[.74,-1],[.8,1],[.85,0],[.9,2],[.95,-1],[.72,5]].forEach(([fx,dy],i)=>{
+  const am=amble(t+i*5.3,22+i*2.5,w*.03),d=WFX[i]===undefined?0:Math.abs(am.x-WFX[i]);WFX[i]=am.x;WFP[i]=(WFP[i]||0)+d/1.7;WFA[i]=(WFA[i]||0)+(Math.min(1,d/FDT/1.2)-(WFA[i]||0))*.2;
+  const x=fx*w-mo*.9+am.x;if(x<-20||x>w+20)return;
+  const feet=g-h*.1-(Math.sin((x+mo)*.018)*4+Math.sin((x+mo)*.043+2)*2)+1+dy*.4,y=feet-30*.42*.5;
+  drawSheep(ctx,x,y,{skin:'white',graze:am.gz,legs:'stand',gp:WFP[i],ga:WFA[i],tw:t+i*.37,scale:.42,flip:am.face<0})});}
+function dawnCloud(x,y,s,seed,C){ // one cloud recipe for every sky: shadowed base, mid, lit crowns toward the light; painted once, then stamped
+ const ox=Math.ceil(21*s+2),oy=Math.ceil(13*s+2);
+ stamp('cl'+seed+C[0]+s.toFixed(2),ox,oy,ox*2,oy+Math.ceil(10*s+3),()=>{
+  const B=[[0,0,7],[-8,2,5.5],[8,1.5,6],[-14,4,4],[15,4,4.2],[-3,-4,6],[5,-3.5,5.5],[1,-7,4.5]].map(([a,b,r],k)=>[a*s+(hsh(seed*9+k)-.5)*2,b*s,r*s*(.85+hsh(seed*5+k)*.3)]);
+  B.forEach(([a,b,r])=>disc(a,b+1,r,C[0]));B.forEach(([a,b,r])=>disc(a,b,r,C[1]));
+  B.forEach(([a,b,r])=>disc(a-r*.15,b-r*.2,r*.82,C[2]));B.forEach(([a,b,r])=>{if(b<0)disc(a-r*.3,b-r*.35,r*.5,C[3])});
+  fr(-17*s,5*s,34*s,1.5,C[0])},x,y)}
+function barn(x,by,s){const F=(a,b,ww,hh,c)=>fr(x+a*s,by+b*s,ww*s,hh*s,c),D=(a,b,r,c)=>disc(x+a*s,by+b*s,r*s,c); // red barn with a gambrel roof, white trim, X-braced doors, hayloft window and a silo
+ F(23,-21,6,21,'#c8c0b4');F(27.5,-21,1.5,21,'#a29a90');for(let q=3;q<21;q+=4)F(23,-q,6,.5,'#9a9288');D(26,-21,3,'#8a8f98');D(25.2,-21.8,1.2,'#b8bcc6');
+ F(0,-12,22,12,'#b33a32');F(17,-12,5,12,'#922e28');for(let q=1;q<22;q+=2)F(q,-12,.5,12,q>17?'#7e2622':'#a1322c');
+ for(let k=0;k<8;k+=.5){const hw=k<3.5?11.5-k*.25:10.6-(k-3.5)*2.25;if(hw<=0)break;F(11-hw,-12.5-k,hw*2,.5,k<3.5?'#5a3a36':'#4a3030');F(11-hw,-12.5-k,.5,.5,'#f4ece0');F(11+hw-.5,-12.5-k,.5,.5,'#f4ece0')}
+ F(-.5,-12.5,23,.5,'#f4ece0');F(0,-12,.5,12,'#f4ece0');F(21.5,-12,.5,12,'#f4ece0');
+ F(7,-8,8,8,'#7a2622');F(7,-8,8,.5,'#f4ece0');F(7,-8,.5,8,'#f4ece0');F(14.5,-8,.5,8,'#f4ece0');F(10.75,-8,.5,8,'#f4ece0');
+ for(let q=0;q<7.5;q+=.5){F(7+q*.48,-7.5+q,.5,.5,'#f4ece0');F(10.75-q*.48,-7.5+q,.5,.5,'#f4ece0');F(11.25+q*.48,-7.5+q,.5,.5,'#f4ece0');F(14.5-q*.48,-7.5+q,.5,.5,'#f4ece0')}
+ F(9.5,-16.5,3,3,'#f4ece0');F(10,-16,2,2,'#2a1a1a');F(10,-15,2,1,'#e8c060');
+ F(1.5,-1,4,1,'#e8c060');F(2,-1.5,3,.5,'#d4a848')}
+function house(x,by,lit){
+ // stone footing, plaster walls with a shaded side, timber trim
+ fr(x,by-10,16,10,'#e8b682');fr(x+12,by-10,4,10,'#cc9866');fr(x,by-2,16,2,'#9a8f88');for(let q=0;q<16;q+=2.5)fr(x+q+(q%5?0:1),by-1.5,1,.5,'#7e746e');
+ fr(x,by-10,.5,10,'#8a5a3c');fr(x+15.5,by-10,.5,10,'#6e4630');fr(x,by-10.5,16,.5,'#8a5a3c');fr(x+.5,by-4,1,.5,'#4f8a4a');fr(x+.5,by-5,.5,1,'#6fae5a');
+ // door with an arched top, knob and step
+ fr(x+6.5,by-6,3.5,6,'#6b3f2a');disc(x+8.25,by-6,1.75,'#6b3f2a');fr(x+7,by-5.5,.5,5,'#8a5236');fr(x+9,by-3.5,.5,.5,'#ffd54a');fr(x+6,by,4.5,.5,'#8a8078');
+ // windows: frame, warm glass, cross panes, sill, a flower box
+ [[1.5,-8],[11,-8]].forEach(([dx,dy],n)=>{const wx=x+dx,wy=by+dy;
+  fr(wx-.5,wy-.5,4.5,4.5,'#fff2dc');fr(wx,wy,3.5,3.5,lit?'#ffd86a':'#3a3456');if(lit)fr(wx,wy,1.5,1.5,'#fff3b8');fr(wx+1.5,wy,.5,3.5,'#b07a42');fr(wx,wy+1.5,3.5,.5,'#b07a42');fr(wx-1,wy+4,5.5,.5,'#fff2dc');
+  if(n===0){fr(wx-.5,wy+4.5,4.5,1.5,'#8a5a3c');[[0,'#ff6b8a'],[1.5,'#ffe066'],[3,'#ff9ec4']].forEach(([fx,fc])=>{fr(wx+fx,wy+4,1,.5,fc);fr(wx+fx+.25,wy+3.5,.5,.5,'#5aa04a')})}});
+ // chimney behind the roof
+ fr(x+11.5,by-19,3,6,'#9a4a3a');fr(x+11.5,by-19,.5,6,'#c0685a');for(let q=0;q<6;q+=1.5)fr(x+12,by-18.5+q,2.5,.5,'#7e3a2e');fr(x+11,by-19.5,4,1,'#6a3a30');
+ // roof: shingle rows, lit eave, dark ridge
+ for(let k=0;k<7;k+=.5){const ww=20-k*2.6,rx=x-2+k*1.3,ry=by-10.5-k;fr(rx,ry,ww,.5,(k*2)%3===0?'#8e3e38':'#b0524a');if((k*2)%3===0)for(let q=1+(k%1.5?0:1);q<ww-1;q+=3)fr(rx+q,ry+.5,.5,.5,'#8e3e38')}
+ fr(x-2,by-10.5,20,.5,'#d06a5a');fr(x+7.1,by-17.5,1.8,.5,'#6e2e2a');
+ for(let i=0;i<4;i++){const ph=(t*.4+i/4)%1;if(ph>.85)continue;disc(x+13+Math.sin(ph*6+i)*2,by-21-ph*12,.8+ph*1.6,mix('#7e98c6','#efe6f5',(1-ph)*.85))}}
+function loneTree(x,g){ // the round tree the black sheep grazes beside
+ fr(x-1.5,g-16,3.5,16,'#6e4a34');fr(x-1.5,g-16,1,16,'#94684a');fr(x+1.5,g-16,.5,16,'#4e3424');fr(x-3,g-1,7,1,'#6e4a34');fr(x+1,g-9,4,1,'#6e4a34');
+ [[-7,-20,7,'#2f6a3a'],[6,-21,7,'#2f6a3a'],[0,-27,8,'#35753f'],[-4,-23,7,'#3f8a48'],[4,-25,6.5,'#3f8a48'],[-1,-30,5,'#4a9a50']].forEach(([dx,dy,r,c])=>disc(x+dx,g+dy,r,c));
+ [[-6,-25,2.5],[-1,-31,2.5],[3,-28,2],[-8,-21,1.5]].forEach(([dx,dy,r])=>disc(x+dx,g+dy,r,'#7cc864'));
+ [[5,-18],[-9,-17],[8,-22],[-3,-19]].forEach(([dx,dy])=>disc(x+dx,g+dy,1.2,'#245a30'));
+ [[-5,-28],[2,-24],[6,-27],[-2,-21],[-8,-24]].forEach(([dx,dy])=>{fr(x+dx,g+dy,1,1,'#ffc8dc');fr(x+dx+.5,g+dy+.5,.5,.5,'#ff8fb8')})}
+// the same grass tufts carpet the meadow by day and the forest floor by night, only the palette changes
+const FIELD={key:'f',g0:'#4a8c40',g1:'#2c6630',C:['#2f6a2c','#57a048','#a6d86e','#3f8a3a','#6fb85a'],F:['#ffffff','#ffe066','#ff8aa8','#c8a8ff'],fl:.86,eye:'#ffd54a',S:['#5fa850','#245a28']},
+ FLOOR={key:'n',g0:'#11223c',g1:'#060c1a',C:['#123038','#1c4a48','#3a7a6a','#1c4a48','#2a6a5a'],F:['#7a9cf0','#b8ccff','#5ff2c6'],fl:.9,eye:'#e0ecff',S:['#1e3a4c','#0a1424']};
+let MDW={};
+function buildMeadow(P){ // the grass rows are painted once into wide strips, then slid past at their own speeds
+ const W2=w*2,top=G-14,D=h-G,ROWS=[[.08,1,9],[.22,1.25,10],[.4,1.55,12],[.6,1.9,14],[.82,2.3,17]],[dk,md,tp,st,cl]=P.C;
+ return MDW[P.key]=ROWS.map(([fy,sc,sp],ri)=>offscreen(W2,h-top,()=>{ctx.translate(0,-top);const g=G;
+  const tuft=(bx,by,i)=>{const n=3+Math.floor(hsh(i*1.9+ri*5)*3);
+   for(let b=0;b<n;b++){const lean=(b-(n-1)/2)*.55*sc,hb=(2+hsh(i*5.3+b+ri)*2.2)*sc,dark=b%2===0;
+    for(let k=0;k<hb;k+=.5){const f=k/hb;fr(bx+b*.6*sc-(n*.3*sc)+lean*f+.25*sc*f*f,by-k,.5,.5,f>.75?tp:dark?dk:md)}}
+   const fl=hsh(i*9.7+ri*3);if(fl>P.fl){const fc=P.F[Math.floor(hsh(i*2.2+ri)*P.F.length)],fh=(3+fl*2)*sc;fr(bx+.5,by-fh,.5,fh,st);disc(bx+.75,by-fh-.5,.6*sc+.3,fc);fr(bx+.5,by-fh-.75,.5,.5,P.eye)}
+   else if(fl<.08){[[0,0],[1.2,.4],[.5,-.8]].forEach(([dx,dy])=>disc(bx+dx*sc,by-1+dy*sc,.7*sc,st));fr(bx+.5*sc,by-1,.5,.5,cl)}};
+  if(ri===0)for(let q=0;q<W2;q+=1.5){const v=hsh(Math.floor(q*.7)*1.31);if(v>.7){const yy=g+3+hsh(q*3.7)*D*.9;fr(q,yy,3,1,mix(gradAt(P.g0,P.g1,g,h,yy),P.S[v>.88?0:1],.45))}}
+  const n=Math.ceil(W2/sp);for(let i=0;i<n;i++){const bx=i*sp+hsh(i*3.1+ri*17)*sp*.8,by=g+D*fy+(hsh(i*7.3+ri)-.5)*D*.08;tuft(bx,by,i);if(bx>W2-8)tuft(bx-W2,by,i);if(bx<8)tuft(bx+W2,by,i)}}))}
+function meadow(g,yo,X0,P){
+ const M=MDW[P.key]||buildMeadow(P),W2=w*2,top=G-14;grad(P.g0,P.g1,g,yo+h,6);
+ M.forEach((c,ri)=>{const off=wrap(X0*(1+ri*.18),W2),y=Math.round((top+yo)*2)/2;ctx.drawImage(c,Math.round(-off*2)/2,y,W2,h-top);ctx.drawImage(c,Math.round((W2-off)*2)/2,y,W2,h-top)})}
+function rocks(g,X0){for(let i=Math.floor(X0/31)-1;i<(X0+w)/31+1;i++){if(hsh(i*3.7)<.55)continue;const rx=i*31+hsh(i)*12-X0,r=1+hsh(i*2.2)*1.6;disc(rx,g+.5,r,'#8a8f98');disc(rx-r*.3,g-r*.2,r*.5,'#b8bcc6');fr(rx-r,g+.5,r*2,.5,'#5e6470')}}
+
+/* N1: drifting out over a still lake at dusk; mountains, moon and far-shore lights mirrored in the water */
+function crescent(x,y,r,sky){const R=Math.ceil(r+6); // the same moon in every night sky, halo and all, painted once
+ stamp('moon'+r+sky,R,R,R*2,R*2,()=>{halo(0,0,r+1.5,r+5,'#fff0c8',.08,.2,3);disc(0,0,r,'#fff3c4');disc(-r*.45,-1,r*.85,sky)},x,y)}
+let moonP=0; // the night's clock: the moon rises in from the right as the sun sets, then drifts slowly leftward, gliding during each transition
+const MOON=()=>{const p=Math.max(0,Math.min(1,moonP)),q=Math.max(0,Math.min(1,moonP-1));return [w*(.36+.16*(1-p)-.2*q),h*(.2+.08*(1-p)+.02*q),Math.round((h*.05+2)*2)/2]};
+function bN1(yo){
+ const g=G+yo,hz=yo+h*.5,mid=yo+(hz-yo)*.6,wa=y=>gradAt('#5a78a8','#14254a',hz,yo+h,y);
+ grad('#0e1b40','#3d5f9a',yo,mid,12);grad('#3d5f9a','#e0ae86',mid,hz,10);stars(yo,h*.32,40,.6,11);
+ const [mx,my,mr]=MOON();crescent(mx,yo+my,mr,mix('#0e1b40','#3d5f9a',.35));
+ // far mountains and the wooded far shore
+ const mt=x=>hz-h*.05-ridge(x+gx*.03+300)*h*.07,sh=x=>hz-1.5-Math.abs(Math.sin((x+gx*.08)*.05))*1.5;
+ {const ys=cols(mt);sil(ys,hz,'#2c4170');lip(ys,.5,'#4f6ea4')}
+ sil(cols(sh),hz+.5,'#1d2e54');
+ for(let i=0;i<40;i++){const x=wrap(hsh(i*4.7)*w*1.3-gx*.08,w*1.3)-w*.15;pine(x,hz-.5,3+hsh(i*2.1)*4,'#182850',null)}
+ // water: deepening toward us, the mountains mirrored and broken by slow ripples, drawn row by row as runs
+ grad('#5a78a8','#14254a',hz,yo+h,10);
+ {const D=new Float32Array(Math.ceil(w*2));let dm=0;for(let i=0;i<D.length;i++){D[i]=(hz-mt(i/2))*.75;if(D[i]>dm)dm=D[i]}
+  for(let k=0;k<dm;k+=.5){const kk=Math.floor(k*2)*3.1,ph=(hz+k)*1.3+t*1.6;let s=-1,so=0,on=false,dx=0;ctx.fillStyle=k<2?'#2a3e68':'#33497a';ctx.beginPath();
+   for(let i=0;i<=D.length;i++){if((i&3)===0&&i<D.length){on=hsh(kk+(i>>2))>.12;dx=Math.round(Math.sin(ph+i*.01)*1.2)/2}
+    const v=i<D.length&&on&&D[i]>k;
+    if(s>=0&&(!v||dx!==so)){ctx.rect(s/2+so,hz+k,(i-s)/2,.5);s=-1}
+    if(v&&s<0){s=i;so=dx}}
+   ctx.fill()}}
+ fr(0,hz,w,1,'#e8c4a0');fr(0,hz+1,w,1.5,mix('#c8a890','#5a78a8',.5));
+ // the moon's reflection: a shimmering column of glints, fading into the deep water
+ for(let k=0;k<h*.42;k+=1.5){const y=hz+2+k,f=k/(h*.42),wd=mr*(1.1-f*.5)*(.5+hsh(Math.floor(k)+Math.floor(t*3))*.7),jx=Math.sin(t*2+k*.7)*1.5;fr(mx+jx-wd/2,y,wd,.5,mix(wa(y),'#fff3c4',.85-f*.6))}
+ // far-shore village lights, each with a wavering reflection
+ [[.46,0],[.5,1],[.58,0],[.63,1],[.7,0],[.78,1],[.84,0],[.9,1]].forEach(([fx,k],i)=>{const x=wrap(fx*w-gx*.08,w*1.1),on=Math.sin(t*.8+i*1.7)>-.7;if(!on)return;
+  fr(x,hz-2.5-k,.5,.5,'#ffd76a');for(let r=1;r<6;r++){const y=hz+r*1.5;fr(x+Math.sin(t*2+r+i)*.5,y,.5,1,mix(wa(y),'#ffd76a',.6-r*.1))}});
+ // ripple lines drifting across the surface
+ for(let i=0;i<26;i++){const y=hz+4+hsh(i*3.3)*(yo+h-hz-6),f=(y-hz)/(yo+h-hz),len=4+f*14,x=wrap(hsh(i*7.1)*w*1.3-gx*(.2+f*.6)-t*2,w*1.3)-w*.15;fr(x,y,len,.5,mix(wa(y),'#8aa8d8',.35+f*.3))}
+ // lily pads with a few pink blooms
+ for(let i=0;i<9;i++){const f=.35+hsh(i*5.1)*.6,y=hz+(yo+h-hz)*f,s=1+f*2.2,x=wrap(hsh(i*2.9)*w*1.4-gx*(.25+f*.6),w*1.4)-w*.2;
+  disc(x,y,2.2*s,'#1f4a3a');disc(x-.3*s,y-.3*s,1.8*s,'#2f6a4a');fr(x,y-.5*s,2.2*s,.5,'#14254a');if(i%3===0){disc(x-.8*s,y-1.2*s,.9*s,'#f6a0c8');fr(x-.8*s-.25,y-1.6*s,.5,.5,'#ffe066')}}
+ // cattails and reeds along the near bank
+ for(let i=Math.floor(gx*1.1/7)-1;i<(gx*1.1+w)/7+1;i++){const x=i*7+hsh(i*3.1)*5-gx*1.1,ht=14+hsh(i*1.7)*16,sw=Math.sin(t*1.2+i)*.6,base=yo+h+1;
+  stem(x,base,ht,sw,'#0c1630','#162846',.4);
+  if(hsh(i*9.1)>.45){fr(x+sw-.5,base-ht-1,1.5,5,'#4a2e22');fr(x+sw-.5,base-ht-1,.5,5,'#6a4430');fr(x+sw,base-ht-2.5,.5,1.5,'#162846')}
+  if(hsh(i*4.4)>.6)stem(x+3,base,ht*.7,2.1,'#0e1a36','#0e1a36',1)}
+ for(let i=0;i<22;i++){const ph=hsh(i*9.2);if(Math.sin(t*3+ph*30)<.2)continue;const x=wrap(hsh(i*4.4)*w+Math.sin(t+ph*9)*6,w),y=yo+h*(.4+hsh(i*2.6)*.45)+Math.sin(t*1.3+ph*7)*3,gl=mix(y>hz?wa(y):'#3d5f9a','#ffe066',.35);
+  fr(x-1,y,3,1,gl);fr(x,y-1,1,3,gl);fr(x,y,.5,1,'#fff6a0')}}
+
+/* N2: a dense, sleepy forest; only a strip of sky and the moon show through */
+let FOREST=null;
+function pine(tx,base,th,col,hi){for(let k=0;k<th;k+=.5){const ww=.5+Math.floor(((k%3.5)*.55+k*.3)*2)/2;fr(tx-ww,base-th+k,ww*2+.5,.5,col);if(hi)fr(tx-ww,base-th+k,.5+(k%3.5<1?.5:0),.5,hi)}fr(tx-.5,base,1.5,2.5,col)}
+function fir(tx,base,th,C,seed){ // one bristly cone, lit from the left where the moon hangs: ragged needle edges, shadowed right side, scattered moonlit needles on the left
+ const [dk,md,lt,tr]=C,trunkH=th*.1,tw=Math.max(1,Math.round(th*.06*2)/2);
+ fr(tx-tw/2,base-trunkH-1,tw,trunkH+1.5,tr);
+ const body=th-trunkH,top=base-th,W=th*.24;
+ for(let k=0;k<body;k+=.5){const f=k/body,hw=W*Math.pow(f,.92)*(1+.09*Math.sin(k*.8+seed));
+  const l=Math.round((tx-hw+(hsh(seed*13+k*7.1)-.5)*1.8*f)*2)/2,r=Math.round((tx+hw+(hsh(seed*29+k*5.3)-.5)*1.8*f)*2)/2,y=top+k;if(r<=l)continue;
+  const sd=Math.max(.5,Math.round((r-tx)*.75*2)/2);fr(l,y,r-l,.5,md);fr(r-sd,y,sd,.5,dk);
+  if(f>.08&&hsh(seed*3+k*11.7)>.5)fr(l,y,hsh(k*3+seed)>.5?1:.5,.5,lt);
+  if(f>.2&&hsh(seed*7+k*3.3)>.82)fr(Math.round((tx-(hsh(k*5+seed)-.3)*hw)*2)/2,y,.5,.5,dk)}
+ fr(tx-.25,top-.5,.5,1,md)}
+function buildForest(){ // layers painted once into wide strips, slid past at their own speeds
+ const W2=w*2,g=G;
+ const L=[[g-h*.31,6,24,38,['#25406f','#2d4a80','#4a6aa6','#22386a'],.05],
+  [g-h*.22,7,30,46,['#1b3060','#233a70','#3c5a96','#1a2c58'],.1],
+  [g-h*.13,9,36,54,['#142450','#1b2e60','#30498a','#13214a'],.18],
+  [g-h*.04,12,44,62,['#0d1a3c','#13234c','#26407a','#0c1734'],.3],
+  [g+2,19,56,80,['#070f24','#0b1730','#1d3462','#070d1e'],.5]];
+ FOREST=L.map(([base,sp,h0,h1,C,par],li)=>({par,base,col:C[0],c:offscreen(W2,h,()=>{
+  fr(0,base,W2,h-base,C[0]);
+  const n=Math.ceil(W2/sp),seed=li*97;
+  for(let i=0;i<n;i++){const tx=Math.round((i*sp+hsh(i+seed)*sp*.7)*2)/2,th=h0+hsh(i*2.3+seed)*(h1-h0),b=base+hsh(i*5.1+seed)*3;
+   for(const off of [0,W2,-W2]){const x=tx+off;if(x>-th*.4&&x<W2+th*.4)fir(x,b,th,C,i+seed)}}})}));
+}
+function slideStrip(c,par,yo){const W2=w*2,o=wrap(gx*par,W2),y=Math.round(yo*2)/2;ctx.drawImage(c,Math.round(-o*2)/2,y,W2,h);ctx.drawImage(c,Math.round((W2-o)*2)/2,y,W2,h)}
+function bN2(yo){
+ if(!FOREST)buildForest();const g=G+yo;
+ grad('#0a1440','#2a4078',yo,yo+h*.42,10);fr(0,yo+h*.42,w,h*.3,'#2a4078');stars(yo,h*.3,40,.8,21);
+ {const [mx,my,mr]=MOON();crescent(mx,yo+my,mr,mix('#0a1440','#2a4078',.45))}
+ FOREST.forEach((L,i)=>{slideStrip(L.c,L.par,yo);if(i===1||i===2)mist(L.base+yo+2,i,mix(L.col,'#c8d4ff',.14));
+  if(i===3)owl(wrap(w*.66-gx*.3,w*1.4)-w*.2,L.base+yo-34)});
+ meadow(g+1,yo,gx,FLOOR);grass(g+1,'#1f4a4a','#3a7a6a',null,gx);
+ for(let i=Math.floor(gx/18)-1;i<(gx+w)/18+1;i++){if(hsh(i*3.3)<.6)continue;const fx=i*18-gx;[[0,0],[-1,-1],[1,-1],[-2,-2],[2,-2],[0,-2],[0,-3]].forEach(([a,b])=>fr(fx+a,g+b,1,1,'#2a6a5a'))}
+ for(let i=0;i<10;i++){const ph=hsh(i*9.2);if(Math.sin(t*2.4+ph*30)<.4)continue;const x=wrap(hsh(i*4.4)*w-gx*.5,w),y=yo+h*(.55+hsh(i*2.6)*.2);fr(x-1,y,3,1,mix('#13234c','#5ff2c6',.3));fr(x,y,.5,1,'#b8ffe8')}}
+function owl(x,y){ // perched on a branch, blinks now and then; outlined like every other creature
+ fr(x-12,y+6,26,1.5,'#0b1426');fr(x+8,y+4.5,6,1,'#0b1426');fr(x-10,y+7.5,3,.5,'#0b1426');
+ {const O='#141a30';disc(x,y,5.5,O);disc(x,y+1.5,4.7,O);disc(x,y-2.5,5,O);fr(x-5,y-8,2.5,3,O);fr(x+2.5,y-8,2.5,3,O)}
+ disc(x,y,5,'#5a4a6e');disc(x,y+1.5,4.2,'#5a4a6e');disc(x,y+2.5,3,'#8a7aa0');
+ for(let k=0;k<3;k++)for(let q=-2;q<=2;q+=2)fr(x+q-.5+(k%2),y+1+k*1.5,1,.5,'#5a4a6e');
+ disc(x,y-2.5,4.5,'#6a5a80');disc(x-2,y-2.5,2.2,'#b0a2c8');disc(x+2,y-2.5,2.2,'#b0a2c8');
+ fr(x-4.5,y-7.5,1.5,2,'#5a4a6e');fr(x+3,y-7.5,1.5,2,'#5a4a6e');
+ const bl=(t%5)<.18;[-2,2].forEach(d=>{if(bl)fr(x+d-1,y-2.5,2,.5,'#3a2e4a');else{disc(x+d,y-2.5,1.3,'#ffd54a');fr(x+d-.25,y-2.75,.75,.75,'#1a1220');fr(x+d-.75,y-3.25,.5,.5,'#fff6c8')}});
+ fr(x-.5,y-1.5,1,1.5,'#ffa040');fr(x-1.5,y+6,1,1,'#ffa040');fr(x+.5,y+6,1,1,'#ffa040')}
+function mist(y,s,col){ctx.fillStyle=col;ctx.beginPath();for(let x=0;x<w;x+=2)ctx.rect(x,Math.round((y+Math.sin((x+gx*.4*s)*.03+t*.3*s)*3)*2)/2,2,6);ctx.fill()}
+
+/* N3: the glowing cave, lowest point of the night */
+function bN3(yo){
+ const g=G+yo,BG='#140c30';grad('#07051a','#160c34',yo,yo+h,14);
+ for(let i=Math.floor(gx*.15/26)-1;i<(gx*.15+w)/26+1;i++){const px=i*26-gx*.15+hsh(i)*10,pw=6+hsh(i*3)*8;fr(px,yo,pw,h,'#110a28');fr(px,yo,1,h,'#1a1238')}
+ // slow delta glow bands
+ ctx.fillStyle=mix(BG,'#5a7aff',.11);ctx.beginPath();
+ for(let b=0;b<3;b++)for(let x=0;x<w;x+=2)ctx.rect(x,Math.round((yo+h*(.42+b*.1)+Math.sin((x+gx*.3)*.025+t*.45+b*2)*h*.06)*2)/2,2,1.5);ctx.fill();
+ // crystals on back wall, their glow stepping in solid rings
+ for(let i=0;i<8;i++){const x=wrap(hsh(i*7.3)*w*1.3-gx*.3,w*1.3)-w*.15,y=yo+h*(.3+hsh(i*2.1)*.3),pul=.12+.06*Math.sin(t*1.2+i);
+  disc(x,y+4,8,mix(BG,'#c08aff',pul*.9));disc(x,y+4,5.5,mix(BG,'#c08aff',pul*1.6));
+  disc(x,y+10,5,'#1c1440');fr(x-6,y+8.5,12,2,'#1c1440');fr(x-5.5,y+8.5,11,.5,'#3a2c66');disc(x-1,y+12,3,'#160f34');
+  [[0,9,2.2],[-3.5,6,1.6],[3,5,1.4]].forEach(([dx,ht,hw])=>{const bx=x+dx,base=y+8;for(let k=0;k<ht;k+=.5){const ww=Math.max(.5,Math.round(hw*Math.min(1,k/(ht*.35))*2)/2),yy=base-k;fr(bx-ww,yy,ww,.5,k>ht*.75?'#ffffff':'#e8ccff');fr(bx,yy,ww,.5,'#9a6ae8')}fr(bx-.25,base-ht,.5,ht*.6,'#f6eaff')})}
+ // ceiling with stalactites and drips
+ {const ys=cols(x=>{const X=Math.floor(x+gx*.8),base=h*.1+ridge(X*1.6)*h*.04,i=Math.floor(X/9),d=Math.abs((X%9)-4.5)/4.5;return yo+base+(hsh(i*5.1)>.35?(1-d)*hsh(i*2.7)*h*.14:0)});
+  sil(ys,yo,'#22183f');ctx.fillStyle='#3a2c66';ctx.beginPath();for(let i=0;i<ys.length;i++)ctx.rect(i/2,ys[i]-1,.5,1);ctx.fill()}
+ for(let i=0;i<6;i++){const ph=(t*.5+hsh(i))%1,x=wrap(hsh(i*8.8)*w-gx*.8,w);fr(x,yo+h*(.2+ph*.55),1,2,'#8fd8ff')}
+ // glowing mushrooms: their light pools on the wall behind them, then on the floor at their feet
+ const MC=[['#5ff2e6','#c8fffa','#2aa6a0'],['#ff7ad8','#ffc8f0','#c0409e'],['#ffc84a','#fff0b0','#c08a20']];
+ const fl=x=>g+Math.round(Math.sin((x+gx)*.04)*1.5),MS=[];
+ for(let i=Math.floor(gx/15)-1;i<(gx+w)/15+1;i++){if(hsh(i*2.9)<.5)continue;const mx=i*15-gx+hsh(i)*6;MS.push([mx,fl(mx),MC[Math.floor(hsh(i*1.3)*3)],1+hsh(i*4.4)*1.1,.16+.08*Math.sin(t*1.5+i),hsh(i*8.1)>.4])}
+ MS.forEach(([mx,y,cc,s,pul])=>{disc(mx,y-4*s,6.5*s,mix(BG,cc[0],pul*.8));disc(mx,y-4*s,4.5*s,mix(BG,cc[0],pul*1.4))});
+ // floor
+ {const ys=cols(fl);sil(ys,yo+h,'#1a1236');lip(ys,1,'#3a2c66')}
+ for(let x=0;x<w;x+=1){if(hsh(Math.floor(x+gx))<.05)fr(x,fl(x)+3+hsh(x)*8,1,1,'#2c2250')}
+ for(let i=Math.floor(gx/23)-1;i<(gx+w)/23+1;i++){if(hsh(i*6.6)<.55)continue;const sx=i*23-gx,sh=4+hsh(i)*10;for(let k=0;k<sh;k+=.5){const ww=Math.floor(k/3*2)/2+.5;fr(sx-ww,fl(sx)-sh+k,ww*2,.5,'#241a48');fr(sx-ww,fl(sx)-sh+k,.5,.5,'#3a2c66')}}
+ MS.forEach(([mx,y,cc,s])=>fr(mx-4*s,y,8*s,1,mix('#3a2c66',cc[0],.45)));
+ // domed caps with spots and gills, ringed stems, little ones beside
+ const shroom=(mx,y,s,cc)=>{
+  const sh=4*s,sw=Math.max(1,Math.round(1.4*s*2)/2);fr(mx-sw/2,y-sh,sw,sh,'#ece4ff');fr(mx+sw/2-.5,y-sh,.5,sh,'#b8aee0');fr(mx-sw/2-.5,y-sh*.55,sw+1,.5,'#d0c6f0');
+  const cw=3.4*s,ch=2.4*s,cy=y-sh;for(let yy=-ch;yy<=0;yy+=.5){const hw=Math.round(cw*Math.sqrt(1-(yy/ch)**2)*2)/2;fr(mx-hw,cy+yy,hw*2,.5,cc[0])}
+  fr(mx-cw,cy,cw*2,.5,cc[2]);for(let q=-cw+1;q<cw;q+=1.5)fr(mx+q,cy+.5,.5,.5,'#3a2c66');
+  disc(mx-cw*.4,cy-ch*.55,Math.max(.5,s*.7),cc[1]);[[.3,-.5],[-.1,-.8],[.6,-.25]].forEach(([a,b])=>fr(mx+a*cw,cy+b*ch,.5*Math.ceil(s),.5*Math.ceil(s),'#ffffff'))};
+ MS.forEach(([mx,y,cc,s,,kid])=>{shroom(mx,y,s,cc);if(kid)shroom(mx+4*s,y,s*.55,cc)})}
+
+/* REM: a bright dream ocean. Rainbow sky with balloons and leaping dolphins above; reef, fish and a big friendly dolphin below */
+let OCN=null,REEF=null;
+function withCtx(c,fn){const prev=ctx;ctx=c;fn();ctx=prev}
+function offscreen(W,H,fn){const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2,2);withCtx(x,fn);return c}
+const RAIN=['#ff5a5a','#ff9a3a','#ffe14a','#5ae06a','#4ab8ff','#5a6aff','#b45aff'];
+function buildOcean(){
+ const surf=h*.52,sky=y=>gradAt('#1650e0','#b0ecff',0,surf,y);
+ OCN=offscreen(w,h,()=>{
+  grad('#1650e0','#b0ecff',0,surf,16);
+  const sx0=w*.56;halo(sx0,-h*.04,h*.11,h*.4,'#fffbe0',.06,.3,6);disc(sx0,-h*.04,h*.09,'#ffffff');
+  // double rainbow, solid bands mixed with the sky behind them
+  const cx=w*.4,cy=surf*1.08,R0=h*.6,arc=(r,col,a)=>{const n=Math.ceil(Math.PI*r/.45);for(let k=0;k<=n;k++){const an=Math.PI+Math.PI*k/n,px=cx+Math.cos(an)*r,py=cy+Math.sin(an)*r;if(py<surf-1)fr(px,py,.5,.5,mix(sky(py),col,a))}};
+  RAIN.slice().reverse().forEach((col,i)=>{const R1=R0+h*.12;for(let r=R1-i*2;r>R1-i*2-2;r-=.5)arc(r,col,.3)});
+  RAIN.forEach((col,i)=>{for(let r=R0-i*2.5;r>R0-i*2.5-2.5;r-=.5)arc(r,col,.75)})});
+ const W2=w*2;
+ REEF=offscreen(W2,h,()=>{
+  const base=q=>h*.9+Math.sin(q*.05)*h*.02+Math.sin(q*.13)*1.5;
+  const items=[];for(let i=0;i<Math.floor(W2/9);i++){const q=hsh(i*3.3)*W2;items.push([q,i]);if(q>W2-14)items.push([q-W2,i]);if(q<14)items.push([q+W2,i])}
+  items.forEach(([q,i])=>{const y=base(q),k=hsh(i*7.1),s=.8+hsh(i*2.9)*.8;
+   if(k<.22){// branching coral
+    const col=hsh(i)<.5?'#ff6fa8':'#ff8a5a',tip=hsh(i)<.5?'#ffd0e4':'#ffd2b0';const br=(x0,y0,len,dir,d)=>{for(let j=0;j<len;j+=.5)fr(x0+dir*j*.35,y0-j,1,.5,col);fr(x0+dir*len*.35,y0-len,1,1,tip);if(d<2){br(x0+dir*len*.35*.6,y0-len*.6,len*.6,-1,d+1);br(x0+dir*len*.35*.6,y0-len*.6,len*.6,1,d+1)}};br(q,y,8*s,0,0)}
+   else if(k<.4){// sea fan
+    const r=5*s;for(let yy=-r;yy<=0;yy+=.5){const hw=Math.floor(Math.sqrt(r*r-yy*yy)*2)/2;for(let xx=-hw;xx<=hw;xx+=.5)fr(q+xx,y+yy,.5,.5,((Math.round(xx*2)+Math.round(yy*2))%4===0)?'#6a3ab0':'#a46aee')}fr(q-.25,y-1,.5,2,'#6a3ab0')}
+   else if(k<.55){// brain coral
+    const r=3.4*s;disc(q,y-r*.6,r,'#ff9a4a');for(let a=0;a<3;a++)for(let xx=-r+1;xx<r-1;xx+=.5)fr(q+xx,y-r*.6+(a-1)*1.2+Math.sin(xx*1.3+a)*.6,.5,.5,'#d06a2a');disc(q-r*.35,y-r,.8,'#ffc08a')}
+   else if(k<.7){// tube coral
+    for(let j=0;j<4;j++){const tx=q+(j-1.5)*1.6,th=(3+hsh(i*j+1)*5)*s;fr(tx,y-th,1.2,th,'#ffd54a');fr(tx,y-th,1.2,.5,'#fff0a0');fr(tx+.4,y-th+.5,.5,.5,'#b88a1a')}}
+   else if(k<.82){// anemone
+    for(let j=-4;j<=4;j++){const lx=q+j*.7;for(let yy=0;yy<5*s;yy+=.5)fr(lx+Math.sin(yy*.8+j)*.5,y-yy,.5,.5,yy>4*s?'#d0fff0':'#4ad8c0')}disc(q,y,1.6,'#2a9a8a')}
+   else {disc(q,y-1,2.4*s,'#3a5a9a');disc(q-.6,y-1.8,1*s,'#6a8ad0')}});
+  for(let q=0;q<W2;q+=.5){const y=base(q);fr(q,y,.5,h-y,'#24406e');fr(q,y,.5,.5,'#4a6aa8');if(hsh(q*1.7)>.93)fr(q,y+2+hsh(q)*h*.06,.5,.5,'#3a5a9a')}});
+}
+function dolphin(x,y,s,th,curv,belly){
+ const N=16,R=[.7,1.3,1.9,2.3,2.6,2.9,3,3,2.8,2.5,2.1,1.7,1.3,1,.8,.7],pts=[];let px=x,py=y;
+ for(let i=0;i<N;i++){const a=th+curv*(i/N);pts.push([px,py,a]);px-=Math.cos(a)*s*.9;py-=Math.sin(a)*s*.9}
+ const sg=belly||1,nrm=a=>[-Math.sin(a)*sg,Math.cos(a)*sg];
+ {const [fx,fy,fa]=pts[6],[nx,ny]=nrm(fa);for(let j=0;j<5;j++)disc(fx-nx*(R[6]*s+j*.7*s)-Math.cos(fa)*j*.5*s,fy-ny*(R[6]*s+j*.7*s)-Math.sin(fa)*j*.5*s,Math.max(.5,(1.4-j*.25)*s),'#2f5fb0')}
+ {const [tx,ty,ta]=pts[N-1],[nx,ny]=nrm(ta),cx=Math.cos(ta),cy=Math.sin(ta),F=[]; // tail flukes: two tapered blades swept back
+  [-1,1].forEach(d=>{for(let j=0;j<5;j++)F.push([tx+nx*d*j*.62*s-cx*j*.42*s,ty+ny*d*j*.62*s-cy*j*.42*s,Math.max(.5,(1.15-j*.19)*s)])});
+  F.forEach(([a,b,r])=>disc(a,b,r+.6,'#1d3f7a'));F.forEach(([a,b,r])=>disc(a,b,r,'#3f72c8'))}
+ pts.forEach(([a,b],i)=>disc(a,b,R[i]*s+.6,'#1d3f7a'));
+ {const [hx,hy,ha]=pts[0];disc(hx+Math.cos(ha)*1.3*s,hy+Math.sin(ha)*1.3*s,.9*s+.5,'#1d3f7a');disc(hx+Math.cos(ha)*1.3*s,hy+Math.sin(ha)*1.3*s,.9*s,'#5a92e0')}
+ pts.forEach(([a,b],i)=>disc(a,b,R[i]*s,'#4f86d8'));
+ pts.forEach(([a,b,an],i)=>{if(i<1||i>12)return;const [nx,ny]=nrm(an);disc(a+nx*R[i]*s*.45,b+ny*R[i]*s*.45,R[i]*s*.5,'#d4ecff');if(i>2&&i<10)fr(a-nx*R[i]*s*.55,b-ny*R[i]*s*.55,.5,.5,'#9cc8ff')});
+ {const [fx,fy,fa]=pts[5],[nx,ny]=nrm(fa);disc(fx+nx*R[5]*s*.9-Math.cos(fa)*s,fy+ny*R[5]*s*.9-Math.sin(fa)*s,1*s,'#3a6ab8')}
+ {const [ex,ey,ea]=pts[2],[nx,ny]=nrm(ea);fr(ex-nx*s*.7,ey-ny*s*.7,.5*Math.ceil(s),.5*Math.ceil(s),'#0e1a33');fr(ex-nx*s*.7-.5,ey-ny*s*.7-.5,.5,.5,'#ffffff');const [mx,my]=[pts[0][0]+Math.cos(ea)*.6*s+nx*s*.5,pts[0][1]+Math.sin(ea)*.6*s+ny*s*.5];fr(mx,my,.5,.5,'#1d3f7a')}}
+function balloon(x,y,s,cols){
+ const r=3.2*s;for(let yy=-r;yy<=r*.75;yy+=.5){const k=yy>r*.3?Math.sqrt(Math.max(0,1-((yy-r*.3)/(r*.6))**2))*Math.sqrt(1-(r*.3/r)**2):Math.sqrt(1-(yy/r)**2),hw=Math.floor(r*k*2)/2;
+  for(let xx=-hw;xx<hw;xx+=.5)fr(x+xx,y+yy,.5,.5,cols[Math.floor((xx+r)/(r*.5))%cols.length])}
+ for(let yy=-r+.5;yy<r*.3;yy+=.5){const hw=Math.sqrt(1-(yy/r)**2)*r;fr(x-hw+.5,y+yy,.5,.5,'#ffffff')}
+ fr(x-r*.45,y+r*.75,.5,r*.55,'#5a4a3a');fr(x+r*.45-.5,y+r*.75,.5,r*.55,'#5a4a3a');fr(x-r*.5,y+r*1.3,r,1.5*s,'#a0703a');fr(x-r*.5,y+r*1.3,r,.5,'#c99a5a')}
+function fish(x,y,type,dir){
+ const T=[['#ff8a2a','#ffffff'],['#ffe14a','#ffb81a'],['#4ab8ff','#1d6fd0'],['#ff6fb0','#b44ad0']][type],rows=[[-1.5,1.5],[-1,3],[-.5,4],[0,4],[.5,3.5],[1,2]];
+ rows.forEach(([yy,ww])=>fr(x-ww/2,y+yy,ww,.5,T[0]));
+ fr(x-dir*2.5-(dir<0?0:1),y-1,1,2.5,T[1]);fr(x-dir*3-(dir<0?0:.5),y-1.5,.5,3.5,T[1]);
+ if(type===0){fr(x-.25,y-1.5,.5,3,'#ffffff');fr(x-dir*1.2-.25,y-1,.5,2,'#ffffff')}
+ fr(x+dir*1.3-.25,y-.5,.5,.5,'#0e1a33')}
+function sparkle(x,y,s,col){fr(x-.25,y-s,.5,s*2,col);fr(x-s,y-.25,s*2,.5,col);fr(x-.25,y-.25,.5,.5,'#ffffff')}
+function bREM(yo){
+ if(!OCN)buildOcean();const surf=yo+h*.52,W2=w*2;
+ ctx.drawImage(OCN,0,Math.round(yo*2)/2,w,h);
+ for(let i=0;i<6;i++){const x=wrap(hsh(i*2.1)*w*1.5-t*3-gx*.05,w*1.5)-w*.25,y=yo+h*(.06+hsh(i+5)*.26);dawnCloud(x,y,.42+hsh(i+3)*.36,i+20,DREAMSKY)}
+ [[0,['#ff5a5a','#ffe14a']],[1,['#4ab8ff','#ffffff']],[2,['#ff9a3a','#5ae06a']],[3,['#b45aff','#ffe14a']],[4,['#ff6fb0','#ffffff']]].forEach(([i,cols])=>{
+  const x=wrap(hsh(i*4.7)*w*1.3-t*2.5-gx*.08,w*1.3)-w*.15,y=yo+h*(.08+hsh(i*1.9)*.28)+Math.sin(t*.6+i)*2;balloon(x,y,.7+hsh(i*3.1)*.6,cols)});
+ // dolphins leaping through the surface
+ for(let i=0;i<5;i++){const P=4.6+(i%3)*.9,u=(((t+i*1.15)/P)%1);if(u>.55)continue;const v=u/.55,x0=wrap(hsh(i*6.6)*w*1.25-gx*.4,w*1.25)-w*.12,span=w*.2,H=h*(.2+(i%3)*.05);
+  const x=x0+v*span,y=surf-Math.sin(Math.PI*v)*H,thd=Math.atan2(-Math.cos(Math.PI*v)*Math.PI*H,span);dolphin(x,y,2+(i%3)*.3,thd,-.25*Math.cos(Math.PI*v),1);
+  if(v<.12||v>.88){const sx=v<.12?x0+span*.02:x0+span*.98;for(let k=0;k<8;k++){const ph=(v<.12?v:1-v)/.12;fr(sx-4+k*1.1,surf-2-Math.sin(k*.9)*4*(1-ph)-ph*2,.5,1,'#ffffff')}}}
+ // water
+ const wat=y=>gradAt('#2a9af0','#0a3478',surf,yo+h,y);
+ grad('#2a9af0','#0a3478',surf,yo+h,14);
+ for(let k=0;k<6;k++){const x0=wrap(k*w*.22+t*4-gx*.1,w*1.3)-w*.15;for(let yy=0;yy<h*.48;yy+=.5)fr(x0+yy*.35,surf+yy,6+yy*.06,.5,mix(wat(surf+yy),'#ffffff',.08))}
+ {const ys=cols(x=>surf+Math.sin(x*.15+t*2)*.8+Math.sin(x*.05-t)*1);lip(ys.map(v=>v-.5),1,'#e8fbff');lip(ys.map(v=>v+.5),1,'#7fd0ff')}
+ // the big friendly dolphin
+ {const x=wrap(w*.72-gx*.25+Math.sin(t*.2)*30,w*1.5)-w*.25,y=surf+h*.17+Math.sin(t*.8)*2.5;dolphin(x,y,3,Math.PI,.12*Math.sin(t*2.2),-1)}
+ // reef
+ {const o=wrap(gx,W2);ctx.drawImage(REEF,Math.round(-o*2)/2,Math.round(yo*2)/2,W2,h);ctx.drawImage(REEF,Math.round((W2-o)*2)/2,Math.round(yo*2)/2,W2,h)}
+ for(let i=0;i<14;i++){const x=wrap(hsh(i*5.1)*W2-gx,W2);if(x>w+4)continue;const by=yo+h*.9+Math.sin((x+gx)*.05)*h*.02,ht=8+hsh(i*2.7)*10,A=new Path2D(),B=new Path2D(); // seaweed, banded in two greens
+  for(let k=0;k<ht;k+=.5)(k%3<1.5?A:B).rect(Math.round((x+Math.sin(t*1.5+k*.3+i)*k*.12)*2)/2,Math.round((by-k)*2)/2,1,.5);
+  ctx.fillStyle='#3ac06a';ctx.fill(A);ctx.fillStyle='#5ae08a';ctx.fill(B)}
+ // fish schools
+ for(let sc=0;sc<6;sc++){const dir=sc%2?1:-1,sp=10+sc*4,bx=wrap(hsh(sc*3.3)*w*1.4+dir*t*sp-gx*.6,w*1.4)-w*.2,by=surf+h*(.08+sc*.055);
+  for(let f=0;f<6;f++){const fx=bx-dir*f*5+Math.sin(f*1.7)*2,fy=by+Math.sin(f*2.3)*3+Math.sin(t*2+f)*.8;fish(fx,fy,(sc+f)%4,dir)}}
+ // bubbles rise and fade into the water; sparkles twinkle by size and colour
+ for(let i=0;i<24;i++){const x=wrap(hsh(i*8.3)*w-gx*.5,w),ph=((t*.15+hsh(i))%1),y=yo+h*(.92-ph*.42);if(y<surf+2||ph>.9)continue;const c=mix(wat(y),'#d8f4ff',.8*(1-ph));fr(x,y,1,.5,c);fr(x-.5,y+.5,.5,.5,c);fr(x+1,y+.5,.5,.5,c);fr(x,y+1,1,.5,c)}
+ for(let x=0;x<w;x+=3){const tw=Math.sin(t*4+x*1.7);if(tw>.6)sparkle(x,surf+Math.sin(x*.15+t*2)*.8,tw>.85?1.5:1,'#ffffff')}
+ for(let i=0;i<70;i++){const tw=Math.sin(t*2.2+i*1.9);if(tw<.3)continue;const x=wrap(hsh(i*4.1)*w-gx*.1,w),y=yo+hsh(i*6.7)*h*.95,big=hsh(i*3.3)>.75;sparkle(x,y,(big?2.5:1)+tw*1.4,tw>.6?(i%3?'#ffffff':'#fff6a0'):'#c4e8ff')}}
+const BIOME=[bWake,bN1,bN2,bN3,bREM];
+const DREAMS=['18 PUBLICATIONS (17 CASE REPORTS)','PRE-ROUNDED ON THE WHOLE HOSPITAL','ANSWERED THE PIMP QUESTION BEFORE IT WAS ASKED','UWORLD: 100% (THIRD PASS)','ANKI STREAK: 1,412 DAYS','MY H&P WAS 14 PAGES','PRESIDENT OF 6 INTEREST GROUPS','MATCHED DERM, ORTHO AND PLASTICS. TOOK ALL 3','CORRECTED THE ATTENDING. POLITELY.','11 QUESTIONS AT GRAND ROUNDS','LETTER: "BEST STUDENT IN 40 YEARS"','NAMED A SYNDROME AFTER MYSELF','VOLUNTEERED FOR THE 3 AM ADMIT','STEP 2: 280. STILL MAD STEP 1 IS P/F','CITED A TRIAL ON ROUNDS. IT WAS MINE','STAYED LATE. ATTENDING NOTICED.','OUT-SCRUBBED THE SCRUB TECH','RESIDENTS ASKED ME TO SLOW DOWN','HONORS. IN EVERYTHING. FOREVER.','PRESENTED THE PATIENT FROM MEMORY. AND THEIR COUSIN'];
+let dreamT=0,dreamI=Math.floor(Math.random()*DREAMS.length);
+const DR=[];
+function dreamTick(dt,on){if(!on){DR.length=0;dreamT=0;return}DR.forEach(d=>d.x-=dt*d.v);while(DR.length&&DR[0].x<-200)DR.shift();dreamT-=dt;if(dreamT>0)return;dreamT=2.4+Math.random()*1.4;
+ const lanes=[.08,.18,.62,.74].filter(L=>!DR.some(d=>d.y===L&&d.x>w*.45));if(!lanes.length){dreamT=.6;return}DR.push({txt:DREAMS[dreamI++%DREAMS.length],x:w+10,y:lanes[Math.floor(Math.random()*lanes.length)],v:w/12})}
+function drawDreams(){if(!DR.length)return;ctx.font='600 6.5px "Pixelify Sans",system-ui,sans-serif';ctx.textBaseline='middle';
+ DR.forEach(d=>{const tw=ctx.measureText(d.txt).width,x=Math.round(d.x*2)/2,y=Math.round(d.y*h*2)/2,bw=tw+9,bh=11;
+  fr(x-1.5,y-1.5,bw+3,bh+3,'#f2d45a');fr(x,y,bw,bh,'#fff6c8');fr(x,y+bh+1.5,bw+1.5,1,'#2a5aa8');fr(x+6,y+bh+2.5,2.5,2.5,'#fff6c8');fr(x+3,y+bh+5.5,1.5,1.5,'#fff6c8');
+  ctx.fillStyle='#0e1a33';ctx.fillText(d.txt,x+4.5,y+bh/2+.5)})}
+
+function anchor(b){if(b===0)return G-15;if(b===1)return Math.round(h*.62);if(b===4)return Math.round(h*.3);return G-(b===3?28:24)}
+const sxPos=()=>Math.round(w*.36);
+const TRAILBG=['#6f9fd4','#4a6694','#16285a','#160e30','#6aa8f2']; // what sits behind the trail in each stage, for fading into
+
+function W(tt,st){
+ const s2=Math.PI*2;
+ if(st===0)return .8*Math.sin(s2*tt*7)+.5*Math.sin(s2*tt*13);
+ if(st===1)return 4*Math.sin(s2*tt*1.6)+1.2*Math.sin(s2*tt*4.7);
+ if(st===2){const c=((tt%3.6)+3.6)%3.6;let v=2.5*Math.sin(s2*tt*1.9);if(c>.8&&c<1.6)v+=3*Math.sin(s2*tt*7)*Math.sin((c-.8)/.8*Math.PI);if(c>2.3&&c<3.1){const u=(c-2.3)/.8;v+=-11*Math.sin(u*Math.PI)*Math.exp(-u*2.2)+4*Math.sin(u*Math.PI*2)*(u>.35?1:0)}return v}
+ if(st===3)return 9*Math.sin(s2*tt*.4)+2*Math.sin(s2*tt*1.05+1);
+ const s=(((tt*1.5)%1)+1)%1;return 5*(s<.8?s/.8:(1-s)/.2)-2.5+.8*Math.sin(tt*19)}
+
+function resize(){
+ const cw=scene.clientWidth,ch=scene.clientHeight;if(!cw)return;
+ w=Math.ceil(cw/2);h=Math.ceil(ch/2);cv.width=w*2;cv.height=h*2;mainCtx.imageSmoothingEnabled=false;G=Math.round(h*.84);TR.length=0;OCN=null;REEF=null;MDW={};FOREST=null;STAMP={};
+ // paint the heavy strips ahead of time, one per pause, so no stage change ever waits on them
+ clearTimeout(resize._f);const jobs=[()=>FOREST||buildForest(),()=>MDW.n||buildMeadow(FLOOR),()=>OCN||buildOcean()];let j=0;
+ const next=()=>{if(j<jobs.length&&w){withCtx(mainCtx,jobs[j++]);resize._f=setTimeout(next,150)}};resize._f=setTimeout(next,60);
+ if(still)draw()}
+const ro=new ResizeObserver(resize);ro.observe(scene);
+function resetScene(){db=cur();tr=null;TR.length=0;amp=db?1:0;if(!db)gx=0}
+
+function draw(){
+ if(!w)return;if(db===null)resetScene();
+ mainCtx.setTransform(2,0,0,2,0,0);ctx=mainCtx;
+ const sx=sxPos();
+ let st=db,sy;
+ if(tr){const e=(1-Math.cos(Math.PI*tr.p))/2,up=tr.to===4;moonP=tr.from+(tr.to-tr.from)*e;
+  // the night sky turning: the edge pivots on the bottom-right corner and swings counterclockwise, the way the sun and moon travel.
+  // The new scene rises on the right, crosses the top from right to left, then sets down the left side, behind a stepped pixel border
+  BIOME[tr.from](0);
+  const a=Math.PI/2-.3+e*(Math.PI/2+.6);
+  if(a>Math.PI/2){const full=a>=Math.PI,ct=1/Math.tan(a),ex=y=>Math.ceil((w+(h-y-1)*ct)/2)*2;
+   ctx.save();ctx.beginPath();if(full)ctx.rect(0,0,w,h);else for(let y=0;y<h;y+=2){const xb=ex(y);if(xb<w)ctx.rect(xb,y,w-xb,2)}
+   ctx.clip();BIOME[tr.to](0);ctx.restore();
+   if(!full)for(let y=0;y<h;y+=2){const xb=ex(y);if(xb<w){fr(xb-1.5,y,1.5,2,'#ffd54a');fr(xb-.5,y,.5,2,'#ffffff')}}}
+  st=tr.to;sy=anchor(tr.from)+(anchor(tr.to)-anchor(tr.from))*e;
+  if(up)for(let i=0;i<24;i++){const ph=(t*.6+hsh(i))%1,a=(1-ph)*Math.sin(tr.p*Math.PI);if(a<.25)continue;fr(sx-20+hsh(i*3)*44,sy+20-ph*60,1,2,a>.55?(i%3?'#fff0a0':'#ffffff'):'#d8b870')}}
+ else{moonP=db;BIOME[db](0);sy=anchor(db)}
+ const shown=tr?tr.to:db;
+ if(draw._tag!==shown){draw._tag=shown;$('tagN').textContent=`${STAGES[shown].n.toUpperCase()} · ${STAGES[shown].name.toUpperCase()}`;$('tagW').textContent='EEG: '+STAGES[shown].wave}
+ const rem=shown===4?(tr?ease(tr.p):1):0,calm=rem>.5?.5:1;
+ const y=sy+W(t,st)*amp*calm;
+ // trail: the sheep's path, carrying its stage's wave
+ if(!still&&amp>0){TR.push([gx,y,st]);while(TR.length&&gx-TR[0][0]>sx)TR.shift()}
+ for(let i=1;i<TR.length;i++){const [,y0,s0]=TR[i-1],[g1,y1]=TR[i];const x=Math.round(sx-14-(gx-g1));if(x<0)continue;
+  const f=Math.ceil(Math.pow(x/(sx-14),1.3)*.9*6)/6,lo=Math.min(y0,y1),hi=Math.max(y0,y1); // fades in six steps into the scene behind it
+  fr(x,lo,1,hi-lo+1.5,mix(TRAILBG[s0],s0===4?RAIN[(((Math.floor((x*5-t*120)/30))%7)+7)%7]:STAGES[s0].col,f))}
+ drawDreams();
+ // grazing cycle at Wake: head up a moment, then down to nibble
+ const idle=shown===0&&!tr,am=amble(t+4,28,w*.05);wander+=((idle?am.x:0)-wander)*.08;
+ const mv=wander-(draw._w??wander);draw._w=wander;gait.p+=Math.abs(mv)/4;gait.a+=(Math.min(1,Math.abs(mv)/FDT/2)-gait.a)*.2;
+ const walking=idle&&gait.a>.25,bx=sx+wander,by=y-(walking&&Math.floor(gait.p*2)%2?.5:0);
+ const gz=idle?am.gz:0;
+ if(idle)fr(bx-12,G+1,26,2,mix('#4a8c40','#1f4a22',.3));
+ drawSheep(ctx,bx,by,{gp:gait.p,ga:idle?gait.a:0,flip:idle&&am.face<0,tw:t,skin:skinNow(),graze:gz,legs:shown===0&&!tr?'stand':'drag'});
+ if(shown>=1&&shown<=3){const n=shown;for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8';["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
+}
+
+function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;FDT=Math.max(dt,1e-3);
+ if(db===null)resetScene();
+ const c=cur();if(db>c){resetScene()}
+ if(!tr&&db<c){tr={from:db,to:c,p:0}}
+ if(tr){tr.p+=dt/3;if(tr.p>=1){db=tr.to;tr=null}}
+ const moving=db>0||tr;amp+=((moving?1:0)-amp)*Math.min(1,dt*1.5);
+ gx+=dt*(moving?(tr?16:26):0);dreamTick(dt,db===4&&!tr);draw();requestAnimationFrame(loop)}
+
+
+function start(){resize();meta();S.phase==='end'?end():S.phase==='show'?show():ask();if(!still)requestAnimationFrame(loop)}
+start();
+// canvas text (hypnogram labels, flag, dream bubbles) needs the pixel font; redraw once it has loaded
+document.fonts?.ready?.then(()=>{meta();const c=$('scH');if(c)drawHyp(c)});
+}
+</script>
+</body>
+</html>
