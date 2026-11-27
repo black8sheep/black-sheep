@@ -129,6 +129,10 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .intro .q{font-size:clamp(24px,3vw,32px)}
 .mtitle{display:none;margin:0 0 4px;font:600 30px/1.1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.03em;text-shadow:0 3px 0 #0a101c}
 .play{flex:1;min-height:58px;font-size:19px}
+.coffee{display:block;margin:14px 4px 0;padding:10px 12px;text-align:center;font-size:15px;color:var(--gold);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge)}
+.coffee:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+.note a{color:var(--gold)}
+.intro .coffee{order:3;font-size:13px;padding:8px 10px}
 .rv{border-bottom:2px dashed #2c3d5c;padding:8px 0}
 .rv summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:16px}
 .rv summary::-webkit-details-marker{display:none}
@@ -186,7 +190,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  </div>
 
  <div id="card"></div>
- <p class="note">Seven prompts a day. Player percentages are hand-seeded estimates for now. Not medical advice.</p>
+ <p class="note">Seven prompts a day. Player percentages are hand-seeded estimates for now. Not medical advice. <a href="https://buymeacoffee.com/sleepblacksheep" target="_blank" rel="noopener">Buy me a coffee</a></p>
 </div>
 </div>
 
@@ -428,6 +432,7 @@ function placeBtns(){const home=MQ.matches?$('sbtns'):document.querySelector('.c
 MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(again){clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
 // the start page: tonight's number, how it works, and nothing runs until the player is ready
+const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ ${t}</a>`;
 function intro(){clearInterval(tick);
  card.innerHTML=`<div class="px main intro" style="grid-column:1/-1">
  <p class="mtitle">BLACK SHEEP</p>
@@ -436,7 +441,7 @@ function intro(){clearInterval(tick);
  <p class="vig">${P.length} psych prompts tonight. Give one correct answer to each. The rarer your answer, the deeper the sheep sleeps: down through N1, N2 and N3, then up into REM.</p>
  <div class="legend">${[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('')}</div>
  <p class="vsub" style="margin-top:12px">One guess each, 25 seconds. The sheep's look follows your latest answer: common stays plain, uncommon turns cotton candy, rare turns gold, very rare makes it a gunner.</p>
- <div class="row"><button id="play" class="play">START THE NIGHT</button></div></div>`;
+ <div class="row"><button id="play" class="play">START THE NIGHT</button></div>${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
  $('play').onclick=()=>{S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
@@ -547,7 +552,7 @@ function end(){
  <p class="bubble-cap">What your friends will see</p>
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">PLAY AGAIN</button></div>
- <p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
+ <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div>
  ${MQ.matches?`<div class="px"><p class="h3">Your night, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
   <p class="vsub">${esc(P[i].q)}</p><p class="pearl">${esc(P[i].pearl)}</p>${answerList(P[i],r.k)}</details>`).join('')}</div>`
  :`<div class="px"> <p class="h3">Your night</p><ul class="list">${S.res.map((r,i)=>`<li><span>${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></li>`).join('')}</ul></div>`}`;
