@@ -123,6 +123,9 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .rmeter span.lit{background:var(--c);color:#151d2e}
 .rmeter span.on{box-shadow:inset 0 0 0 2px #fff}
 @keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}}
+.intro .q{font-size:clamp(24px,3vw,32px)}
+.mtitle{display:none;margin:0 0 4px;font:600 30px/1.1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.03em;text-shadow:0 3px 0 #0a101c}
+.play{flex:1;min-height:58px;font-size:19px}
 .rv{border-bottom:2px dashed #2c3d5c;padding:8px 0}
 .rv summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:16px}
 .rv summary::-webkit-details-marker{display:none}
@@ -146,6 +149,9 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  .toast{max-width:min(60%,260px)}
  .px.main{display:flex;flex-direction:column}.px.main .row{order:1;margin-top:10px}.px.main .pearl{order:2}
  .px.main .timer{order:-1;margin:0 0 10px}
+ #card:has(.intro){max-height:58%}
+ .mtitle{display:block}
+ .intro .q{font-size:20px;margin:2px 0}.px.main.intro .row{order:-1;margin:8px 0 6px}.px.main.intro .mtitle,.px.main.intro .qn{order:-2}.intro .legend span{padding:5px 6px}
  .px.main .row #nx{flex:1;min-height:56px;font-size:18px;margin:4px}
  .toast{padding:6px 9px}.toast b{font-size:14px}.toast span{font-size:12px;line-height:1.3}
 }
@@ -381,7 +387,7 @@ function suggest(input,ans){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- state ---------- */
-const fresh=()=>({v:5,day:TODAY,i:0,res:[],phase:'ask'}); // a saved night only carries over within the same day's prompts
+const fresh=()=>({v:5,day:TODAY,i:0,res:[],phase:'start'}); // a saved night only carries over within the same day's prompts
 let S=window.claude?.hot?.data??{};
 if(S.v!==5||S.day!==TODAY)S=fresh();
 window.claude?.hot?.snapshot?.(()=>S);
@@ -417,7 +423,18 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
 const MQ=matchMedia('(max-width:620px)');
 function placeBtns(){const home=MQ.matches?$('sbtns'):document.querySelector('.chips');home.prepend($('wake'))}
 MQ.addEventListener?.('change',placeBtns);placeBtns();
-function restart(){clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();ask();scrollTo({top:0,behavior:'smooth'})}
+function restart(again){clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
+// the start page: tonight's number, how it works, and nothing runs until the player is ready
+function intro(){clearInterval(tick);
+ card.innerHTML=`<div class="px main intro" style="grid-column:1/-1">
+ <p class="mtitle">BLACK SHEEP</p>
+ <p class="qn">Black Sheep #${DAYN} · ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p>
+ <p class="q">Be the answer nobody else gave.</p>
+ <p class="vig">${P.length} psych prompts tonight. Give one correct answer to each. The rarer your answer, the deeper the sheep sleeps: down through N1, N2 and N3, then up into REM.</p>
+ <div class="legend">${[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('')}</div>
+ <p class="vsub" style="margin-top:12px">One guess each, 25 seconds. The sheep's look follows your latest answer: common stays plain, uncommon turns cotton candy, rare turns gold, very rare makes it a gunner.</p>
+ <div class="row"><button id="play" class="play">START THE NIGHT</button></div></div>`;
+ $('play').onclick=()=>{S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
 
@@ -448,13 +465,11 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 
 function ask(){
  const p=P[S.i];left=25;if(!p){card.innerHTML='<div class="px main"><p class="q">No prompts in the bank today.</p></div>';return}
- card.innerHTML=`<div class="px main"${S.i?' style="grid-column:1/-1"':''}><p class="qn">Prompt ${S.i+1} of ${P.length}</p><p class="q">${esc(p.q)}</p><p class="vig">${esc(p.v)}</p>
+ card.innerHTML=`<div class="px main" style="grid-column:1/-1"><p class="qn">Prompt ${S.i+1} of ${P.length}</p><p class="q">${esc(p.q)}</p><p class="vig">${esc(p.v)}</p>
  <form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p>
  <div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>
- ${S.i===0?`<div class="px"><p class="h3">How deep the sheep sleeps</p>Every correct answer moves the sheep, and rarer answers move it further. Points stack across all seven prompts. One guess each, 25 seconds.
- <div class="legend">${[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]}</span>`).join('')}</div>
- <p class="vsub" style="margin-top:12px">Each answer changes the sheep\'s look: common keeps it plain, uncommon turns it cotton candy, rare turns it gold, very rare makes it a gunner.</p></div>`:''}`;
+ `;
  const inp=$('ans');inp.focus({preventScroll:true});
  let pend=null;const ac=$('ac');
  const clearPend=()=>{pend=null;ac.hidden=true;inp.classList.remove('pend');$('go').textContent='DESCEND'};
@@ -539,7 +554,7 @@ function end(){
   if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
   if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent='COPY RESULT',2000)}
   else{const r=document.createRange();r.selectNodeContents($('bub'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}};
- $('rs').onclick=restart}
+ $('rs').onclick=()=>restart(true)}
 
 /* ---------- sheep: drawn at double detail, body and head cached as sprites ---------- */
 const FACE={face:'#1b1922',fl:'#2e2a38',ear:'#a3587e'};
@@ -1040,7 +1055,7 @@ function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;
  gx+=dt*(moving?(tr?16:26):0);dreamTick(dt,db===4&&!tr);draw();requestAnimationFrame(loop)}
 
 
-function start(){resize();meta();S.phase==='end'?end():S.phase==='show'?show():ask();if(!still)requestAnimationFrame(loop)}
+function start(){resize();meta();S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still)requestAnimationFrame(loop)}
 start();
 // canvas text (hypnogram labels, flag, dream bubbles) needs the pixel font; redraw once it has loaded
 document.fonts?.ready?.then(()=>{meta();const c=$('scH');if(c)drawHyp(c)});
