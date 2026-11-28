@@ -415,9 +415,10 @@ header,.note{display:none!important}
 .more i{font-style:normal;font-size:20px;line-height:1}
 @keyframes nudge{50%{transform:translate(-50%,5px)}}
 /* morning: the night stays on screen; the results sit below it and you scroll down to them */
-html.ending,html.ending body{height:auto;overflow:auto;overflow-x:clip}
-html.ending body{overflow:visible;overscroll-behavior:auto} /* body must not trap the wheel: let it scroll the page (desktop mice and trackpads) */
-html.ending{overscroll-behavior:auto}
+/* results: plain page scrolling, the way every browser does it by default; nothing on html or body may trap the wheel */
+html.ending,html.ending body{height:auto!important;overflow:visible!important;overscroll-behavior:auto!important}
+html.ending .band{overflow-x:clip}
+html.ending{scrollbar-width:none}html.ending::-webkit-scrollbar{display:none} /* no scrollbar popping in, so the scene never jumps sideways */
 html.ending .band{position:relative}
 html.ending .scene{position:relative!important;height:100vh!important;height:100svh!important} /* svh, not dvh: the phone's address bar sliding away on scroll must not resize (and blank) the canvas */
 html.ending #card.ov-card{position:relative;inset:auto;display:block;overflow:visible;padding:34px 16px 48px;background:linear-gradient(#0d1526,var(--bg) 160px);box-shadow:0 -4px 0 var(--edge)}
