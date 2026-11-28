@@ -2022,7 +2022,7 @@ function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c
 
 /* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
-let GB=0,N1P=null,N1F=null,N2R=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
+let GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
 const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
 const TURN={};function turnS(k,target){let v=TURN[k]??target;v+=Math.sign(target-v)*Math.min(Math.abs(target-v),FDT*5);TURN[k]=v;return Math.abs(v)<.25?.25*Math.sign(target):Math.round(v*8)/8} // ~0.4 s to turn around
 function amble(T,P,A){const q=(((T%P)+P)%P)/P*4,ph=Math.floor(q),f=q-ph,sm=f*f*(3-2*f),graze=Math.min(1,f*5,(1-f)*5);
@@ -2207,24 +2207,39 @@ function bN1(yo){
  const P=N1P.pts.map(p=>({x:wrap(p.x-gx*.62,TW)-w*.25,y:hz+p.y,s:(1+p.f*2.2)*p.z,f:p.f,b:p.b}));
  const NP=P.length;
  if(!N1F||N1F.n!==NP)N1F={n:NP,fr:[{z:1,p:-1,q:-1,t0:0,nx:0,d:1},{z:.6,p:-1,q:-1,t0:0,nx:1.2,d:-1}]};
- const FLY=F=>{const a=P[F.p],b=P[F.q];return (F.z>.9?.42:.34)+Math.hypot(b.x-a.x,(b.y-a.y)*1.6)/(F.z>.9?260:220)},vis=p=>p.x>w*.1&&p.x<w*.9,busy=(F,k)=>F.fr.some(o=>o!==F&&(o.p===k||o.q===k));
+ // frogs: a short hop to a nearby pad, or, when the next pad is farther, a dive, a swim with just the eyes and a little wake showing,
+ // then a pop up onto the pad. Never straight back to the pad it just left
+ const HOP=F=>F.z>.9?34:28,DIST=(a,b)=>Math.hypot(b.x-a.x,(b.y-a.y)*1.6),vis=p=>p.x>w*.1&&p.x<w*.9,busy=(F,k)=>F.fr.some(o=>o!==F&&(o.p===k||o.q===k));
+ const PLAN=F=>{const a=P[F.p],b=P[F.q],d=DIST(a,b);if(!F.sw)return {d,hop:(F.z>.9?.42:.34)+d/(F.z>.9?260:220)};
+  const k1=Math.min(.3,12/d),k2=Math.min(.3,10/d);return {d,k1,k2,dive:.36,swim:d*(1-k1-k2)/(F.z>.9?28:22),climb:.34}};
+ const DUR=F=>{const p=PLAN(F);return F.sw?p.dive+p.swim+p.climb:p.hop};
  N1F.fr.forEach(F=>{
   if(F.p<0){const c=P.map((p,k)=>k).filter(k=>vis(P[k])&&!busy(N1F,k)&&!N1F.fr.some(o=>o.p===k));F.p=c[Math.floor(Math.random()*c.length)]??0;F.q=-1;F.nx=t+1+Math.random()}
-  // pick the next pad like a wandering frog: never straight back to where it just was, rather somewhere new,
-  // usually carrying on the way it was heading; if nothing new is near, it takes a longer leap, or sits and waits
   if(F.q<0&&t>=F.nx){const a=P[F.p],ahead=a.x<w*.4,H=F.h||(F.h=[]);
-   const pick=(reach,skip)=>P.map((p,k)=>k).filter(k=>{const b=P[k],dx=b.x-a.x,dy=(b.y-a.y)*1.6,d=Math.hypot(dx,dy);
-    return k!==F.p&&!skip.includes(k)&&vis(b)&&!N1F.fr.some(o=>o!==F&&(o.p===k||o.q===k))&&d>8&&d<reach*(ahead?1.15:1)&&(!ahead||dx>0)});
-   const R=F.z>.9?66:54;let c=pick(R,H);if(!c.length)c=pick(R*1.5,H);if(!c.length&&F.wt>2)c=pick(R*1.5,H.slice(-1));if(!c.length&&F.wt>5)c=pick(R*2.2,H.slice(-1));
-   if(c.length){const fw=c.filter(k=>Math.sign(P[k].x-a.x)===F.d),pool=fw.length&&Math.random()<.7?fw:c;F.q=pool[Math.floor(Math.random()*pool.length)];F.t0=t;F.wt=0;
-    F.d=P[F.q].x>=a.x?1:-1;H.push(F.p);if(H.length>4)H.shift()}else{F.nx=t+.8;F.wt=(F.wt||0)+1}}
-  if(F.q>=0&&t-F.t0>=FLY(F)){F.p=F.q;F.q=-1;F.nx=t+1+Math.random()*1.8}});
+   const pick=(lo,hi,skip)=>P.map((p,k)=>k).filter(k=>{const b=P[k],dx=b.x-a.x,d=DIST(a,b);
+    return k!==F.p&&!skip.includes(k)&&vis(b)&&!N1F.fr.some(o=>o!==F&&(o.p===k||o.q===k))&&d>lo&&d<hi&&(!ahead||dx>0)});
+   const hops=pick(8,HOP(F),H),swims=pick(HOP(F),F.z>.9?120:100,H);
+   let c,sw=false;if(hops.length&&(Math.random()<.65||!swims.length))c=hops;else if(swims.length){c=swims;sw=true}else c=pick(8,F.z>.9?150:120,H.slice(-1)),sw=true;
+   if(c.length){const fw=c.filter(k=>Math.sign(P[k].x-a.x)===F.d),pool=fw.length&&Math.random()<.7?fw:c;F.q=pool[Math.floor(Math.random()*pool.length)];F.t0=t;
+    F.sw=sw&&DIST(a,P[F.q])>=HOP(F);F.d=P[F.q].x>=a.x?1:-1;F.sp=0;H.push(F.p);if(H.length>4)H.shift()}else F.nx=t+.8}
+  if(F.q>=0&&t-F.t0>=DUR(F)){F.p=F.q;F.q=-1;F.sw=false;F.nx=t+.8+Math.random()*1.5}});
  const fsz=(F,f)=>Math.round(F.z*(.55+.5*f)*20)/20,fy=(p)=>p.y-.4*p.s;
  P.map((p,k)=>k).sort((a,b)=>P[a].y-P[b].y).forEach(k=>{const p=P[k];pad(p.x,p.y,p.s,p.b);
   N1F.fr.forEach(F=>{if(F.p===k&&F.q<0)crit('frog',0,p.x,fy(p),1,F.d<0,fsz(F,p.f))})});
- N1F.fr.forEach(F=>{if(F.q<0)return;const a=P[F.p],b=P[F.q],u=Math.min(1,(t-F.t0)/FLY(F)),e=u*u*(3-2*u),
-  d=Math.hypot(b.x-a.x,(b.y-a.y)*1.6),hgt=Math.max(5,d*.3)*(F.z>.9?1:.8);
-  crit('frog',1,a.x+(b.x-a.x)*e,fy(a)+(fy(b)-fy(a))*e-Math.sin(Math.PI*u)*hgt,1,F.d<0,fsz(F,a.f+(b.f-a.f)*e))});
+ // little splash rings where a frog goes in or comes out; they drift with the water
+ const ring=(x,y,r,c)=>{for(let a=0;a<6.28;a+=.35)fr(x+Math.cos(a)*r,y+Math.sin(a)*r*.32,.5,.5,c)};
+ N1SPL=N1SPL.filter(o=>t-o.t<.7);N1SPL.forEach(o=>{const u=(t-o.t)/.7,x=o.x-gx*.62;ring(x,o.y,2+u*7*o.s,u<.5?'#cfe0ff':'#7f9ccc');if(u<.3)[-1,1].forEach(sd=>fr(x+sd*(2+u*6),o.y-3+u*6,.5,1,'#eaf2ff'))});
+ N1F.fr.forEach(F=>{if(F.q<0)return;const a=P[F.p],b=P[F.q],pl=PLAN(F),T=t-F.t0,S=fsz(F,a.f);
+  if(!F.sw){const u=Math.min(1,T/pl.hop),e=u*u*(3-2*u),hgt=Math.max(5,pl.d*.3)*(F.z>.9?1:.8);
+   crit('frog',1,a.x+(b.x-a.x)*e,fy(a)+(fy(b)-fy(a))*e-Math.sin(Math.PI*u)*hgt,1,F.d<0,fsz(F,a.f+(b.f-a.f)*e));return}
+  const at=k=>({x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,f:a.f+(b.f-a.f)*k});
+  if(T<pl.dive){const u=T/pl.dive,E=at(pl.k1),x=a.x+(E.x-a.x)*u,y=fy(a)+(E.y+1-fy(a))*u-Math.sin(Math.PI*u)*5;   // dive in, head first
+   if(u<.85)crit('frog',1,x,y,1,F.d<0,S);else if(F.sp<1){F.sp=1;N1SPL.push({x:E.x+gx*.62,y:E.y,t,s:F.z})}return}
+  if(T<pl.dive+pl.swim){const u=(T-pl.dive)/pl.swim,k=pl.k1+(1-pl.k1-pl.k2)*u,X=at(k),bob=Math.sin(t*7)*.4,dir=Math.sign(b.x-a.x)||1,c=F.z>.9?1.4:1;
+   for(let n=1;n<5;n++){const o=n*2.2*c;fr(X.x-dir*o,X.y+.5+n*.5,.5,.5,n<3?'#cfe0ff':'#7f9ccc');fr(X.x-dir*o,X.y+.5-n*.5,.5,.5,n<3?'#cfe0ff':'#7f9ccc')} // V-shaped wake
+   fr(X.x-1.5*c,X.y+bob,3*c+.5,.5,'#2f6a4a');[-1,1].forEach(sd=>{const ex=X.x+sd*1.2*c;fr(ex-.5,X.y-1+bob,1,1,'#7fd46a');fr(ex-.25+dir*.25,X.y-.75+bob,.5,.5,'#14101c')});return} // just the eyes above water
+  const u=Math.min(1,(T-pl.dive-pl.swim)/pl.climb),X=at(1-pl.k2);if(F.sp<2){F.sp=2;N1SPL.push({x:X.x+gx*.62,y:X.y,t,s:F.z})}   // pop out onto the pad
+  crit('frog',1,X.x+(b.x-X.x)*u,X.y+(fy(b)-X.y)*u-Math.sin(Math.PI*u)*5,1,F.d<0,fsz(F,b.f))});
  // cattails and reeds along the near bank
  for(let i=Math.floor(gx*1.1/7)-1;i<(gx*1.1+w)/7+1;i++){const x=i*7+hsh(i*3.1)*5-gx*1.1,ht=14+hsh(i*1.7)*16,sw=Math.sin(t*1.2+i)*.6,base=yo+h+1;
   stem(x,base,ht,sw,'#0c1630','#162846',.4);
