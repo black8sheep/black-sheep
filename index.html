@@ -233,8 +233,8 @@ html.ending .endwrap{margin:0 auto}
 /* the stage, its brainwave and the points ride along in the prompt box's header line */
 .ov-top .vig.ctx{font-size:14px;line-height:1.35;margin:2px 0 0;color:#aebad0}
 @media(max-width:620px){.ov-top .vig.ctx{font-size:12.5px}}
-.mrow{position:relative}.mrow .hmini{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);width:56px;height:22px;opacity:.85;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(5,10,20,.8))}
-.qrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}
+.mrow{position:relative}.qrow .hmini{flex:none;width:54px;height:20px;margin:-4px 0;image-rendering:pixelated} /* the night so far, tucked in the prompt header beside the stage line */
+.qrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:2px 8px}
 .qrow .stg{color:var(--mint)}.qrow .stg b{color:var(--gold);font-weight:500}
 body.rem .qrow .stg b{color:#f6d697}
 .topc{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
@@ -335,7 +335,7 @@ html.ending .strip{display:none}
   <canvas id="hyp" width="328" height="156" hidden></canvas>
   <div id="top" class="ov-top"></div>
   <div class="sbtns" id="sbtns"></div>
-  <div class="topc"><div class="mrow"><div class="moons" id="moons" aria-label="Prompt progress"></div><canvas class="hmini" id="hmini" width="168" height="66" aria-hidden="true"></canvas></div><button class="snd mus" id="mus" aria-pressed="true">♪ ON</button></div>
+  <div class="topc"><div class="mrow"><div class="moons" id="moons" aria-label="Prompt progress"></div></div><button class="snd mus" id="mus" aria-pressed="true">♪ ON</button></div>
   <div class="toast" id="toast" hidden><b id="tB"></b><span id="tS"></span></div>
  </div>
 
@@ -1973,7 +1973,7 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 
 function ask(){wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
- const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><span class="stg"><b>${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span></p><p class="q">${esc(p.q)}</p></div>`; // just the prompt, so the scene stays in view
+ const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><canvas class="hmini" id="hmini" width="162" height="60" aria-label="Hypnogram of the night so far"></canvas><span class="stg"><b>${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span></p><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini')); // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
