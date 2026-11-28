@@ -133,6 +133,13 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .mtitle{display:none;margin:0 0 4px;font:600 30px/1.1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.03em;text-shadow:0 3px 0 #0a101c}
 .play{flex:1;min-height:58px;font-size:19px}
 .coffee{display:block;margin:14px 4px 0;padding:10px 12px;text-align:center;font-size:15px;color:var(--gold);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge)}
+.endside{display:flex;flex-direction:column;gap:18px;min-height:100%}
+.coffee-big{flex:1;min-height:220px;margin:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 24px;text-align:center;text-decoration:none;color:var(--ink);background:var(--panel);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),0 8px 0 var(--shadow)}
+.coffee-big .cup{font-size:56px;line-height:1}
+.coffee-big b{font:600 26px/1.2 "Pixelify Sans",system-ui,sans-serif;color:var(--gold)}
+.coffee-big span{max-width:34ch;color:var(--mute);font-size:16px}
+.coffee-big i{font-style:normal;margin-top:6px;padding:12px 22px;background:var(--gold);color:#151d2e;font:600 16px "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 4px 0 #b8913f}
+.coffee-big:hover i{background:#ffd88a}
 .coffee:hover{box-shadow:inset 0 0 0 2px var(--gold)}
 .note a{color:var(--gold)}
 .intro .coffee{order:3;font-size:13px;padding:8px 10px}
@@ -202,7 +209,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  </div>
 
  <div id="card"></div>
- <p class="note">Seven prompts a day. Player percentages are hand-seeded estimates for now. Not medical advice. <a href="https://buymeacoffee.com/sleepblacksheep" target="_blank" rel="noopener">Buy me a coffee</a></p>
+ <p class="note">Seven prompts a day. Player percentages are hand-seeded estimates for now. Not medical advice.</p>
 </div>
 </div>
 
@@ -1613,10 +1620,12 @@ function end(){wakeVis();
  <p class="bubble-cap">What your friends will see</p>
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">PLAY AGAIN</button></div>
- <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div>
+ <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${MQ.matches?COFFEE('Enjoyed the night? Buy the sheep a coffee'):''}</div>
  ${MQ.matches?`<div class="px"><p class="h3">Your night, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
   <p class="vsub">${esc(P[i].q)}</p><p class="pearl">${esc(P[i].pearl)}</p>${answerList(P[i],r.k)}</details>`).join('')}</div>`
- :`<div class="px"> <p class="h3">Your night</p><ul class="list">${S.res.map((r,i)=>`<li><span>${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></li>`).join('')}</ul></div>`}`;
+ :`<div class="endside"><div class="px"> <p class="h3">Your night</p><ul class="list">${S.res.map((r,i)=>`<li><span>${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></li>`).join('')}</ul></div>
+ <a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><b>Keep the sheep dreaming</b>
+  <span>Black Sheep is free, with fresh prompts every night. If it helped you study, a coffee keeps it going.</span><i>BUY ME A COFFEE</i></a></div>`}`;
  drawHyp($('scH'));
  $('cp').onclick=async()=>{const b=$('cp');let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
