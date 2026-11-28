@@ -2125,7 +2125,7 @@ function draw(){
  const gz=idle?am.gz:0;
  if(idle)fr(bx-12,G+1,26,2,mix('#4a8c40','#1f4a22',.3));
  drawSheep(ctx,bx,by,{gp:gait.p,ga:idle?gait.a:0,flip:idle&&am.face<0,tw:t,skin:skinNow(),graze:gz,legs:shown===0&&!tr?'stand':'drag'});
- if(shown>=1&&shown<=3){const n=shown;for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8';["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
+ if(shown>=1&&shown<=3&&skinNow()!=="gunner"){const n=shown; /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8';["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
 }
 
 function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;FDT=Math.max(dt,1e-3);
