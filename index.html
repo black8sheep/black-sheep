@@ -233,7 +233,8 @@ html.ending .endwrap{margin:0 auto}
 /* the stage, its brainwave and the points ride along in the prompt box's header line */
 .ov-top .vig.ctx{font-size:14px;line-height:1.35;margin:2px 0 0;color:#aebad0}
 @media(max-width:620px){.ov-top .vig.ctx{font-size:12.5px}}
-.qrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}
+.mrow{position:relative}.mrow .hmini{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);width:56px;height:22px;opacity:.85;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(5,10,20,.8))}
+.qrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}
 .qrow .stg{color:var(--mint)}.qrow .stg b{color:var(--gold);font-weight:500}
 body.rem .qrow .stg b{color:#f6d697}
 .topc{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
@@ -334,7 +335,7 @@ html.ending .strip{display:none}
   <canvas id="hyp" width="328" height="156" hidden></canvas>
   <div id="top" class="ov-top"></div>
   <div class="sbtns" id="sbtns"></div>
-  <div class="topc"><div class="moons" id="moons" aria-label="Prompt progress"></div><button class="snd mus" id="mus" aria-pressed="true">♪ ON</button></div>
+  <div class="topc"><div class="mrow"><div class="moons" id="moons" aria-label="Prompt progress"></div><canvas class="hmini" id="hmini" width="168" height="66" aria-hidden="true"></canvas></div><button class="snd mus" id="mus" aria-pressed="true">♪ ON</button></div>
   <div class="toast" id="toast" hidden><b id="tB"></b><span id="tS"></span></div>
  </div>
 
@@ -1951,7 +1952,14 @@ const lvl=r=>r.k<0?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','�
 function moonBar(){const el=$('moons');if(!el||!P.length)return;const n=S.res.length;
  el.innerHTML=P.map((_,i)=>i<n?`<span class="done">${MOONS[lvl(S.res[i])]}</span>`:`<span class="${i===n&&S.phase==='ask'?'now':''}">🌑</span>`).join('');
  el.setAttribute('aria-label',`Prompt ${Math.min(n+1,P.length)} of ${P.length}`)}
-function meta(){moonBar();
+// a tiny hypnogram for the prompt box: no labels, just the night's path so far (REM sits up near Wake, as on a real hypnogram)
+function drawHypMini(c){if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,pad=6,rh=(H-pad*2)/4;x.clearRect(0,0,W,H);
+ for(let i=0;i<5;i++){x.fillStyle=i===1?'rgba(227,160,184,.35)':'rgba(163,177,200,.25)';for(let xx=0;xx<W;xx+=8)x.fillRect(xx,pad+i*rh,4,2)}
+ const xs=i=>pad+i*(W-pad*2)/P.length;let s=0;const seq=[0];S.res.forEach(r=>{s+=r.p;seq.push(stageOfScore(s))});x.lineWidth=5;
+ for(let i=0;i<seq.length;i++){const y=pad+ROW[seq[i]]*rh;x.strokeStyle=seq[i]===4?'#e3a0b8':'#f0c674';x.beginPath();
+  if(i>0){x.moveTo(xs(i),pad+ROW[seq[i-1]]*rh);x.lineTo(xs(i),y)}else x.moveTo(xs(0),y);x.lineTo(xs(i)+(i<seq.length-1?(W-pad*2)/P.length:8),y);x.stroke()}
+ const ly=pad+ROW[seq[seq.length-1]]*rh;x.fillStyle='#fff';x.fillRect(xs(seq.length-1)+8,ly-5,10,10)}
+function meta(){moonBar();drawHypMini($('hmini'));
  const tot=total(),c=cur();
  $('mScore').textContent=tot;$('mStage').textContent=STAGES[c].n.toUpperCase();
  $('mNext').textContent=c<4?`${STAGES[c+1].n} at ${T[c+1]}`:'dreaming';
