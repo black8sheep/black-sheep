@@ -18,6 +18,9 @@
 <link rel="preload" href="fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Pixelify Sans, SIL Open Font License 1.1, see fonts/OFL.txt */
+/* Atkinson Hyperlegible (Braille Institute), SIL Open Font License 1.1, see fonts/OFL-atkinson-hyperlegible.txt: plain, very readable text for instructions */
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-400.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-700.woff2) format('woff2')}
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pixelify-sans-400.woff2) format('woff2')}
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/pixelify-sans-500.woff2) format('woff2')}
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format('woff2')}
@@ -168,6 +171,12 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .ovp.q-box.q-main{padding:calc(var(--py) + 2px) var(--px);background:rgba(13,21,38,.74)}body.rem .ovp.q-box.q-main{background:rgba(13,21,38,.8)} /* darker than the header box so the question always reads cleanly */
 .q-main .q{margin:0!important}
 @media(max-width:620px){.ovp.q-box.q-head{margin-bottom:8px}.q-head .qrow{padding:6px var(--px) 7px!important}}
+
+/* instructions read in a plain, very legible face; headings, buttons and the game itself stay pixel */
+.howbox p:not(.h3),.howbox .legend,.vsbox-s,.vsin-s,.lb-msg,.vsmsg,.vsform input{font-family:'Atkinson Hyperlegible',system-ui,sans-serif!important;letter-spacing:.01em}
+.howbox p:not(.h3){font-size:17px;line-height:1.5;color:#d6deeb}.howbox p b{font-weight:700}
+.vsbox-s,.vsin-s{font-size:15px!important;line-height:1.45;color:#d6deeb!important}.lb-msg{font-size:16px!important}
+.howbox .legend b{font-family:'Pixelify Sans',system-ui,sans-serif}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
