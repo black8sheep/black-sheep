@@ -16,6 +16,15 @@
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pixelify-sans-400.woff2) format('woff2')}
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/pixelify-sans-500.woff2) format('woff2')}
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format('woff2')}
+
+/* prompt box: the stage header sits in its own faintly tinted band, closed off by a dashed rule in the stage's colour, so the question reads on its own */
+.ovp.q-box{--px:18px;--py:14px;padding:var(--py) var(--px)}
+.q-box .qrow{position:relative;margin:calc(-1*var(--py)) calc(-1*var(--px)) 12px;padding:9px var(--px) 11px;background:linear-gradient(color-mix(in srgb,var(--sc,#a3b1c8) 10%,transparent),color-mix(in srgb,var(--sc,#a3b1c8) 4%,transparent))}
+.q-box .qrow::before{content:'';position:absolute;left:var(--px);right:var(--px);bottom:0;height:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--sc,#a3b1c8) 55%,transparent) 0 6px,transparent 6px 10px)}
+.q-box .qrow::after{content:'';position:absolute;left:50%;bottom:-3px;width:6px;height:6px;margin-left:-3px;background:var(--sc,#a3b1c8);box-shadow:0 0 0 3px rgba(13,21,38,.95);transform:rotate(45deg)}
+.q-box .q{margin-top:0}
+@media(max-width:620px){.ovp.q-box{--px:12px;--py:10px}.q-box .qrow{margin-bottom:10px;padding:7px var(--px) 9px}}
+@media(max-width:620px) and (max-height:700px){.ovp.q-box{--px:10px;--py:8px}}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -1963,7 +1972,7 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 
 function ask(){wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
- const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini')); // just the prompt, so the scene stays in view
+ const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini')); // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Your answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
