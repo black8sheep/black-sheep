@@ -2582,7 +2582,7 @@ function bWake(yo){
  {const p=Math.max(0,Math.min(1,Math.max(moonP,D*1.6))),r=Math.round((h*.065+2)*2)/2,R=Math.ceil(r+h*.23); // sinks behind the hills as the night sweeps in
   stamp('sun'+r,R+1,R+1,R*2+2,R*2+2,()=>{halo(0,0,r+2,R,'#ffe2b4',.06,.3,6);disc(0,0,r+1,'#fff0c8');disc(0,0,r,'#fff7de');disc(-r*.2,-r*.2,r*.7,'#fffbec')},w*(.16-.04*p),g-h*.25+p*h*.2)}
  for(let i=0;i<5;i++){const x=wrap(hsh(i)*w*1.5-t*1.5-gx*.05,w*1.5)-w*.25,y=yo+h*(.1+hsh(i+9)*.26);dawnCloud(x,y,.7+hsh(i+3)*.7,i,SUNSET)}
- {const r=Math.round((h*.05+2)*2)/2,mx=w*.9,ry=g-h*.24-ridge(mx+gx*.08)*h*.06,y0=ry+r*.3,q=DUSK*DUSK*(3-2*DUSK),[ex,ey]=moonFit(w*.86,h*.28,r); // the crescent's upper tip peeks over the far hills on the right; at dusk it climbs out
+ {const r=MOONR(),mx=w*.9,ry=g-h*.24-ridge(mx+gx*.08)*h*.06,y0=ry+r*.3,q=DUSK*DUSK*(3-2*DUSK),[ex,ey]=moonRest(1); // the crescent's upper tip peeks over the far hills on the right; at dusk it climbs out
   crescent(mx+(ex-mx)*q,y0+(yo+ey-y0)*q,r)}
  {const ys=cols(x=>g-h*.24-ridge(x+gx*.08)*h*.06),lit=i=>(ys[i-3]??ys[i])>(ys[i+3]??ys[i]),dim=i=>!lit(i); // slopes facing the sun catch the light
   sil(ys,g,'#5d76a6');lip(ys,2.5,'#7e98c6',lit);lip(ys,2.5,'#6880ae',dim);lip(ys,.5,'#d2e0f5',lit);lip(ys,.5,'#9fb4d8',dim)}
@@ -2687,9 +2687,9 @@ function crescent(x,y,r,sky){const R=Math.ceil(r+6); // the same moon in every n
    fr(xx,yy,.5,.5,col)}},x,y)}
 const CRATERS=[[.55,-.42,.17],[.74,.2,.13],[.42,.58,.12],[.2,-.78,.09],[.82,-.12,.08],[.6,.08,.07],[.12,.85,.08]]; // where craters sit, as fractions of the moon's radius
 let DUSK=0,moonP=0; // the night's clock: the moon rises in from the right as the sun sets, then drifts slowly leftward, gliding during each transition
-const MOON0=()=>{const p=Math.max(0,Math.min(1,moonP)),q=Math.max(0,Math.min(1,moonP-1)),qe=q*q*(3-2*q);
- // rises out of the right side at dusk, settles in the upper right for N1, then arcs over to the upper left for N2
- return [w*(.86-.04*p-.64*qe),h*(.14+.14*(1-p))-h*.05*Math.sin(Math.PI*q),Math.round((h*.05+2)*2)/2]};
+const MOONR=()=>Math.round((h*.05+2)*2)/2;
+// where the moon rests in each night sky (upper right in N1, upper left in N2), already moved clear of the prompt boxes
+const moonRest=n=>{const r=MOONR();return n<2?moonFit(w*.82,h*.14,r):moonFit(w*.18,h*.14,r)};
 // keep the moon where you can see it: if the prompt boxes would cover it, slide it into the open sky beside them, or just below them
 let OVB=null;const MV={x:null,y:null};
 function ovMeasure(){const T=$('top');if(!T||!T.firstElementChild||!w)return;const a=T.getBoundingClientRect(),b=scene.getBoundingClientRect(),k=2*ZOOM;
@@ -2699,8 +2699,10 @@ function moonFit(x,y,r){if(!OVB)return [x,y];const R=r+7;if(x+R<OVB.l||x-R>OVB.r
  const want=x>w/2?'r':'l',fitL=left>=2*R+6,fitR=right>=2*R+6; // stay on the moon's own side when there's room there
  if(fitL||fitR)return [(want==='r'&&fitR)||!fitL?OVB.r+right/2:left/2,y]; // room beside the boxes
  return [x,Math.min(G-h*.3,OVB.b+R)]} // otherwise drop it into the clear sky under them
-const MOON=()=>{const [x0,y0,r]=MOON0(),[tx,ty]=moonFit(x0,y0,r);
- if(MOON._t!==t){MOON._t=t;if(MV.x===null||still){MV.x=tx;MV.y=ty}else{MV.x+=(tx-MV.x)*.06;MV.y+=(ty-MV.y)*.06}} // glides, never jumps
+const MOON=()=>{const r=MOONR(),A=moonRest(1),B=moonRest(2),q=Math.max(0,Math.min(1,moonP-1)),qe=q*q*(3-2*q);
+ // between N1 and N2 it travels in one smooth arc from its resting spot on the right to its spot on the left
+ const tx=A[0]+(B[0]-A[0])*qe,ty=A[1]+(B[1]-A[1])*qe-h*.06*Math.sin(Math.PI*q);
+ if(MOON._t!==t){MOON._t=t;if(MV.x===null||still||tr){MV.x=tx;MV.y=ty}else{MV.x+=(tx-MV.x)*.12;MV.y+=(ty-MV.y)*.12}} // follows the arc exactly while moving; only eases when the boxes change size
  return [Math.round(MV.x*2)/2,Math.round(MV.y*2)/2,r]};
 function bN1(yo){
  const g=G+yo,hz=yo+h*.5,mid=yo+(hz-yo)*.6,wa=y=>gradAt('#5a78a8','#14254a',hz,yo+h,y);
