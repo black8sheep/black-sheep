@@ -2104,7 +2104,7 @@ function bWake(yo){
 function whiteFlock(g,mo){ // the white flock ambling about the hill: walk, stop to graze, turn, walk back
  (w<520?(()=>{const bR=w*.47+52,n=w<330?2:4;return Array.from({length:n},(_,k)=>[(bR+(w-bR-10)*(k+.5)/n)/w,k%2])})() // narrow screens: a few sheep on the open hill right of the barn, never in front of it
   :[[.62,0],[.69,2],[.74,-1],[.8,1],[.85,0],[.9,2],[.95,-1],[.72,5]]).forEach(([fx,dy],i)=>{
-  const am=amble(t+i*5.3,22+i*2.5,w*.03),d=WFX[i]===undefined?0:Math.abs(am.x-WFX[i]);WFX[i]=am.x;WFP[i]=(WFP[i]||0)+d/1.7;WFA[i]=(WFA[i]||0)+(Math.min(1,d/FDT/1.2)-(WFA[i]||0))*.2;
+  const am=amble(t+i*5.3,(22+i*2.5)*2,Math.max(w*.06,14)),d=WFX[i]===undefined?0:Math.abs(am.x-WFX[i]);WFX[i]=am.x;WFP[i]=(WFP[i]||0)+d/1.7;WFA[i]=(WFA[i]||0)+(Math.min(1,d/FDT/1.2)-(WFA[i]||0))*.2;
   const x=fx*w-mo*.9+am.x;if(x<-20||x>w+20)return;
   const ground=X=>Math.round(g-h*.1-(Math.sin((X+mo)*.018)*4+Math.sin((X+mo)*.043+2)*2)); // the same rounded line the hill is drawn with
   const feet=Math.max(ground(x-4),ground(x),ground(x+4))+1.5+Math.max(0,dy)*.4,y=feet-30*.42*.5; // stand on the lowest point under the hooves, never above the grass
@@ -2579,7 +2579,7 @@ function draw(){
   fr(x,lo,1,hi-lo+1.5,mix(TRAILBG[s0],s0===4?RAIN[(((Math.floor((x*5-t*120)/30))%7)+7)%7]:STAGES[s0].col,f))}
  drawDreams();
  // grazing cycle at Wake: head up a moment, then down to nibble
- const idle=shown===0&&!tr,am=amble(t+4,28,w*.05);if(tr&&tr.from===0){const q=Math.max(0,(tr.p-.49)/.51);wander=(draw._w0??0)*(1-q*q*(3-2*q))}else{wander+=((idle?am.x:0)-wander)*.08;draw._w0=wander} /* after lying down it drifts back to centre smoothly as it rises */
+ const idle=shown===0&&!tr,am=amble(t+4,56,Math.max(w*.1,28));if(tr&&tr.from===0){const q=Math.max(0,(tr.p-.49)/.51);wander=(draw._w0??0)*(1-q*q*(3-2*q))}else{wander+=((idle?am.x:0)-wander)*.08;draw._w0=wander} /* after lying down it drifts back to centre smoothly as it rises */
  const mv=wander-(draw._w??wander);draw._w=wander;gait.p+=Math.abs(mv)/4;gait.a+=(Math.min(1,Math.abs(mv)/FDT/2)-gait.a)*.2;
  const walking=idle&&gait.a>.25,bx=sx+wander;
  // first answer: the sheep lies down where it stands, its eyes drift shut, then it floats off into sleep
