@@ -109,10 +109,13 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .sc-pts{color:var(--mute);margin:0 0 14px}
 .sc-pts b{color:var(--gold)}
 .sc-joke{margin:-8px 0 14px;color:var(--ink);font-style:italic}
-.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-@media(max-width:620px){.tiles div small{display:none}}
-.tiles div{padding:9px 0 7px;text-align:center;font:500 16px/1.35 "Pixelify Sans",system-ui,sans-serif;color:#151d2e}
-.tiles div small{display:block;font:12px/1.2 "Pixelify Sans",system-ui,sans-serif;opacity:.85;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end}
+.tiles>div{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.tiles .bar{display:flex;align-items:flex-end;width:100%;height:46px;background:rgba(10,16,30,.45)}
+.tiles .bar i{display:block;width:100%;background:var(--gold)}
+.tiles .bar.top i{background:#fff1c2;box-shadow:0 0 0 2px var(--gold) inset}
+.tiles small{font:500 13px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+.tiles-cap{margin:6px 0 0;font-size:12px;color:var(--mute)}
 .sc-low{margin-top:16px}
 .sc-low canvas.h{display:block;width:100%;height:auto}
 .bubble{background:var(--deep);padding:12px 14px;white-space:pre-wrap;font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;box-shadow:inset 0 0 0 2px #2c3d5c;margin:16px 4px 0;user-select:all}
@@ -124,7 +127,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .rbadge b{font:600 26px/1.1 "Pixelify Sans",system-ui,sans-serif;color:var(--c);letter-spacing:.04em}
 .rbadge span{font:500 22px "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}
 .rmeter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 10px}
-.rmeter span{font-size:11px;text-align:center;padding:5px 2px;background:var(--track);color:var(--mute);white-space:nowrap}
+.rmeter span{height:12px;background:var(--track)}
 .rmeter span.lit{background:var(--c);color:#151d2e}
 .rmeter span.on{box-shadow:inset 0 0 0 2px #fff}
 @keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}}
@@ -136,7 +139,10 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .note a{color:var(--gold)}
 .intro .coffee{order:3;font-size:13px;padding:8px 10px}
 .rv{border-bottom:2px dashed #2c3d5c;padding:8px 0}
-.rv summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:16px}
+.rv summary{display:grid;grid-template-columns:minmax(0,1fr) auto 1em;align-items:baseline;gap:10px;cursor:pointer;list-style:none;font-size:16px}
+.rv summary span{overflow-wrap:anywhere}
+.rv summary b{text-align:right}
+.rv summary::after{text-align:right}
 .rv summary::-webkit-details-marker{display:none}
 .rv summary b{font-weight:400;color:var(--mute);white-space:nowrap}
 .rv summary::after{content:'+';color:var(--gold)}.rv[open] summary::after{content:'−'}
@@ -156,14 +162,20 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  .vig{margin-bottom:10px}
  .timer{margin-top:10px}
  .toast{max-width:min(60%,260px)}
- .px.main{display:flex;flex-direction:column}.px.main .row{order:1;margin-top:10px}.px.main .pearl{order:2}
+ .px.main{display:flex;flex-direction:column}.px.main .row{margin-top:10px}.px.main .vig,.px.main .vsub{order:1;margin-top:10px}.px.main .pearl{order:2}
+ .px.main form{margin-top:4px}
  .px.main .timer{order:-1;margin:0 0 10px}
  #card:has(.intro){max-height:58%}
+ #card{max-height:max(40%,262px)}
+ form{flex-wrap:nowrap;gap:8px}#ans{min-width:0;flex:1}form button{padding:0 14px;flex:none}
+ .tag,.hud,.sbtns .snd{background:rgba(13,21,38,.93)}
  .mtitle{display:block}
  .intro .q{font-size:20px;margin:2px 0}.px.main.intro .row{order:-1;margin:8px 0 6px}.px.main.intro .mtitle,.px.main.intro .qn{order:-2}.intro .legend span{padding:5px 6px}
  .px.main .row #nx{flex:1;min-height:56px;font-size:18px;margin:4px}
  .toast{padding:6px 9px}.toast b{font-size:14px}.toast span{font-size:12px;line-height:1.3}
 }
+/* short phones (iPhone SE and similar): tighter type so the button stays in view */
+@media(max-width:620px) and (max-height:700px){.q{font-size:17px!important;margin:2px 0 4px}.rbadge{padding:6px 12px;margin:4px 0 8px}.rbadge b{font-size:21px}.rbadge span{font-size:18px}.px.main .row #nx{min-height:48px}.px{padding:10px 12px}.qn{margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1485,11 +1497,10 @@ const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class=
 function intro(){clearInterval(tick);
  card.innerHTML=`<div class="px main intro" style="grid-column:1/-1">
  <p class="mtitle">BLACK SHEEP</p>
- <p class="qn">Black Sheep #${DAYN} · ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p>
+ <p class="qn">Night #${DAYN} · ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p>
  <p class="q">Be the answer nobody else gave.</p>
- <p class="vig">${P.length} psych prompts tonight. Give one correct answer to each. The rarer your answer, the deeper the sheep sleeps: down through N1, N2 and N3, then up into REM.</p>
+ <p class="vig">${P.length} psych prompts, one guess each, 25 seconds. The rarer your correct answer, the deeper the sheep sleeps: down through N1, N2 and N3, then up into REM.</p>
  <div class="legend">${[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('')}</div>
- <p class="vsub" style="margin-top:12px">One guess each, 25 seconds. The sheep's look follows your latest answer: common stays plain, uncommon turns cotton candy, rare turns gold, very rare makes it a gunner.</p>
  <div class="row"><button id="play" class="play">START THE NIGHT</button></div>${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
  $('play').onclick=()=>{S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
@@ -1557,7 +1568,7 @@ function answerList(p,k){const max=Math.max(...p.a.map(a=>a[1]));return `<ul cla
 const yours=(r,i)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0]);
 function showQuiet(p,r){ // phone reveal: rarity up front as a badge and meter; the full answer spread waits for the end screen
  const last=S.i===P.length-1,c=cur(),tr=r.k<0?-1:tierOf(r.pct),TC=['#ecd3a0','#e3a983','#a8a0d8','#f0c674'];
- const meter=`<div class="rmeter">${TIERS.map(([n],i)=>`<span class="${i===tr?'on':''}${i<=tr?' lit':''}" style="--c:${TC[i]}">${n}</span>`).join('')}</div>`;
+ const meter=`<div class="rmeter" aria-hidden="true">${TIERS.map((_,i)=>`<span class="${i===tr?'on':''}${i<=tr?' lit':''}" style="--c:${TC[i]}"></span>`).join('')}</div>`;
  const head=r.k<0?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">${r.t?'Not in the answer bank.':'Time ran out.'} No points this round.</p>`
   :`<div class="rbadge" style="--c:${TC[tr]}"><b>${TIERS[tr][0].toUpperCase()}</b><span>+${r.p}</span></div>${meter}
   <p class="vsub">${esc(p.a[r.k][0])}: ${p.a[r.k][1]}% of players${r.look&&LOOK[r.look]?'. '+LOOK[r.look]:''}</p>`;
@@ -1583,19 +1594,20 @@ const SLEEPQ=['Lay awake replaying an awkward conversation from 2014.',
  'A respectable nap. Woke up unsure what year it is.',
  'Slept like a rock. Pillow drool achieved.',
  'Chased your unconscious desires all night. Still out of reach. Always will be.'];
+const SITE='https://sleepblacksheep.org';
 function end(){
  const tot=total(),c=cur();
  const day=DAYN;
- const SQ=['🟨','🟧','🟪','⬛'],sq=S.res.map(r=>r.k<0?'⬜':SQ[tierOf(r.pct)]).join('');
- let acc=0;const path=['W'];S.res.forEach(r=>{acc+=r.p;const st=stageOfScore(acc);const n=st===0?'W':STAGES[st].n;if(path[path.length-1]!==n)path.push(n)});
- const txt=`Black Sheep #${day} 🐑\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'} · ${tot} pts\n${sq}\n${path.join(' → ')}\n${SLEEPQ[c]}`;
- const TT=['#ecd3a0','#e3a983','#a8a0d8','#161e30'];
+ // rarity per prompt as bars, taller = rarer, so it reads at a glance in any chat app
+ const lvl=r=>r.k<0?0:tierOf(r.pct)+1,BAR='▁▂▄▆█',bars=S.res.map(r=>BAR[lvl(r)]).join('');
+ const txt=`Black Sheep #${day}\n${c===4?'Reached REM':'Reached '+STAGES[c].n} · ${tot} pts\nRarity ${bars}\n${SLEEPQ[c]}\n${SITE}`;
  card.innerHTML=`<div>
  <div class="sharecard ${c===4?'rem':''}">
   <div class="sc-top"><b>BLACK SHEEP #${day}</b><span>${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
   <p class="sc-big">${c===4?'REACHED REM':'REACHED '+STAGES[c].n.toUpperCase()}</p>
   <p class="sc-pts"><b>${tot}</b> points</p><p class="sc-joke">${SLEEPQ[c]}</p>
-  <div class="tiles">${S.res.map(r=>r.k<0?`<div style="background:#24324d;color:#a3b1c8">0<small>miss</small></div>`:`<div style="background:${TT[tierOf(r.pct)]};${tierOf(r.pct)===3?'color:#f0c674;box-shadow:inset 0 0 0 2px #f0c674':''}">+${r.p}<small>${TIERS[tierOf(r.pct)][0].toLowerCase()}</small></div>`).join('')}</div>
+  <div class="tiles">${S.res.map(r=>`<div><span class="bar${lvl(r)===4?' top':''}"><i style="height:${lvl(r)*25}%"></i></span><small>+${r.p}</small></div>`).join('')}</div>
+  <p class="tiles-cap">Rarity of each answer. Taller is rarer.</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
  </div>
  <p class="bubble-cap">What your friends will see</p>
