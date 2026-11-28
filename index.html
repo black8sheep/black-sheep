@@ -2666,11 +2666,14 @@ function rocks(g,X0){for(let i=Math.floor(X0/31)-1;i<(X0+w)/31+1;i++){if(hsh(i*3
 
 /* N1: drifting out over a still lake at dusk; mountains, moon and far-shore lights mirrored in the water */
 function crescent(x,y,r,sky){const R=Math.ceil(r+6); // the same moon in every night sky, halo and all, painted once
- stamp('moon2'+r,R,R,R*2,R*2,()=>{halo(0,0,r+1.5,r+5,'#fff0c8',.08,.2,3);
+ stamp('moon3'+r,R,R,R*2,R*2,()=>{halo(0,0,r+1.5,r+5,'#fff0c8',.08,.2,3);
   // only the lit sliver is painted: the shadowed part is simply left open, so the sky and halo show through and nothing bulges out
   const sx=-r*.45,sy=-1,sr=r*.85;
   for(let yy=-R;yy<=R;yy+=.5)for(let xx=-R;xx<=R;xx+=.5)if(Math.hypot(xx+.25-sx,yy+.25-sy)<sr+2.5)ctx.clearRect(xx,yy,.5,.5); // no glow on the dark side, so its outline doesn't show
-  for(let yy=-r;yy<=r;yy+=.5)for(let xx=-r;xx<=r;xx+=.5){const cx=xx+.25,cy=yy+.25;if(cx*cx+cy*cy>r*r)continue;const d=Math.hypot(cx-sx,cy-sy);if(d<=sr)continue;fr(xx,yy,.5,.5,d<sr+1?'#ead9a6':'#fff3c4')}},x,y)}
+  for(let yy=-r;yy<=r;yy+=.5)for(let xx=-r;xx<=r;xx+=.5){const cx=xx+.25,cy=yy+.25;if(cx*cx+cy*cy>r*r)continue;const d=Math.hypot(cx-sx,cy-sy);if(d<=sr)continue;let col=d<sr+1?'#ead9a6':'#fff3c4';
+   for(const [u,v,q] of CRATERS){const ex=cx-u*r,ey=cy-v*r,cr=Math.max(.75,q*r),e=Math.hypot(ex,ey);if(e<=cr){col=e>cr-.6&&ex+ey<0?'#d6c08a':e>cr-.6?'#fff8dc':'#e8d5a0';break}} // craters: shaded on the upper-left lip, lit on the lower-right
+   fr(xx,yy,.5,.5,col)}},x,y)}
+const CRATERS=[[.55,-.42,.17],[.74,.2,.13],[.42,.58,.12],[.2,-.78,.09],[.82,-.12,.08],[.6,.08,.07],[.12,.85,.08]]; // where craters sit, as fractions of the moon's radius
 let DUSK=0,moonP=0; // the night's clock: the moon rises in from the right as the sun sets, then drifts slowly leftward, gliding during each transition
 const MOON0=()=>{const p=Math.max(0,Math.min(1,moonP)),q=Math.max(0,Math.min(1,moonP-1));return [w*(.36+.16*(1-p)-.2*q),h*(.2+.08*(1-p)+.02*q),Math.round((h*.05+2)*2)/2]};
 // keep the moon where you can see it: if the prompt boxes would cover it, slide it into the open sky beside them, or just below them
