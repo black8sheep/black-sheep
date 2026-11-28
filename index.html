@@ -1726,7 +1726,7 @@ function end(){wakeVis();
   <p class="sc-big">${c===4?'REACHED REM':'REACHED '+STAGES[c].n.toUpperCase()}</p>
   <p class="sc-pts"><b>${tot}</b> points</p><p class="sc-joke">${SLEEPQ[c]}</p>
   <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>+${r.p}</small></div>`).join('')}</div>
-  <p class="tiles-cap">The fuller the moon, the rarer the answer. 🌞 = gunner.</p>
+  <p class="tiles-cap">The fuller the moon, the rarer the answer.${S.res.some(r=>r.g)?' 🌞 = gunner.':''}</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
  </div>
  <p class="bubble-cap">What your friends will see</p>
