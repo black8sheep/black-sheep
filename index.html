@@ -2044,7 +2044,7 @@ function intro(){clearInterval(tick);wakeVis();clearOv();
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
  $('how').onclick=howOpen;vsSheep();
- if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip');if(open)$('vsName').focus({preventScroll:true})};vsWire('live')}
+ if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip');if(open)$('vsStartBox').scrollIntoView({behavior:'smooth',block:'nearest'})};vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
  if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep 1v1: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
