@@ -233,7 +233,7 @@ html.ending .endwrap{margin:0 auto}
 /* the stage, its brainwave and the points ride along in the prompt box's header line */
 .ov-top .vig.ctx{font-size:14px;line-height:1.35;margin:2px 0 0;color:#aebad0}
 @media(max-width:620px){.ov-top .vig.ctx{font-size:12.5px}}
-.mrow{position:relative}.q-box{text-align:center}.qrow .stg b.rainb{background:linear-gradient(90deg,#ff6b6b,#ffb35c,#ffe66b,#7ee08a,#6bc8ff,#9a8cff,#e58cff);-webkit-background-clip:text;background-clip:text;color:transparent!important}.qrow .hmini{display:block;width:100%;height:42px;margin:0;image-rendering:pixelated} /* the night so far, tucked in the prompt header beside the stage line */
+.mrow{position:relative}.q-box{text-align:center}.qrow .stg b.rainb{background:linear-gradient(90deg,#ff6b6b,#ffb35c,#ffe66b,#7ee08a,#6bc8ff,#9a8cff,#e58cff);-webkit-background-clip:text;background-clip:text;color:transparent!important}.qrow .hmini{display:block;width:100%;height:58px;margin:0;image-rendering:pixelated} /* the night so far, tucked in the prompt header beside the stage line */
 .qrow{display:flex;flex-direction:column;align-items:center;gap:5px}
 .qrow .stg{color:var(--mint)}.qrow .stg b{color:var(--gold);font-weight:500}
 body.rem .qrow .stg b{color:#f6d697}
@@ -1957,11 +1957,13 @@ function moonBar(){const el=$('moons');if(!el||!P.length)return;const n=S.res.le
 const HYC=['#f0d08a','#9fe3bf','#7fc0f0','#a99cf5','#f28fbd']; // hypnogram colour per stage: Wake gold, N1 mint, N2 sky, N3 violet, REM pink
 function hyRain(x,x0,x1){const g=x.createLinearGradient(x0,0,x1,0);['#ff6b6b','#ffb35c','#ffe66b','#7ee08a','#6bc8ff','#9a8cff','#e58cff'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));return g} // REM is drawn in rainbow
 function drawHypMini(c){if(!c)return;if(c.clientWidth){c.width=Math.round(c.clientWidth*2);c.height=Math.round(c.clientHeight*2)}
- const x=c.getContext('2d'),W=c.width,H=c.height,pad=Math.max(4,Math.round(H*.1)),rh=(H-pad*2)/4,lw=Math.max(5,Math.round(H*.1)),seg=(W-pad*2-lw*3)/P.length;x.clearRect(0,0,W,H);
+ const x=c.getContext('2d'),W=c.width,H=c.height,pad=Math.max(4,Math.round(H*.1)),rh=(H-pad*2)/4,lw=Math.max(5,Math.round(H*.075)),fs=Math.round(rh*.9),gx=Math.round(fs*2.4),seg=(W-gx-pad*2-lw*3)/P.length;x.clearRect(0,0,W,H);
  let s=0;const seq=[0];S.res.forEach(r=>{s+=r.p;seq.push(stageOfScore(s))});const now=seq[seq.length-1];
- for(let k=0;k<5;k++){const y=Math.round(pad+ROW[k]*rh),on=k===now;x.globalAlpha=on?.2:0;x.fillStyle=HYC[k];if(on)x.fillRect(0,y-rh/2,W,rh); // band behind the current stage's row
-  x.globalAlpha=on?.95:.5;for(let xx=pad;xx<W-pad;xx+=on?6:8)x.fillRect(xx,y-1,on?4:3,on?3:2)}x.globalAlpha=1;
- const xs=i=>pad+i*seg;x.lineWidth=lw;x.lineCap='square';
+ x.font=`500 ${fs}px "Pixelify Sans",system-ui,sans-serif`;x.textBaseline='middle';x.textAlign='right';
+ for(let k=0;k<5;k++){const on=k===now;x.globalAlpha=on?1:.85;x.fillStyle=HYC[k];x.fillText(k?STAGES[k].n:'W',gx-fs*.35,pad+ROW[k]*rh+1)}x.globalAlpha=1; // row markers
+ for(let k=0;k<5;k++){const y=Math.round(pad+ROW[k]*rh),on=k===now;x.globalAlpha=on?.2:0;x.fillStyle=HYC[k];if(on)x.fillRect(gx,y-rh/2,W-gx,rh); // band behind the current stage's row
+  x.globalAlpha=on?.95:.5;for(let xx=gx+pad;xx<W-pad;xx+=on?6:8)x.fillRect(xx,y-1,on?4:3,on?3:2)}x.globalAlpha=1;
+ const xs=i=>gx+pad+i*seg;x.lineWidth=lw;x.lineCap='square';
  for(let i=0;i<seq.length;i++){const y=pad+ROW[seq[i]]*rh;
   if(i>0){x.strokeStyle=seq[i]===4?(()=>{const g=x.createLinearGradient(0,pad+ROW[seq[i-1]]*rh,0,pad+ROW[4]*rh);g.addColorStop(0,'#6bc8ff');g.addColorStop(.5,'#ffe66b');g.addColorStop(1,'#ff6b6b');return g})():'rgba(233,238,246,.55)';x.beginPath();x.moveTo(xs(i),pad+ROW[seq[i-1]]*rh);x.lineTo(xs(i),y);x.stroke()}
   x.strokeStyle=seq[i]===4?hyRain(x,xs(i),xs(i)+seg):HYC[seq[i]];x.beginPath();x.moveTo(xs(i),y);x.lineTo(xs(i)+(i<seq.length-1?seg:lw*1.5),y);x.stroke()}
