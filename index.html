@@ -209,11 +209,11 @@ h1{font:600 clamp(34px,4.4vw,46px)/1.1 "Pixelify Sans",system-ui,sans-serif;marg
 .hud p{margin:6px 0 4px;font-size:14px;color:var(--mute);white-space:nowrap}
 .hud .pb{height:6px;background:var(--track)}
 .hud .pb i{display:block;height:100%;background:var(--gold);transition:width .8s}
-.toast{position:absolute;left:10px;bottom:10px;z-index:3;pointer-events:none;max-width:min(62%,420px);background:rgba(13,21,38,.82);padding:8px 12px;box-shadow:inset 3px 0 0 var(--gold);animation:tin .35s ease-out}
+.toast{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top,0px));z-index:3;text-align:right;pointer-events:none;max-width:min(62%,420px);background:rgba(13,21,38,.82);padding:8px 12px;box-shadow:inset -3px 0 0 var(--gold);animation:tin .35s ease-out}
 .toast b{display:block;font:500 17px/1.2 "Pixelify Sans",system-ui,sans-serif;color:#fff;letter-spacing:.04em}
 .toast.rem b{color:#f6d697}
 .toast span{display:block;margin-top:2px;font-size:15px;line-height:1.35;color:var(--mute)}
-@keyframes tin{from{transform:translateY(8px);opacity:0}}
+@keyframes tin{from{transform:translateY(-8px);opacity:0}}
 @media(max-width:620px){.hud{width:128px;padding:6px}.hud canvas{width:116px;height:56px}.hud p{font-size:11px}.tag b{font-size:13px}.tag span{font-size:12px}.tag{max-width:46%}}
 #card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:780px){#card{grid-template-columns:minmax(0,1fr)}}
@@ -421,7 +421,7 @@ html.ending .strip{display:none}
 .ov-bot form{margin:0;flex-wrap:nowrap;gap:8px}.ov-bot #ans{min-width:0;flex:1;font-size:18px}.ov-bot form button{flex:none}
 .ov-bot .ac{margin:8px 2px 0}
 .ov-bot #nx{width:100%;min-height:54px;font-size:19px;margin:4px 0}
-.toast{bottom:calc(14px + var(--kb,0px))!important}
+.toast{bottom:auto!important} /* stage change notes sit in the upper right corner */
 #card.ov-card{position:absolute;inset:0;z-index:6;max-height:none!important;gap:0;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
 #card.ov-card:empty{display:none}
 .ov-card .intro{margin:auto;width:min(560px,100%);text-align:center;background:rgba(13,21,38,.9)}
