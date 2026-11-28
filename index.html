@@ -1721,7 +1721,7 @@ const STAGES=[
  {n:'N2',name:'light sleep',wave:'spindles, K-complexes',col:'#a7d6e0',toast:'Light sleep. Into the misty forest.'},
  {n:'N3',name:'deep sleep',wave:'delta waves',col:'#9bb0dc',toast:'Slow-wave sleep. The deepest point of the night.'},
  {n:'REM',name:'dreaming',wave:'sawtooth waves',col:'#e3a0b8',toast:'Paradoxical sleep. The brain lights up and the sheep rises into the dream.'}];
-const T=[0,30,100,180,380]; // REM takes a mix of uncommon and rarer answers; seven common answers stop in N3
+const T=[0,30,140,260,400]; // any first answer drifts off into N1; N2 and N3 take real rarity; REM needs mostly uncommon-or-rarer answers. Seven common answers only just reach N3
 const TIERS=[['Common',20],['Uncommon',6],['Rare',2],['Very rare',0]];
 const tierOf=p=>TIERS.findIndex(([,m])=>p>=m);
 const pts=p=>Math.round(30+70*(1-Math.sqrt(Math.min(p,45)/45)));
