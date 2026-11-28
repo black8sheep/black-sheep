@@ -233,7 +233,7 @@ html.ending .endwrap{margin:0 auto}
 /* the stage, its brainwave and the points ride along in the prompt box's header line */
 .ov-top .vig.ctx{font-size:14px;line-height:1.35;margin:2px 0 0;color:#aebad0}
 @media(max-width:620px){.ov-top .vig.ctx{font-size:12.5px}}
-.mrow{position:relative}.q-box{text-align:center}.qrow .hmini{display:block;width:100%;height:16px;margin:0;image-rendering:pixelated} /* the night so far, tucked in the prompt header beside the stage line */
+.mrow{position:relative}.q-box{text-align:center}.qrow .hmini{display:block;width:100%;height:30px;margin:0;image-rendering:pixelated} /* the night so far, tucked in the prompt header beside the stage line */
 .qrow{display:flex;flex-direction:column;align-items:center;gap:5px}
 .qrow .stg{color:var(--mint)}.qrow .stg b{color:var(--gold);font-weight:500}
 body.rem .qrow .stg b{color:#f6d697}
@@ -1954,13 +1954,17 @@ function moonBar(){const el=$('moons');if(!el||!P.length)return;const n=S.res.le
  el.innerHTML=P.map((_,i)=>i<n?`<span class="done">${MOONS[lvl(S.res[i])]}</span>`:`<span class="${i===n&&S.phase==='ask'?'now':''}">🌑</span>`).join('');
  el.setAttribute('aria-label',`Prompt ${Math.min(n+1,P.length)} of ${P.length}`)}
 // a tiny hypnogram for the prompt box: no labels, just the night's path so far (REM sits up near Wake, as on a real hypnogram)
+const HYC=['#f0d08a','#9fe3bf','#7fc0f0','#a99cf5','#f28fbd']; // hypnogram colour per stage: Wake gold, N1 mint, N2 sky, N3 violet, REM pink
 function drawHypMini(c){if(!c)return;if(c.clientWidth){c.width=Math.round(c.clientWidth*2);c.height=Math.round(c.clientHeight*2)}
- const x=c.getContext('2d'),W=c.width,H=c.height,pad=Math.max(3,Math.round(H*.12)),rh=(H-pad*2)/4,lw=Math.max(4,Math.round(H*.12)),seg=(W-pad*2-lw*3)/P.length;x.clearRect(0,0,W,H);
- for(let i=0;i<5;i++){x.fillStyle=i===1?'rgba(227,160,184,.3)':'rgba(163,177,200,.2)';for(let xx=pad;xx<W-pad;xx+=10)x.fillRect(xx,Math.round(pad+i*rh-1),4,2)}
- const xs=i=>pad+i*seg;let s=0;const seq=[0];S.res.forEach(r=>{s+=r.p;seq.push(stageOfScore(s))});x.lineWidth=lw;x.lineCap='square';
- for(let i=0;i<seq.length;i++){const y=pad+ROW[seq[i]]*rh;x.strokeStyle=seq[i]===4?'#e3a0b8':'#f0c674';x.beginPath();
-  if(i>0){x.moveTo(xs(i),pad+ROW[seq[i-1]]*rh);x.lineTo(xs(i),y)}else x.moveTo(xs(0),y);x.lineTo(xs(i)+(i<seq.length-1?seg:lw*1.5),y);x.stroke()}
- const ly=pad+ROW[seq[seq.length-1]]*rh,m=lw*2;x.fillStyle='#fff';x.fillRect(xs(seq.length-1)+lw*1.5,ly-m/2,m,m)}
+ const x=c.getContext('2d'),W=c.width,H=c.height,pad=Math.max(4,Math.round(H*.1)),rh=(H-pad*2)/4,lw=Math.max(5,Math.round(H*.1)),seg=(W-pad*2-lw*3)/P.length;x.clearRect(0,0,W,H);
+ let s=0;const seq=[0];S.res.forEach(r=>{s+=r.p;seq.push(stageOfScore(s))});const now=seq[seq.length-1];
+ for(let k=0;k<5;k++){const y=Math.round(pad+ROW[k]*rh),on=k===now;x.globalAlpha=on?.2:0;x.fillStyle=HYC[k];if(on)x.fillRect(0,y-rh/2,W,rh); // band behind the current stage's row
+  x.globalAlpha=on?.95:.5;for(let xx=pad;xx<W-pad;xx+=on?6:8)x.fillRect(xx,y-1,on?4:3,on?3:2)}x.globalAlpha=1;
+ const xs=i=>pad+i*seg;x.lineWidth=lw;x.lineCap='square';
+ for(let i=0;i<seq.length;i++){const y=pad+ROW[seq[i]]*rh;
+  if(i>0){x.strokeStyle='rgba(233,238,246,.55)';x.beginPath();x.moveTo(xs(i),pad+ROW[seq[i-1]]*rh);x.lineTo(xs(i),y);x.stroke()}
+  x.strokeStyle=HYC[seq[i]];x.beginPath();x.moveTo(xs(i),y);x.lineTo(xs(i)+(i<seq.length-1?seg:lw*1.5),y);x.stroke()}
+ const ly=pad+ROW[now]*rh,m=lw*2.4;x.fillStyle='#fff';x.fillRect(xs(seq.length-1)+lw*1.5,ly-m/2,m,m)}
 addEventListener('resize',()=>drawHypMini($('hmini')));
 function meta(){moonBar();drawHypMini($('hmini'));
  const tot=total(),c=cur();
@@ -1975,7 +1979,7 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 
 function ask(){wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
- const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><span class="stg"><b>${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini')); // just the prompt, so the scene stays in view
+ const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><span class="stg"><b style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini')); // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
