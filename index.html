@@ -18,10 +18,11 @@
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format('woff2')}
 
 /* prompt box: the stage header sits in its own faintly tinted band, closed off by a dashed rule in the stage's colour, so the question reads on its own */
-.ovp.q-box{--px:18px;--py:14px;padding:var(--py) var(--px)}
+.ovp.q-box{--px:18px;--py:14px;padding:var(--py) var(--px);background:rgba(13,21,38,.5)} /* see-through enough for the moon and scenery; the text carries its own dark halo */
+.q-box .q{text-shadow:0 2px 0 #0a101c,0 0 6px rgba(8,12,24,.95),0 0 14px rgba(8,12,24,.7)}.q-box .qrow .stg{text-shadow:0 1px 0 #0a101c,0 0 5px rgba(8,12,24,.95)}.q-box .qrow .stg b.rainb{text-shadow:none;filter:drop-shadow(0 1px 0 #0a101c) drop-shadow(0 0 3px rgba(8,12,24,.9))}body.rem .ovp.q-box{background:rgba(13,21,38,.64)} /* the dream sky is bright and busy */
 .q-box .qrow{position:relative;margin:calc(-1*var(--py)) calc(-1*var(--px)) 12px;padding:9px var(--px) 11px;background:linear-gradient(color-mix(in srgb,var(--sc,#a3b1c8) 10%,transparent),color-mix(in srgb,var(--sc,#a3b1c8) 4%,transparent))}
 .q-box .qrow::before{content:'';position:absolute;left:var(--px);right:var(--px);bottom:0;height:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--sc,#a3b1c8) 55%,transparent) 0 6px,transparent 6px 10px)}
-.q-box .qrow::after{content:'';position:absolute;left:50%;bottom:-3px;width:6px;height:6px;margin-left:-3px;background:var(--sc,#a3b1c8);box-shadow:0 0 0 3px rgba(13,21,38,.95);transform:rotate(45deg)}
+.q-box .qrow::after{content:'';position:absolute;left:50%;bottom:-3px;width:6px;height:6px;margin-left:-3px;background:var(--sc,#a3b1c8);box-shadow:0 0 0 2px rgba(10,16,28,.7);transform:rotate(45deg)}
 .q-box .q{margin-top:0}
 @media(max-width:620px){.ovp.q-box{--px:12px;--py:10px}.q-box .qrow{margin-bottom:10px;padding:7px var(--px) 9px}}
 @media(max-width:620px) and (max-height:700px){.ovp.q-box{--px:10px;--py:8px}}
