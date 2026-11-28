@@ -2599,7 +2599,11 @@ function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;
  /* the meadow holds still while the sheep lies down; the journey starts at lift-off */gx+=dt*(moving?(tr?(tr.from===0?16*Math.max(0,Math.min(1,(tr.p-.49)/.15)):16):26):0);dreamTick(dt,db===4&&!tr);draw();requestAnimationFrame(loop)}
 
 
-function start(){resize();meta();S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still)requestAnimationFrame(loop)}
+// warm-up: quietly paint each deeper scene once offscreen while the player is still reading, so every sprite, pad layout and
+// terrain cache already exists when the night sweeps in (the first frame of a new scene used to stall while building them)
+function warmScenes(){let k=1;const next=()=>{if(k>4||!w)return;const sm=moonP;try{offscreen(w,h,()=>{moonP=k;BIOME[k](0)})}catch(e){}moonP=sm;k++;
+ (window.requestIdleCallback||(f=>setTimeout(f,200)))(next,{timeout:1500})};setTimeout(next,1200)}
+function start(){resize();meta();S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}}
 start();
 // canvas text (hypnogram labels, flag, dream bubbles) needs the pixel font; redraw once it has loaded
 document.fonts?.ready?.then(()=>{meta();const c=$('scH');if(c)drawHyp(c)});
