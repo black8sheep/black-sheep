@@ -1493,6 +1493,45 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='correct'){bleat(a,500+n*35,t0,.38,.95);[1047,1319,1568,2093].slice(0,n+1).forEach((f,i)=>note(a,f,t0+.34+i*.09,.5,'sine',.09))}
  if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
  if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
+/* ---------- music: lofi chiptune that slows with each sleep stage and goes wild in REM ---------- */
+const MUS={on:false,next:0,step:0,st:-1,iv:0};let MG=null,MF=null,NZ=null,PWV=null;
+const mf=m=>440*Math.pow(2,(m-69)/12),PENT=[60,62,64,67,69,72,74,76];
+const CHD=[{r:38,t:[62,65,69,72]},{r:43,t:[62,65,67,71]},{r:36,t:[60,64,67,71]},{r:45,t:[60,64,67,69]}];
+// per stage: tempo, lowpass cutoff, swing, bass style, arp spacing (16ths, 0 = held pad), melody density, drums, vinyl crackle
+const MST=[
+ {bpm:86,cut:2800,sw:.16,bass:2,arp:2,mel:.4,kick:[0,8],snr:[4,12],hat:2,crk:.18,vol:.055},
+ {bpm:74,cut:2000,sw:.17,bass:2,arp:4,mel:.28,kick:[0],snr:[8],hat:4,crk:.22,vol:.055},
+ {bpm:62,cut:1400,sw:.18,bass:1,arp:8,mel:.16,kick:[0],snr:[],hat:8,crk:.26,vol:.05},
+ {bpm:50,cut:900,sw:0,bass:0,arp:0,mel:.07,kick:[],snr:[],hat:0,crk:.3,vol:.05},
+ {bpm:152,cut:5200,sw:0,bass:3,arp:1,mel:.6,kick:[0,4,8,12],snr:[4,12],hat:1,crk:0,vol:.06}];
+function musInit(a){MG=a.createGain();MG.gain.value=0;MF=a.createBiquadFilter();MF.type='lowpass';MF.frequency.value=2800;MF.Q.value=.6;MG.connect(MF).connect(a.destination);
+ NZ=a.createBuffer(1,a.sampleRate>>1,a.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const N=24,re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++)re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*.25);PWV=a.createPeriodicWave(re,im)}
+function mn(a,m,t0,dur,kind,vol){const o=a.createOscillator(),g=a.createGain();if(kind==='p')o.setPeriodicWave(PWV);else o.type=kind;o.frequency.value=mf(m);o.detune.value=(Math.random()-.5)*14;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.setValueAtTime(vol,t0+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(MG);o.start(t0);o.stop(t0+dur+.05)}
+function mz(a,t0,dur,vol,fq,type){const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NZ;f.type=type;f.frequency.value=fq;
+ g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f).connect(g).connect(MG);s.start(t0,Math.random()*.4);s.stop(t0+dur+.02)}
+function mk(a,t0,vol){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t0);o.frequency.exponentialRampToValueAtTime(42,t0+.12);
+ g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);o.connect(g).connect(MG);o.start(t0);o.stop(t0+.26)}
+function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,ch=CHD[(R?s>>3:b)%4],T=t+(i%4===2?c.sw*d*2:0);
+ if(c.bass===3){if(i%2===0)mn(a,ch.r+(i%4?12:0),T,d*1.5,'triangle',.5)}
+ else if(c.bass===0){if(i===0)mn(a,ch.r,T,d*15,'triangle',.4)}
+ else{if(i===0)mn(a,ch.r,T,d*7,'triangle',.45);if(c.bass===2&&i===8)mn(a,ch.r+7,T,d*6,'triangle',.36)}
+ if(c.arp){if(i%c.arp===0)mn(a,ch.t[(i/c.arp)%4]+(R?12:0),T,d*Math.min(c.arp*1.7,9),'p',R?.15:.12)}
+ else if(i===0)ch.t.forEach(n=>mn(a,n,T,d*16,'triangle',.07));
+ const me=R?1:2;if(i%me===0&&Math.random()<c.mel)mn(a,PENT[Math.floor(Math.random()*8)]+12,T,d*me*(R?1.1:1.9),'p',R?.1:.09);
+ if(R&&b%4===3&&i>=12)[0,.5].forEach((o,k)=>mn(a,PENT[((i-12)*2+k)%8]+24,T+o*d,d*.6,'p',.08));
+ if(c.kick.includes(i))mk(a,T,R?.9:.75);
+ if(c.snr.includes(i))mz(a,T,.13,R?.5:.35,1800,'bandpass');
+ if(c.hat&&i%c.hat===0)mz(a,T,.03,R?.2:.14,7000,'highpass');
+ if(Math.random()<c.crk)mz(a,t+Math.random()*d,.006,.05+Math.random()*.1,2500,'highpass')}
+function musTick(){const a=AC;if(!a||!MUS.on||a.state!=='running')return;const ahead=a.currentTime+.25;
+ if(MUS.next<a.currentTime)MUS.next=a.currentTime+.05;
+ while(MUS.next<ahead){if(MUS.step%16===0){const st=typeof db==='number'?db:0;if(st!==MUS.st){MUS.st=st;const c=MST[st];MF.frequency.setTargetAtTime(c.cut,MUS.next,.6);MG.gain.setTargetAtTime(c.vol,MUS.next,.6)}}
+  const c=MST[MUS.st],d=60/c.bpm/4;mstep(a,c,MUS.step,MUS.next,d);MUS.next+=d;MUS.step++}}
+function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e){return}MUS.on=true;MUS.next=a.currentTime+.15;MUS.iv=setInterval(musTick,60)}
+['pointerdown','keydown'].forEach(e=>addEventListener(e,musStart,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 const MQ=matchMedia('(max-width:620px)');
 const TOUCH=matchMedia('(pointer:coarse)').matches||MQ.matches;
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
