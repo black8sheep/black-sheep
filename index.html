@@ -1542,15 +1542,15 @@ function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,H=R||c.hb
  else if(c.bass===0){if(i===0)mn(a,ch.r,T,d*15,'triangle',.4)}
  else if(c.hb){if(i%8===0)mn(a,ch.r,T,d*8.5,'triangle',.45)}
  else{if(i===0)mn(a,ch.r,T,d*(c.bass===2?8.5:16),'triangle',.45);if(c.bass===2&&i===8)mn(a,ch.r+7,T,d*8.5,'triangle',.36)}
- const L=s<16?0:s<32?1:2; // the song opens on one bar of beat and bass, the chords join, then everything
+ const L=s<16?0:2,hit=s>=16&&s<48; // one bar of beat and bass, then everything at once, opening on the signature runs
  // every 4 bars the Wake groove picks a new variation so it never settles into a loop
  if(c.hb&&i===0&&b%4===0)MUS.v=b<4?0:Math.floor(Math.random()*4);const V=c.hb?MUS.v||0:0;
  if(L&&c.arp){const ap=V===1?2:c.arp;if(i%ap===0&&!(V===3&&i%8)){const k=i/ap,ord=V===1?[0,2,1,3][k%4]:V===2?3-k%4:k%4;
   mn(a,ch.t[ord]+(R?12:0)+(V===2&&i===12?12:0),T,d*Math.min(ap*(V===1?1.2:c.ars||1.9),9),R?'p':'s',R?.15:V===1?.08:c.arp>2?.1:.12,R?.008:.025)}}
  if(L&&c.pad&&(c.hb?i%8===0:i===0))ch.t.forEach(n=>mn(a,n,T,d*(c.hb?9:17),'triangle',c.pad*(V===3?1.6:1),c.hb?.15:.4));
  // little runs like the phrase over the Cmaj7: stepwise or skipping, rising or falling, in varied rhythms, the last note held
- if(L>1&&c.run&&(i===0||(c.hb&&i===4&&Math.random()<.25))&&Math.random()<(c.hb&&ch===CHD[2]?.85:c.run)){
-  const up=Math.random()<.7,n=3+Math.floor(Math.random()*4),jump=Math.random()<.25?2:1,rh=[2,2,1,3][Math.floor(Math.random()*4)],st0=up?Math.floor(Math.random()*3):5+Math.floor(Math.random()*3);
+ if(L>1&&c.run&&(i===0||(c.hb&&i===4&&Math.random()<.25))&&(hit&&i===0||Math.random()<(c.hb&&ch===CHD[2]?.85:c.run))){
+  const up=hit||Math.random()<.7,n=hit?5:3+Math.floor(Math.random()*4),jump=Math.random()<.25?2:1,rh=[2,2,1,3][Math.floor(Math.random()*4)],st0=up?Math.floor(Math.random()*3):5+Math.floor(Math.random()*3);
   for(let k=0;k<n;k++){const ix=Math.max(0,Math.min(7,st0+(up?k:-k)*jump)),last=k===n-1;mn(a,PENT[ix],T+k*rh*d,d*(last?7:rh*1.1),'s',last?.11:.09,.02)}MUS.ru=s+n*rh+4}
  const me=R?1:2;if(L>=1&&i%me===0&&!(MUS.ru>s)&&Math.random()<c.mel*[1,1,.7,1.8][V]){MUS.mi=Math.max(0,Math.min(7,MUS.mi+(R?Math.floor(Math.random()*7)-3:[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)])));mn(a,PENT[MUS.mi]+(R?12:0),T,d*me*(R?1.1:c.md||2.8),R?'p':'s',R?.1:.1,R?.008:.04)}
  if(R&&b%4===3&&i>=12)[0,.5].forEach((o,k)=>mn(a,PENT[((i-12)*2+k)%8]+24,T+o*d,d*.6,'p',.08));
