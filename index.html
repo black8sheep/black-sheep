@@ -1964,8 +1964,8 @@ function bodySprite(skin,ph=0){return spriteCanvas('b'+skin+(skin==='rainbow'?ph
    if(skin==='cotton'){const f=Math.max(0,Math.min(1,(yy+14)/30+Math.sin(xx*.2)*.08));col=rim?'#fff0f7':f>.75?'#c8a8f0':f>.5?'#e0b4ec':f>.25?'#ffc2dc':'#ffd8e8';if(lit)col=CANDY_LIT[col]}}
   else if(inside(X+1,Y)||inside(X-1,Y)||inside(X,Y+1)||inside(X,Y-1))col=k.ol;
   if(col){x.fillStyle=col;x.fillRect(a,b,1,1)}}})}
-function headSprite(skin,ph=0){ // the head drawn once per look, centred at (32,34); eyes are always the sleepy u's (gold stars for the gunner)
- return spriteCanvas('h'+skin+(skin==='rainbow'?ph:''),64,64,c=>{const k=SK[skin],{P,R,E,EO}=painter(c,k),hx=32,hy=34;
+function headSprite(skin,ph=0,eyes='closed'){ // the head drawn once per look, centred at (32,34); eyes are always the sleepy u's (gold stars for the gunner)
+ return spriteCanvas('h'+skin+(skin==='rainbow'?ph:'')+eyes,64,64,c=>{const k=SK[skin],{P,R,E,EO}=painter(c,k),hx=32,hy=34;
   EO(hx+12,hy-6,5.5,2.8,k.face,-.5);EO(hx-13,hy-2,7,3.4,k.face,.45);E(hx-13,hy-2,4,1.6,k.ear,.45);
   const inH=(a,b)=>(a/12)**2+(b/11)**2<=1||((a-5)/8)**2+((b-5)/6.5)**2<=1;
   for(let b=-13;b<=13;b++)for(let a=-14;a<=15;a++){if(inH(a,b))P(hx+a,hy+b,((a+5)**2+(b+5)**2<22)?k.fl:k.face);else if(inH(a+1,b)||inH(a-1,b)||inH(a,b+1)||inH(a,b-1))P(hx+a,hy+b,k.ol)}
@@ -1974,12 +1974,15 @@ function headSprite(skin,ph=0){ // the head drawn once per look, centred at (32,
   if(skin==='rainbow')for(let b=-21;b<=0;b++)for(let a=-13;a<=12;a++)if(TUFT.some(([dx,dy,r])=>(a-dx)**2+(b-dy)**2<=r*r))P(hx+a,hy+b,tieDye(a,b+10,ph,2.2)[b<-15?1:0]); // the tuft swirls too
   TUFT.forEach(([dx,dy,r])=>{for(let a=-2.6;a<-.5;a+=.18)P(hx+dx+Math.cos(a)*(r-1.3),hy+dy+Math.sin(a)*(r-1.3),k.wl)});
   const closed=(ex,ey)=>{for(let i=-3;i<=3;i++){const yy=ey+1.5-Math.round(.16*i*i);P(ex+i,yy,'#cfc6e6');if(Math.abs(i)<3)P(ex+i,yy+1,'#cfc6e6')}};
-  [[hx-2,hy],[hx+7,hy-1]].forEach(([ex,ey])=>{if(skin==='gunner'){const cy=ey+1;R(ex,cy-3,1,7,'#ffd54a');R(ex-3,cy,7,1,'#ffd54a');R(ex,cy-1,1,3,'#fff6c8');R(ex-1,cy,3,1,'#fff6c8');P(ex,cy,'#ffffff')}else closed(ex,ey)});
+  [[hx-2,hy],[hx+7,hy-1]].forEach(([ex,ey])=>{if(skin==='gunner'){const cy=ey+1;R(ex,cy-3,1,7,'#ffd54a');R(ex-3,cy,7,1,'#ffd54a');R(ex,cy-1,1,3,'#fff6c8');R(ex-1,cy,3,1,'#fff6c8');P(ex,cy,'#ffffff')}
+   else if(eyes==='open'){E(ex+.5,ey+1,2.6,2.8,'#eae4f8');R(ex,ey,2,3,'#120f18');P(ex,ey,'#ffffff')} // wide awake: round eyes with a glint
+   else if(eyes==='half'){R(ex-2,ey+1,6,1,'#eae4f8');R(ex-1,ey+2,4,1,'#120f18');R(ex-2,ey,6,1,'#2e2a38')} // drowsy: lids half down
+   else closed(ex,ey)});
 })}
 function drawSheep(c,x,y,o){
  // x,y = body centre in scene units. o: skin, graze 0..1, legs 'stand'|'drag', gp/ga walk phase and amount, tw (time), scale, flip
  const skin=o.skin||'plain',k=SK[skin],sc=o.scale||1,tw=o.tw||0;
- c.save();c.translate(Math.round(x*2)/2,Math.round(y*2)/2);c.scale(.5*sc*(o.flip?-1:1),.5*sc);
+ c.save();c.translate(Math.round(x*2)/2,Math.round(y*2)/2);c.scale(.5*sc*(o.fx??(o.flip?-1:1)),.5*sc);
  const {P,R,E}=painter(c,k);
  if(o.legs&&o.legs!=='none'){
   if(o.legs==='drag')[-17,-7,7,17].forEach((lx,i)=>{const far=i%2===1,top=far?18:19,len=7;
@@ -1993,7 +1996,7 @@ function drawSheep(c,x,y,o){
     const hx0=x0+3,hy0=top+len-1.5;E(hx0,hy0,4,3,k.ol);E(hx0,hy0,3.2,2.2,'#121016');P(hx0-1.5,hy0-1,'#3a3446')})}}
  const ph=skin==='rainbow'?Math.floor(tw*5)%12:0; // the tie-dye slowly turns
  c.drawImage(bodySprite(skin,ph),-BCX,-BCY);
- const g=o.graze||0;c.drawImage(headSprite(skin,ph),30+Math.round(g*4)-32,-14+Math.round(g*24)-34);
+ const g=o.graze||0;c.drawImage(headSprite(skin,ph,o.eyes||'closed'),30+Math.round(g*4)-32,-14+Math.round(g*24)-34);
  if(skin==='gold')[[-22,-12],[6,-17],[-8,2],[16,-4]].forEach(([a,b],i)=>{const on=Math.sin(tw*1.8+i*2.4);if(on>.4){P(a,b,'#ffffff');[[-1,0],[1,0],[0,-1],[0,1]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'));if(on>.8)[[-2,0],[2,0],[0,-2],[0,2]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'))}});
  if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k,tw)}
  c.restore()}
@@ -2017,6 +2020,7 @@ function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
 let GB=0,N1F=null,N2R=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
 const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
+const TURN={};function turnS(k,target){let v=TURN[k]??target;v+=Math.sign(target-v)*Math.min(Math.abs(target-v),FDT*5);TURN[k]=v;return Math.abs(v)<.25?.25*Math.sign(target):Math.round(v*8)/8} // ~0.4 s to turn around
 function amble(T,P,A){const q=(((T%P)+P)%P)/P*4,ph=Math.floor(q),f=q-ph,sm=f*f*(3-2*f),graze=Math.min(1,f*5,(1-f)*5);
  return ph===0?{x:-A+2*A*sm,gz:0,face:1}:ph===1?{x:A,gz:graze,face:1}:ph===2?{x:A-2*A*sm,gz:0,face:-1}:{x:-A,gz:graze,face:-1}}
 const hex=s=>[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)];
@@ -2090,7 +2094,11 @@ function whiteFlock(g,mo){ // the white flock ambling about the hill: walk, stop
   const x=fx*w-mo*.9+am.x;if(x<-20||x>w+20)return;
   const ground=X=>Math.round(g-h*.1-(Math.sin((X+mo)*.018)*4+Math.sin((X+mo)*.043+2)*2)); // the same rounded line the hill is drawn with
   const feet=Math.max(ground(x-4),ground(x),ground(x+4))+1.5+Math.max(0,dy)*.4,y=feet-30*.42*.5; // stand on the lowest point under the hooves, never above the grass
-  drawSheep(ctx,x,y,{skin:'white',graze:am.gz,legs:'stand',gp:WFP[i],ga:WFA[i],tw:t+i*.37,scale:.42,flip:am.face<0})});}
+  const fxs=turnS('W'+i,am.face<0?-1:1);
+  if(LAMBS(i)){const lx=x-fxs*12+Math.sin(t*.9+i)*2,lf=Math.max(ground(lx-3),ground(lx),ground(lx+3))+1.5+Math.max(0,dy)*.4,hop=WFA[i]>.3?Math.abs(Math.sin(WFP[i]*3.1))*1.2:0;
+   drawSheep(ctx,lx,lf-30*.26*.5-hop,{skin:'white',graze:am.gz*.6,legs:'stand',gp:WFP[i]*1.6,ga:WFA[i],tw:t+i*.53,scale:.26,fx:turnS('L'+i,am.face<0?-1:1)})}
+  drawSheep(ctx,x,y,{skin:'white',graze:am.gz,legs:'stand',gp:WFP[i],ga:WFA[i],tw:t+i*.37,scale:.42,fx:fxs})});}
+const LAMBS=i=>w<330?i===0:w<520?i===1:(i===1||i===4||i===6); // which ewes have a lamb at heel
 function dawnCloud(x,y,s,seed,C){ // one cloud recipe for every sky: shadowed base, mid, lit crowns toward the light; painted once, then stamped
  const ox=Math.ceil(21*s+2),oy=Math.ceil(13*s+2);
  stamp('cl'+seed+C[0]+s.toFixed(2),ox,oy,ox*2,oy+Math.ceil(10*s+3),()=>{
@@ -2514,14 +2522,15 @@ function draw(){
    ctx.clip();BIOME[tr.to](0);ctx.restore();
    if(!full)for(let y=0;y<h;y+=2){const xb=ex(y);if(xb<w){fr(xb-1.5,y,1.5,2,'#ffd54a');fr(xb-.5,y,.5,2,'#ffffff')}}}
   st=tr.to;sy=anchor(tr.from)+(anchor(tr.to)-anchor(tr.from))*e;
+  if(tr.from===0){const l=Math.min(1,tr.p/.36),q=Math.max(0,(tr.p-.42)/.58),qe=q*q*(3-2*q);sy=anchor(0)+4*l*l*(3-2*l)+(anchor(tr.to)-anchor(0)-4)*qe}
   if(up)for(let i=0;i<24;i++){const ph=(t*.6+hsh(i))%1,a=(1-ph)*Math.sin(tr.p*Math.PI);if(a<.25)continue;fr(sx-20+hsh(i*3)*44,sy+20-ph*60,1,2,a>.55?(i%3?'#fff0a0':'#ffffff'):'#d8b870')}}
  else{moonP=db;BIOME[db](0);sy=anchor(db)}
  const shown=tr?tr.to:db;
  if(draw._tag!==shown){draw._tag=shown;$('tagN').textContent=`${STAGES[shown].n.toUpperCase()} · ${STAGES[shown].name.toUpperCase()}`;$('tagW').textContent='EEG: '+STAGES[shown].wave}
  const rem=shown===4?(tr?ease(tr.p):1):0,calm=rem>.5?.75:1;
- const y=sy+W(GB,st)*amp*calm*[1,2.1,1.7,1.45,1.5][st]; // bigger swings so the sheep visibly rides the beat
+ const y=sy+W(GB,st)*amp*calm*[1,2.1,1.7,1.45,1.5][st]*(tr&&tr.from===0?Math.max(0,(tr.p-.42)/.58):1); // bigger swings so the sheep visibly rides the beat
  // trail: the sheep's path, carrying its stage's wave
- if(!still&&amp>0){TR.push([gx,y,st]);while(TR.length&&gx-TR[0][0]>sx)TR.shift()}
+ if(!still&&amp>0&&!(tr&&tr.from===0&&tr.p<.42)){TR.push([gx,y,st]);while(TR.length&&gx-TR[0][0]>sx)TR.shift()}
  for(let i=1;i<TR.length;i++){const [,y0,s0]=TR[i-1],[g1,y1]=TR[i];const x=Math.round(sx-14-(gx-g1));if(x<0)continue;
   const f=Math.ceil(Math.pow(x/(sx-14),1.3)*.9*6)/6,lo=Math.min(y0,y1),hi=Math.max(y0,y1); // fades in six steps into the scene behind it
   fr(x,lo,1,hi-lo+1.5,mix(TRAILBG[s0],s0===4?RAIN[(((Math.floor((x*5-t*120)/30))%7)+7)%7]:STAGES[s0].col,f))}
@@ -2529,11 +2538,15 @@ function draw(){
  // grazing cycle at Wake: head up a moment, then down to nibble
  const idle=shown===0&&!tr,am=amble(t+4,28,w*.05);wander+=((idle?am.x:0)-wander)*.08;
  const mv=wander-(draw._w??wander);draw._w=wander;gait.p+=Math.abs(mv)/4;gait.a+=(Math.min(1,Math.abs(mv)/FDT/2)-gait.a)*.2;
- const walking=idle&&gait.a>.25,bx=sx+wander,by=y-(walking&&Math.floor(gait.p*2)%2?.5:0);
+ const walking=idle&&gait.a>.25,bx=sx+wander;
+ // first answer: the sheep lies down where it stands, its eyes drift shut, then it floats off into sleep
+ const lie=tr&&tr.from===0?Math.min(1,tr.p/.36):0,lieE=lie*lie*(3-2*lie);
+ const by=y-(walking&&Math.floor(gait.p*2)%2?.5:0);
+ const eyes=shown===0&&!tr?((t%4.6)<.13?'half':'open'):lie>0&&lie<1?(lie<.35?'open':lie<.7?'half':'closed'):'closed';
  const gz=idle?am.gz:0;
  if(idle)fr(bx-12,G+1,26,2,mix('#4a8c40','#1f4a22',.3));
- drawSheep(ctx,bx,by,{gp:gait.p,ga:idle?gait.a:0,flip:idle&&am.face<0,tw:t,skin:skinNow(),graze:gz,legs:shown===0&&!tr?'stand':'drag'});
- if(shown>=1&&skinNow()!=="gunner"){const n=Math.min(shown,3); /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=shown===4?(ph<.45?'#1d3f7a':ph<.68?'#3f6fb8':'#7aa8e0'):(ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8');["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
+ drawSheep(ctx,bx,by,{gp:gait.p,ga:idle?gait.a:0,fx:turnS('B',idle&&am.face<0?-1:1),tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.5?'none':'drag'});
+ if(shown>=1&&skinNow()!=="gunner"&&!(lie>0&&lie<.75)){const n=Math.min(shown,3); /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=shown===4?(ph<.45?'#1d3f7a':ph<.68?'#3f6fb8':'#7aa8e0'):(ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8');["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
 }
 
 function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;FDT=Math.max(dt,1e-3);
