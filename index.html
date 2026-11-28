@@ -1917,13 +1917,17 @@ const ROW={0:0,4:1,1:2,2:3,3:4},RN=['W','REM','N1','N2','N3'];
 function drawHyp(c=$('hyp')){
  const big=c.width>500,x=c.getContext('2d'),W=c.width,H=c.height,L=big?96:58,R=big?24:10,Tp=big?22:12,B=big?22:12,rh=(H-Tp-B)/4;
  x.clearRect(0,0,W,H);x.font=(big?'400 32px':'400 22px')+' "Pixelify Sans",system-ui,sans-serif';x.textBaseline='middle';
- RN.forEach((n,i)=>{const y=Tp+i*rh;x.fillStyle=i===1?'#e3a0b8':'#a3b1c8';x.fillText(n,4,y);x.fillStyle='#2c3d5c';for(let xx=L;xx<W-R;xx+=10)x.fillRect(xx,y,5,2)});
- const xs=i=>L+i*(W-L-R)/P.length;let s=0;const seq=[0];S.res.forEach(r=>{s+=r.p;seq.push(stageOfScore(s))});
- x.lineWidth=big?8:5;x.lineJoin='miter';
- for(let i=0;i<seq.length;i++){const y=Tp+ROW[seq[i]]*rh;x.strokeStyle=seq[i]===4?'#e3a0b8':'#f0c674';x.beginPath();
-  if(i>0){const py=Tp+ROW[seq[i-1]]*rh;x.moveTo(xs(i),py);x.lineTo(xs(i),y)}else x.moveTo(xs(0),y);
-  x.lineTo(xs(i)+(i<seq.length-1?(W-L-R)/P.length:14),y);x.stroke()}
- const ly=Tp+ROW[seq[seq.length-1]]*rh;x.fillStyle='#fff';x.fillRect(xs(seq.length-1)+12,ly-6,12,12)}
+ let s=0;const seq=[0];S.res.forEach(r=>{s+=r.p;seq.push(stageOfScore(s))});const now=seq[seq.length-1]; // same scheme as the prompt-box hypnogram
+ for(let k=0;k<5;k++){const y=Tp+ROW[k]*rh,on=k===now;x.fillStyle='rgba(200,212,230,.8)';x.fillText(k?STAGES[k].n:'W',4,y);
+  if(on){x.globalAlpha=.2;x.fillStyle=HYC[k];x.fillRect(L,y-rh/2,W-L-R,rh)}
+  x.globalAlpha=on?.95:.5;x.fillStyle=HYC[k];for(let xx=L;xx<W-R;xx+=on?8:10)x.fillRect(xx,y-1,on?6:5,on?3:2);x.globalAlpha=1}
+ const sg=(W-L-R-14)/(P.length+1),xs=i=>L+i*sg,fin=seq.length>P.length; // one extra step so the final stage gets its own stretch
+ x.lineWidth=big?10:7;x.lineJoin='miter';x.lineCap='square';
+ for(let i=0;i<seq.length;i++){const y=Tp+ROW[seq[i]]*rh;
+  if(i>0){const py=Tp+ROW[seq[i-1]]*rh;if(seq[i]===4){const g=x.createLinearGradient(0,py,0,y);g.addColorStop(0,'#6bc8ff');g.addColorStop(.5,'#ffe66b');g.addColorStop(1,'#ff6b6b');x.strokeStyle=g}else x.strokeStyle='rgba(233,238,246,.55)';
+   x.beginPath();x.moveTo(xs(i),py);x.lineTo(xs(i),y);x.stroke()}
+  x.strokeStyle=seq[i]===4?hyRain(x,xs(i),xs(i)+sg):HYC[seq[i]];x.beginPath();x.moveTo(xs(i),y);x.lineTo(xs(i)+(i<seq.length-1||fin?sg:14),y);x.stroke()}
+ const ly=Tp+ROW[now]*rh,mx=xs(seq.length-1)+(fin?sg:12);x.fillStyle='#fff';x.fillRect(mx,ly-8,16,16)}
 
 const lvl=r=>r.k<0?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','🌞'];
 // prompt tracker: one moon per prompt across the top; answered ones show how rare the answer was, the current one glows
