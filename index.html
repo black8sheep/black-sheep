@@ -1767,7 +1767,10 @@ function painter(c,k){ // pixel helpers bound to one context, in sprite units
  const EO=(cx,cy,rx,ry,col,rot)=>{E(cx,cy,rx+1,ry+1,k.ol,rot);E(cx,cy,rx,ry,col,rot)};
  return {P,R,E,EO}}
 const CANDY_LIT={'#ffd8e8':'#ffe8f2','#ffc2dc':'#ffd6e8','#e0b4ec':'#ecc8f4','#c8a8f0':'#d8c0f6'}; // cotton candy bands, one step lighter
-function bodySprite(skin){return spriteCanvas('b'+skin,BW,BH,x=>{const k=SK[skin];
+// tie-dye: six pastel bands [base, lit, shade] on a spiral; ph (0-11) turns the spiral a half band per frame
+const TIEDYE=[['#ff9fa8','#ffc0c6','#d97a86'],['#ffc48c','#ffd9b0','#d9985e'],['#ffe98a','#fff3b8','#d4b850'],['#a8e6a1','#c8f2c2','#76b872'],['#9cc8ff','#c0dcff','#6c98d8'],['#c6a8f5','#dccaf9','#9a7ed0']];
+const tieDye=(dx,dy,ph,sp)=>{const ang=Math.atan2(dy,dx)/(Math.PI*2),rad=Math.hypot(dx,dy);return TIEDYE[((Math.floor(ang*6+rad/sp+Math.sin(rad*.5+ang*9)*.3-ph/2)%6)+6)%6]};
+function bodySprite(skin,ph=0){return spriteCanvas('b'+skin+(skin==='rainbow'?ph:''),BW,BH,x=>{const k=SK[skin];
  const inside=(a,b)=>PUFF.some(([px,py,r])=>(a-BCX-px)**2+(b-BCY-py)**2<=r*r);
  for(let b=0;b<BH;b++)for(let a=0;a<BW;a++){const X=a+.5,Y=b+.5;let col=null;
   if(inside(X,Y)){const yy=Y-BCY,xx=X-BCX,rim=PUFF.some(([px,py,r])=>r<14&&py<6&&Math.hypot(X-BCX-px,Y-BCY-py)>r-2.6&&Y-BCY-py<-r*.3&&!inside(X,Y-3));
@@ -1775,18 +1778,18 @@ function bodySprite(skin){return spriteCanvas('b'+skin,BW,BH,x=>{const k=SK[skin
    const lit=!rim&&yy<=17&&PUFF.some(([px,py,r])=>py<=0&&(X-BCX-px+r*.1)**2+(Y-BCY-py+r*.38)**2<=(r*.66)**2);
    col=rim?k.wl:yy>17?k.ws:lit?k.wm:k.w;
    // rainbow: a pastel tie-dye spiral swirling out from the middle of the fleece, lighter where the light falls, deeper underneath
-   if(skin==='rainbow'){const RB=[['#ff9fa8','#ffc0c6','#d97a86'],['#ffc48c','#ffd9b0','#d9985e'],['#ffe98a','#fff3b8','#d4b850'],['#a8e6a1','#c8f2c2','#76b872'],['#9cc8ff','#c0dcff','#6c98d8'],['#c6a8f5','#dccaf9','#9a7ed0']];
-    const ang=Math.atan2(yy+2,xx+2)/(Math.PI*2),rad=Math.hypot(xx+2,(yy+2)*1.15),band=RB[((Math.floor(ang*6+rad/3.2+Math.sin(rad*.5+ang*9)*.3)%6)+6)%6];col=rim?'#ffffff':yy>17?band[2]:lit?band[1]:band[0]}
+   if(skin==='rainbow'){const band=tieDye(xx+2,(yy+2)*1.15,ph,3.2);col=rim?'#ffffff':yy>17?band[2]:lit?band[1]:band[0]}
    if(skin==='cotton'){const f=Math.max(0,Math.min(1,(yy+14)/30+Math.sin(xx*.2)*.08));col=rim?'#fff0f7':f>.75?'#c8a8f0':f>.5?'#e0b4ec':f>.25?'#ffc2dc':'#ffd8e8';if(lit)col=CANDY_LIT[col]}}
   else if(inside(X+1,Y)||inside(X-1,Y)||inside(X,Y+1)||inside(X,Y-1))col=k.ol;
   if(col){x.fillStyle=col;x.fillRect(a,b,1,1)}}})}
-function headSprite(skin){ // the head drawn once per look, centred at (32,34); eyes are always the sleepy u's (gold stars for the gunner)
- return spriteCanvas('h'+skin,64,64,c=>{const k=SK[skin],{P,R,E,EO}=painter(c,k),hx=32,hy=34;
+function headSprite(skin,ph=0){ // the head drawn once per look, centred at (32,34); eyes are always the sleepy u's (gold stars for the gunner)
+ return spriteCanvas('h'+skin+(skin==='rainbow'?ph:''),64,64,c=>{const k=SK[skin],{P,R,E,EO}=painter(c,k),hx=32,hy=34;
   EO(hx+12,hy-6,5.5,2.8,k.face,-.5);EO(hx-13,hy-2,7,3.4,k.face,.45);E(hx-13,hy-2,4,1.6,k.ear,.45);
   const inH=(a,b)=>(a/12)**2+(b/11)**2<=1||((a-5)/8)**2+((b-5)/6.5)**2<=1;
   for(let b=-13;b<=13;b++)for(let a=-14;a<=15;a++){if(inH(a,b))P(hx+a,hy+b,((a+5)**2+(b+5)**2<22)?k.fl:k.face);else if(inH(a+1,b)||inH(a-1,b)||inH(a,b+1)||inH(a,b-1))P(hx+a,hy+b,k.ol)}
   const TUFT=[[-6,-9,6.5],[0,-11.5,7],[6,-9.5,5.5]];
   TUFT.forEach(([dx,dy,r])=>E(hx+dx,hy+dy,r+1,r+1,k.ol));TUFT.forEach(([dx,dy,r])=>E(hx+dx,hy+dy,r,r,k.w));
+  if(skin==='rainbow')for(let b=-21;b<=0;b++)for(let a=-13;a<=12;a++)if(TUFT.some(([dx,dy,r])=>(a-dx)**2+(b-dy)**2<=r*r))P(hx+a,hy+b,tieDye(a,b+10,ph,2.2)[b<-15?1:0]); // the tuft swirls too
   TUFT.forEach(([dx,dy,r])=>{for(let a=-2.6;a<-.5;a+=.18)P(hx+dx+Math.cos(a)*(r-1.3),hy+dy+Math.sin(a)*(r-1.3),k.wl)});
   const closed=(ex,ey)=>{for(let i=-3;i<=3;i++){const yy=ey+1.5-Math.round(.16*i*i);P(ex+i,yy,'#cfc6e6');if(Math.abs(i)<3)P(ex+i,yy+1,'#cfc6e6')}};
   [[hx-2,hy],[hx+7,hy-1]].forEach(([ex,ey])=>{if(skin==='gunner'){const cy=ey+1;R(ex,cy-3,1,7,'#ffd54a');R(ex-3,cy,7,1,'#ffd54a');R(ex,cy-1,1,3,'#fff6c8');R(ex-1,cy,3,1,'#fff6c8');P(ex,cy,'#ffffff')}else closed(ex,ey)});
@@ -1806,8 +1809,9 @@ function drawSheep(c,x,y,o){
    [[-7,1,0],[17,1,1],[-17,0,1],[7,0,0]].forEach(([lx,far,pair])=>{const top=far?18:19,step=ga>.25?(pair===fm?2:-2):0,lift=step>0?1:0,len=10-lift,x0=lx+step;
     for(let r=0;r<len-2;r++){R(x0-1,top+r,8,1,k.ol);R(x0,top+r,6,1,far?'#221f2a':'#2a2634');if(!far)R(x0+1,top+r,1,1,'#3e3850')}
     const hx0=x0+3,hy0=top+len-1.5;E(hx0,hy0,4,3,k.ol);E(hx0,hy0,3.2,2.2,'#121016');P(hx0-1.5,hy0-1,'#3a3446')})}}
- c.drawImage(bodySprite(skin),-BCX,-BCY);
- const g=o.graze||0;c.drawImage(headSprite(skin),30+Math.round(g*4)-32,-14+Math.round(g*24)-34);
+ const ph=skin==='rainbow'?Math.floor(tw*5)%12:0; // the tie-dye slowly turns
+ c.drawImage(bodySprite(skin,ph),-BCX,-BCY);
+ const g=o.graze||0;c.drawImage(headSprite(skin,ph),30+Math.round(g*4)-32,-14+Math.round(g*24)-34);
  if(skin==='gold')[[-22,-12],[6,-17],[-8,2],[16,-4]].forEach(([a,b],i)=>{const on=Math.sin(tw*1.8+i*2.4);if(on>.4){P(a,b,'#ffffff');[[-1,0],[1,0],[0,-1],[0,1]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'));if(on>.8)[[-2,0],[2,0],[0,-2],[0,2]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'))}});
  if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k,tw)}
  c.restore()}
