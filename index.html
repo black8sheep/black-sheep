@@ -2181,21 +2181,24 @@ function bN1(yo){
  for(let i=0;i<26;i++){const y=hz+4+hsh(i*3.3)*(yo+h-hz-6),f=(y-hz)/(yo+h-hz),len=4+f*14,x=wrap(hsh(i*7.1)*w*1.3-gx*(.2+f*.6)-t*2,w*1.3)-w*.15;fr(x,y,len,.5,mix(wa(y),'#8aa8d8',.35+f*.3))}
  // lily pads, spread through the depth of the lake; a frog and her froglet roam between them, forward and back
  const pad=(x,y,s,b)=>{disc(x,y,2.2*s,'#1f4a3a');disc(x-.3*s,y-.3*s,1.8*s,'#2f6a4a');fr(x,y-.5*s,2.2*s,.5,'#14254a');if(b){disc(x-.8*s,y-1.2*s,.9*s,'#f6a0c8');fr(x-.8*s-.25,y-1.6*s,.5,.5,'#ffe066')}};
- const NP=w<330?8:11,PW=w*1.5,FD=[.9,.5,.72,.42,.84,.6,.46,.94,.66,.54,.78],P=[];
- for(let i=0;i<NP;i++){const f=FD[i],x=wrap((i+.15+hsh(i*3.7)*.5)/NP*PW-gx*(.25+f*.6),PW)-w*.25;P.push({x,y:hz+(yo+h-hz)*f,s:1+f*2.2,f,b:i%3===1})}
+ // lily pads grow in loose clusters that drift together, so a frog always has a pad a realistic hop away
+ const PH=w<330,CL=PH?[[.12,.84],[.62,.58]]:[[.08,.86],[.42,.56],[.74,.74]],PAT=[[0,0],[24,.05],[-20,.06],[10,-.07],[34,-.03]],PW=w*1.5,P=[];
+ CL.forEach(([cx,fc],ci)=>{const X0=wrap(cx*PW-gx*(.25+fc*.6),PW)-w*.25;PAT.slice(0,PH?4:5).forEach(([dx,df],k)=>{const f=Math.max(.36,Math.min(.97,fc+df));
+  P.push({x:X0+dx*(PH?.7:1)*(.7+fc*.5),y:hz+(yo+h-hz)*f,s:1+f*2.2,f,b:(ci+k)%4===1})})});
+ const NP=P.length;
  if(!N1F||N1F.n!==NP)N1F={n:NP,fr:[{z:1,p:-1,q:-1,t0:0,nx:0,d:1},{z:.6,p:-1,q:-1,t0:0,nx:1.2,d:-1}]};
  const vis=p=>p.x>w*.1&&p.x<w*.9,busy=(F,k)=>F.fr.some(o=>o!==F&&(o.p===k||o.q===k));
  N1F.fr.forEach(F=>{
   if(F.p<0){const c=P.map((p,k)=>k).filter(k=>vis(P[k])&&!busy(N1F,k)&&!N1F.fr.some(o=>o.p===k));F.p=c[Math.floor(Math.random()*c.length)]??0;F.q=-1;F.nx=t+1+Math.random()}
   if(F.q<0&&t>=F.nx){const a=P[F.p],ahead=a.x<w*.4;
-   const c=P.map((p,k)=>k).filter(k=>{const b=P[k],dx=b.x-a.x,dy=(b.y-a.y)*2.2,d=Math.hypot(dx,dy);return k!==F.p&&vis(b)&&!N1F.fr.some(o=>o!==F&&(o.p===k||o.q===k))&&d>14&&d<(F.z>.9?75:55)*(ahead?1.4:1)&&(!ahead||dx>0)});
+   const c=P.map((p,k)=>k).filter(k=>{const b=P[k],dx=b.x-a.x,dy=(b.y-a.y)*2.2,d=Math.hypot(dx,dy);return k!==F.p&&vis(b)&&!N1F.fr.some(o=>o!==F&&(o.p===k||o.q===k))&&d>10&&d<(F.z>.9?44:34)*(ahead?1.2:1)&&(!ahead||dx>0)});
    if(c.length){F.q=c[Math.floor(Math.random()*c.length)];F.t0=t;F.d=P[F.q].x>=a.x?1:-1}else F.nx=t+.6}
-  if(F.q>=0&&t-F.t0>=(F.z>.9?.6:.48)){F.p=F.q;F.q=-1;F.nx=t+1+Math.random()*1.8}});
+  if(F.q>=0&&t-F.t0>=(F.z>.9?.5:.4)){F.p=F.q;F.q=-1;F.nx=t+1+Math.random()*1.8}});
  const fsz=(F,f)=>Math.round(F.z*(.55+.5*f)*20)/20,fy=(p)=>p.y-.4*p.s;
  P.map((p,k)=>k).sort((a,b)=>P[a].y-P[b].y).forEach(k=>{const p=P[k];pad(p.x,p.y,p.s,p.b);
   N1F.fr.forEach(F=>{if(F.p===k&&F.q<0)crit('frog',0,p.x,fy(p),1,F.d<0,fsz(F,p.f))})});
- N1F.fr.forEach(F=>{if(F.q<0)return;const a=P[F.p],b=P[F.q],u=Math.min(1,(t-F.t0)/(F.z>.9?.6:.48)),e=u*u*(3-2*u),
-  d=Math.hypot(b.x-a.x,(b.y-a.y)*2.2),hgt=Math.max(6,d*.22)*(F.z>.9?1:.8);
+ N1F.fr.forEach(F=>{if(F.q<0)return;const a=P[F.p],b=P[F.q],u=Math.min(1,(t-F.t0)/(F.z>.9?.5:.4)),e=u*u*(3-2*u),
+  d=Math.hypot(b.x-a.x,(b.y-a.y)*2.2),hgt=Math.max(5,d*.3)*(F.z>.9?1:.8);
   crit('frog',1,a.x+(b.x-a.x)*e,fy(a)+(fy(b)-fy(a))*e-Math.sin(Math.PI*u)*hgt,1,F.d<0,fsz(F,a.f+(b.f-a.f)*e))});
  // cattails and reeds along the near bank
  for(let i=Math.floor(gx*1.1/7)-1;i<(gx*1.1+w)/7+1;i++){const x=i*7+hsh(i*3.1)*5-gx*1.1,ht=14+hsh(i*1.7)*16,sw=Math.sin(t*1.2+i)*.6,base=yo+h+1;
@@ -2242,7 +2245,7 @@ function bN2(yo){
  for(let i=Math.floor(gx/18)-1;i<(gx+w)/18+1;i++){if(hsh(i*3.3)<.6)continue;const fx=i*18-gx;[[0,0],[-1,-1],[1,-1],[-2,-2],[2,-2],[0,-2],[0,-3]].forEach(([a,b])=>fr(fx+a,g+b,1,1,'#2a6a5a'))}
  // rabbits mostly sit and chill, now and then hopping a little left or right; one has a kit that stays near her
  if(!N2R)N2R=[[.12,1,0],[.12,.6,-18],[.52,1,0],[.83,1,0]].map(([b,z,o],k)=>({b,z,o,a:o,c:o,t0:-9,nx:1+k*1.3+Math.random()*2,fc:k%2?-1:1}));
- {const W2=w*1.3,HD=.42;N2R.forEach((R,k)=>{if(k===3||(k===2&&w<330))return;
+ {const W2=w*1.3,HD=.42;N2R.forEach((R,k)=>{if(k===3||(w<330&&k!==2))return;
   if(R.t0>-9&&t-R.t0>=HD){R.o=R.c;R.t0=-9;R.nx=t+1.5+Math.random()*4}
   if(R.t0===-9&&t>=R.nx){let d=Math.random()<.5?-1:1;if(k===1){const m=N2R[0],gap=(m.b*W2+m.o)-(R.b*W2+R.o);if(Math.abs(gap)>22)d=Math.sign(gap)}
    if(k===0){const kt=N2R[1],gap=(kt.b*W2+kt.o)-(R.b*W2+R.o);if(Math.abs(gap)>26)d=Math.sign(gap)}
@@ -2480,7 +2483,7 @@ function W(b,st){ // b = beats into the music; each stage's brainwave locks to i
  if(st===0)return .8*Math.sin(s2*b*4)+.5*Math.sin(s2*b*9);
  if(st===1)return -4*Math.cos(s2*b)+1.2*Math.sin(s2*b*4);
  if(st===2){const c=((b%4)+4)%4;let v=-2.5*Math.cos(s2*b);
-  if(c<.9){const u=c/.9;v+=-11*Math.sin(u*Math.PI)*Math.exp(-u*2.2)+4*Math.sin(u*Math.PI*2)*(u>.35?1:0)}                 // K-complex on beat 1, with the deep thump
+  if(c<1.7){const u=c/1.7;v+=-10*Math.exp(-(((u-.32)/.14)**2))+4.5*Math.exp(-(((u-.64)/.17)**2))}                 // K-complex on beat 1, with the deep thump
   if(c>=2&&c<2.85)v+=3*Math.sin(s2*b*7)*Math.sin((c-2)/.85*Math.PI);                                                              // spindle on beat 3, with the trill
   return v}
  if(st===3)return -9*Math.cos(s2*b/2)+2*Math.sin(s2*b*1.5+1);                                                                     // one delta wave per bass swell
