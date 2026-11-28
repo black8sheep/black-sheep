@@ -4,7 +4,9 @@ A daily psychiatry trivia game. Rarer answers send a black sheep deeper into sle
 
 - `index.html` is the whole game. Questions live in the plain-text block `<script type="text/plain" id="bank">` near the top.
 - Each day the game serves 7 prompts: any dated for today first, then a rotation of the rest. Same 7 for everyone on the same date.
-- Pushing to `main` updates the website, sleepblacksheep.org (Cloudflare Pages).
+- Pushing to `main` updates the website, sleepblacksheep.org (Cloudflare Workers with static assets).
+- Live 1v1 rooms: `worker/index.js` (one Durable Object per room, WebSockets). Links look like `/?room=ABC234&d=2026-11-28`. Static files never touch the worker; only `/api/room/<code>` does.
+- Link challenges (`/?vs=...`) need no server: the results travel inside the link.
 
 ## Question format
 
