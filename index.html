@@ -2004,7 +2004,8 @@ function drawSheep(c,x,y,o){
     const hx0=x0+3,hy0=top+len-1.5;E(hx0,hy0,4,3,k.ol);E(hx0,hy0,3.2,2.2,'#121016');P(hx0-1.5,hy0-1,'#3a3446')})}}
  const ph=skin==='rainbow'?Math.floor(tw*5)%12:0; // the tie-dye slowly turns
  c.drawImage(bodySprite(skin,ph),-BCX,-BCY);
- const g=o.graze||0;c.drawImage(headSprite(skin,ph,o.eyes||'closed'),30+Math.round(g*4)-32,-14+Math.round(g*24)-34);
+ const g=o.graze||0,hx=30+Math.round(g*4);if(o.hf){c.save();c.translate(hx,0);c.scale(-1,1);c.translate(-hx,0)}
+ c.drawImage(headSprite(skin,ph,o.eyes||'closed'),hx-32,-14+Math.round(g*24)-34);if(o.hf)c.restore();
  if(skin==='gold')[[-22,-12],[6,-17],[-8,2],[16,-4]].forEach(([a,b],i)=>{const on=Math.sin(tw*1.8+i*2.4);if(on>.4){P(a,b,'#ffffff');[[-1,0],[1,0],[0,-1],[0,1]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'));if(on>.8)[[-2,0],[2,0],[0,-2],[0,2]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'))}});
  if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k,tw)}
  c.restore()}
@@ -2028,7 +2029,10 @@ function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
 let GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
 const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
-const TURN={};function turnS(k,target){let v=TURN[k]??target;v+=Math.sign(target-v)*Math.min(Math.abs(target-v),FDT*5);TURN[k]=v;return Math.abs(v)<.25?.25*Math.sign(target):Math.round(v*8)/8} // ~0.4 s to turn around
+// turning around like a real sheep: it glances back over its shoulder first, then does a little hop and lands facing the other way
+const TURN={};function turnS(k,target){const st=TURN[k]||(TURN[k]={f:target,tgt:target,t0:-9});if(target!==st.tgt){st.tgt=target;st.t0=t}
+ const el=t-st.t0;if(st.f!==st.tgt&&el>=.34)st.f=st.tgt;const turning=el<.46&&st.t0>-9;
+ return {fx:st.f,hf:st.f!==st.tgt&&el<.34,hop:turning&&el>.22?Math.sin(Math.PI*Math.min(1,(el-.22)/.24))*1.6:0}}
 function amble(T,P,A){const q=(((T%P)+P)%P)/P*4,ph=Math.floor(q),f=q-ph,sm=f*f*(3-2*f),graze=Math.min(1,f*5,(1-f)*5);
  return ph===0?{x:-A+2*A*sm,gz:0,face:1}:ph===1?{x:A,gz:graze,face:1}:ph===2?{x:A-2*A*sm,gz:0,face:-1}:{x:-A,gz:graze,face:-1}}
 const hex=s=>[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)];
@@ -2104,10 +2108,10 @@ function whiteFlock(g,mo){ // the white flock ambling about the hill: walk, stop
   const x=fx*w-mo*.9+am.x;if(x<-20||x>w+20)return;
   const ground=X=>Math.round(g-h*.1-(Math.sin((X+mo)*.018)*4+Math.sin((X+mo)*.043+2)*2)); // the same rounded line the hill is drawn with
   const feet=Math.max(ground(x-4),ground(x),ground(x+4))+1.5+Math.max(0,dy)*.4,y=feet-30*.42*.5; // stand on the lowest point under the hooves, never above the grass
-  const fxs=turnS('W'+i,am.face<0?-1:1);
+  const TW=turnS('W'+i,am.face<0?-1:1),fxs=TW.fx;
   if(LAMBS(i)){const lx=x-fxs*12+Math.sin(t*.9+i)*2,lf=Math.max(ground(lx-3),ground(lx),ground(lx+3))+1.5+Math.max(0,dy)*.4,hop=WFA[i]>.3?Math.abs(Math.sin(WFP[i]*3.1))*1.2:0;
-   drawSheep(ctx,lx,lf-30*.26*.5-hop,{skin:'white',graze:am.gz*.6,legs:'stand',gp:WFP[i]*1.6,ga:WFA[i],tw:t+i*.53,scale:.26,fx:turnS('L'+i,am.face<0?-1:1)})}
-  drawSheep(ctx,x,y,{skin:'white',graze:am.gz,legs:'stand',gp:WFP[i],ga:WFA[i],tw:t+i*.37,scale:.42,fx:fxs})});}
+   const TL=turnS('L'+i,am.face<0?-1:1);drawSheep(ctx,lx,lf-30*.26*.5-hop-TL.hop*.3,{skin:'white',graze:am.gz*.6,legs:'stand',gp:WFP[i]*1.6,ga:WFA[i],tw:t+i*.53,scale:.26,fx:TL.fx,hf:TL.hf})}
+  drawSheep(ctx,x,y-TW.hop*.42,{skin:'white',graze:am.gz,legs:'stand',gp:WFP[i],ga:WFA[i],tw:t+i*.37,scale:.42,fx:fxs,hf:TW.hf})});}
 const LAMBS=i=>w<330?i===0:w<520?i===1:(i===1||i===4||i===6); // which ewes have a lamb at heel
 function dawnCloud(x,y,s,seed,C){ // one cloud recipe for every sky: shadowed base, mid, lit crowns toward the light; painted once, then stamped
  const ox=Math.ceil(21*s+2),oy=Math.ceil(13*s+2);
@@ -2584,7 +2588,7 @@ function draw(){
  const eyes=shown===0&&!tr?((t%4.6)<.13?'half':'open'):lie>0&&lie<1?(lie<.35?'open':lie<.7?'half':'closed'):'closed';
  const gz=idle?am.gz:0;
  if(idle)fr(bx-12,G+1,26,2,mix('#4a8c40','#1f4a22',.3));
- drawSheep(ctx,bx,by,{gp:gait.p,ga:idle?gait.a:0,fx:turnS('B',idle&&am.face<0?-1:1),tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.53?'none':'drag'});
+ const TB=turnS('B',idle&&am.face<0?-1:1);drawSheep(ctx,bx,by-TB.hop,{gp:gait.p,ga:idle?gait.a:0,fx:TB.fx,hf:TB.hf,tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.53?'none':'drag'});
  if(shown>=1&&skinNow()!=="gunner"&&!(lie>0&&lie<.75)){const n=Math.min(shown,3); /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=shown===4?(ph<.45?'#1d3f7a':ph<.68?'#3f6fb8':'#7aa8e0'):(ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8');["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
 }
 
