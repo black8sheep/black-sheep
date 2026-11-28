@@ -14,5 +14,6 @@ A daily psychiatry trivia game. Rarer answers send a black sheep deeper into sle
     DATE: 2026-12-01            (optional; pins to that day, hidden before it)
     - Schizophrenia | 26 | schizoaffective, psychosis
     - Answer | % of players | other accepted spellings, comma separated
+    - Obscure answer | 0.5 | aliases | gunner   (only the 1-2 rarest, obscure but technically correct answers)
 
 Fonts: Pixelify Sans, SIL Open Font License 1.1 (`fonts/OFL.txt`).
