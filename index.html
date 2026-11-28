@@ -1960,7 +1960,7 @@ function drawHypMini(c){if(!c)return;if(c.clientWidth){c.width=Math.round(c.clie
  const x=c.getContext('2d'),W=c.width,H=c.height,pad=Math.max(4,Math.round(H*.1)),rh=(H-pad*2)/4,lw=Math.max(5,Math.round(H*.075)),fs=Math.round(rh*.9),gx=Math.round(fs*2.4),seg=(W-gx-pad*2-lw*3)/P.length;x.clearRect(0,0,W,H);
  let s=0;const seq=[0];S.res.forEach(r=>{s+=r.p;seq.push(stageOfScore(s))});const now=seq[seq.length-1];
  x.font=`500 ${fs}px "Pixelify Sans",system-ui,sans-serif`;x.textBaseline='middle';x.textAlign='right';
- for(let k=0;k<5;k++){const on=k===now;x.globalAlpha=on?1:.85;x.fillStyle=HYC[k];x.fillText(k?STAGES[k].n:'W',gx-fs*.35,pad+ROW[k]*rh+1)}x.globalAlpha=1; // row markers
+ for(let k=0;k<5;k++){const on=k===now;x.globalAlpha=1;x.fillStyle="rgba(200,212,230,.8)";x.fillText(k?STAGES[k].n:'W',gx-fs*.35,pad+ROW[k]*rh+1)}x.globalAlpha=1; // row markers
  for(let k=0;k<5;k++){const y=Math.round(pad+ROW[k]*rh),on=k===now;x.globalAlpha=on?.2:0;x.fillStyle=HYC[k];if(on)x.fillRect(gx,y-rh/2,W-gx,rh); // band behind the current stage's row
   x.globalAlpha=on?.95:.5;for(let xx=gx+pad;xx<W-pad;xx+=on?6:8)x.fillRect(xx,y-1,on?4:3,on?3:2)}x.globalAlpha=1;
  const xs=i=>gx+pad+i*seg;x.lineWidth=lw;x.lineCap='square';
