@@ -254,16 +254,27 @@ body.rem .gauge .gt i{background:linear-gradient(var(--gold),var(--pink))}
 .ovp{background:rgba(13,21,38,.88);box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge),0 7px 0 rgba(5,10,20,.5);padding:14px 18px}
 body.rem .ovp.q-box{box-shadow:0 -3px 0 var(--gold),0 3px 0 var(--gold),-3px 0 0 var(--gold),3px 0 0 var(--gold),0 7px 0 rgba(5,10,20,.5)}
 .ov-top{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(6px,env(safe-area-inset-top,0px)) + 44px);width:min(720px,calc(100% - 420px))}
-.ov-bot{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--kb,0px));width:min(600px,calc(100% - 24px));transition:bottom .15s}
+:root{--bar:calc(78px + env(safe-area-inset-bottom,0px))}
+html.ending{--bar:0px}
+.scene{bottom:var(--bar)!important}
+/* the answer lives on a strip of earth under the scene, so the whole landscape stays visible above it */
+.strip{position:absolute;left:0;right:0;bottom:0;height:var(--bar);background:linear-gradient(#1a1622,#0c0f19 60%);box-shadow:inset 0 3px 0 #2a2433,inset 0 4px 0 #0a0810}
+html.ending .strip{display:none}
+.ov-bot{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + var(--kb,0px));width:min(600px,calc(100% - 16px));transition:bottom .15s}
+.ov-bot .ovp{background:none;box-shadow:none;padding:0}
+.ov-bot .timer{position:absolute;left:0;right:0;top:-9px;margin:0!important;gap:2px}.ov-bot .timer i{height:4px!important}
+.ov-bot form{position:relative}.ov-bot #ans{min-height:52px}.ov-bot form button{min-height:52px}
+.ov-bot .ac{position:absolute;left:0;right:0;bottom:calc(100% + 14px);margin:0;padding:6px 10px;background:rgba(13,21,38,.92)}
+.ov-bot #nx{min-height:52px!important}
 .ov-top:empty,.ov-bot:empty{display:none}
 .ov-top .q{font-size:clamp(20px,2.2vw,26px);margin:4px 0 6px}.ov-top .vig{margin:0;font-size:16px}.ov-top .timer{margin-top:10px}.ov-top .timer i{height:7px}
 .ov-top .pearl{margin:10px 0 0;font-size:15px}
 .pl summary{list-style:none;cursor:pointer;margin-top:8px;font-size:14px;color:var(--mint);letter-spacing:.06em}.pl summary::-webkit-details-marker{display:none}.pl summary::before{content:'+ '}.pl[open] summary::before{content:'− '}.pl:not([open])+*{}
 @media(min-width:621px){.pl summary{display:none}}.ov-top .vsub{font-size:16px}
 .ov-bot form{margin:0;flex-wrap:nowrap;gap:8px}.ov-bot #ans{min-width:0;flex:1;font-size:18px}.ov-bot form button{flex:none}
-.ov-bot .ovp{padding:10px 12px}.ov-bot .timer{margin-top:8px}.ov-bot .timer i{height:6px}.ov-bot .ac{margin:8px 2px 0}
+.ov-bot .ac{margin:8px 2px 0}
 .ov-bot #nx{width:100%;min-height:54px;font-size:19px;margin:4px 0}
-.toast{bottom:calc(110px + var(--kb,0px))!important}
+.toast{bottom:calc(14px + var(--kb,0px))!important}
 #card.ov-card{position:absolute;inset:0;z-index:6;max-height:none!important;gap:0;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
 #card.ov-card:empty{display:none}
 .ov-card .intro{margin:auto;width:min(560px,100%);text-align:center;background:rgba(13,21,38,.9)}
@@ -322,12 +333,13 @@ body.rem .ovp.q-box{box-shadow:0 -3px 0 var(--gold),0 3px 0 var(--gold),-3px 0 0
   <div class="gauge" id="gauge" role="img" aria-label="Sleep depth"><div class="gt"><i id="hudB"></i></div><div class="gl" id="gl"></div></div>
   <canvas id="hyp" width="328" height="156" hidden></canvas>
   <div id="top" class="ov-top"></div>
-  <div id="bot" class="ov-bot"></div>
   <div class="sbtns" id="sbtns"></div>
   <div class="topc"><div class="moons" id="moons" aria-label="Prompt progress"></div><button class="snd mus" id="mus" aria-pressed="true">♪ ON</button></div>
   <div class="toast" id="toast" hidden><b id="tB"></b><span id="tS"></span></div>
  </div>
 
+ <div class="strip" aria-hidden="true"></div>
+ <div id="bot" class="ov-bot"></div>
  <div id="card" class="ov-card"></div>
  <div id="howto" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="howbox">
   <p class="h3" id="howH">HOW TO PLAY</p>
