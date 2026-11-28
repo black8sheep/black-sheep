@@ -2035,15 +2035,32 @@ function bREM(yo){
  for(let i=0;i<6;i++){const x=wrap(hsh(i*2.1)*w*1.5-t*3-gx*.05,w*1.5)-w*.25,y=yo+h*(.06+hsh(i+5)*.26);dawnCloud(x,y,.42+hsh(i+3)*.36,i+20,DREAMSKY)}
  [[0,['#ff5a5a','#ffe14a']],[1,['#4ab8ff','#ffffff']],[2,['#ff9a3a','#5ae06a']],[3,['#b45aff','#ffe14a']],[4,['#ff6fb0','#ffffff']]].forEach(([i,cols])=>{
   const x=wrap(hsh(i*4.7)*w*1.3-t*2.5-gx*.08,w*1.3)-w*.15,y=yo+h*(.08+hsh(i*1.9)*.28)+Math.sin(t*.6+i)*2;balloon(x,y,.7+hsh(i*3.1)*.6,cols)});
- // dolphins leaping through the surface
- for(let i=0;i<5;i++){const P=4.6+(i%3)*.9,u=(((t+i*1.15)/P)%1);if(u>.55)continue;const v=u/.55,x0=wrap(hsh(i*6.6)*w*1.25-gx*.4,w*1.25)-w*.12,span=w*.2,H=h*(.2+(i%3)*.05);
-  const x=x0+v*span,y=surf-Math.sin(Math.PI*v)*H,thd=Math.atan2(-Math.cos(Math.PI*v)*Math.PI*H,span);dolphin(x,y,2+(i%3)*.3,thd,-.25*Math.cos(Math.PI*v),1);
-  if(v<.12||v>.88){const sx=v<.12?x0+span*.02:x0+span*.98;for(let k=0;k<8;k++){const ph=(v<.12?v:1-v)/.12;fr(sx-4+k*1.1,surf-2-Math.sin(k*.9)*4*(1-ph)-ph*2,.5,1,'#ffffff')}}}
+ // porpoising dolphins: each one leaps out on a true ballistic arc, dives back in, swims a shallow curve underwater
+ // and leaps again further along, so it stays in view the whole way. Every exit and entry throws a splash
+ const SPL=[],LEAP=[];
+ for(let i=0;i<5;i++){const P=4.6+(i%3)*.9,cyc=(t+i*1.15)/P,V=cyc*2,span=w*.2,H=h*(.2+(i%3)*.05),Hd=H*.7,s2=2+(i%3)*.3,sec=P/2;
+  const base=hsh(i*6.6)*w*1.25,Wr=w*1.25+span*2,XV=q=>wrap(base+q*span-gx*.4,Wr)-w*.12;
+  const YV=q=>{const g=((q%2)+2)%2;return g<1?surf-4*H*g*(1-g):surf+Hd*Math.sin(Math.PI*(g-1))};
+  const TV=q=>{const g=((q%2)+2)%2;return g<1?Math.atan2(-4*H*(1-2*g),span):Math.atan2(Hd*Math.PI*Math.cos(Math.PI*(g-1)),span)};
+  const L=14*s2/span*1.05,x=XV(V);
+  if(Math.abs(XV(V-L)-x)<span)LEAP.push([x,YV(V),s2,TV(V),TV(V-L)-TV(V)]); // skip the one frame it wraps offscreen
+  if(i%2===0){const cs=s2*.55,Vc=V-.2,Lc=14*cs/span*1.05,xc=XV(Vc),YC=q=>surf+(YV(q)-surf)*.75; // a calf tags along just behind mom, on a smaller arc
+   if(Math.abs(XV(Vc-Lc)-xc)<span&&Math.abs(xc-x)<span)LEAP.push([xc,YC(Vc)+2,cs,TV(Vc),TV(Vc-Lc)-TV(Vc)])}
+  const g=((V%2)+2)%2,tau=(g%1)*sec;if(tau<.9)SPL.push([XV(V-(g%1)),tau,g<1?-1:1,i])}
  // water
  const wat=y=>gradAt('#2a9af0','#0a3478',surf,yo+h,y);
  grad('#2a9af0','#0a3478',surf,yo+h,14);
  for(let k=0;k<6;k++){const x0=wrap(k*w*.22+t*4-gx*.1,w*1.3)-w*.15;for(let yy=0;yy<h*.48;yy+=.5)fr(x0+yy*.35,surf+yy,6+yy*.06,.5,mix(wat(surf+yy),'#ffffff',.08))}
+ LEAP.forEach(([x,y,s2,th,cv])=>dolphin(x,y,s2,th,cv,1)); // drawn over the water so they stay visible below the surface; the surface line then crosses them
  {const ys=cols(x=>surf+Math.sin(x*.15+t*2)*.8+Math.sin(x*.05-t)*1);lip(ys.map(v=>v-.5),1,'#e8fbff');lip(ys.map(v=>v+.5),1,'#7fd0ff')}
+ // splashes: a widening foam ring on the surface and droplets thrown up and falling back
+ SPL.forEach(([sx,tau,dir,i])=>{const f=tau/.9,rw=5+f*20,fc=f<.35?'#ffffff':f<.7?'#d8f4ff':'#9fdcff';
+  // the white burst where the body breaks the surface, settling into a widening ring of foam
+  if(f<.45){const hgt=(1-f/.45)*9;for(let x=-6;x<=6;x+=1){const hh=hgt*(1-Math.abs(x)/7)*(.7+hsh(i*7+x)*.6);fr(sx+x-.5,surf-hh-.5,2,hh+1.5,'#3f8fe0')}for(let x=-6;x<=6;x+=1){const hh=hgt*(1-Math.abs(x)/7)*(.7+hsh(i*7+x)*.6);fr(sx+x,surf-hh,1,hh+1,x%2?'#ffffff':'#e8fbff')}}
+  for(let x=-rw;x<=rw;x+=1)if(f<.5||((x+rw)|0)%2===0){fr(sx+x,surf-1,1,1,fc);if(Math.abs(x)>rw-3)fr(sx+x,surf-2,1,1,fc)}
+  for(let k=0;k<18;k++){const a=-Math.PI/2+(k/17-.5)*1.7+dir*.3,sp=(18+hsh(i*13+k)*20)*(1+(k%3)*.2),
+   px=sx+Math.cos(a)*sp*tau,py=surf-(-Math.sin(a)*sp*tau-40*tau*tau);if(py>surf-1)continue;
+   const big=k%3===0,z=big?2:1;fr(px-.5,py-.5,z+1,z+1,'#3f8fe0');fr(px,py,z,z,tau<.45?'#ffffff':'#d8f4ff')}});
  // the big friendly dolphin
  {const x=wrap(w*.72-gx*.25+Math.sin(t*.2)*30,w*1.5)-w*.25,y=surf+h*.17+Math.sin(t*.8)*2.5;dolphin(x,y,3,Math.PI,.12*Math.sin(t*2.2),-1)}
  // reef
