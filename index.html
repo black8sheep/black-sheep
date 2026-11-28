@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--ink);font:18px/1.5 "Pixelify Sans",system-
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px}
 h1{font:600 clamp(34px,4.4vw,46px)/1.1 "Pixelify Sans",system-ui,sans-serif;margin:0;color:var(--gold);letter-spacing:.02em;text-shadow:0 3px 0 #0a101c}
 .sub{margin:10px 0 0;color:var(--mute)}
-.chips{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:none}
 .chip{background:var(--panel);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge);padding:8px 12px;text-align:center;margin:4px}
 .chip b{display:block;font:500 21px/1.15 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);white-space:nowrap}
 .chip span{font-size:15px;color:var(--mute);white-space:nowrap}
@@ -153,7 +153,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .rv summary b{font-weight:400;color:var(--mute);white-space:nowrap}
 .rv summary::after{content:'+';color:var(--gold)}.rv[open] summary::after{content:'−'}
 .rv .list{max-height:none}
-.sbtns{display:none;position:absolute;right:10px;top:110px;z-index:3;width:128px}
+.sbtns{display:flex;position:absolute;right:10px;top:156px;z-index:3;width:184px}
 .sbtns .snd{margin:0;flex:1;min-height:28px;padding:0 4px;font-size:11px;letter-spacing:.02em;background:rgba(13,21,38,.82);box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge)}
 @media(max-width:620px){
  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -161,7 +161,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  .game{height:100%;display:flex;flex-direction:column;gap:10px}
  header,.note{display:none}
  .scene{flex:1 1 0;min-height:0;height:auto;margin:4px}
- .sbtns{display:flex}
+ .sbtns{top:110px;width:128px}
  #card{flex:0 1 auto;max-height:40%;overflow-y:auto;overscroll-behavior:contain;gap:14px;padding:4px 0 8px}
  .px{padding:12px 14px}
  .q{font-size:20px;margin:4px 0 6px}
@@ -192,7 +192,6 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  <header>
   <div>
    <h1>BLACK SHEEP</h1>
-   <p class="sub">Be the answer nobody else gave. Seven psych prompts; rarer answers send the sheep deeper into sleep. Sink to N3, then break through to REM.</p>
   </div>
   <div class="chips">
    <button class="snd" id="wake" title="Start the night over">WAKE UP</button>
@@ -1495,7 +1494,7 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
  if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
 const MQ=matchMedia('(max-width:620px)');
-function placeBtns(){const home=MQ.matches?$('sbtns'):document.querySelector('.chips');home.prepend($('wake'))}
+function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
 MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(again){if(newDay()){location.reload();return}clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
 // the start page: tonight's number, how it works, and nothing runs until the player is ready
@@ -1507,7 +1506,7 @@ function intro(){clearInterval(tick);wakeVis();
  <p class="mtitle">BLACK SHEEP</p>
  <p class="qn">Night #${DAYN} · ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p>
  <p class="q">Be the answer nobody else gave.</p>
- <p class="daily">7 new prompts every day at midnight. Come back tomorrow for a fresh night.</p>
+ <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  <p class="vig">${P.length} psych prompts, one guess each, 25 seconds. The rarer your correct answer, the deeper the sheep sleeps: down through N1, N2 and N3, then up into REM.</p>
  <div class="legend">${[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('')}</div>
  <div class="row"><button id="play" class="play">START THE NIGHT</button></div>${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
