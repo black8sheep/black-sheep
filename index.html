@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Black Sheep</title>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
-<link rel="apple-touch-icon" href="icons/favicon-180.png">
-<meta property="og:image" content="icons/black-sheep-icon-512-navy.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="icons/favicon-180.png?v=2">
+<meta property="og:title" content="Black Sheep">
+<meta property="og:description" content="A daily psychiatry trivia game. Rarer answers send a black sheep deeper into sleep.">
+<meta property="og:url" content="https://sleepblacksheep.org/">
+<meta property="og:image" content="https://sleepblacksheep.org/icons/black-sheep-icon-512.png?v=2">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta name="theme-color" content="#f0c674">
 <meta name="description" content="A daily psychiatry trivia game. Rarer answers send a black sheep deeper into sleep, from Wake to REM.">
 <link rel="preload" href="fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -2395,9 +2400,10 @@ function bodySprite(skin,ph=0){return spriteCanvas('b'+skin+(skin==='rainbow'?ph
   if(inside(X,Y)){const yy=Y-BCY,xx=X-BCX,rim=PUFF.some(([px,py,r])=>r<14&&py<6&&Math.hypot(X-BCX-px,Y-BCY-py)>r-2.6&&Y-BCY-py<-r*.3&&!inside(X,Y-3));
    // soft light on top: the upper puffs catch a broad lighter patch, the way the clouds do
    const lit=!rim&&yy<=17&&PUFF.some(([px,py,r])=>py<=0&&(X-BCX-px+r*.1)**2+(Y-BCY-py+r*.38)**2<=(r*.66)**2);
-   col=rim?k.wl:yy>17?k.ws:lit?k.wm:k.w;
+   const under=!inside(X,Y+2.5)&&yy>4; // shade follows each puff's own round underside, no flat band across the belly
+   col=rim?k.wl:under?k.ws:lit?k.wm:k.w;
    // rainbow: a pastel tie-dye spiral swirling out from the middle of the fleece, lighter where the light falls, deeper underneath
-   if(skin==='rainbow'){const band=tieDye(xx+2,(yy+2)*1.15,ph,3.2);col=rim?'#ffffff':yy>17?band[2]:lit?band[1]:band[0]}
+   if(skin==='rainbow'){const band=tieDye(xx+2,(yy+2)*1.15,ph,3.2);col=rim?'#ffffff':under?band[2]:lit?band[1]:band[0]}
    if(skin==='cotton'){const f=Math.max(0,Math.min(1,(yy+14)/30+Math.sin(xx*.2)*.08));col=rim?'#fff0f7':f>.75?'#c8a8f0':f>.5?'#e0b4ec':f>.25?'#ffc2dc':'#ffd8e8';if(lit)col=CANDY_LIT[col]}}
   else if(inside(X+1,Y)||inside(X-1,Y)||inside(X,Y+1)||inside(X,Y-1))col=k.ol;
   if(col){x.fillStyle=col;x.fillRect(a,b,1,1)}}})}
@@ -2590,7 +2596,7 @@ function dawnCloud(x,y,s,seed,C){ // one cloud recipe for every sky: shadowed ba
   const B=[[0,0,7],[-8,2,5.5],[8,1.5,6],[-14,4,4],[15,4,4.2],[-3,-4,6],[5,-3.5,5.5],[1,-7,4.5]].map(([a,b,r],k)=>[a*s+(hsh(seed*9+k)-.5)*2,b*s,r*s*(.85+hsh(seed*5+k)*.3)]);
   B.forEach(([a,b,r])=>disc(a,b+1,r,C[0]));B.forEach(([a,b,r])=>disc(a,b,r,C[1]));
   B.forEach(([a,b,r])=>disc(a-r*.15,b-r*.2,r*.82,C[2]));B.forEach(([a,b,r])=>{if(b<0)disc(a-r*.3,b-r*.35,r*.5,C[3])});
-  fr(-17*s,5*s,34*s,1.5,C[0])},x,y)}
+  },x,y)}
 function barn(x,by,s){const F=(a,b,ww,hh,c)=>fr(x+a*s,by+b*s,ww*s,hh*s,c),D=(a,b,r,c)=>disc(x+a*s,by+b*s,r*s,c); // red barn with a gambrel roof, white trim, X-braced doors, hayloft window and a silo
  F(23,-21,6,21,'#c8c0b4');F(27.5,-21,1.5,21,'#a29a90');for(let q=3;q<21;q+=4)F(23,-q,6,.5,'#9a9288');D(26,-21,3,'#8a8f98');D(25.2,-21.8,1.2,'#b8bcc6');
  F(0,-12,22,12,'#b33a32');F(17,-12,5,12,'#922e28');for(let q=1;q<22;q+=2)F(q,-12,.5,12,q>17?'#7e2622':'#a1322c');
@@ -3064,7 +3070,7 @@ function draw(){
  const by=y-(walking&&Math.floor(gait.p*2)%2?.5:0);
  const eyes=shown===0&&!tr?((t%4.6)<.13?'half':'open'):lie>0&&lie<1?(lie<.35?'open':lie<.7?'half':'closed'):'closed';
  const gz=idle?am.gz:0;
- if(idle)fr(bx-12,G+1,26,2,mix('#4a8c40','#1f4a22',.3));
+
  const TB=turnS('B',idle&&am.face<0?-1:1);drawSheep(ctx,bx,by-TB.hop,{gp:gait.p,ga:idle?gait.a:0,fx:TB.fx,hf:TB.hf,tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.53?'none':'drag'});
  if(shown>=1&&skinNow()!=="gunner"&&!(lie>0&&lie<.75)){const n=Math.min(shown,3); /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=shown===4?(ph<.45?'#1d3f7a':ph<.68?'#3f6fb8':'#7aa8e0'):(ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8');["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
  if(EXT>0){const c=mainCtx,k=Math.max(2,Math.min(12,Math.floor((h-G)*.4)))*2,H0=h*2;c.setTransform(1,0,0,1,0,0); // more ground below the landscape: the soil keeps going down behind the answer box
