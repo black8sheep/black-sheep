@@ -1494,11 +1494,11 @@ const card=$('card');
 let tick=null,left=25;
 const total=()=>S.res.reduce((t,r)=>t+r.p,0);
 const cur=()=>stageOfScore(total());
-// the sheep's look follows its latest answer: common plain, uncommon cotton candy, rare or very rare gold; only the 1-2 flagged gunner answers per prompt make the Gunner
-const lookOf=r=>r.g?'gunner':['plain','cotton','gold','gold'][tierOf(r.pct)];
+// the sheep's look follows its latest answer: common plain, uncommon cotton candy, rare gold, very rare rainbow; only the 1-2 flagged gunner answers per prompt make the Gunner
+const lookOf=r=>r.g?'gunner':['plain','cotton','gold','rainbow'][tierOf(r.pct)];
 const skinNow=()=>{const r=S.res[S.res.length-1];return r&&r.k>=0?lookOf(r):'plain'};
-const LOOK={plain:'',cotton:'Its fleece turns to cotton candy.',gold:'Its fleece turns gold.',gunner:'Gunner mode. Strapped and ready to pimp the attending back.'};
-const LOOKN={cotton:'COTTON CANDY',gold:'GOLDEN FLEECE',gunner:'GUNNER'};
+const LOOK={plain:'',cotton:'Its fleece turns to cotton candy.',gold:'Its fleece turns gold.',rainbow:'Its fleece turns rainbow.',gunner:'Gunner mode. Strapped and ready to pimp the attending back.'};
+const LOOKN={cotton:'COTTON CANDY',gold:'GOLDEN FLEECE',rainbow:'RAINBOW FLEECE',gunner:'GUNNER'};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- sound: a tiny synthesized bleat and chime ---------- */
@@ -1752,6 +1752,7 @@ const SK={
  plain:{w:'#4b455c',wm:'#5a5372',wl:'#6c6482',ws:'#3a3549',ol:'#100e15',...FACE},
  cotton:{w:'#ffc2dc',wm:'#ffd6e8',wl:'#fff0f7',ws:'#c8a8f0',ol:'#6a3a7a',...FACE},
  gold:{w:'#f2c14e',wm:'#f9d77a',wl:'#fff0b0',ws:'#d39a2c',ol:'#6e4410',...FACE},
+ rainbow:{w:'#c6a8f5',wm:'#d8c2fa',wl:'#f2eaff',ws:'#9c86d8',ol:'#4a2f6e',...FACE},
  gunner:{w:'#4b455c',wm:'#5a5372',wl:'#6c6482',ws:'#3a3549',ol:'#100e15',...FACE},
  white:{w:'#f7f4ff',wm:'#ffffff',wl:'#ffffff',ws:'#d9d3ee',ol:'#5f5888',face:'#3b3550',fl:'#524a6c',ear:'#d07a9a'}};
 const BW=76,BH=56,BCX=38,BCY=28;
@@ -1773,6 +1774,9 @@ function bodySprite(skin){return spriteCanvas('b'+skin,BW,BH,x=>{const k=SK[skin
    // soft light on top: the upper puffs catch a broad lighter patch, the way the clouds do
    const lit=!rim&&yy<=17&&PUFF.some(([px,py,r])=>py<=0&&(X-BCX-px+r*.1)**2+(Y-BCY-py+r*.38)**2<=(r*.66)**2);
    col=rim?k.wl:yy>17?k.ws:lit?k.wm:k.w;
+   // rainbow: a pastel tie-dye spiral swirling out from the middle of the fleece, lighter where the light falls, deeper underneath
+   if(skin==='rainbow'){const RB=[['#ff9fa8','#ffc0c6','#d97a86'],['#ffc48c','#ffd9b0','#d9985e'],['#ffe98a','#fff3b8','#d4b850'],['#a8e6a1','#c8f2c2','#76b872'],['#9cc8ff','#c0dcff','#6c98d8'],['#c6a8f5','#dccaf9','#9a7ed0']];
+    const ang=Math.atan2(yy+2,xx+2)/(Math.PI*2),rad=Math.hypot(xx+2,(yy+2)*1.15),band=RB[((Math.floor(ang*6+rad/3.2+Math.sin(rad*.5+ang*9)*.3)%6)+6)%6];col=rim?'#ffffff':yy>17?band[2]:lit?band[1]:band[0]}
    if(skin==='cotton'){const f=Math.max(0,Math.min(1,(yy+14)/30+Math.sin(xx*.2)*.08));col=rim?'#fff0f7':f>.75?'#c8a8f0':f>.5?'#e0b4ec':f>.25?'#ffc2dc':'#ffd8e8';if(lit)col=CANDY_LIT[col]}}
   else if(inside(X+1,Y)||inside(X-1,Y)||inside(X,Y+1)||inside(X,Y-1))col=k.ol;
   if(col){x.fillStyle=col;x.fillRect(a,b,1,1)}}})}
