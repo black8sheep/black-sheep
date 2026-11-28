@@ -7,13 +7,13 @@
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png?v=3">
-<link rel="apple-touch-icon" href="icons/favicon-180.png?v=4">
+<link rel="apple-touch-icon" href="icons/favicon-180.png?v=5">
 <meta property="og:title" content="Black Sheep">
 <meta property="og:description" content="A daily psychiatry trivia game. Rarer answers send a black sheep deeper into sleep.">
 <meta property="og:url" content="https://sleepblacksheep.org/">
-<meta property="og:image" content="https://sleepblacksheep.org/icons/black-sheep-icon-512.png?v=4">
+<meta property="og:image" content="https://sleepblacksheep.org/icons/black-sheep-icon-512.png?v=5">
 <meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
-<meta name="theme-color" content="#3d60a0">
+<meta name="theme-color" content="#3a3478">
 <meta name="description" content="A daily psychiatry trivia game. Rarer answers send a black sheep deeper into sleep, from Wake to REM.">
 <link rel="preload" href="fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -2558,8 +2558,10 @@ function grass(g,c1,c2,flowers,X0){const o=Math.floor(X0*2);for(let q=0;q<w*2;q+
 /* WAKE: sunset hilltop meadow. The sun sets on the left, the way the moon will travel all night */
 const SUNSET=['#d8a8a4','#f4c9b4','#ffe4d0','#fff6ee'],DREAMSKY=['#a6c8f2','#dcecff','#f4f9ff','#ffffff'];
 function bWake(yo){
- const g=G+yo,hz=g-h*.18,mid=yo+(hz-yo)*.55,D=DUSK,c1=mix('#1a3466','#0e1b40',D),c2=mix('#6f9fd4','#3d5f9a',D),c3=mix('#ffd9ab','#e8957a',D);
- grad(c1,c2,yo,mid,12);grad(c2,c3,mid,hz,10);fr(0,hz,w,h*.18,c3);
+ // dawn: indigo overhead, through violet and rose, to coral and warm peach at the hills; dusk deepens each band
+ const g=G+yo,hz=g-h*.18,D=DUSK,s1=yo+(hz-yo)*.36,s2=yo+(hz-yo)*.66,s3=yo+(hz-yo)*.86,
+  c1=mix('#2a2c6e','#120f33',D),c2=mix('#6e5aa8','#33285e',D),c3=mix('#d1809f','#6e3d68',D),c4=mix('#f39a82','#a8566a',D),c5=mix('#ffcf9e','#d9876f',D);
+ grad(c1,c2,yo,s1,8);grad(c2,c3,s1,s2,7);grad(c3,c4,s2,s3,5);grad(c4,c5,s3,hz,4);fr(0,hz,w,h*.18,c5);
  if(D>0)stars(yo,h*.3,26,D*.9,4); // stars come out one by one as the sky deepens
  {const p=Math.max(0,Math.min(1,Math.max(moonP,D*1.6))),r=Math.round((h*.065+2)*2)/2,R=Math.ceil(r+h*.23); // sinks behind the hills as the night sweeps in
   stamp('sun'+r,R+1,R+1,R*2+2,R*2+2,()=>{halo(0,0,r+2,R,'#ffe2b4',.06,.3,6);disc(0,0,r+1,'#fff0c8');disc(0,0,r,'#fff7de');disc(-r*.2,-r*.2,r*.7,'#fffbec')},w*(.16-.04*p),g-h*.25+p*h*.2)}
