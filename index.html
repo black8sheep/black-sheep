@@ -183,11 +183,32 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 }
 /* short phones (iPhone SE and similar): tighter type so the button stays in view */
 @media(max-width:620px) and (max-height:700px){.q{font-size:17px!important;margin:2px 0 4px}.rbadge{padding:6px 12px;margin:4px 0 8px}.rbadge b{font-size:21px}.rbadge span{font-size:18px}.px.main .row #nx{min-height:48px}.px{padding:10px 12px}.qn{margin:0}}
+/* the tap-to-begin gate: the live game shows through a night tint; one tap unlocks sound */
+.gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.5vh,22px);padding:24px;cursor:pointer;text-align:center;
+ background:radial-gradient(ellipse at 50% 42%,rgba(17,26,44,.5),rgba(8,12,24,.88) 72%);transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
+.gate.out{opacity:0;pointer-events:none}
+@media(max-width:620px){.gate{background:linear-gradient(rgba(8,12,24,.35),rgba(8,12,24,.72) 30%,rgba(8,12,24,.94) 62%)}}
+.gate h2{margin:0;white-space:nowrap;font:600 clamp(34px,11vw,84px)/1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.03em;text-shadow:0 4px 0 #0a101c,0 0 28px rgba(240,198,116,.25)}
+.gate .gsheep{position:relative;width:clamp(150px,30vw,220px);aspect-ratio:1;animation:gbob 2.4s steps(6) infinite}
+.gate .gsheep img{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(8,12,24,.6))}
+.gate .gz{position:absolute;right:2%;top:4%;font:500 22px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);opacity:0;animation:gz 3s steps(8) infinite}
+.gate .gz:nth-child(3){animation-delay:1s;font-size:17px}.gate .gz:nth-child(4){animation-delay:2s;font-size:13px}
+.gate .gtap{font:500 clamp(20px,3.4vw,26px)/1.2 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);letter-spacing:.12em;animation:gblink 1.6s steps(2) infinite}
+.gate .gsub{color:var(--mute);font-size:15px;margin-top:-6px}
+@keyframes gbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes gz{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(22px,-38px)}}
+@keyframes gblink{0%{opacity:1}50%{opacity:.45}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<div class="gate" id="gate" role="button" tabindex="0" aria-label="Tap to begin">
+ <h2>BLACK SHEEP</h2>
+ <div class="gsheep"><img src="icons/favicon-192.png" alt="" width="192" height="192"><span class="gz">z</span><span class="gz">z</span><span class="gz">z</span></div>
+ <div class="gtap" id="gtap">TAP TO BEGIN</div>
+ <div class="gsub">♪ best with sound</div>
+</div>
 <div class="band">
 <div class="game">
  <header>
@@ -1540,6 +1561,12 @@ function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e)
 // start right away when the browser allows it; otherwise the very first tap or key unlocks it
 ['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,()=>{musStart();audio()},{passive:true}));
 try{musStart()}catch(e){}
+// the gate lifts on the first tap or key, which is also what lets the browser play the music
+{const g=$('gate');if(!matchMedia('(pointer:coarse)').matches)$('gtap').textContent='CLICK TO BEGIN';
+ const lift=()=>{if(g.classList.contains('out'))return;musStart();audio();g.classList.add('out');setTimeout(()=>g.remove(),700)};
+ g.addEventListener('click',e=>{e.stopPropagation();lift()});addEventListener('keydown',lift,{once:true});
+ if(AC&&AC.state==='running')g.remove();else g.focus({preventScroll:true})}
+
 function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
 $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem('bs-music',MUS.off?'off':'on')}catch(e){}
  if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(MUS.off?0:MST[Math.max(0,MUS.st)].vol,AC.currentTime,.15)}if(!MUS.off){MUS.next=0;MUS.st=-1}musBtn()});musBtn();
