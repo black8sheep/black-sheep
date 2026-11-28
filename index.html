@@ -1886,9 +1886,9 @@ function bN1(yo){
  if(!N1F||N1F.n!==NP)N1F={n:NP,fr:[{z:1,p:-1,q:-1,t0:0,nx:0,d:1},{z:.6,p:-1,q:-1,t0:0,nx:1.2,d:-1}]};
  const vis=p=>p.x>w*.1&&p.x<w*.9,busy=(F,k)=>F.fr.some(o=>o!==F&&(o.p===k||o.q===k));
  N1F.fr.forEach(F=>{
-  if(F.p<0||P[F.p].x<-8){const c=P.map((p,k)=>k).filter(k=>vis(P[k])&&!busy(N1F,k)&&!N1F.fr.some(o=>o.p===k));F.p=c[Math.floor(Math.random()*c.length)]??0;F.q=-1;F.nx=t+1+Math.random()}
-  if(F.q<0&&t>=F.nx){const a=P[F.p],ahead=a.x<w*.3;
-   const c=P.map((p,k)=>k).filter(k=>{const b=P[k],dx=b.x-a.x,dy=(b.y-a.y)*2.2,d=Math.hypot(dx,dy);return k!==F.p&&vis(b)&&!N1F.fr.some(o=>o!==F&&(o.p===k||o.q===k))&&d>14&&d<(F.z>.9?75:55)&&(!ahead||dx>0)});
+  if(F.p<0){const c=P.map((p,k)=>k).filter(k=>vis(P[k])&&!busy(N1F,k)&&!N1F.fr.some(o=>o.p===k));F.p=c[Math.floor(Math.random()*c.length)]??0;F.q=-1;F.nx=t+1+Math.random()}
+  if(F.q<0&&t>=F.nx){const a=P[F.p],ahead=a.x<w*.4;
+   const c=P.map((p,k)=>k).filter(k=>{const b=P[k],dx=b.x-a.x,dy=(b.y-a.y)*2.2,d=Math.hypot(dx,dy);return k!==F.p&&vis(b)&&!N1F.fr.some(o=>o!==F&&(o.p===k||o.q===k))&&d>14&&d<(F.z>.9?75:55)*(ahead?1.4:1)&&(!ahead||dx>0)});
    if(c.length){F.q=c[Math.floor(Math.random()*c.length)];F.t0=t;F.d=P[F.q].x>=a.x?1:-1}else F.nx=t+.6}
   if(F.q>=0&&t-F.t0>=(F.z>.9?.6:.48)){F.p=F.q;F.q=-1;F.nx=t+1+Math.random()*1.8}});
  const fsz=(F,f)=>Math.round(F.z*(.55+.5*f)*20)/20,fy=(p)=>p.y-.4*p.s;
