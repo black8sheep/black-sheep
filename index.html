@@ -358,7 +358,8 @@ html.ending .strip{display:none}
 <script type="text/plain" id="bank">
 # BLACK SHEEP QUESTION BANK
 # Each prompt starts with a Q: line. The lines under it:
-#   CASE:  one-line vignette shown under the prompt; it must never name or hint at any accepted answer or alias
+#   CASE:  one-line vignette (not shown in the game; the Q line alone must carry all the context a player needs,
+#          e.g. "Name an ego defense mechanism." not "Name a defense mechanism."). Never name or hint at an answer
 #   PEARL: teaching point shown after answering
 #   DATE:  optional, YYYY-MM-DD. Pins the prompt to that day and hides it until then.
 #   - Answer | % of players who give it | other accepted spellings, comma separated | gunner
@@ -395,7 +396,7 @@ PEARL: Young woman with new psychosis plus seizures, dyskinesias or autonomic in
 - Cerebrotendinous xanthomatosis | 0.3 | ctx, cerebrotendinous | gunner
 - Bromism | 0.3 | bromide toxicity, bromide intoxication, bromide poisoning | gunner
 
-Q: Name a cause of catatonia.
+Q: Name a psychiatric or medical cause of catatonia.
 CASE: Mute, posturing, waxy flexibility on exam.
 PEARL: Catatonia is most often due to a mood disorder. Lorazepam challenge first; ECT if it fails or if malignant catatonia.
 - Schizophrenia | 35.7 | schizophrenia, schizoaffective, psychosis, psychotic disorder
@@ -434,7 +435,7 @@ PEARL: Steroid-induced mania is dose related, typically at or above 40 mg/day of
 - Baclofen withdrawal | 0.3 | baclofen, baclofen withdrawal
 - Antibiomania (clarithromycin) | 0.2 | antibiomania, clarithromycin, biaxin | gunner
 
-Q: Name something you monitor in a patient on lithium.
+Q: Name a lab or clinical parameter you monitor in a patient on long-term lithium.
 CASE: Started on lithium for bipolar I, now at maintenance.
 PEARL: Lithium monitoring: level, renal function, TSH, and calcium. Thiazides, NSAIDs and ACE inhibitors raise lithium levels.
 - Lithium level | 24 | lithium level, serum lithium, level, trough, li level, drug level
@@ -565,7 +566,7 @@ DATE: 2026-11-28
 - Exaggerated startle | 0.9 | exaggerated startle, startle, startle response | gunner
 - Headache | 1 | headache, headaches
 
-Q: Name a defense mechanism.
+Q: Name an ego defense mechanism.
 CASE: 50M with a new MI jokes with staff and insists he will run a marathon next month.
 PEARL: Mature defenses (sublimation, altruism, humor, suppression, anticipation) are adaptive. Splitting and projective identification are classic in borderline personality disorder; denial is common right after a serious diagnosis.
 DATE: 2026-11-28
@@ -755,7 +756,7 @@ DATE: 2026-11-29
 - Avoids tasks needing sustained mental effort | 1 | avoids sustained mental effort, avoids homework, reluctant to do homework
 - Difficulty playing quietly | 0.9 | difficulty playing quietly, cant play quietly, loud play | gunner
 
-Q: Name a potentially reversible cause of cognitive impairment.
+Q: Name a potentially reversible cause of cognitive impairment (a dementia mimic).
 CASE: 74M, 6 months of memory decline. Family asks whether anything can be fixed.
 PEARL: The standard workup is B12, TSH, BMP with calcium, CBC, glucose and brain imaging, plus RPR or HIV testing when risk factors exist. Incontinence, magnetic gait and dementia ("wet, wobbly, wacky") suggest normal pressure hydrocephalus, which may improve with a shunt.
 DATE: 2026-11-29
@@ -870,7 +871,7 @@ DATE: 2026-11-30
 - Tricyclic antidepressants | 0.8 | tca, tcas, tricyclic, clomipramine, amitriptyline
 - Cimetidine | 0.7 | cimetidine, tagamet
 
-Q: Name a cause of excessive daytime sleepiness.
+Q: Name a cause of excessive daytime sleepiness (hypersomnolence).
 CASE: 22M falls asleep in lectures and once while driving. Sleeps 8 hours a night.
 PEARL: Narcolepsy type 1 is sleepiness plus cataplexy or low CSF hypocretin. Diagnose with overnight polysomnography followed by an MSLT (mean sleep latency 8 minutes or less with 2 or more SOREMPs), after ruling out OSA and insufficient sleep.
 DATE: 2026-11-30
@@ -892,7 +893,7 @@ DATE: 2026-11-30
 - Traumatic brain injury | 0.8 | tbi, traumatic brain injury, post traumatic hypersomnia, concussion
 - Myotonic dystrophy | 0.5 | myotonic dystrophy | gunner
 
-Q: Name a feature of borderline personality disorder.
+Q: Name a clinical feature of borderline personality disorder.
 CASE: 24F with multiple ED visits after breakups. Idealizes, then devalues, each new therapist.
 PEARL: Dialectical behavior therapy is the best-studied treatment for BPD. No medication is FDA approved for it, and benzodiazepines are best avoided.
 DATE: 2026-11-30
@@ -911,7 +912,7 @@ DATE: 2026-11-30
 - Impaired mentalization | 0.5 | mentalization, impaired mentalization, poor mentalization | gunner
 - Auditory verbal hallucinations | 0.3 | avh, voices, hearing voices, pseudohallucinations | gunner
 
-Q: Name a feature of autism spectrum disorder.
+Q: Name a clinical feature of autism spectrum disorder.
 CASE: 3M brought in by his parents, who are worried after a well-child visit. His hearing test is normal.
 PEARL: ASD needs persistent social-communication deficits plus 2 of 4 restricted or repetitive behaviors, present from early development. Screen with the M-CHAT at 18 and 24 months; get a hearing test and genetic testing (chromosomal microarray, fragile X).
 DATE: 2026-11-30
@@ -1054,7 +1055,7 @@ DATE: 2026-12-01
 - Hypnotic tapering | 0.5 | taper, hypnotic taper, medication taper, tapering
 - Scheduled worry time | 0.5 | worry time, scheduled worry time, constructive worry
 
-Q: Name a feature of dementia with Lewy bodies.
+Q: Name a clinical, supportive or biomarker feature of dementia with Lewy bodies.
 CASE: 72M with a year of fluctuating confusion who sees small children in his living room.
 PEARL: DLB core features are fluctuating cognition, recurrent well-formed visual hallucinations, REM sleep behavior disorder and parkinsonism. Severe antipsychotic sensitivity means avoiding typical antipsychotics; cholinesterase inhibitors help.
 DATE: 2026-12-01
@@ -1167,7 +1168,7 @@ DATE: 2026-12-02
 - Perospirone | 0.2 | lullan | gunner
 - Zotepine | 0.2 | nipolept | gunner
 
-Q: Name a treatment for PTSD.
+Q: Name a treatment for PTSD (medication, psychotherapy or procedure).
 CASE: 29M veteran with nightmares, hypervigilance and avoidance for 2 years after deployment.
 PEARL: Trauma-focused psychotherapy (prolonged exposure, cognitive processing therapy, EMDR) is first line. Sertraline and paroxetine are the FDA-approved drugs; prazosin may help trauma nightmares, and benzodiazepines should be avoided.
 DATE: 2026-12-02
@@ -1224,7 +1225,7 @@ DATE: 2026-12-02
 - Slowed reaction time | 1 | slowed reaction time, reaction time
 - Depersonalization / derealization | 0.5 | depersonalization, derealization
 
-Q: Name a treatment for Tourette syndrome.
+Q: Name a treatment for tics in Tourette syndrome.
 CASE: 11M with motor and vocal tics for 2 years, now teased at school.
 PEARL: Tourette needs multiple motor tics and at least one vocal tic for over a year, starting before 18. Behavioral therapy (CBIT) is first line; alpha-2 agonists are common first medications, especially with comorbid ADHD, and aripiprazole, haloperidol and pimozide are FDA approved.
 DATE: 2026-12-02
@@ -1397,7 +1398,7 @@ DATE: 2026-12-03
 - Prolonged apnea (pseudocholinesterase deficiency) | 0.5 | prolonged apnea, pseudocholinesterase deficiency, apnea | gunner
 - Takotsubo cardiomyopathy | 0.3 | takotsubo, stress cardiomyopathy | gunner
 
-Q: Name a type of delusion.
+Q: Name a type of delusion by its theme or content.
 CASE: 63M brought in by his wife. He is completely certain about something that cannot be true.
 PEARL: Capgras delusion (a familiar person replaced by an impostor) is seen in DLB, Alzheimer disease and schizophrenia. Delusional disorder needs 1 or more delusions for at least 1 month without other prominent psychotic symptoms, and functioning is otherwise relatively preserved.
 DATE: 2026-12-03
@@ -1487,7 +1488,7 @@ DATE: 2026-12-04
 - Methocarbamol | 0.5 | methocarbamol, robaxin
 - Tizanidine | 0.3 | tizanidine, zanaflex | gunner
 
-Q: Name a parasomnia.
+Q: Name a parasomnia (NREM or REM).
 CASE: 7M found walking in the kitchen at 1 a.m., eyes open, no memory of it in the morning.
 PEARL: NREM parasomnias (sleepwalking, sleep terrors, confusional arousals) arise from N3 sleep in the first third of the night, with amnesia for the event. REM sleep behavior disorder in an older man strongly predicts a synucleinopathy such as Parkinson disease or DLB.
 DATE: 2026-12-04
@@ -1972,7 +1973,7 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 
 function ask(){wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
- const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><span class="stg"><b>${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span></p><p class="q">${esc(p.q)}</p><p class="vig ctx">${esc(p.v)}</p></div>`; // just the prompt, so the scene stays in view
+ const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><span class="stg"><b>${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span></p><p class="q">${esc(p.q)}</p></div>`; // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
