@@ -1935,7 +1935,6 @@ function bN2(yo){
  for(let i=0;i<2;i++){const sp=7+i*2,W2=w*1.3,X=wrap(hsh(i*3.7)*W2+t*sp-gx*.95,W2)-w*.15,hp=(t*1.6+i*.37)%1,air=hp<.45;
   crit('rabbit',air?1:0,X,g+3-(air?Math.sin(Math.PI*hp/.45)*6:0),1,false);
   const hk=(t*1.6+i*.37-.18+1)%1,ak=hk<.45;crit('rabbit',ak?1:0,X-16,g+3-(ak?Math.sin(Math.PI*hk/.45)*4:0),1,false,.6)}
- {const W2=w*1.5,X=wrap(hsh(9.1)*W2-t*11-gx*.95,W2)-w*.25;crit('fox',Math.floor(t*6)%2,X,g+3.5,1,true)}
  for(let i=0;i<10;i++){const ph=hsh(i*9.2);if(Math.sin(t*2.4+ph*30)<.4)continue;const x=wrap(hsh(i*4.4)*w-gx*.5,w),y=yo+h*(.55+hsh(i*2.6)*.2);fr(x-1,y,3,1,mix('#13234c','#5ff2c6',.3));fr(x,y,.5,1,'#b8ffe8')}}
 // night animals built like the sheep: overlapping round shapes, one outline around the whole silhouette,
 // light on top and shade underneath, little dot eyes with a shine. Each is painted once per frame into a sprite.
@@ -1953,26 +1952,22 @@ function blob(W,H,L,D,ol,S=1){ // S draws a smaller version (babies) at the same
  D.forEach(([a,b,w,h,col])=>{x.fillStyle=col;x.fillRect(Math.round(a*S),Math.round(b*S),w,h)});return c}
 const eye=(x,y,o)=>[[x,y,2,2,o],[x,y,1,1,'#ffffff']]; // a dot eye with a shine
 const CRITART={
- fox:f=>{const R='#e07a3c',RS='#b85a28',RL='#f29a5a',C='#fbeede',K='#2a1a24',O='#1a1020',st=f?1:-1; // cute but a fox: pointed snout, tall ears, a fluffy brush and tufted fur
-  const tuft=(x,y,dx,dy,w,c)=>({t:[x-w,y,x+dx,y+dy,x+w,y],c}); // a little spike of fur
+ fox:f=>{const R='#e07a3c',RS='#b85a28',RL='#f29a5a',C='#fbeede',K='#2a1a24',O='#1a1020',st=f?1:-1; // cute but a fox: pointed snout, tall ears, and soft fluff built from small round puffs like the sheep's fleece
+  const puff=(x,y,r,c,sh)=>({e:[x,y,r,r],c,s:sh});
   return blob(68,54,[
-   // brush tail, ragged along both edges, cream tip with wisps
-   {e:[15,25,12,6.5],c:R,s:RS,l:RL},{t:[20,22,31,27,22,32],c:R},
-   tuft(9,20,-2,-5,2.4,R),tuft(15,19,0,-5.5,2.4,R),tuft(21,20,2,-4.5,2.2,R),tuft(10,30,-1,4.5,2.2,RS),tuft(17,31,0,4,2.2,RS),
-   {e:[5,22,6,4.6],c:C},tuft(1,20,-3,-1,1.8,C),tuft(1,24,-3,1.5,1.8,C),tuft(4,18,-1,-3,1.6,C),
+   // fluffy brush tail: a chain of soft puffs ending in a cream tip
+   puff(24,27,5,R,RS),puff(19,24,6,R,RS),puff(13,23,6.5,R,RS),puff(8,24,5.5,R,RS),{t:[22,23,31,27,23,32],c:R},
+   puff(16,20,3.2,RL),puff(10,20,3,RL),puff(6,23,4.4,C),puff(7.5,27,3.3,C),puff(5,19.5,2.6,C),
    {e:[22+st*2,41,2.2,8],c:R},{e:[29-st*2,41,2.2,8],c:R},{e:[44+st*2,41,2.2,8],c:R},{e:[50-st*2,41,2.2,8],c:R}, // slim legs, rooted in the body
    {e:[22+st*2,48,2.1,1.8],c:K},{e:[29-st*2,48,2.1,1.8],c:K},{e:[44+st*2,48,2.1,1.8],c:K},{e:[50-st*2,48,2.1,1.8],c:K}, // dark socks
-   // body with a tufted back and a fluffy cream chest
-   {e:[36,33,16,7],c:R,s:RS,l:RL},tuft(26,27,-2,-3.5,2.2,R),tuft(32,26.5,-1.5,-3.5,2.2,R),tuft(38,26.5,-1,-3,2,R),
-   tuft(28,39,-1,3,2,RS),tuft(34,39.5,0,3,2,RS),
-   {e:[46,35,6.5,4.5],c:C},tuft(43,38,-1,4,2,C),tuft(47,39,0,4.5,2,C),tuft(51,38,1,3.5,1.8,C),
+   // soft body with a gently scalloped back, and a fluffy cream bib
+   {e:[36,33,16,7],c:R,s:RS,l:RL},puff(28,28,3.2,R),puff(34,27,3.4,R),puff(40,27.5,3.2,R),
+   {e:[46,35,6.5,4.5],c:C},puff(43,38,2.8,C),puff(47,39,3,C),puff(51,37.5,2.6,C),
    {t:[46,18,48,4,53,16],c:R},{t:[52,16,56,4,59,18],c:R},{t:[48,14,48.5,7,51,13],c:K},{t:[54,13,56,7,57,14],c:K}, // tall pointed ears
-   // head with a cheek ruff, pointed snout, muzzle and nose
-   {e:[53,23,8,6.5],c:R,s:RS,l:RL},tuft(47,27,-3,3,2,R),tuft(50,29,-1.5,3.5,2,C),tuft(54,29.5,0,3,1.8,C),
+   // head with soft cheek fluff, pointed snout, muzzle and nose
+   {e:[53,23,8,6.5],c:R,s:RS,l:RL},puff(47,27,3,R),puff(50,28.5,2.8,C),puff(54,29,2.6,C),
    {t:[55,19,66,26,55,29],c:R},{t:[54,25,65,27,54,29.5],c:C},{e:[65,26,1.7,1.4],c:K}
-  ],[...eye(53,21,'#1a1020'),[59,29,2,1,'#c06a5a'],
-   // a few fur strokes in the coat
-   [30,30,2,1,RS],[34,29,2,1,RS],[38,31,2,1,RS],[28,34,2,1,RS],[12,24,2,1,RS],[16,26,2,1,RS],[50,21,1,2,RS]],O)},
+  ],[...eye(53,21,'#1a1020'),[59,29,2,1,'#c06a5a']],O)},
  rabbit:(f,Z=1)=>{const W='#d8d2e6',S='#a9a1c0',L='#f2eef8',P='#f0a8c0',O='#141a30';
   return f?blob(40,34,[{e:[8,19,4,4],c:L},{e:[17,22,12,7],c:W,s:S,l:L},{e:[10,29,5,2.4],c:S},{e:[28,26,3,2],c:S},
     {e:[24,4.5,3,8],c:W},{e:[30,5,3,8],c:W},{e:[24,5,1.4,6],c:P},{e:[30,5.5,1.4,6],c:P},{e:[28,15,8,7],c:W,s:S,l:L}],
@@ -2113,13 +2108,13 @@ function bREM(yo){
  // porpoising dolphins: each one leaps out on a true ballistic arc, dives back in, swims a shallow curve underwater
  // and leaps again further along, so it stays in view the whole way. Every exit and entry throws a splash
  const SPL=[],LEAP=[];
- for(let i=0;i<5;i++){const P=4.6+(i%3)*.9,cyc=(t+i*1.15)/P,V=cyc*2,span=w*.2,H=h*(.2+(i%3)*.05),Hd=H*.7,s2=2+(i%3)*.3,sec=P/2;
+ for(let i=0,N=w<330?2:3;i<N;i++){const P=4.6+(i%3)*.9,cyc=(t+i*1.6)/P,V=cyc*2,span=w*.2,H=h*(.2+(i%3)*.05),Hd=H*.7,s2=2+(i%3)*.3,sec=P/2;
   const base=hsh(i*6.6)*w*1.25,Wr=w*1.25+span*2,XV=q=>wrap(base+q*span-gx*.4,Wr)-w*.12;
   const YV=q=>{const g=((q%2)+2)%2;return g<1?surf-4*H*g*(1-g):surf+Hd*Math.sin(Math.PI*(g-1))};
   const TV=q=>{const g=((q%2)+2)%2;return g<1?Math.atan2(-4*H*(1-2*g),span):Math.atan2(Hd*Math.PI*Math.cos(Math.PI*(g-1)),span)};
   const L=14*s2/span*1.05,x=XV(V);
   if(Math.abs(XV(V-L)-x)<span)LEAP.push([x,YV(V),s2,TV(V),TV(V-L)-TV(V)]); // skip the one frame it wraps offscreen
-  if(i%2===0){const cs=s2*.55,Vc=V-.2,Lc=14*cs/span*1.05,xc=XV(Vc),YC=q=>surf+(YV(q)-surf)*.75; // a calf tags along just behind mom, on a smaller arc
+  if(i===0){const cs=s2*.55,Vc=V-.2,Lc=14*cs/span*1.05,xc=XV(Vc),YC=q=>surf+(YV(q)-surf)*.75; // a calf tags along just behind mom, on a smaller arc
    if(Math.abs(XV(Vc-Lc)-xc)<span&&Math.abs(xc-x)<span)LEAP.push([xc,YC(Vc)+2,cs,TV(Vc),TV(Vc-Lc)-TV(Vc)])}
   const g=((V%2)+2)%2,tau=(g%1)*sec;if(tau<.9)SPL.push([XV(V-(g%1)),tau,g<1?-1:1,i])}
  // water
