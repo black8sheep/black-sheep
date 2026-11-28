@@ -1715,7 +1715,7 @@ function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c
 
 /* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
-let N1F=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
+let N1F=null,N2R=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
 const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
 function amble(T,P,A){const q=(((T%P)+P)%P)/P*4,ph=Math.floor(q),f=q-ph,sm=f*f*(3-2*f),graze=Math.min(1,f*5,(1-f)*5);
  return ph===0?{x:-A+2*A*sm,gz:0,face:1}:ph===1?{x:A,gz:graze,face:1}:ph===2?{x:A-2*A*sm,gz:0,face:-1}:{x:-A,gz:graze,face:-1}}
@@ -1940,10 +1940,16 @@ function bN2(yo){
   if(i===3)owl(wrap(w*.66-gx*.3,w*1.4)-w*.2,L.base+yo-34)});
  meadow(g+1,yo,gx,FLOOR);grass(g+1,'#1f4a4a','#3a7a6a',null,gx);
  for(let i=Math.floor(gx/18)-1;i<(gx+w)/18+1;i++){if(hsh(i*3.3)<.6)continue;const fx=i*18-gx;[[0,0],[-1,-1],[1,-1],[-2,-2],[2,-2],[0,-2],[0,-3]].forEach(([a,b])=>fr(fx+a,g+b,1,1,'#2a6a5a'))}
- // rabbits hop along the floor with a kit behind each; a fox trots the other way
- for(let i=0;i<2;i++){const sp=7+i*2,W2=w*1.3,X=wrap(hsh(i*3.7)*W2+t*sp-gx*.95,W2)-w*.15,hp=(t*1.6+i*.37)%1,air=hp<.45;
-  crit('rabbit',air?1:0,X,g+3-(air?Math.sin(Math.PI*hp/.45)*6:0),1,false);
-  const hk=(t*1.6+i*.37-.18+1)%1,ak=hk<.45;crit('rabbit',ak?1:0,X-16,g+3-(ak?Math.sin(Math.PI*hk/.45)*4:0),1,false,.6)}
+ // rabbits mostly sit and chill, now and then hopping a little left or right; one has a kit that stays near her
+ if(!N2R)N2R=[[.12,1,0],[.12,.6,-18],[.52,1,0],[.83,1,0]].map(([b,z,o],k)=>({b,z,o,a:o,c:o,t0:-9,nx:1+k*1.3+Math.random()*2,fc:k%2?-1:1}));
+ {const W2=w*1.3,HD=.42;N2R.forEach((R,k)=>{if(k===3&&w<330)return;
+  if(R.t0>-9&&t-R.t0>=HD){R.o=R.c;R.t0=-9;R.nx=t+1.5+Math.random()*4}
+  if(R.t0===-9&&t>=R.nx){let d=Math.random()<.5?-1:1;if(k===1){const m=N2R[0],gap=(m.b*W2+m.o)-(R.b*W2+R.o);if(Math.abs(gap)>22)d=Math.sign(gap)}
+   if(k===0){const kt=N2R[1],gap=(kt.b*W2+kt.o)-(R.b*W2+R.o);if(Math.abs(gap)>26)d=Math.sign(gap)}
+   if(Math.abs(R.o+d*10)>Math.max(30,w*.12))d=-Math.sign(R.o)||d;R.a=R.o;R.c=R.o+d*(R.z>.9?7+Math.random()*6:4+Math.random()*4);R.fc=d;R.t0=t}
+  const u=R.t0===-9?1:Math.min(1,(t-R.t0)/HD),e=u*u*(3-2*u),o=R.t0===-9?R.o:R.a+(R.c-R.a)*e,air=R.t0!==-9&&u<1,
+   X=wrap(R.b*W2+o-gx*.95,W2)-w*.15;
+  crit('rabbit',air?1:0,X,g+3-(air?Math.sin(Math.PI*u)*(R.z>.9?6:4):0),1,R.fc<0,R.z)})}
  for(let i=0;i<10;i++){const ph=hsh(i*9.2);if(Math.sin(t*2.4+ph*30)<.4)continue;const x=wrap(hsh(i*4.4)*w-gx*.5,w),y=yo+h*(.55+hsh(i*2.6)*.2);fr(x-1,y,3,1,mix('#13234c','#5ff2c6',.3));fr(x,y,.5,1,'#b8ffe8')}}
 // night animals built like the sheep: overlapping round shapes, one outline around the whole silhouette,
 // light on top and shade underneath, little dot eyes with a shine. Each is painted once per frame into a sprite.
