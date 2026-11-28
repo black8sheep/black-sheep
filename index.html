@@ -131,8 +131,10 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .rmeter span.on{box-shadow:inset 0 0 0 2px #fff}
 @keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}}
 .intro .q{font-size:clamp(24px,3vw,32px)}
+.intro .vig{font-size:clamp(16px,1.7vw,21px);line-height:1.45;color:#c2cde0}.intro .daily{font-size:clamp(14px,1.4vw,18px)}.intro .legend{font-size:clamp(14px,1.4vw,18px)}.intro .qn{font-size:clamp(14px,1.3vw,17px)}
+@media(max-width:440px){.intro .legend{grid-template-columns:repeat(2,minmax(0,1fr))!important}.intro .legend span{font-size:13px!important;padding:5px 4px!important}}
 .mtitle{display:none;margin:0 0 4px;font:600 30px/1.1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.03em;text-shadow:0 3px 0 #0a101c}
-.play{flex:1;min-height:clamp(64px,8vw,78px);display:flex;align-items:center;justify-content:center;gap:.5em;white-space:nowrap;font:600 clamp(20px,6.2vw,40px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;
+.play{flex:1;min-height:clamp(52px,6vw,60px);display:flex;align-items:center;justify-content:center;gap:.5em;white-space:nowrap;font:600 clamp(19px,5.4vw,27px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;
  background:linear-gradient(#f8dc9c 0 45%,#f0c674 45% 100%);text-shadow:0 2px 0 #f9e6bd;padding:0 16px}
 .play:hover{background:linear-gradient(#fbe6b4 0 45%,#f6d697 45% 100%)}
 .play .pm{width:.95em;height:.95em;flex:none}.play .ps{width:.5em;height:.5em;flex:none;margin-top:-.7em;animation:twinkle 1.6s steps(2) infinite}
