@@ -33,12 +33,9 @@
 .vs-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:8px;margin:22px 0 8px}
 .vs-p{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px 10px;background:rgba(10,16,30,.45);min-width:0}
 .vs-p.win{background:linear-gradient(rgba(240,198,116,.18),rgba(240,198,116,.06));box-shadow:inset 0 0 0 2px var(--gold)}
-.vs-p .crown{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:24px;line-height:1;visibility:hidden;filter:drop-shadow(0 2px 0 #0a101c)}
-.vs-p.win .crown{visibility:visible;animation:vsbob 1.8s steps(4) infinite}
-.vs-shc{width:80px;height:60px;image-rendering:pixelated}
+.vs-shc{width:80px;height:68px;image-rendering:pixelated}
 .vs-p.win .vs-shc{animation:vsbob 1.8s steps(4) infinite}
 @keyframes vsbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.vs-p.win .crown{animation-name:vsbobc}@keyframes vsbobc{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-3px)}}
 .vs-n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 17px/1.2 "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}
 .vs-st{font:500 12px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.08em;color:var(--sc)}
 .vs-st.rainb{background:linear-gradient(90deg,#ff6b6b,#ffe66b,#7ee08a,#6bc8ff,#e58cff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -63,7 +60,7 @@
 .vs-row .list{max-height:none;margin-bottom:8px}.vs-row .list li{font-size:15px}
 .list li.them{color:#f6a3c8}.list li.them .bar i{background:#f28fbd}.list li.you.them{color:var(--gold)}
 .vs-tip{margin:10px 2px 0;font-size:12px;color:var(--mute);text-align:center}
-.vs-hyp{margin-top:14px}.vs-hyp p{margin:6px 0 2px;font:500 13px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.vs-hyp{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.vs-hyp>div{min-width:0}.vs-hyp p{margin:6px 0 2px;font:500 13px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
 .vs-hyp canvas{display:block;width:100%;height:auto}
 .vsbox{margin:18px 4px 0;padding:14px 14px 12px;background:var(--deep);box-shadow:inset 0 0 0 2px #5a3d63}
 .vsbox-h{margin:0 0 4px;font:600 18px/1.2 "Pixelify Sans",system-ui,sans-serif;color:#f6b8d4}
@@ -74,17 +71,21 @@
 .vsmsg{margin:8px 0 0;font-size:13px;color:var(--mint);min-height:1em}
 .vsin{margin:10px 0 4px;padding:12px 14px;background:rgba(242,143,189,.1);box-shadow:inset 0 0 0 2px rgba(242,143,189,.55)}
 .vsin-sh{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}.vsin-sh b{font:600 18px/1 "Pixelify Sans",system-ui,sans-serif;color:#f28fbd}
-.vsin-sh .vs-shc{width:64px;height:48px}
+.vsin-sh .vs-shc{width:64px;height:54px}
 .vsin-t{margin:0;font:500 clamp(17px,1.8vw,21px)/1.3 "Pixelify Sans",system-ui,sans-serif;color:#fff}.vsin-t b{color:#f6b8d4}
 .vsin-s{margin:4px 0 0;font-size:14px;color:#c2cde0}
 .endwrap.solo{grid-template-columns:minmax(0,640px);justify-content:center}
-@media(max-width:620px){.vs{padding:14px 10px 12px}.vs-shc{width:64px;height:48px}.vs-pts b{font-size:24px}
+@media(max-width:620px){.vs{padding:14px 10px 12px}.vs-shc{width:64px;height:54px}.vs-pts b{font-size:24px}
  /* phones: each side stacks, moon and points on top, the answer underneath with room for two lines */
  .vs-a{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"m p" "e e";gap:3px 6px;padding:6px 6px;align-self:stretch;align-content:start}
  .vs-a i{grid-area:m}.vs-a b{grid-area:p}.vs-a em{grid-area:e;font-size:13px}
  .vs-a.r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"p m" "e e"}.vs-a.r b{text-align:right}
  .vs-row summary{align-items:stretch}.vs-no{align-self:center}}
 .px.main.intro .vsin{order:-1}
+
+.introlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px}.introlinks .howlink{margin:6px 0 0!important}
+.vslink{color:#f6a3c8!important}
+.vsstart .vsbox{margin:8px 0 4px;text-align:left}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -1808,8 +1809,8 @@ const cleanName=x=>String(x||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0
 const VS=(()=>{try{const q=new URLSearchParams(location.search).get('vs');if(!q)return null;const o=JSON.parse(b64d(q));
  if(!o||!/^\d{4}-\d\d-\d\d$/.test(o.d)||o.d>TODAY||!Array.isArray(o.p)||o.p.length<1||o.p.length>2)return null;
  const p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,7).map(a=>[Number.isInteger(a?.[0])&&a[0]>=-1&&a[0]<60?a[0]:-1,Number.isInteger(a?.[1])&&a[1]>=0&&a[1]<=100?a[1]:0])}));
- if(p.some(x=>x.r.length!==7))return null;
- const mode=p.length===2?'match':p[0].i===ME?'mine':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
+ if(p.some(x=>x.r.length!==7&&!(p.length===1&&x.r.length===0)))return null;
+ const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
 const NIGHT=VS?VS.d:TODAY,DAYN=dayNum(NIGHT);
 function pickDay(bank,day=NIGHT){ // prompts dated that day first, then a rotation of the undated and earlier-dated ones, the same for everyone that day
  const pinned=bank.filter(p=>p.date===day),pool=bank.filter(p=>!p.date||p.date<day).sort((x,y)=>strHash(x.q)-strHash(y.q));
@@ -1988,12 +1989,13 @@ function intro(){clearInterval(tick);wakeVis();clearOv();
  <p class="mtitle">BLACK SHEEP</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · 1v1':''}</p>
  <p class="q">Be the answer nobody else gave.</p>${vsIntro()}
- <div class="row">${VS&&VS.mode==='mine'?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>
- <button class="howlink" id="how">How to play</button>
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>
+ <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink vslink" id="vsStart" aria-expanded="false">⚔ Challenge a friend</button>'}</div>${VS?'':`<div class="vsstart" id="vsStartBox" hidden>${vsBox('invite')}</div>`}
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
  $('how').onclick=howOpen;vsSheep();
- if(VS&&VS.mode==='mine'){$('vsCopy').onclick=()=>vsShare('Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
+ if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip');if(open)$('vsName').focus({preventScroll:true})};vsWire('invite')}
+ if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep 1v1: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
@@ -2121,10 +2123,10 @@ function end(){wakeVis();
  <p class="bubble-cap">What your friends will see</p>
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">WAKE UP</button></div>
- <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${VS?'':vsBox('new')}${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div>
+ <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new')}${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div>
  <div class="px"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
   <p class="vsub">${esc(P[i].q)}</p><p class="pearl">${esc(P[i].pearl)}</p>${answerList(P[i],r.k)}</details>`).join('')}</div></div>`;
- drawHyp($('scH'));vsWire(ch?'back':VS?'':'new',mine,them);
+ drawHyp($('scH'));vsWire(ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);
  $('cp').onclick=async()=>{const b=$('cp');let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
   if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
@@ -2149,7 +2151,7 @@ function vsCard(A,B){
  const out=ta!==tb?Math.sign(ta-tb):Math.sign(wa-wb),W=out>0?A:B; // most points wins; if the points tie, more prompts won
  const head=out===0?'DEAD HEAT':W.me?'YOU SLEPT DEEPER':`${vsName(W).toUpperCase()} SLEPT DEEPER`;
  const sub=ta!==tb?`by ${Math.abs(ta-tb)} points · prompts won ${wa}–${wb}`:out===0?`${ta} points each · prompts won ${wa}–${wb}`:`tied on points, won more prompts · ${wa}–${wb}`;
- const pl=(X,t,win,flip)=>{const st=stageOfScore(t);return `<div class="vs-p${win?' win':''}" style="--sc:${HYC[st]}"><span class="crown" aria-hidden="true">👑</span><span class="vs-sh" data-skin="${vsSkin(X.res)}" data-f="${flip?1:0}"></span>
+ const pl=(X,t,win,flip)=>{const st=stageOfScore(t);return `<div class="vs-p${win?' win':''}" style="--sc:${HYC[st]}"><span class="vs-sh" data-skin="${vsSkin(X.res)}" data-f="${flip?1:0}" data-c="${win?1:0}"></span>
   <b class="vs-n">${vsName(X)}</b><span class="vs-st${st===4?' rainb':''}">${STAGES[st].n.toUpperCase()}</span><span class="vs-pts"><b>${t}</b> pts</span></div>`};
  const side=(r,i,w,cls)=>`<span class="vs-a${cls}${w?' w':''}"><i>${MOONS[lvl(r)]}</i><em>${r.k>=0?esc(P[i].a[r.k][0]):r.k===-2?'(answered)':'—'}</em><b>+${r.p}</b></span>`;
  const rows=A.res.map((r,i)=>{const q=B.res[i];return `<details class="vs-row"><summary>${side(r,i,r.p>q.p,'')}<span class="vs-no">${i+1}</span>${side(q,i,q.p>r.p,' r')}</summary>
@@ -2162,26 +2164,40 @@ function vsCard(A,B){
  <div class="vs-key"><span>${nA}</span><span>${nB}</span></div>
  <div class="vs-rows">${rows}</div>
  <p class="vs-tip">Tap a prompt for the question and every answer${A.me?' (yours in gold, theirs in pink)':''}.</p>
- <div class="vs-hyp"><p>${nA}</p><canvas class="h" data-who="a" width="1040" height="210"></canvas><p>${nB}</p><canvas class="h" data-who="b" width="1040" height="210"></canvas></div>
+ <div class="vs-hyp"><div><p>${nA}</p><canvas class="h" data-who="a" width="600" height="300"></canvas></div><div><p>${nB}</p><canvas class="h" data-who="b" width="600" height="300"></canvas></div></div>
  ${VS&&!VSSAME?'<p class="vs-tip">The prompts changed after this challenge was made, so only the points are compared.</p>':''}</div>`}
 // after a vs card is in the page: draw both sheep and both hypnograms
 function vsPaint(A,B){vsSheep();card.querySelectorAll('.vs-hyp canvas').forEach(c=>drawHyp(c,(c.dataset.who==='a'?A:B).res))}
 function vsSheep(){card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1';
- const c=offscreen(40,30,()=>drawSheep(ctx,20,18,{skin:el.dataset.skin||'plain',legs:'stand',eyes:'closed',fx:f?-1:1,tw:0}));c.className='vs-shc';el.replaceWith(c)})}
+ const c=offscreen(40,34,()=>{drawSheep(ctx,20,22,{skin:el.dataset.skin||'plain',legs:'stand',eyes:'closed',fx:f?-1:1,tw:0});if(el.dataset.c==='1')crown(f?40-CRX[0]:CRX[0],CRX[1])});c.className='vs-shc';if(el.dataset.c==='1')c.setAttribute('aria-label','winner');el.replaceWith(c)})}
+// a little pixel crown, centred on x with its base at y (scene units)
+const CRX=[30.5,10];
+function crown(x,y){const G='#f6cf6a',D='#c08a2c',L='#fff6cf',O='#2a1c0a',R=[[-4,-2,8,2.5],[-4,-4.5,1.5,2.5],[-.75,-5,1.5,3],[2.5,-4.5,1.5,2.5]];
+ R.forEach(([a,b,w,h])=>fr(x+a-.5,y+b-.5,w+1,h+1,O));R.forEach(([a,b,w,h])=>fr(x+a,y+b,w,h,G));
+ fr(x-4,y,8,.5,D);fr(x-.5,y-1.5,1,1,'#e8587e');fr(x-3,y-1.5,1,.5,L);fr(x-3.5,y-4,.5,.5,L);fr(x-.25,y-4.5,.5,.5,L);fr(x+3,y-4,.5,.5,L)}
 function vsIntro(){if(!VS)return '';
+ if(VS.mode==='mineinv')return `<div class="vsin"><p class="vsin-t">This is your 1v1 invite</p><p class="vsin-s">Send it to a friend. They play first and send their night back to you; you play it next and you both see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
+ if(VS.mode==='invite')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
+  <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> invited you to a 1v1</p><p class="vsin-s">You go first. Play the 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}, then send your night back so they can play it.</p></div>`;
  if(VS.mode==='mine')return `<div class="vsin"><p class="vsin-t">This is your 1v1 link</p><p class="vsin-s">Send it to a friend. They play the same 7 prompts, then send their result back to you.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='challenge')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
   <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> challenged you to a 1v1</p><p class="vsin-s">Same 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}. Their score stays hidden until you finish.</p></div>`;
  return ''}
-function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'';
- return `<div class="vsbox"><p class="vsbox-h">${kind==='back'?'Send it back':'⚔ 1v1'}</p>
- <p class="vsbox-s">${kind==='back'?`Send your result to ${who} so they see who won too.`:'Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.'}</p>
- <div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="vsGo" class="vsbtn">${kind==='back'?'SEND RESULT':'CHALLENGE A FRIEND'}</button></div>
+const VSBOX={new:['⚔ 1v1','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
+ invite:['⚔ 1v1',"Your friend plays tonight's prompts first and sends you their night. You play it next, then you both see who slept deeper.",'SEND INVITE'],
+ back:['Send it back','Send your result to WHO so they see who won too.','SEND RESULT'],
+ reply:['Your turn to send','Send your night to WHO. They play it next, then you both see who slept deeper.','SEND TO WHO']};
+function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',kind==='reply'?(VS.p[0].n?who.toUpperCase():'FRIEND'):who));
+ return `<div class="vsbox"><p class="vsbox-h">${hd}</p>
+ <p class="vsbox-s">${tx}</p>
+ <div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="vsGo" class="vsbtn">${bt}</button></div>
  <p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`}
 function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const inp=$('vsName'),go=$('vsGo');
  inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}});
  go.onclick=()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}
   const tot=total(),c=cur(),st=c===4?'REM':STAGES[c].n;
+  if(kind==='invite')return vsShare(`${MYNAME?MYNAME+' invited you':"You're invited"} to a Black Sheep 1v1 (Night #${DAYN}). Play it, then send me your result 🐑`,vsLink([{i:ME,n:MYNAME,r:[]}]),go,$('vsMsg'));
+  if(kind==='reply')return vsShare(`Your turn! I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Play it and see who slept deeper 🐑`,vsLink([meP()]),go,$('vsMsg'));
   if(kind==='new')vsShare(`I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Can you sleep deeper? 🐑`,vsLink([meP()]),go,$('vsMsg'));
   else vsShare(`I took your Black Sheep 1v1 (Night #${DAYN}). See who slept deeper 🐑`,vsLink([VS.p[0],meP()]),go,$('vsMsg'))}}
 // phones get the share sheet; everywhere else the message and link go on the clipboard
