@@ -1871,10 +1871,12 @@ function answer(txt){
 // every answer for a prompt, most common first, with the player's own highlighted
 function answerList(p,k){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k?'you':''}"><span>${esc(a[0])}${a[3]?' <em class="gtag">GUNNER</em>':''}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
 const yours=(r,i)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0]);
+// a miss while the sheep is still up reads STILL AWAKE; once it's asleep, say plainly what happened
+const MISSAWAKE=()=>total()===0,MISSH=r=>MISSAWAKE()?'STILL AWAKE':r.t?'NOT ON THE LIST':'TIME RAN OUT';
 function showQuiet(p,r){wakeVis(); // phone reveal: rarity up front as a badge and meter; the full answer spread waits for the end screen
  const last=S.i===P.length-1,c=cur(),tr=r.k<0?-1:tierOf(r.pct),TC=['#ecd3a0','#e3a983','#a8a0d8','#f0c674'];
  const meter=`<div class="rmeter" aria-hidden="true">${TIERS.map((_,i)=>`<span class="${i===tr?'on':''}${i<=tr?' lit':''}" style="--c:${TC[i]}"></span>`).join('')}</div>`;
- const head=r.k<0?(r.t?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">Not in the answer bank. No points this round.</p>`:`<p class="verdict miss">TIME RAN OUT</p><p class="vsub">No points this round.</p>`)
+ const head=r.k<0?`<p class="verdict miss">${MISSH(r)}</p><p class="vsub">${MISSAWAKE()?(r.t?'Not on the list. ':'Time ran out. '):''}No points this round.</p>`
   :`<div class="rbadge" style="--c:${TC[tr]}"><b>${r.g?'GUNNER':TIERS[tr][0].toUpperCase()}</b><span>+${r.p}</span></div>${meter}
   <p class="vsub">${esc(p.a[r.k][0])}: ${p.a[r.k][1]}% of players${r.look&&LOOK[r.look]?'. '+LOOK[r.look]:''}</p>`;
  card.innerHTML=`<div class="px main"><p class="qn">Prompt ${S.i+1} of ${P.length} · now in ${STAGES[c].n}${c<4?`, ${T[c+1]-total()} to ${STAGES[c+1].n}`:''}</p><p class="q" style="font-size:19px">${esc(p.q)}</p>${head}
@@ -1884,7 +1886,7 @@ function showQuiet(p,r){wakeVis(); // phone reveal: rarity up front as a badge a
 function show(){wakeVis();
  const p=P[S.i],r=S.res[S.i];const c=cur();
  if(MQ.matches)return showQuiet(p,r); // phones: rarity now, the full answer spread at the end
- const head=r.k<0?(r.t?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">"${esc(r.t)}" is not in the answer bank. Flagged for review.</p>`:`<p class="verdict miss">TIME RAN OUT</p><p class="vsub">No points this round.</p>`)
+ const head=r.k<0?`<p class="verdict miss">${MISSH(r)}</p><p class="vsub">${r.t?`"${esc(r.t)}" isn't on the list. Flagged for review.`:MISSAWAKE()?'Time ran out. No points this round.':'No points this round.'}</p>`
   :`<p class="verdict">+${r.p} · ${r.g?'GUNNER':TIERS[tierOf(r.pct)][0].toUpperCase()}</p><p class="vsub">${esc(p.a[r.k][0])}: ${p.a[r.k][1]}% of players${r.look&&LOOK[r.look]?'. '+LOOK[r.look]:''}</p>`;
  const last=S.i===P.length-1;
  card.innerHTML=`<div class="px main"><p class="qn">Prompt ${S.i+1} of ${P.length} · now in ${STAGES[c].n}${c<4?`, ${T[c+1]-total()} to ${STAGES[c+1].n}`:''}</p><p class="q" style="font-size:21px">${esc(p.q)}</p>${head}
