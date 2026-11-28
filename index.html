@@ -1495,7 +1495,7 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
  if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
 /* ---------- music: lofi chiptune that slows with each sleep stage and goes wild in REM ---------- */
-const MUS={on:false,next:0,step:0,st:-1,iv:0,off:false,mi:3};try{MUS.off=localStorage.getItem('bs-music')==='off'}catch(e){}let MB=null,MG=null,MF=null,NZ=null,PWV=null,PWS=null;
+const MUS={on:false,next:0,step:0,st:-1,iv:0,off:false,mi:3,bpm:86};try{MUS.off=localStorage.getItem('bs-music')==='off'}catch(e){}let MG=null,MF=null,NZ=null,PWV=null,PWS=null;
 const mf=m=>440*Math.pow(2,(m-69)/12),PENT=[60,62,64,67,69,72,74,76];
 const CHD=[{r:38,t:[62,65,69,72]},{r:43,t:[62,65,67,71]},{r:36,t:[60,64,67,71]},{r:45,t:[60,64,67,69]}];
 // per stage: tempo, lowpass cutoff, swing, bass style, arp spacing (16ths, 0 = held pad), melody density, drums, vinyl crackle
@@ -1511,11 +1511,11 @@ function musInit(a){MG=a.createGain();MG.gain.value=0;MF=a.createBiquadFilter();
  const N=24,re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++)re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*.25);PWV=a.createPeriodicWave(re,im);
  const rs=new Float32Array(8),is=new Float32Array(8);for(let n=1;n<8;n++)rs[n]=2/(n*n*Math.PI)*Math.sin(n*Math.PI*.25);PWS=a.createPeriodicWave(rs,is)}
 function mn(a,m,t0,dur,kind,vol,at=.008){const o=a.createOscillator(),g=a.createGain();if(kind==='p')o.setPeriodicWave(PWV);else if(kind==='s')o.setPeriodicWave(PWS);else o.type=kind;o.frequency.value=mf(m);o.detune.value=(Math.random()-.5)*14;
- g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+at);g.gain.setValueAtTime(vol,t0+Math.max(at,dur*.35));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(MB||MG);o.start(t0);o.stop(t0+dur+.05)}
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+at);g.gain.setValueAtTime(vol,t0+Math.max(at,dur*.35));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(MG);o.start(t0);o.stop(t0+dur+.05)}
 function mz(a,t0,dur,vol,fq,type){const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NZ;f.type=type;f.frequency.value=fq;
- g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f).connect(g).connect(MB||MG);s.start(t0,Math.random()*.4);s.stop(t0+dur+.02)}
+ g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f).connect(g).connect(MG);s.start(t0,Math.random()*.4);s.stop(t0+dur+.02)}
 function mk(a,t0,vol){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t0);o.frequency.exponentialRampToValueAtTime(42,t0+.12);
- g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);o.connect(g).connect(MB||MG);o.start(t0);o.stop(t0+.26)}
+ g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);o.connect(g).connect(MG);o.start(t0);o.stop(t0+.26)}
 function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,ch=CHD[(R?s>>3:b)%4],T=t+(i%4===2?c.sw*d*2:0);
  if(c.bass===3){if(i%2===0)mn(a,ch.r+(i%4?12:0),T,d*1.5,'triangle',.5)}
  else if(c.bass===0){if(i===0)mn(a,ch.r,T,d*15,'triangle',.4)}
@@ -1531,18 +1531,18 @@ function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,ch=CHD[(R
 function musTick(){const a=AC;if(!a||!MUS.on||MUS.off||a.state!=='running')return;const ahead=a.currentTime+.25;
  if(MUS.next<a.currentTime)MUS.next=a.currentTime+.05;
  const st=tr?tr.to:typeof db==='number'?db:0;
- if(st!==MUS.st){const now=a.currentTime,c=MST[st],first=MUS.st<0;MUS.st=st;MUS.step=0;MUS.next=now+.03;
-  if(MB){const old=MB;old.gain.setTargetAtTime(0,now,.12);setTimeout(()=>old.disconnect(),1500)}MB=a.createGain();MB.connect(MG);
-  MF.frequency.setTargetAtTime(c.cut,now,first?.05:.25);MG.gain.setTargetAtTime(c.vol,now,first?.12:.2)}
+ // a new stage never restarts the song: the groove keeps its place while tempo, tone and volume glide to the new stage
+ if(st!==MUS.st){const now=a.currentTime,c=MST[st],first=MUS.st<0;MUS.st=st;if(first){MUS.bpm=c.bpm;MUS.next=now+.05}
+  MF.frequency.setTargetAtTime(c.cut,now,first?.05:st===4?.4:1.2);MG.gain.setTargetAtTime(c.vol,now,first?.12:.8)}
  while(MUS.next<ahead){
-  const c=MST[MUS.st],d=60/c.bpm/4;mstep(a,c,MUS.step,MUS.next,d);MUS.next+=d;MUS.step++}}
+  const c=MST[MUS.st];MUS.bpm+=(c.bpm-MUS.bpm)*(MUS.st===4?.12:.05);if(Math.abs(c.bpm-MUS.bpm)<.3)MUS.bpm=c.bpm;const d=60/MUS.bpm/4;mstep(a,c,MUS.step,MUS.next,d);MUS.next+=d;MUS.step++}}
 function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e){return}MUS.on=true;MUS.next=a.currentTime+.15;MUS.iv=setInterval(musTick,40)}
 // start right away when the browser allows it; otherwise the very first tap or key unlocks it
 ['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,()=>{musStart();audio()},{passive:true}));
 try{musStart()}catch(e){}
 function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
 $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem('bs-music',MUS.off?'off':'on')}catch(e){}
- if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(MUS.off?0:MST[Math.max(0,MUS.st)].vol,AC.currentTime,.15)}if(!MUS.off){MUS.next=0;MUS.st=-1;MUS.step=0}musBtn()});musBtn();
+ if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(MUS.off?0:MST[Math.max(0,MUS.st)].vol,AC.currentTime,.15)}if(!MUS.off){MUS.next=0;MUS.st=-1}musBtn()});musBtn();
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 const MQ=matchMedia('(max-width:620px)');
 const TOUCH=matchMedia('(pointer:coarse)').matches||MQ.matches;
