@@ -1901,7 +1901,7 @@ const VS=(()=>{try{const q=new URLSearchParams(location.search).get('vs');if(!q|
  if(p.some(x=>x.r.length!==7&&!(p.length===1&&x.r.length===0)))return null;
  const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
 // live 1v1: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
-const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase(),d=q.get('d')||'';return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&/^\d{4}-\d\d-\d\d$/.test(d)?{c,d}:null})(),LIVE=!!ROOM;
+const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase(),d=q.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&/^\d{4}-\d\d-\d\d$/.test(d)?{c,d}:null})(),LIVE=!!ROOM; // the short link carries only the room; the night comes from the room itself
 const NIGHT=ROOM?ROOM.d:VS?VS.d:TODAY,DAYN=dayNum(NIGHT);if(LIVE)document.documentElement.classList.add('live');
 function pickDay(bank,day=NIGHT){ // prompts dated that day first, then a rotation of the undated and earlier-dated ones, the same for everyone that day
  const pinned=bank.filter(p=>p.date===day),pool=bank.filter(p=>!p.date||p.date<day).sort((x,y)=>strHash(x.q)-strHash(y.q));
@@ -2293,7 +2293,7 @@ function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const
  inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}});
  go.onclick=()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}
   const tot=total(),c=cur(),st=c===4?'REM':STAGES[c].n;
-  if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}&d=${NIGHT}`;return}
+  if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}`;return}
   if(kind==='invite')return vsShare(`${MYNAME?MYNAME+' invited you':"You're invited"} to a Black Sheep 1v1 (Night #${DAYN}). Play it, then send me your result 🐑`,vsLink([{i:ME,n:MYNAME,r:[]}]),go,$('vsMsg'));
   if(kind==='reply')return vsShare(`Your turn! I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Play it and see who slept deeper 🐑`,vsLink([meP()]),go,$('vsMsg'));
   if(kind==='new')vsShare(`I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Can you sleep deeper? 🐑`,vsLink([meP()]),go,$('vsMsg'));
@@ -2312,7 +2312,7 @@ const vsPl=(X,t,win,flip,note)=>{const st=stageOfScore(t);return `<div class="vs
 
 /* ---------- live 1v1: a room on the server, both players at once ---------- */
 const LV={ws:null,st:null,off:0,tries:0,got:false,dead:false,cd:0,ping:0,last:''};
-const liveURL=()=>`${SITE}/?room=${ROOM.c}&d=${NIGHT}`;
+const liveURL=()=>`${SITE}/?room=${ROOM.c}`;
 function liveSend(m){try{if(LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify(m))}catch(e){}}
 function liveConnect(){if(LV.dead)return;
  let w;try{w=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/room/${ROOM.c}?id=${ME}&n=${encodeURIComponent(MYNAME)}&d=${NIGHT}`)}catch(e){return liveDown()}
@@ -2328,6 +2328,7 @@ function liveInit(){clearInterval(tick);wakeVis();clearOv();S.phase=S.phase==='s
  if(S.phase==='lobby')liveLobby();liveConnect()}
 // what changed: redraw the lobby, start the countdown, follow the friend's answers, or update the result card
 function liveState(){const m=LV.st,me=liveMe(),op=liveOpp();if(!me)return;
+ if(m.night&&m.night!==NIGHT&&S.phase==='lobby'){location.replace(`${location.pathname}?room=${ROOM.c}&d=${m.night}`);return} // friend's clock is on another date: load the room's night
  if(m.start&&(S.phase==='lobby'||S.phase==='start')){
   if(me.r.length>S.res.length){S.res=resOf({r:me.r},true);S.i=S.res.length;resetScene();meta()} // back after a reload: pick up where you were
   if(S.res.length>=7){S.phase='end';return end()}
@@ -2352,7 +2353,7 @@ function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both
  if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
  const inp=$('vsName');let nt=0;inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
  $('lvGo').onclick=()=>{sfx('blip');liveSend({t:'ready',on:!meR})};
- $('lvShare').onclick=()=>vsShare(`Join my Black Sheep 1v1 (Night #${DAYN}). We play at the same time 🐑`,liveURL(),$('lvShare'),$('vsMsg'));
+ $('lvShare').onclick=()=>vsShare('⚔️ Black Sheep 1v1',liveURL(),$('lvShare'),$('vsMsg'));
  $('lvSolo').onclick=()=>location.href=location.pathname}
 function liveCountdown(at){if(LV.cd)return;card.innerHTML='';S.phase='count';liveOppBar();
  const el=document.createElement('div');el.className='cd';scene.appendChild(el);let lastN=0;
