@@ -160,6 +160,14 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .vs-row .rv-body{margin:6px 2px 4px}
 .vs-q{margin:0!important;padding:8px 10px;background:var(--deep);box-shadow:inset 3px 0 0 #f28fbd;color:#fff!important;font-size:15px!important}
 @media(max-width:620px){.rv-body{margin-left:0}}
+
+/* the stage and hypnogram ride in their own small box; the question gets a box of its own underneath */
+.ovp.q-box.q-head{margin-bottom:12px}
+.q-head .qrow{margin:calc(-1*var(--py)) calc(-1*var(--px))!important;padding:9px var(--px) 10px!important}
+.q-head .qrow::before,.q-head .qrow::after{display:none}
+.ovp.q-box.q-main{padding:calc(var(--py) + 2px) var(--px)}
+.q-main .q{margin:0!important}
+@media(max-width:620px){.ovp.q-box.q-head{margin-bottom:8px}.q-head .qrow{padding:6px var(--px) 7px!important}}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -2126,7 +2134,7 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 
 function ask(){wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
- const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini')); // just the prompt, so the scene stays in view
+ const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini')); // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Your answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
