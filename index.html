@@ -1521,7 +1521,7 @@ const mf=m=>440*Math.pow(2,(m-69)/12),PENT=[60,62,64,67,69,72,74,76];
 const CHD=[{r:38,t:[62,65,69,72]},{r:43,t:[62,65,67,71]},{r:36,t:[60,64,67,71]},{r:45,t:[60,64,67,69]}];
 // per stage: tempo, lowpass cutoff, swing, bass style, arp spacing (16ths, 0 = held pad), melody density, drums, vinyl crackle
 const MST=[
- {bpm:86,cut:1700,sw:.08,bass:2,arp:2,mel:.5,kick:[0,8],snr:[4,12],hat:2,crk:.18,vol:.055,pad:.045},
+ {bpm:86,cut:1700,sw:.08,bass:2,arp:4,ars:1.1,md:1.6,mel:.3,kick:[0,8],snr:[4,12],hat:2,crk:.18,vol:.055,pad:.03},
  {bpm:74,cut:1350,sw:.08,bass:2,arp:2,mel:.4,kick:[0,8],snr:[8],hat:2,crk:.2,vol:.055,pad:.05},
  {bpm:64,cut:1050,sw:.08,bass:2,arp:4,mel:.3,kick:[],snr:[],hat:4,kc:1,sp:1,crk:.24,vol:.052,pad:.055},
  {bpm:54,cut:800,sw:0,bass:2,arp:4,mel:.2,kick:[0,8],snr:[],hat:8,crk:.28,vol:.05,pad:.065},
@@ -1541,9 +1541,9 @@ function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,ch=CHD[(R
  if(c.bass===3){if(i%2===0)mn(a,ch.r+(i%4?12:0),T,d*1.5,'triangle',.5)}
  else if(c.bass===0){if(i===0)mn(a,ch.r,T,d*15,'triangle',.4)}
  else{if(i===0)mn(a,ch.r,T,d*(c.bass===2?8.5:16),'triangle',.45);if(c.bass===2&&i===8)mn(a,ch.r+7,T,d*8.5,'triangle',.36)}
- if(c.arp&&i%c.arp===0)mn(a,ch.t[(i/c.arp)%4]+(R?12:0),T,d*Math.min(c.arp*1.9,9),R?'p':'s',R?.15:c.arp>2?.1:.12,R?.008:.025);
+ if(c.arp&&i%c.arp===0)mn(a,ch.t[(i/c.arp)%4]+(R?12:0),T,d*Math.min(c.arp*(c.ars||1.9),9),R?'p':'s',R?.15:c.arp>2?.1:.12,R?.008:.025);
  if(c.pad&&i===0)ch.t.forEach(n=>mn(a,n,T,d*17,'triangle',c.pad,.4));
- const me=R?1:2;if(i%me===0&&Math.random()<c.mel){MUS.mi=Math.max(0,Math.min(7,MUS.mi+(R?Math.floor(Math.random()*7)-3:[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)])));mn(a,PENT[MUS.mi]+(R?12:0),T,d*me*(R?1.1:2.8),R?'p':'s',R?.1:.1,R?.008:.04)}
+ const me=R?1:2;if(i%me===0&&Math.random()<c.mel){MUS.mi=Math.max(0,Math.min(7,MUS.mi+(R?Math.floor(Math.random()*7)-3:[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)])));mn(a,PENT[MUS.mi]+(R?12:0),T,d*me*(R?1.1:c.md||2.8),R?'p':'s',R?.1:.1,R?.008:.04)}
  if(R&&b%4===3&&i>=12)[0,.5].forEach((o,k)=>mn(a,PENT[((i-12)*2+k)%8]+24,T+o*d,d*.6,'p',.08));
  if(c.kick.includes(i))mk(a,T,R?.9:MUS.st===3?.32:.45);
  if(c.kc&&i===0){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(95,T);o.frequency.exponentialRampToValueAtTime(34,T+d*2.2);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.7,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d*3);o.connect(g).connect(MG);o.start(T);o.stop(T+d*3.1)}
