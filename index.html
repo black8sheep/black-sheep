@@ -1975,8 +1975,8 @@ function headSprite(skin,ph=0,eyes='closed'){ // the head drawn once per look, c
   TUFT.forEach(([dx,dy,r])=>{for(let a=-2.6;a<-.5;a+=.18)P(hx+dx+Math.cos(a)*(r-1.3),hy+dy+Math.sin(a)*(r-1.3),k.wl)});
   const closed=(ex,ey)=>{for(let i=-3;i<=3;i++){const yy=ey+1.5-Math.round(.16*i*i);P(ex+i,yy,'#cfc6e6');if(Math.abs(i)<3)P(ex+i,yy+1,'#cfc6e6')}};
   [[hx-2,hy],[hx+7,hy-1]].forEach(([ex,ey])=>{if(skin==='gunner'){const cy=ey+1;R(ex,cy-3,1,7,'#ffd54a');R(ex-3,cy,7,1,'#ffd54a');R(ex,cy-1,1,3,'#fff6c8');R(ex-1,cy,3,1,'#fff6c8');P(ex,cy,'#ffffff')}
-   else if(eyes==='open'){E(ex+.5,ey+1,2.6,2.8,'#eae4f8');R(ex,ey,2,3,'#120f18');P(ex,ey,'#ffffff')} // wide awake: round eyes with a glint
-   else if(eyes==='half'){R(ex-2,ey+1,6,1,'#eae4f8');R(ex-1,ey+2,4,1,'#120f18');R(ex-2,ey,6,1,'#2e2a38')} // drowsy: lids half down
+   else if(eyes==='open'){for(let i=-3;i<=3;i++){const yy=ey+Math.round(.16*i*i);P(ex+i,yy,'#cfc6e6');if(Math.abs(i)<3)P(ex+i,yy-1,'#cfc6e6')}} // awake: happy upside-down u's
+   else if(eyes==='half'){R(ex-3,ey+1,7,2,'#cfc6e6')} // in between: a flat sleepy line
    else closed(ex,ey)});
 })}
 function drawSheep(c,x,y,o){
