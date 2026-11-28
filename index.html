@@ -2203,14 +2203,14 @@ function vsCard(A,B){
 // after a vs card is in the page: draw both sheep and both hypnograms
 function vsPaint(A,B){vsSheep();card.querySelectorAll('.vs-hyp canvas').forEach(c=>drawHyp(c,(c.dataset.who==='a'?A:B).res))}
 function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); // backing store at the screen's own pixel density, so the sprite stays crisp
- card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',W=48,H=34,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
-  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>drawSheep(ctx,W/2+(f?-2:2),22,{skin:el.dataset.skin||'plain',legs:'stand',eyes:'closed',fx:f?-1:1,tw:0}));
+ card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',W=gun?63:42,H=gun?55:36,sx0=gun?38.5:17.5,sy0=gun?37.5:18.5,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
+  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>drawSheep(ctx,f?W-sx0:sx0,sy0,{skin:el.dataset.skin||'plain',legs:'stand',eyes:'closed',fx:f?-1:1,tw:0}));
   c.className='vs-shc';c.style.width=W*2+'px';c.style.height=H*2+'px';
   const w=document.createElement('span');w.className='vs-shw';w.appendChild(c);
-  if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W*2-CRX[0]*2:CRX[0]*2)+'px';cr.style.top=CRX[1]*2+'px';w.appendChild(cr)}
+  if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+CRX[1])*2+'px';w.appendChild(cr)}
   el.replaceWith(w)})}
 // a little pixel crown, centred on x with its base at y (scene units)
-const CRX=[36.5,11.5]; // where the crown sits on the sheep's head (scene units, sheep facing right)
+const CRX=[10.5,-10.5]; // where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
 function vsIntro(){if(!VS)return '';
  if(VS.mode==='mineinv')return `<div class="vsin"><p class="vsin-t">This is your 1v1 invite</p><p class="vsin-s">Send it to a friend. They play first and send their night back to you; you play it next and you both see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='invite')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
