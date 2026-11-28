@@ -1495,42 +1495,48 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
  if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
 /* ---------- music: lofi chiptune that slows with each sleep stage and goes wild in REM ---------- */
-const MUS={on:false,next:0,step:0,st:-1,iv:0,off:false};try{MUS.off=localStorage.getItem('bs-music')==='off'}catch(e){}let MG=null,MF=null,NZ=null,PWV=null;
+const MUS={on:false,next:0,step:0,st:-1,iv:0,off:false,mi:3};try{MUS.off=localStorage.getItem('bs-music')==='off'}catch(e){}let MB=null,MG=null,MF=null,NZ=null,PWV=null,PWS=null;
 const mf=m=>440*Math.pow(2,(m-69)/12),PENT=[60,62,64,67,69,72,74,76];
 const CHD=[{r:38,t:[62,65,69,72]},{r:43,t:[62,65,67,71]},{r:36,t:[60,64,67,71]},{r:45,t:[60,64,67,69]}];
 // per stage: tempo, lowpass cutoff, swing, bass style, arp spacing (16ths, 0 = held pad), melody density, drums, vinyl crackle
 const MST=[
- {bpm:86,cut:2800,sw:.08,bass:2,arp:2,mel:.5,kick:[0,8],snr:[4,12],hat:2,crk:.18,vol:.055,pad:.045},
- {bpm:74,cut:2100,sw:.08,bass:2,arp:2,mel:.4,kick:[0,8],snr:[8],hat:2,crk:.2,vol:.055,pad:.05},
- {bpm:64,cut:1500,sw:.08,bass:2,arp:4,mel:.3,kick:[0,8],snr:[],hat:4,crk:.24,vol:.052,pad:.055},
- {bpm:54,cut:1000,sw:0,bass:1,arp:4,mel:.2,kick:[0],snr:[],hat:8,crk:.28,vol:.05,pad:.065},
+ {bpm:86,cut:1700,sw:.08,bass:2,arp:2,mel:.5,kick:[0,8],snr:[4,12],hat:2,crk:.18,vol:.055,pad:.045},
+ {bpm:74,cut:1350,sw:.08,bass:2,arp:2,mel:.4,kick:[0,8],snr:[8],hat:2,crk:.2,vol:.055,pad:.05},
+ {bpm:64,cut:1050,sw:.08,bass:2,arp:4,mel:.3,kick:[0,8],snr:[],hat:4,crk:.24,vol:.052,pad:.055},
+ {bpm:54,cut:800,sw:0,bass:1,arp:4,mel:.2,kick:[0],snr:[],hat:8,crk:.28,vol:.05,pad:.065},
  {bpm:152,cut:5200,sw:0,bass:3,arp:1,mel:.6,kick:[0,4,8,12],snr:[4,12],hat:1,crk:0,vol:.06,pad:0}];
-function musInit(a){MG=a.createGain();MG.gain.value=0;MF=a.createBiquadFilter();MF.type='lowpass';MF.frequency.value=2800;MF.Q.value=.6;MG.connect(MF).connect(a.destination);
+function musInit(a){MG=a.createGain();MG.gain.value=0;MF=a.createBiquadFilter();MF.type='lowpass';MF.frequency.value=1700;MF.Q.value=.6;MG.connect(MF).connect(a.destination);
+ {const dl=a.createDelay(1),fb=a.createGain(),lp=a.createBiquadFilter(),wet=a.createGain();dl.delayTime.value=.36;fb.gain.value=.3;lp.type='lowpass';lp.frequency.value=1100;wet.gain.value=.28;MF.connect(dl);dl.connect(lp).connect(fb).connect(dl);lp.connect(wet).connect(a.destination)}
  NZ=a.createBuffer(1,a.sampleRate>>1,a.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- const N=24,re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++)re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*.25);PWV=a.createPeriodicWave(re,im)}
-function mn(a,m,t0,dur,kind,vol){const o=a.createOscillator(),g=a.createGain();if(kind==='p')o.setPeriodicWave(PWV);else o.type=kind;o.frequency.value=mf(m);o.detune.value=(Math.random()-.5)*14;
- g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.008);g.gain.setValueAtTime(vol,t0+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(MG);o.start(t0);o.stop(t0+dur+.05)}
+ const N=24,re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++)re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*.25);PWV=a.createPeriodicWave(re,im);
+ const rs=new Float32Array(8),is=new Float32Array(8);for(let n=1;n<8;n++)rs[n]=2/(n*n*Math.PI)*Math.sin(n*Math.PI*.25);PWS=a.createPeriodicWave(rs,is)}
+function mn(a,m,t0,dur,kind,vol,at=.008){const o=a.createOscillator(),g=a.createGain();if(kind==='p')o.setPeriodicWave(PWV);else if(kind==='s')o.setPeriodicWave(PWS);else o.type=kind;o.frequency.value=mf(m);o.detune.value=(Math.random()-.5)*14;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+at);g.gain.setValueAtTime(vol,t0+Math.max(at,dur*.35));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(MB||MG);o.start(t0);o.stop(t0+dur+.05)}
 function mz(a,t0,dur,vol,fq,type){const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NZ;f.type=type;f.frequency.value=fq;
- g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f).connect(g).connect(MG);s.start(t0,Math.random()*.4);s.stop(t0+dur+.02)}
+ g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f).connect(g).connect(MB||MG);s.start(t0,Math.random()*.4);s.stop(t0+dur+.02)}
 function mk(a,t0,vol){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(130,t0);o.frequency.exponentialRampToValueAtTime(42,t0+.12);
- g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);o.connect(g).connect(MG);o.start(t0);o.stop(t0+.26)}
+ g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.24);o.connect(g).connect(MB||MG);o.start(t0);o.stop(t0+.26)}
 function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,ch=CHD[(R?s>>3:b)%4],T=t+(i%4===2?c.sw*d*2:0);
  if(c.bass===3){if(i%2===0)mn(a,ch.r+(i%4?12:0),T,d*1.5,'triangle',.5)}
  else if(c.bass===0){if(i===0)mn(a,ch.r,T,d*15,'triangle',.4)}
  else{if(i===0)mn(a,ch.r,T,d*(c.bass===2?8.5:16),'triangle',.45);if(c.bass===2&&i===8)mn(a,ch.r+7,T,d*8.5,'triangle',.36)}
- if(c.arp&&i%c.arp===0)mn(a,ch.t[(i/c.arp)%4]+(R?12:0),T,d*Math.min(c.arp*1.9,9),'p',R?.15:c.arp>2?.1:.12);
- if(c.pad&&i===0)ch.t.forEach(n=>mn(a,n,T,d*17,'triangle',c.pad));
- const me=R?1:2;if(i%me===0&&Math.random()<c.mel)mn(a,PENT[Math.floor(Math.random()*8)]+12,T,d*me*(R?1.1:2.6),'p',R?.1:.09);
+ if(c.arp&&i%c.arp===0)mn(a,ch.t[(i/c.arp)%4]+(R?12:0),T,d*Math.min(c.arp*1.9,9),R?'p':'s',R?.15:c.arp>2?.1:.12,R?.008:.025);
+ if(c.pad&&i===0)ch.t.forEach(n=>mn(a,n,T,d*17,'triangle',c.pad,.4));
+ const me=R?1:2;if(i%me===0&&Math.random()<c.mel){MUS.mi=Math.max(0,Math.min(7,MUS.mi+(R?Math.floor(Math.random()*7)-3:[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)])));mn(a,PENT[MUS.mi]+(R?12:0),T,d*me*(R?1.1:2.8),R?'p':'s',R?.1:.1,R?.008:.04)}
  if(R&&b%4===3&&i>=12)[0,.5].forEach((o,k)=>mn(a,PENT[((i-12)*2+k)%8]+24,T+o*d,d*.6,'p',.08));
- if(c.kick.includes(i))mk(a,T,R?.9:.75);
- if(c.snr.includes(i))mz(a,T,.13,R?.5:.35,1800,'bandpass');
- if(c.hat&&i%c.hat===0)mz(a,T,.03,R?.2:c.hat>4?.09:.13,7000,'highpass');
- if(Math.random()<c.crk)mz(a,t+Math.random()*d,.006,.05+Math.random()*.1,2500,'highpass')}
+ if(c.kick.includes(i))mk(a,T,R?.9:.45);
+ if(c.snr.includes(i))R?mz(a,T,.13,.5,1800,'bandpass'):mz(a,T,.22,.16,1200,'lowpass');
+ if(c.hat&&i%c.hat===0)mz(a,T,.03,R?.2:c.hat>4?.07:.1,R?7000:5000,'highpass');
+ if(Math.random()<c.crk*.5)mz(a,t+Math.random()*d,.006,.03+Math.random()*.05,2500,'highpass')}
 function musTick(){const a=AC;if(!a||!MUS.on||MUS.off||a.state!=='running')return;const ahead=a.currentTime+.25;
  if(MUS.next<a.currentTime)MUS.next=a.currentTime+.05;
- while(MUS.next<ahead){if(MUS.step%16===0){const st=typeof db==='number'?db:0;if(st!==MUS.st){MUS.st=st;const c=MST[st];MF.frequency.setTargetAtTime(c.cut,MUS.next,.6);MG.gain.setTargetAtTime(c.vol,MUS.next,.6)}}
+ const st=tr?tr.to:typeof db==='number'?db:0;
+ if(st!==MUS.st){const now=a.currentTime,c=MST[st],first=MUS.st<0;MUS.st=st;MUS.step=0;MUS.next=now+.03;
+  if(MB){const old=MB;old.gain.setTargetAtTime(0,now,.12);setTimeout(()=>old.disconnect(),1500)}MB=a.createGain();MB.connect(MG);
+  MF.frequency.setTargetAtTime(c.cut,now,first?.05:.25);MG.gain.setTargetAtTime(c.vol,now,first?.6:.2)}
+ while(MUS.next<ahead){
   const c=MST[MUS.st],d=60/c.bpm/4;mstep(a,c,MUS.step,MUS.next,d);MUS.next+=d;MUS.step++}}
-function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e){return}MUS.on=true;MUS.next=a.currentTime+.15;MUS.iv=setInterval(musTick,60)}
+function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e){return}MUS.on=true;MUS.next=a.currentTime+.15;MUS.iv=setInterval(musTick,40)}
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,musStart,{passive:true}));
 function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
 $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem('bs-music',MUS.off?'off':'on')}catch(e){}
