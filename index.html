@@ -1953,15 +1953,26 @@ function blob(W,H,L,D,ol,S=1){ // S draws a smaller version (babies) at the same
  D.forEach(([a,b,w,h,col])=>{x.fillStyle=col;x.fillRect(Math.round(a*S),Math.round(b*S),w,h)});return c}
 const eye=(x,y,o)=>[[x,y,2,2,o],[x,y,1,1,'#ffffff']]; // a dot eye with a shine
 const CRITART={
- fox:f=>{const R='#e07a3c',RS='#b85a28',RL='#f29a5a',C='#fbeede',K='#2a1a24',O='#1a1020',st=f?1:-1; // still cute, but a fox: pointed snout, tall ears, long brush tail
-  return blob(66,52,[
-   {e:[14,24,12,6],c:R,s:RS,l:RL},{t:[20,22,30,27,22,31],c:R},{e:[4,21,5.5,4],c:C},           // long brush tail with a cream tip
-   {e:[21+st*2,42,1.9,6.5],c:R},{e:[28-st*2,42,1.9,6.5],c:R},{e:[43+st*2,42,1.9,6.5],c:R},{e:[49-st*2,42,1.9,6.5],c:R}, // slim legs
-   {e:[21+st*2,47,2.1,1.8],c:K},{e:[28-st*2,47,2.1,1.8],c:K},{e:[43+st*2,47,2.1,1.8],c:K},{e:[49-st*2,47,2.1,1.8],c:K}, // dark socks
-   {e:[35,32,16,7],c:R,s:RS,l:RL},{e:[45,35,6,4],c:C},                                     // long body, cream chest
-   {t:[45,17,47,3,52,15],c:R},{t:[51,15,55,3,58,17],c:R},{t:[47,13,47.5,6,50,12],c:K},{t:[53,12,55,6,56,13],c:K}, // tall pointed ears
-   {e:[52,22,8,6.5],c:R,s:RS,l:RL},{t:[54,18,65,25,54,28],c:R},{t:[53,24,64,26,53,28.5],c:C},{e:[64,25,1.7,1.4],c:K} // head, pointed snout, muzzle, nose
-  ],[...eye(52,20,'#1a1020'),[58,28,2,1,'#c06a5a']],O)},
+ fox:f=>{const R='#e07a3c',RS='#b85a28',RL='#f29a5a',C='#fbeede',K='#2a1a24',O='#1a1020',st=f?1:-1; // cute but a fox: pointed snout, tall ears, a fluffy brush and tufted fur
+  const tuft=(x,y,dx,dy,w,c)=>({t:[x-w,y,x+dx,y+dy,x+w,y],c}); // a little spike of fur
+  return blob(68,54,[
+   // brush tail, ragged along both edges, cream tip with wisps
+   {e:[15,25,12,6.5],c:R,s:RS,l:RL},{t:[20,22,31,27,22,32],c:R},
+   tuft(9,20,-2,-5,2.4,R),tuft(15,19,0,-5.5,2.4,R),tuft(21,20,2,-4.5,2.2,R),tuft(10,30,-1,4.5,2.2,RS),tuft(17,31,0,4,2.2,RS),
+   {e:[5,22,6,4.6],c:C},tuft(1,20,-3,-1,1.8,C),tuft(1,24,-3,1.5,1.8,C),tuft(4,18,-1,-3,1.6,C),
+   {e:[22+st*2,41,2.2,8],c:R},{e:[29-st*2,41,2.2,8],c:R},{e:[44+st*2,41,2.2,8],c:R},{e:[50-st*2,41,2.2,8],c:R}, // slim legs, rooted in the body
+   {e:[22+st*2,48,2.1,1.8],c:K},{e:[29-st*2,48,2.1,1.8],c:K},{e:[44+st*2,48,2.1,1.8],c:K},{e:[50-st*2,48,2.1,1.8],c:K}, // dark socks
+   // body with a tufted back and a fluffy cream chest
+   {e:[36,33,16,7],c:R,s:RS,l:RL},tuft(26,27,-2,-3.5,2.2,R),tuft(32,26.5,-1.5,-3.5,2.2,R),tuft(38,26.5,-1,-3,2,R),
+   tuft(28,39,-1,3,2,RS),tuft(34,39.5,0,3,2,RS),
+   {e:[46,35,6.5,4.5],c:C},tuft(43,38,-1,4,2,C),tuft(47,39,0,4.5,2,C),tuft(51,38,1,3.5,1.8,C),
+   {t:[46,18,48,4,53,16],c:R},{t:[52,16,56,4,59,18],c:R},{t:[48,14,48.5,7,51,13],c:K},{t:[54,13,56,7,57,14],c:K}, // tall pointed ears
+   // head with a cheek ruff, pointed snout, muzzle and nose
+   {e:[53,23,8,6.5],c:R,s:RS,l:RL},tuft(47,27,-3,3,2,R),tuft(50,29,-1.5,3.5,2,C),tuft(54,29.5,0,3,1.8,C),
+   {t:[55,19,66,26,55,29],c:R},{t:[54,25,65,27,54,29.5],c:C},{e:[65,26,1.7,1.4],c:K}
+  ],[...eye(53,21,'#1a1020'),[59,29,2,1,'#c06a5a'],
+   // a few fur strokes in the coat
+   [30,30,2,1,RS],[34,29,2,1,RS],[38,31,2,1,RS],[28,34,2,1,RS],[12,24,2,1,RS],[16,26,2,1,RS],[50,21,1,2,RS]],O)},
  rabbit:(f,Z=1)=>{const W='#d8d2e6',S='#a9a1c0',L='#f2eef8',P='#f0a8c0',O='#141a30';
   return f?blob(40,34,[{e:[8,19,4,4],c:L},{e:[17,22,12,7],c:W,s:S,l:L},{e:[10,29,5,2.4],c:S},{e:[28,26,3,2],c:S},
     {e:[24,4.5,3,8],c:W},{e:[30,5,3,8],c:W},{e:[24,5,1.4,6],c:P},{e:[30,5.5,1.4,6],c:P},{e:[28,15,8,7],c:W,s:S,l:L}],
