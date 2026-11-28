@@ -231,6 +231,8 @@ html.ending .scene{position:relative!important;height:100vh!important;height:100
 html.ending #card.ov-card{position:relative;inset:auto;display:block;overflow:visible;padding:34px 16px 48px;background:linear-gradient(#0d1526,var(--bg) 160px);box-shadow:0 -4px 0 var(--edge)}
 html.ending .endwrap{margin:0 auto}
 /* the stage, its brainwave and the points ride along in the prompt box's header line */
+.ov-top .vig.ctx{font-size:14px;line-height:1.35;margin:2px 0 0;color:#aebad0}
+@media(max-width:620px){.ov-top .vig.ctx{font-size:12.5px}}
 .qrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px}
 .qrow .stg{color:var(--mint)}.qrow .stg b{color:var(--gold);font-weight:500}
 body.rem .qrow .stg b{color:#f6d697}
@@ -1950,7 +1952,7 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 
 function ask(){wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
- const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><span>Prompt ${S.i+1} of ${P.length}</span><span class="stg"><b>${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span></p><p class="q">${esc(p.q)}</p></div>`; // just the prompt, so the scene stays in view
+ const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box"><p class="qn qrow"><span class="stg"><b>${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span></p><p class="q">${esc(p.q)}</p><p class="vig ctx">${esc(p.v)}</p></div>`; // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
