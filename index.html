@@ -113,6 +113,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .tiles>div{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
 .tiles .moon{display:block;width:100%;padding:8px 0 6px;text-align:center;font-size:clamp(20px,5vw,30px);line-height:1;background:rgba(10,16,30,.45)}
 .tiles small{font:500 13px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+.daily{display:inline-block;margin:6px 0 2px;padding:6px 10px;background:var(--deep);color:var(--mint);font-size:15px;box-shadow:inset 0 0 0 2px #2c4a5a}
 .tiles-cap{margin:6px 0 0;font-size:12px;color:var(--mute)}
 .sc-low{margin-top:16px}
 .sc-low canvas.h{display:block;width:100%;height:auto}
@@ -175,7 +176,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  form{flex-wrap:nowrap;gap:8px}#ans{min-width:0;flex:1}form button{padding:0 14px;flex:none}
  .tag,.hud,.sbtns .snd{background:rgba(13,21,38,.93)}
  .mtitle{display:block}
- .intro .q{font-size:20px;margin:2px 0}.px.main.intro .row{order:-1;margin:8px 0 6px}.px.main.intro .mtitle,.px.main.intro .qn{order:-2}.intro .legend span{padding:5px 6px}
+ .intro .q{font-size:20px;margin:2px 0}.px.main.intro .row{order:-1;margin:8px 0 6px}.px.main.intro .mtitle,.px.main.intro .qn{order:-2}.intro .legend{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.intro .legend span{padding:5px 4px;font-size:13px;text-align:center;white-space:nowrap}
  .px.main .row #nx{flex:1;min-height:56px;font-size:18px;margin:4px}
  .toast{padding:6px 9px}.toast b{font-size:14px}.toast span{font-size:12px;line-height:1.3}
 }
@@ -1506,6 +1507,7 @@ function intro(){clearInterval(tick);wakeVis();
  <p class="mtitle">BLACK SHEEP</p>
  <p class="qn">Night #${DAYN} · ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p>
  <p class="q">Be the answer nobody else gave.</p>
+ <p class="daily">7 new prompts every day at midnight. Come back tomorrow for a fresh night.</p>
  <p class="vig">${P.length} psych prompts, one guess each, 25 seconds. The rarer your correct answer, the deeper the sheep sleeps: down through N1, N2 and N3, then up into REM.</p>
  <div class="legend">${[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('')}</div>
  <div class="row"><button id="play" class="play">START THE NIGHT</button></div>${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
