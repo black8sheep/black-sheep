@@ -132,7 +132,11 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 @keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}}
 .intro .q{font-size:clamp(24px,3vw,32px)}
 .mtitle{display:none;margin:0 0 4px;font:600 30px/1.1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.03em;text-shadow:0 3px 0 #0a101c}
-.play{flex:1;min-height:58px;font-size:19px}
+.play{flex:1;min-height:clamp(64px,8vw,78px);display:flex;align-items:center;justify-content:center;gap:.5em;white-space:nowrap;font:600 clamp(20px,6.2vw,40px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;
+ background:linear-gradient(#f8dc9c 0 45%,#f0c674 45% 100%);text-shadow:0 2px 0 #f9e6bd;padding:0 16px}
+.play:hover{background:linear-gradient(#fbe6b4 0 45%,#f6d697 45% 100%)}
+.play .pm{width:.95em;height:.95em;flex:none}.play .ps{width:.5em;height:.5em;flex:none;margin-top:-.7em;animation:twinkle 1.6s steps(2) infinite}
+@keyframes twinkle{50%{opacity:.25}}
 .coffee{display:block;margin:14px 4px 0;padding:10px 12px;text-align:center;font-size:15px;color:var(--gold);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge)}
 .endside{display:flex;flex-direction:column;gap:18px;min-height:100%}
 .coffee-big{flex:1;min-height:220px;margin:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 24px;text-align:center;text-decoration:none;color:var(--ink);background:var(--panel);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),0 8px 0 var(--shadow)}
@@ -1802,7 +1806,7 @@ function intro(){clearInterval(tick);wakeVis();
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  <p class="vig">${P.length} psych prompts, one guess each, 25 seconds. The rarer your correct answer, the deeper the sheep sleeps: down through N1, N2 and N3, then up into REM.</p>
  <div class="legend">${[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('')}</div>
- <div class="row"><button id="play" class="play">START THE NIGHT</button></div>${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
+ <div class="row"><button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span>START THE NIGHT</span><svg class="ps" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v7H3zM0 3h7v1H0zM2 2h3v3H2z" fill="currentColor"/></svg></button></div>${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
  $('play').onclick=()=>{S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
