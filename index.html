@@ -139,6 +139,22 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .ov-top,.ov-bot,.topc,.flash,.cd,.toast,.more,.howbox,html:not(.ending) #card.ov-card>.px{zoom:var(--uz)}
 
 @media(max-width:620px){.howbox .legend{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* morning list: the prompt reads as the heading, your answer sits under it as a coloured chip, the details are labelled */
+.rv{padding:12px 0}
+.rv summary::after{grid-area:t;align-self:center}
+.rv-n{grid-area:n;display:grid;place-items:center;width:26px;height:26px;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge);font:500 14px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--mute)}
+.rv-q{grid-area:q;font:500 16px/1.35 "Pixelify Sans",system-ui,sans-serif;color:#fff;overflow-wrap:anywhere}
+.rv-you{grid-area:y;display:block;justify-self:start;line-height:1.45;padding:4px 8px;background:rgba(240,198,116,.1);box-shadow:inset 3px 0 0 var(--gold);font-size:14px;color:#c2cde0}
+.rv summary .rv-you b{font-weight:500;color:var(--gold);white-space:normal;text-align:left}.rv-you i{font-style:normal;margin-right:4px}.rv-you em{font-style:normal;color:var(--mute);white-space:nowrap;margin-left:6px}.rv summary .rv-you span{overflow-wrap:normal}
+.rv-you.miss{background:rgba(163,177,200,.08);box-shadow:inset 3px 0 0 var(--mute)}.rv summary .rv-you.miss b{color:#c2cde0}
+.rv-body{margin:10px 0 0 36px}
+.rv-lab{margin:12px 0 4px;font:500 12px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.rv-lab span{float:right;letter-spacing:.04em;text-transform:none;color:var(--mute)}
+.rv-body .pearl{margin:0}
+.vs-row .rv-body{margin:6px 2px 4px}
+.vs-q{margin:0!important;padding:8px 10px;background:var(--deep);box-shadow:inset 3px 0 0 #f28fbd;color:#fff!important;font-size:15px!important}
+@media(max-width:620px){.rv-body{margin-left:0}}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -274,7 +290,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .note a{color:var(--gold)}
 .intro .coffee{order:3;font-size:13px;padding:8px 10px}
 .rv{border-bottom:2px dashed #2c3d5c;padding:8px 0}
-.rv summary{display:grid;grid-template-columns:minmax(0,1fr) auto 1em;align-items:baseline;gap:10px;cursor:pointer;list-style:none;font-size:16px}
+.rv summary{display:grid;grid-template-columns:26px minmax(0,1fr) 1em;grid-template-areas:'n q t' 'n y t';align-items:start;gap:6px 10px;cursor:pointer;list-style:none;font-size:16px}
 .rv summary span{overflow-wrap:anywhere}
 .rv summary b{text-align:right}
 .rv summary::after{text-align:right}
@@ -2177,8 +2193,9 @@ function end(){wakeVis();
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">WAKE UP</button></div>
  <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${LIVE?'':VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new')}${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div>
- <div class="px"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
-  <p class="vsub">${esc(P[i].q)}</p><p class="pearl">${esc(P[i].pearl)}</p>${answerList(P[i],r.k)}</details>`).join('')}</div></div>`;
+ <div class="px"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(P[i].q)}</span>
+  <span class="rv-you${r.k<0?' miss':''}"><i>${MOONS[lvl(r)]}</i><span>You said <b>${yours(r,i)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span></summary>
+  <div class="rv-body"><p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],r.k)}</div></details>`).join('')}</div></div>`;
  drawHyp($('scH'));vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
  $('cp').onclick=async()=>{const b=$('cp');let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
@@ -2207,7 +2224,7 @@ function vsCard(A,B){
  const pl=vsPl;
  const side=(r,i,w,cls)=>`<span class="vs-a${cls}${w?' w':''}"><i>${MOONS[lvl(r)]}</i><em>${r.k>=0?esc(P[i].a[r.k][0]):r.k===-2?'(answered)':'—'}</em><b>+${r.p}</b></span>`;
  const rows=A.res.map((r,i)=>{const q=B.res[i];return `<details class="vs-row"><summary>${side(r,i,r.p>q.p,'')}<span class="vs-no">${i+1}</span>${side(q,i,q.p>r.p,' r')}</summary>
-  <p class="vs-q">${esc(P[i].q)}</p>${answerList(P[i],r.k,q.k)}</details>`}).join('');
+  <div class="rv-body"><p class="rv-lab">Prompt</p><p class="vs-q">${esc(P[i].q)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],r.k,q.k)}</div></details>`}).join('');
  const nA=vsName(A),nB=vsName(B);
  return `<div class="vs" role="group" aria-label="1v1 result">
  <div class="sc-top"><b>1V1 · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
