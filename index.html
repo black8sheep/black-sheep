@@ -1872,7 +1872,7 @@ function answer(txt){
 function answerList(p,k){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k?'you':''}"><span>${esc(a[0])}${a[3]?' <em class="gtag">GUNNER</em>':''}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
 const yours=(r,i)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0]);
 // a miss while the sheep is still up reads STILL AWAKE; once it's asleep, say plainly what happened
-const MISSAWAKE=()=>total()===0,MISSH=r=>MISSAWAKE()?'STILL AWAKE':r.t?'NOT ON THE LIST':'TIME RAN OUT';
+const MISSAWAKE=()=>total()===0,MISSH=r=>MISSAWAKE()?'STILL AWAKE':r.t?'KEEP COUNTING SHEEP':'TIME RAN OUT';
 function showQuiet(p,r){wakeVis(); // phone reveal: rarity up front as a badge and meter; the full answer spread waits for the end screen
  const last=S.i===P.length-1,c=cur(),tr=r.k<0?-1:tierOf(r.pct),TC=['#ecd3a0','#e3a983','#a8a0d8','#f0c674'];
  const meter=`<div class="rmeter" aria-hidden="true">${TIERS.map((_,i)=>`<span class="${i===tr?'on':''}${i<=tr?' lit':''}" style="--c:${TC[i]}"></span>`).join('')}</div>`;
