@@ -1757,7 +1757,7 @@ function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,ch=CHD[((
  if(Math.random()<c.crk*.5)mz(a,t+Math.random()*d,.006,.03+Math.random()*.05,2500,'highpass')}
 function musTick(){const a=AC;if(!a||!MUS.on||MUS.off||a.state!=='running')return;const ahead=a.currentTime+.25;
  if(MUS.next<a.currentTime)MUS.next=a.currentTime+.02;
- const st=tr?tr.to:typeof db==='number'?db:0;
+ const st=tr?(tr.from===0&&tr.p<.6?0:tr.to):typeof db==='number'?db:0;
  // a new stage never restarts the song: the groove keeps its place while tempo, tone and volume glide to the new stage
  if(st!==MUS.st){const now=a.currentTime,c=MST[st],first=MUS.st<0;MUS.st=st;if(first){MUS.bpm=c.bpm;MUS.next=now+.01}
   MF.frequency.setTargetAtTime(c.cut,now,first?.05:st===4?.4:1.2);(first?MG.gain.setValueAtTime(c.vol,now):MG.gain.setTargetAtTime(c.vol,now,.8))}
@@ -2520,8 +2520,8 @@ function draw(){
  mainCtx.setTransform(2,0,0,2,0,0);ctx=mainCtx;
  const sx=sxPos();
  let st=db,sy;
- if(tr){const tp=tr.from===0?Math.max(0,(tr.p-.5)/.5):tr.p,e=(1-Math.cos(Math.PI*tp))/2,up=tr.to===4;moonP=tr.from+(tr.to-tr.from)*e;
-  DUSK=tr.from===0?Math.min(1,tr.p/.5):0;
+ if(tr){const tp=tr.from===0?Math.max(0,(tr.p-.6)/.4):tr.p,e=(1-Math.cos(Math.PI*tp))/2,up=tr.to===4;moonP=tr.from+(tr.to-tr.from)*e;
+  DUSK=tr.from===0?Math.min(1,tr.p/.58):0;
   // the night sky turning: the edge pivots on the bottom-right corner and swings counterclockwise, the way the sun and moon travel.
   // The new scene rises on the right, crosses the top from right to left, then sets down the left side, behind a stepped pixel border
   BIOME[tr.from](0);
@@ -2533,30 +2533,30 @@ function draw(){
    ctx.clip();BIOME[tr.to](0);ctx.restore();
    if(!full)for(let y=0;y<h;y+=2){const xb=ex(y);if(xb<w){fr(xb-1.5,y,1.5,2,'#ffd54a');fr(xb-.5,y,.5,2,'#ffffff')}}}
   st=tr.to;sy=anchor(tr.from)+(anchor(tr.to)-anchor(tr.from))*e;
-  if(tr.from===0){const l=Math.min(1,tr.p/.4),q=Math.max(0,(tr.p-.5)/.5),qe=q*q*(3-2*q);sy=anchor(0)+4*l*l*(3-2*l)+(anchor(tr.to)-anchor(0)-4)*qe}
+  if(tr.from===0){const l=Math.min(1,tr.p/.22),q=Math.max(0,(tr.p-.6)/.4),qe=q*q*(3-2*q);sy=anchor(0)+5*l*l*(3-2*l)+(anchor(tr.to)-anchor(0)-5)*qe}
   if(up)for(let i=0;i<24;i++){const ph=(t*.6+hsh(i))%1,a=(1-ph)*Math.sin(tr.p*Math.PI);if(a<.25)continue;fr(sx-20+hsh(i*3)*44,sy+20-ph*60,1,2,a>.55?(i%3?'#fff0a0':'#ffffff'):'#d8b870')}}
  else{DUSK=0;moonP=db;BIOME[db](0);sy=anchor(db)}
  const shown=tr?tr.to:db;
  if(draw._tag!==shown){draw._tag=shown;$('tagN').textContent=`${STAGES[shown].n.toUpperCase()} · ${STAGES[shown].name.toUpperCase()}`;$('tagW').textContent='EEG: '+STAGES[shown].wave}
  const rem=shown===4?(tr?ease(tr.p):1):0,calm=rem>.5?.75:1;
- const y=sy+W(GB,st)*amp*calm*[1,2.1,1.7,1.45,1.5][st]*(tr&&tr.from===0?Math.max(0,(tr.p-.5)/.5):1); // bigger swings so the sheep visibly rides the beat
+ const y=sy+W(GB,st)*amp*calm*[1,2.1,1.7,1.45,1.5][st]*(tr&&tr.from===0?Math.max(0,(tr.p-.6)/.4):1); // bigger swings so the sheep visibly rides the beat
  // trail: the sheep's path, carrying its stage's wave
- if(!still&&amp>0&&!(tr&&tr.from===0&&tr.p<.5)){TR.push([gx,y,st]);while(TR.length&&gx-TR[0][0]>sx)TR.shift()}
+ if(!still&&amp>0&&!(tr&&tr.from===0&&tr.p<.6)){TR.push([gx,y,st]);while(TR.length&&gx-TR[0][0]>sx)TR.shift()}
  for(let i=1;i<TR.length;i++){const [,y0,s0]=TR[i-1],[g1,y1]=TR[i];const x=Math.round(sx-14-(gx-g1));if(x<0)continue;
   const f=Math.ceil(Math.pow(x/(sx-14),1.3)*.9*6)/6,lo=Math.min(y0,y1),hi=Math.max(y0,y1); // fades in six steps into the scene behind it
   fr(x,lo,1,hi-lo+1.5,mix(TRAILBG[s0],s0===4?RAIN[(((Math.floor((x*5-t*120)/30))%7)+7)%7]:STAGES[s0].col,f))}
  drawDreams();
  // grazing cycle at Wake: head up a moment, then down to nibble
- const idle=shown===0&&!tr,am=amble(t+4,28,w*.05);wander+=((idle?am.x:0)-wander)*.08;
+ const idle=shown===0&&!tr,am=amble(t+4,28,w*.05);wander+=((idle?am.x:tr&&tr.from===0&&tr.p<.6?wander:0)-wander)*.08;
  const mv=wander-(draw._w??wander);draw._w=wander;gait.p+=Math.abs(mv)/4;gait.a+=(Math.min(1,Math.abs(mv)/FDT/2)-gait.a)*.2;
  const walking=idle&&gait.a>.25,bx=sx+wander;
  // first answer: the sheep lies down where it stands, its eyes drift shut, then it floats off into sleep
- const lie=tr&&tr.from===0?Math.min(1,tr.p/.4):0,lieE=lie*lie*(3-2*lie);
+ const lie=tr&&tr.from===0?Math.min(1,tr.p/.22):0,lieE=lie*lie*(3-2*lie);
  const by=y-(walking&&Math.floor(gait.p*2)%2?.5:0);
  const eyes=shown===0&&!tr?((t%4.6)<.13?'half':'open'):lie>0&&lie<1?(lie<.35?'open':lie<.7?'half':'closed'):'closed';
  const gz=idle?am.gz:0;
  if(idle)fr(bx-12,G+1,26,2,mix('#4a8c40','#1f4a22',.3));
- drawSheep(ctx,bx,by,{gp:gait.p,ga:idle?gait.a:0,fx:turnS('B',idle&&am.face<0?-1:1),tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.58?'none':'drag'});
+ drawSheep(ctx,bx,by,{gp:gait.p,ga:idle?gait.a:0,fx:turnS('B',idle&&am.face<0?-1:1),tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.64?'none':'drag'});
  if(shown>=1&&skinNow()!=="gunner"&&!(lie>0&&lie<.75)){const n=Math.min(shown,3); /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=shown===4?(ph<.45?'#1d3f7a':ph<.68?'#3f6fb8':'#7aa8e0'):(ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8');["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
 }
 
@@ -2565,9 +2565,9 @@ function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;
  if(db===null)resetScene();
  const c=cur();if(db>c){resetScene()}
  if(!tr&&db<c){tr={from:db,to:c,p:0}}
- if(tr){tr.p+=dt/(tr.from===0?7:3);if(tr.p>=1){db=tr.to;tr=null}} // falling asleep from Wake takes its time: dusk first, then the night sweeps in
- const moving=db>0||tr;amp+=((moving?1:0)-amp)*Math.min(1,dt*1.5);
- gx+=dt*(moving?(tr?16:26):0);dreamTick(dt,db===4&&!tr);draw();requestAnimationFrame(loop)}
+ if(tr){tr.p+=dt/(tr.from===0?9:3);if(tr.p>=1){db=tr.to;tr=null}} // falling asleep from Wake takes its time: dusk first, then the night sweeps in
+ const moving=db>0||(tr&&!(tr.from===0&&tr.p<.6));amp+=((moving?1:0)-amp)*Math.min(1,dt*1.5);
+ /* the meadow holds still while the sheep lies down; the journey starts at lift-off */gx+=dt*(moving?(tr?(tr.from===0?16*Math.max(0,Math.min(1,(tr.p-.6)/.15)):16):26):0);dreamTick(dt,db===4&&!tr);draw();requestAnimationFrame(loop)}
 
 
 function start(){resize();meta();S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still)requestAnimationFrame(loop)}
