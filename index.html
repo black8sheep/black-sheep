@@ -35,6 +35,10 @@
 .vs-p.win{background:linear-gradient(rgba(240,198,116,.18),rgba(240,198,116,.06));box-shadow:inset 0 0 0 2px var(--gold)}
 .vs-shc{image-rendering:pixelated;flex:none} /* drawn and shown at exactly the in-game sheep's pixel size: 1 canvas pixel = 1 CSS pixel, never rescaled */
 .vs-shw{position:relative;display:block;flex:none}
+.vs-zz{position:absolute;top:2px;pointer-events:none;font:600 15px/1 "Pixelify Sans",system-ui,sans-serif;color:#aab4c8}
+.vs-zz i{position:absolute;font-style:normal;opacity:0;animation:vszz 3s steps(8) infinite;text-shadow:0 1px 0 #0a101c}
+.vs-zz i:nth-child(2){animation-delay:1s;font-size:12px}.vs-zz i:nth-child(3){animation-delay:2s;font-size:10px}
+@keyframes vszz{0%{opacity:0;transform:translate(0,6px)}20%{opacity:.95}100%{opacity:0;transform:translate(var(--zx,10px),-20px)}} /* the loser just can't keep its eyes open */
 .vs-crown{position:absolute;transform:translate(-50%,-100%) rotate(-8deg);font-size:20px;line-height:1;filter:drop-shadow(0 2px 0 rgba(10,16,28,.7));animation:vscrown 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes vscrown{0%,100%{transform:translate(-50%,-100%) rotate(-8deg)}50%{transform:translate(-50%,calc(-100% - 4px)) rotate(4deg)}}
 .vs-p.win .vs-shw{animation:vsbob 1.6s steps(2,jump-none) infinite}
@@ -2193,7 +2197,7 @@ function vsCard(A,B){
  const nA=vsName(A),nB=vsName(B);
  return `<div class="vs" role="group" aria-label="1v1 result">
  <div class="sc-top"><b>1V1 · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
- <div class="vs-head">${pl(A,ta,out>0,false)}<span class="vs-mid">VS</span>${pl(B,tb,out<0,true)}</div>
+ <div class="vs-head">${pl(A,ta,out,false)}<span class="vs-mid">VS</span>${pl(B,tb,-out,true)}</div>
  <p class="vs-res">${head}</p><p class="vs-sub">${sub}</p>
  <div class="vs-key"><span>${nA}</span><span>${nB}</span></div>
  <div class="vs-rows">${rows}</div>
@@ -2203,11 +2207,13 @@ function vsCard(A,B){
 // after a vs card is in the page: draw both sheep and both hypnograms
 function vsPaint(A,B){vsSheep();card.querySelectorAll('.vs-hyp canvas').forEach(c=>drawHyp(c,(c.dataset.who==='a'?A:B).res))}
 function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); // backing store at the screen's own pixel density, so the sprite stays crisp
- card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',W=gun?63:42,H=gun?55:36,sx0=gun?38.5:17.5,sy0=gun?37.5:18.5,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
-  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>drawSheep(ctx,f?W-sx0:sx0,sy0,{skin:el.dataset.skin||'plain',legs:'stand',eyes:'closed',fx:f?-1:1,tw:0,mask:el.dataset.c==='1',groggy:el.dataset.c==='0'}));
+ card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',win=el.dataset.c==='1', // the sprite's full extent around its centre, facing right (the gunner's kit reaches further)
+  L=win?-26:gun?-38.5:-17.5,Rt=win?29.5:24.5,T=gun?-37.5:-18.5,B=win?20:17.5,W=Rt-L,H=B-T,sx0=-L,sy0=-T,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
+  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>{const cx=f?W-sx0:sx0;if(win)pillow(cx,sy0);drawSheep(ctx,cx,sy0+(win?3:0),{skin:el.dataset.skin||'plain',legs:win?'none':'stand',eyes:'closed',fx:f?-1:1,tw:0,groggy:el.dataset.c==='0'})});
   c.className='vs-shc';c.style.width=W*2+'px';c.style.height=H*2+'px';
   const w=document.createElement('span');w.className='vs-shw';w.appendChild(c);
-  if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+CRX[1])*2+'px';w.appendChild(cr)}
+  if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+3+CRX[1])*2+'px';w.appendChild(cr)}
+  if(el.dataset.c==='0'){const z=document.createElement('span');z.className='vs-zz';z.setAttribute('aria-hidden','true');z.innerHTML='<i>z</i><i>z</i><i>z</i>';z.style.left=(f?W-sx0-CRX[0]-6:sx0+CRX[0]+2)*2+'px';if(f)z.style.setProperty('--zx','-10px');w.appendChild(z)}
   el.replaceWith(w)})}
 // a little pixel crown, centred on x with its base at y (scene units)
 const CRX=[14.5,-10]; // where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
@@ -2246,7 +2252,7 @@ async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.te
  if(ok){const o=btn.textContent;btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
  else{say('');if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}}}
 
-const vsPl=(X,t,win,flip,note)=>{const st=stageOfScore(t);return `<div class="vs-p${win?' win':''}" style="--sc:${HYC[st]}"><span class="vs-sh" data-skin="${vsSkin(X.res)}" data-f="${flip?1:0}" data-c="${win?1:0}"></span>
+const vsPl=(X,t,win,flip,note)=>{const st=stageOfScore(t);return `<div class="vs-p${win>0?' win':win<0?' lose':''}" style="--sc:${HYC[st]}"><span class="vs-sh" data-skin="${vsSkin(X.res)}" data-f="${flip?1:0}" data-c="${win>0?1:win<0?0:''}"></span>
   <b class="vs-n">${vsName(X)}</b><span class="vs-st${st===4?' rainb':''}">${STAGES[st].n.toUpperCase()}</span><span class="vs-pts"><b>${t}</b> pts</span>${note?`<span class="vs-note">${note}</span>`:''}</div>`};
 
 /* ---------- live 1v1: a room on the server, both players at once ---------- */
@@ -2313,7 +2319,7 @@ function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  if(op.r.length>=7){box.innerHTML=vsCard(A,B);vsPaint(A,B);if(was&&+was.split(':')[0]<7){const t=A.res.reduce((x,r)=>x+r.p,0),u=B.res.reduce((x,r)=>x+r.p,0);sfx(t>=u?'rem':'stage');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
  const ta=A.res.reduce((x,r)=>x+r.p,0),tb=B.res.reduce((x,r)=>x+r.p,0),nm=esc(op.n||'Your friend');
  box.innerHTML=`<div class="vs vs-wait"><div class="sc-top"><b>LIVE 1V1 · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
- <div class="vs-head">${vsPl(A,ta,false,false,'done')}<span class="vs-mid">VS</span>${vsPl(B,tb,false,true,`prompt ${Math.min(7,op.r.length+1)} of 7`)}</div>
+ <div class="vs-head">${vsPl(A,ta,0,false,'done')}<span class="vs-mid">VS</span>${vsPl(B,tb,0,true,`prompt ${Math.min(7,op.r.length+1)} of 7`)}</div>
  <p class="vs-res">WAITING FOR ${nm.toUpperCase()}</p><p class="vs-sub">${op.on?`${nm} is still dreaming. This fills in as they answer.`:`${nm} stepped away. Their answers will show up when they're back.`}</p>
  <div class="wait-moons">${B.res.map(r=>`<span>${MOONS[lvl(r)]}</span>`).join('')}${'<span class="e">·</span>'.repeat(7-B.res.length)}</div></div>`;vsSheep()}
 // a finished match link: straight to the comparison, no night to play
@@ -2397,27 +2403,19 @@ function drawSheep(c,x,y,o){
  const g=o.graze||0,hx=30+Math.round(g*4);if(o.hf){c.save();c.translate(hx,0);c.scale(-1,1);c.translate(-hx,0)}
  c.drawImage(headSprite(skin,ph,o.eyes||'closed'),hx-32,-14+Math.round(g*24)-34);if(o.hf)c.restore();
  if(skin==='gold')[[-22,-12],[6,-17],[-8,2],[16,-4]].forEach(([a,b],i)=>{const on=Math.sin(tw*1.8+i*2.4);if(on>.4){P(a,b,'#ffffff');[[-1,0],[1,0],[0,-1],[0,1]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'));if(on>.8)[[-2,0],[2,0],[0,-2],[0,2]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'))}});
- if(o.mask)sleepMask(R,30+Math.round(g*4),-14+Math.round(g*24));
  if(o.groggy)baggy(R,30+Math.round(g*4),-14+Math.round(g*24));
  if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k,tw)}
  c.restore()}
-// the 1v1 winner's sleep mask: white satin with big sparkly anime eyes printed on it, a strap round the back of the head
-const MASK=['...OOOOOOOOOOOOOO...',
- '.OOMMKKKKMMMMKKKKMOO.'.slice(0,20),
- 'OMMMMMMMMMMMMMMMMMMO',
- 'OMKKKKKKMMMMKKKKKKMO',
- 'OMKWWKKKMMMMKWWKKKMO',
- 'OMKWWKBKMMMMKWWKBKMO',
- 'OMKKKBBKMMMMKKKBBKMO',
- 'OMKKBWBKMMMMKKBWBKMO',
- 'OSMKKKKMMOOMMKKKKMSO',
- '.OSSMMMO....OMMMSSO.',
- '..OOOOO......OOOOO..'],MASKC={O:'#2a2533',M:'#f6f3f8',S:'#cfc8da',K:'#16131c',W:'#ffffff',B:'#5a5390'};
-function sleepMask(R,hx,hy){const x0=hx-7,y0=hy-6;R(x0-4,y0+3,4,3,'#2a2533');R(x0-4,y0+4,4,1,'#3d3550');
- MASK.forEach((row,r)=>[...row].forEach((ch,c)=>{if(MASKC[ch])R(x0+c,y0+r,1,1,MASKC[ch])}))}
 // the 1v1 loser: up all night, heavy bags under droopy eyes
 const GROG=['.OOOOO.','OLLLLLO','OLLLLLO','OOOOOOO','OWWPWWO','.OWWWO.','.BBBBB.','..CCC..'],GROGC={O:'#0e0c12',L:'#57506a',W:'#e9e4f2',P:'#16131c',B:'#7a6890',C:'#4f4264'};
 function baggy(R,hx,hy){[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>GROG.forEach((row,r)=>[...row].forEach((ch,c)=>{if(GROGC[ch])R(ex-3+c,ey-3+r,1,1,GROGC[ch])})))} // heavy lids, a sliver of eye, bags underneath
+// the 1v1 winner sleeps it off on a plump velvet pillow with gold piping and tassels (centre of the sheep at cx,cy; scene units)
+function pillow(cx,cy){const x0=cx-24,x1=cx+27.5,n=Math.round((x1-x0)*2),O='#24133a',col=[['#b38ae0',.18],['#8c5cc4',.45],['#6a3fa0',.8],['#4a2a76',1]];
+ for(let i=0;i<=n;i++){const t=i/n,s=Math.pow(Math.sin(Math.PI*t),.35),xx=x0+i*.5,top=Math.round((cy+11-8*s)*2)/2,bot=Math.round((cy+13+5*s)*2)/2;
+  fr(xx,top-.5,.5,bot-top+1,O);
+  for(let y=top;y<bot;y+=.5){const u=(y-top)/Math.max(.5,bot-top);fr(xx,y,.5,.5,col.find(([,m])=>u<=m)[0])}
+  fr(xx,bot-.5,.5,.5,'#f0c674')} // gold piping along the bottom seam
+ [[x0-1,cy+11],[x1+.5,cy+11]].forEach(([tx,ty])=>{fr(tx,ty-1,1.5,1.5,'#c08a2c');fr(tx-.5,ty+.5,2.5,2,'#f6cf6a');fr(tx-.5,ty+2.5,.5,1,'#f6cf6a');fr(tx+.5,ty+2.5,.5,1.5,'#e0b450');fr(tx+1.5,ty+2.5,.5,1,'#f6cf6a')})} // tassels
 function drawKit(c,k,tw){ // flag planted in the fleece, sling over the back, a big rifle along its side
  const {P,R,E}=painter(c,k);
  R(-19,-68,2.5,58,'#5a3a24');R(-18.5,-68,1,58,'#8a6a4a');E(-18,-69,2,2,'#ffd54a');R(-22,-15,8.5,3,'#4a3020');R(-22,-15,8.5,1,'#6a4630');
