@@ -2397,7 +2397,8 @@ function bN3(yo){
  // bats: a few flit across on looping paths, a few hang upside down from the ceiling
  for(let i=0,N=1;i<N;i++){const W2=w*(w<330?3:2),X=wrap((i*.5+hsh(i*5.3)*.2)*W2-t*(14+i*3)-gx*.5,W2)-w*.4,Y=yo+h*(.28+hsh(i*2.2)*.3)+Math.sin(t*1.7+i*2)*h*.06+Math.sin(t*4.3+i)*2;
   crit('bat',Math.sin(t*9+i*1.7)>0?0:1,X,Y,1,false)}
- for(let i=0;i<2;i++){const x=Math.round((wrap((.2+i*.5+hsh(i*8.1+3)*.15)*w*1.3-gx*.8,w*1.3)-w*.15)*2)/2,X=Math.floor(x+gx*.8),ci=Math.floor(X/9),d=Math.abs((X%9)-4.5)/4.5;
+ for(let i=0;i<2;i++){ /* each bat keeps one fixed spot on the ceiling, computed from its unrounded world position, so it never flickers between two rock heights */
+  const xr=wrap((.2+i*.5+hsh(i*8.1+3)*.15)*w*1.3-gx*.8,w*1.3)-w*.15,X=Math.floor((xr+gx*.8)/9)*9+4.5,x=Math.round((X-gx*.8)*2)/2,ci=Math.floor(X/9),d=Math.abs((X%9)-4.5)/4.5;
   const base=yo+h*.1+ridge(X*1.6)*h*.04+(hsh(ci*5.1)>.35?(1-d)*hsh(ci*2.7)*h*.14:0)-1,sw=Math.sin(t*1.2+i)*.6,O='#0a0614';
   ctx.save();ctx.translate(x,base);ctx.rotate(sw*.06);ctx.translate(-x,-base);fr(x-.25,base,.5,1.5,O);crit('bat',2,x,base+14,1,false);ctx.restore()}}
 
