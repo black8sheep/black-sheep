@@ -221,6 +221,14 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .vs-p.lb.me .lb-st,.vs-p.lb.them .lb-st{color:#2c2140}
 .vs-p.lb.rdy{box-shadow:inset 0 0 0 3px #2f6b55,inset 0 0 0 5px rgba(159,227,191,.9)!important}
 .vs-p.lb.rdy .lb-st{color:#1f5a44!important;font-weight:600}
+
+/* lobby cards: a stepped pixel frame in each sheep's own colour, a fine light inner line, centred on the same edges as the button and box below */
+.lb-head{gap:12px!important;margin:16px 3px 8px!important}
+.vs-p.lb{border-radius:0;padding:14px 6px 12px}
+.vs-p.lb.me{box-shadow:0 -3px 0 #b8607e,0 3px 0 #b8607e,-3px 0 0 #b8607e,3px 0 0 #b8607e,inset 0 0 0 2px rgba(255,236,226,.55),0 8px 0 rgba(5,10,20,.45)!important}
+.vs-p.lb.them{box-shadow:0 -3px 0 #5a4fa6,0 3px 0 #5a4fa6,-3px 0 0 #5a4fa6,3px 0 0 #5a4fa6,inset 0 0 0 2px rgba(236,240,255,.55),0 8px 0 rgba(5,10,20,.45)!important}
+.vs-p.lb.rdy{box-shadow:0 -3px 0 #2f8a68,0 3px 0 #2f8a68,-3px 0 0 #2f8a68,3px 0 0 #2f8a68,inset 0 0 0 2px rgba(159,227,191,.95),0 8px 0 rgba(5,10,20,.45)!important}
+.lb-head .vs-mid{width:30px;text-align:center}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -2317,6 +2325,8 @@ function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); /
   if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+2+CRX[1])*2+'px';w.appendChild(cr)}
   if(el.dataset.c==='0'){const a=document.createElement('span');a.className='vs-anger';a.textContent='💢';a.setAttribute('aria-hidden','true');a.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';a.style.top=(sy0+CRX[1]-3)*2+'px';w.appendChild(a)} // the loser is fuming
   if(win){const z=document.createElement('span');z.className='vs-zz happy';z.setAttribute('aria-hidden','true');z.innerHTML='<i>z</i><i>z</i><i>z</i>';z.style.left=(f?W-sx0-CRX[0]-10:sx0+CRX[0]+7)*2+'px';z.style.top=(sy0-14)*2+'px';if(f)z.style.setProperty('--zx','-10px');w.appendChild(z)}
+  {const im=x.getImageData(0,0,c.width,c.height).data;let a=c.width,b=0;for(let yy=0;yy<c.height;yy+=2)for(let xx=0;xx<c.width;xx++)if(im[(yy*c.width+xx)*4+3]>40){if(xx<a)a=xx;if(xx>b)b=xx}
+   if(b>a)w.style.left=Math.round((c.width/2-(a+b)/2)/k)+'px'} // centre what's actually drawn, not the canvas (the head and props stick out on one side)
   el.replaceWith(w)})}
 // a little pixel crown, centred on x with its base at y (scene units)
 const CRX=[14.5,-10],EAR=[7.75,-8.25]; // EAR: the ear the loser's megaphone aims at // where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
