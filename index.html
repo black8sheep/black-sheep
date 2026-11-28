@@ -2219,16 +2219,16 @@ function vsCard(A,B){
 function vsPaint(A,B){vsSheep();card.querySelectorAll('.vs-hyp canvas').forEach(c=>drawHyp(c,(c.dataset.who==='a'?A:B).res))}
 function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); // backing store at the screen's own pixel density, so the sprite stays crisp
  card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',win=el.dataset.c==='1', // the sprite's full extent around its centre, facing right (the gunner's kit reaches further)
-  L=win?-26:gun?-38.5:-17.5,Rt=win?29.5:24.5,T=gun?-37.5:-18.5,B=win?21.5:17.5,W=Rt-L,H=B-T,sx0=-L,sy0=-T,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
-  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>{const cx=f?W-sx0:sx0;if(win)pillow(cx,sy0);drawSheep(ctx,cx,sy0+(win?3:0),{skin:el.dataset.skin||'plain',legs:win?'none':'stand',eyes:'closed',fx:f?-1:1,tw:0,groggy:el.dataset.c==='0'})});
+  lose=el.dataset.c==='0',L=win?-26:gun?-38.5:-17.5,Rt=win?30:24.5,T=gun?-37.5:lose?-20:-18.5,B=win?22.5:17.5,W=Rt-L,H=B-T,sx0=-L,sy0=-T,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
+  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>{const cx=f?W-sx0:sx0;if(win)bedBack(cx,sy0);drawSheep(ctx,cx,sy0+(win?2:0),{skin:el.dataset.skin||'plain',legs:win?'none':'stand',eyes:'closed',fx:f?-1:1,tw:0,groggy:el.dataset.c==='0'});if(win)bedFront(cx,sy0);if(lose)megaphone(cx+(f?-1:1)*EAR[0],sy0+EAR[1],f?-1:1)});
   c.className='vs-shc';c.style.width=W*2+'px';c.style.height=H*2+'px';
   const w=document.createElement('span');w.className='vs-shw';w.appendChild(c);
-  if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+3+CRX[1])*2+'px';w.appendChild(cr)}
-  if(el.dataset.c==='0'){const a=document.createElement('span');a.className='vs-anger';a.textContent='💢';a.setAttribute('aria-hidden','true');a.style.left=(f?W-sx0-CRX[0]+4:sx0+CRX[0]-4)*2+'px';a.style.top=(sy0+CRX[1]+1)*2+'px';w.appendChild(a)} // the loser is fuming
+  if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+2+CRX[1])*2+'px';w.appendChild(cr)}
+  if(el.dataset.c==='0'){const a=document.createElement('span');a.className='vs-anger';a.textContent='💢';a.setAttribute('aria-hidden','true');a.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';a.style.top=(sy0+CRX[1]-3)*2+'px';w.appendChild(a)} // the loser is fuming
   if(win){const z=document.createElement('span');z.className='vs-zz happy';z.setAttribute('aria-hidden','true');z.innerHTML='<i>z</i><i>z</i><i>z</i>';z.style.left=(f?W-sx0-CRX[0]-10:sx0+CRX[0]+7)*2+'px';z.style.top=(sy0-14)*2+'px';if(f)z.style.setProperty('--zx','-10px');w.appendChild(z)}
   el.replaceWith(w)})}
 // a little pixel crown, centred on x with its base at y (scene units)
-const CRX=[14.5,-10]; // where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
+const CRX=[14.5,-10],EAR=[7.75,-8.25]; // EAR: the ear the loser's megaphone aims at // where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
 function vsIntro(){if(!VS)return '';
  if(VS.mode==='mineinv')return `<div class="vsin"><p class="vsin-t">This is your 1v1 invite</p><p class="vsin-s">Send it to a friend. They play first and send their night back to you; you play it next and you both see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='invite')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
@@ -2422,17 +2422,44 @@ function drawSheep(c,x,y,o){
 // the 1v1 loser: up all night, heavy bags under droopy eyes
 const GROG=['.OOOOO.','OLLLLLO','OLLLLLO','OOOOOOO','OWWPWWO','.OWWWO.','.BBBBB.','..CCC..'],GROGC={O:'#0e0c12',L:'#57506a',W:'#e9e4f2',P:'#16131c',B:'#7a6890',C:'#4f4264'};
 function baggy(R,hx,hy){[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>GROG.forEach((row,r)=>[...row].forEach((ch,c)=>{if(GROGC[ch])R(ex-3+c,ey-3+r,1,1,GROGC[ch])})))} // heavy lids, a sliver of eye, bags underneath
-// the 1v1 winner sleeps it off on a plump velvet pillow with gold piping and tassels (centre of the sheep at cx,cy; scene units)
-function pillow(cx,cy){const x0=cx-24,x1=cx+27.5,n=Math.round((x1-x0)*2),O='#24133a',
-  col=[['#d9bff5',.08],['#c4a0ee',.2],['#ab84e0',.38],['#9168cf',.58],['#7550b4',.78],['#5b3b93',.92],['#452a73',1]];
- for(let i=0;i<=n;i++){const t=i/n,s=Math.pow(Math.sin(Math.PI*t),.32),xx=x0+i*.5,top=Math.round((cy+10.5-9*s)*2)/2,bot=Math.round((cy+12.5+7*s)*2)/2;
-  fr(xx,top-.5,.5,bot-top+1,O);
-  for(let y=top;y<bot;y+=.5){const u=(y-top)/Math.max(.5,bot-top);fr(xx,y,.5,.5,col.find(([,m])=>u<=m)[0])}
-  if(s>.55&&(i%7===0))fr(xx,top+.5,.5,.5,'#efe1ff'); // satin sheen catching the light along the top
-  fr(xx,bot-1,.5,.5,'#f0c674');fr(xx,bot-.5,.5,.5,'#c08a2c')} // gold piping along the seam
- [[.13,1],[.87,1]].forEach(([t])=>{const xx=Math.round((x0+t*(x1-x0))*2)/2,s=Math.pow(Math.sin(Math.PI*t),.32),y=Math.round((cy+12-1.5*s)*2)/2;
-  fr(xx-1,y-.5,2,.5,'#5b3b93');fr(xx-.5,y,1,1,'#f0c674');fr(xx-.5,y+1,1,.5,'#b38ae0')}); // button tufts pulling the velvet in
- [[x0-1,cy+11],[x1+.5,cy+11]].forEach(([tx,ty])=>{fr(tx,ty-1,1.5,1.5,'#c08a2c');fr(tx-.5,ty+.5,2.5,2,'#f6cf6a');fr(tx-.5,ty+2.5,.5,1.5,'#f6cf6a');fr(tx+.5,ty+2.5,.5,2,'#e0b450');fr(tx+1.5,ty+2.5,.5,1.5,'#f6cf6a')})} // tassels
+// the 1v1 winner sleeps it off in a luxury pet bed: cognac velvet, a high rolled back, diamond tufting with buttons, gold bullion fringe.
+// Drawn in two passes around the sheep (centre cx,cy; scene units): the back wall behind it, the tufted front wall in front of it
+const BED={o:'#2e1608',hi:'#f0b878',lt:'#d8904c',md:'#b8692c',dk:'#8f4f1e',dd:'#6c3813',st:'#7a4116',bt:'#5a2c0e',g1:'#ecc76c',g2:'#c99e45',g3:'#f8e0a0',g4:'#a87c30'};
+const bedX=cx=>[cx-25,cx+28.5],bedC=cx=>cx+1.75,bedE=(t)=>Math.sqrt(Math.max(0,1-(2*t-1)**2));
+// the 1v1 loser gets a megaphone blaring into its ear. d = which way the sheep faces; (ex,ey) the ear it aims at
+function megaphoneFlat(ex,ey,d){const O='#1c1f2a',Wt='#eef1f6',Wg='#bcc2ce',Bl='#5d8fe0',Bd='#3d68b0',Bh='#8fb4f0',G='#8d93a3',mx=ex-d*3,my=ey+3;
+ const X=(a,w)=>d>0?mx-a-w:mx+a; // a = distance back from the mouth, w = width
+ for(let a=0;a<8;a+=.5){const h=Math.max(1.75,5-a*.5);fr(X(a,.5),my-h-.5,.5,2*h+1,O);fr(X(a,.5),my-h,.5,2*h,a<1.5?'#7d8394':Wt);fr(X(a,.5),my+h-1.5,.5,1.5,Wg)} // the bell, wide open at the ear
+ fr(X(0,.5),my-5.5,.5,11,O);fr(X(.5,1),my-5,1,10,'#5b6172'); // thick dark rim
+ fr(X(8,6),my-2.75,6,5.5,O);fr(X(8,6),my-2.25,6,4.5,Bl);fr(X(8,6),my-2.25,6,1,Bh);fr(X(8,6),my+1.25,6,1,Bd);fr(X(9.5,.5),my-2.25,.5,4.5,Bd); // blue body
+ fr(X(14,2),my-2.25,2,4.5,O);fr(X(14,1.5),my-1.75,1.5,3.5,Wg); // end cap
+ fr(X(11,2.5),my+2.5,2.5,5,O);fr(X(11.5,1.5),my+2.5,1.5,4.5,G); // grip
+ [[2,2.5],[3.5,4],[5,5.5]].forEach(([o,h],w)=>{for(let k=-h;k<=h;k+=.5)if(Math.abs(k)>=h-1)fr(mx+d*(o+.6*Math.abs(k)/h),my+k,.5,.5,w===1?'#fff6b0':'#f6e27a')})} // sound blasting into the ear
+// tilted so the bell rides higher than the grip: drawn flat on a scratch canvas, then turned pixel by pixel (nearest neighbour keeps it crisp)
+function megaphone(ex,ey,d){const S=40,c=document.createElement('canvas');c.width=c.height=S*2;const x=c.getContext('2d');x.scale(2,2);
+ withCtx(x,()=>megaphoneFlat(S/2,S/2,d));const src=x.getImageData(0,0,S*2,S*2),out=x.createImageData(S*2,S*2),th=-d*.38,cs=Math.cos(th),sn=Math.sin(th);
+ const px=(S/2-d*3)*2,py=(S/2+3)*2; // pivot on the bell's mouth so it stays at the ear
+ for(let y=0;y<S*2;y++)for(let X=0;X<S*2;X++){const u=X-px,v=y-py,sx=Math.round(px+u*cs+v*sn),sy=Math.round(py-u*sn+v*cs);
+  if(sx<0||sy<0||sx>=S*2||sy>=S*2)continue;const a=(sy*S*2+sx)*4,b=(y*S*2+X)*4;for(let q=0;q<4;q++)out.data[b+q]=src.data[a+q]}
+ const r=document.createElement('canvas');r.width=r.height=S*2;r.getContext('2d').putImageData(out,0,0);
+ const pi=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;ctx.drawImage(r,ex-S/2,ey-S/2,S,S);ctx.imageSmoothingEnabled=pi}
+function bedBack(cx,cy){const [x0,x1]=bedX(cx),n=Math.round((x1-x0)*2),C=BED;
+ for(let i=0;i<=n;i++){const t=i/n,e=bedE(t),xx=x0+i*.5, // a high rolled back that sweeps down evenly to both ends
+  top=Math.round((cy+5-11*Math.pow(e,.6))*2)/2,bot=cy+7;if(top>=bot)continue;
+  fr(xx,top-.5,.5,bot-top+.5,C.o);fr(xx,top,.5,.5,C.hi);fr(xx,top+.5,.5,1,C.lt);
+  for(let y=top+1.5;y<bot;y+=.5){const u=(y-top)/(bot-top);fr(xx,y,.5,.5,u<.35?C.md:u<.75?C.dk:C.dd)}}}
+function bedFront(cx,cy){const [x0,x1]=bedX(cx),n=Math.round((x1-x0)*2),C=BED;
+ for(let i=0;i<=n;i++){const t=i/n,e=bedE(t),xx=x0+i*.5,m=Math.min(i,n-i),top=Math.round((cy+6+2.5*(1-e))*2)/2,bot=Math.round((cy+15-2*(1-e)*(1-e))*2)/2;if(top>=bot)continue;
+  fr(xx,top-.5,.5,bot-top+1,C.o);
+  fr(xx,top,.5,.5,C.hi);fr(xx,top+.5,.5,1,C.lt);fr(xx,top+1.5,.5,.5,C.st); // rolled, piped top edge
+  for(let y=top+2;y<bot;y+=.5){const bc=bedC(cx),u=(xx-bc)/9+(y-cy-10)/5,v=(xx-bc)/9-(y-cy-10)/5,fu=u-Math.floor(u),fv=v-Math.floor(v),nu=Math.min(fu,1-fu),nv=Math.min(fv,1-fv);
+   let col=(y-top)/(bot-top)<.55?C.md:C.dk;if(e<.45)col=C.dk;if(e<.25)col=C.dd; // velvet rounding away at the ends
+   if(nu<.06&&nv<.06)col=C.bt;else if(nu<.03||nv<.03)col=C.st;else if(nu<.11&&nv<.11)col=C.lt; // stitched diamonds, a button at each crossing
+   fr(xx,y,.5,.5,col)}
+  // gold bullion fringe: a braided band, then twisted strands hanging to slightly uneven lengths
+  fr(xx,bot,.5,.5,m%2?C.g3:C.g1);fr(xx,bot+.5,.5,.5,C.g2);
+  const len=3.5+((m*7)%5)*.25*e+e*.5;for(let y=bot+1;y<bot+1+len;y+=.5)fr(xx,y,.5,.5,(m+Math.round(y*2))%3===0?C.g4:m%2?C.g1:C.g2);
+  fr(xx,bot+1+len,.5,.5,C.g4)}}
 function drawKit(c,k,tw){ // flag planted in the fleece, sling over the back, a big rifle along its side
  const {P,R,E}=painter(c,k);
  R(-19,-68,2.5,58,'#5a3a24');R(-18.5,-68,1,58,'#8a6a4a');E(-18,-69,2,2,'#ffd54a');R(-22,-15,8.5,3,'#4a3020');R(-22,-15,8.5,1,'#6a4630');
