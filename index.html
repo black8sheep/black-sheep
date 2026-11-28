@@ -2193,17 +2193,19 @@ function bN1(yo){
  // so the nearest pad is always a short hop away. Laid out once per screen size, then drifting together with the water
  const LH=yo+h-hz,TW=Math.ceil(w*1.5),key=w+'x'+Math.round(LH);
  if(!N1P||N1P.key!==key){const pts=[];let sd=1;const rnd=()=>hsh(sd++*1.618);
-  for(let a=0;a<4000&&pts.length<400;a++){const x=rnd()*TW,f=.28+rnd()*.67,y=f*LH,md=30+18*f;
-   if(pts.every(p=>{let dx=Math.abs(p.x-x);dx=Math.min(dx,TW-dx);return Math.hypot(dx,(p.y-y)*1.6)>=Math.max(md,p.md)}))pts.push({x,y,f,md,b:rnd()<.18})}
+  for(let a=0;a<4000&&pts.length<400;a++){const x=rnd()*TW,f=.3+rnd()*.65,y=f*LH,md=52+30*f;
+   if(pts.every(p=>{let dx=Math.abs(p.x-x);dx=Math.min(dx,TW-dx);return Math.hypot(dx,(p.y-y)*1.6)>=Math.max(md,p.md)}))pts.push({x,y,f,md,b:rnd()<.2,z:.75+rnd()*.5})}
+  // now and then a small pad grows right beside a bigger one, the way real lily pads do
+  pts.slice().forEach(p=>{if(rnd()<.3){const an=rnd()*6.28,r=9+p.f*6;pts.push({x:(p.x+Math.cos(an)*r+TW)%TW,y:p.y+Math.sin(an)*r*.4,f:p.f,md:0,b:false,z:.55+rnd()*.2})}});
   N1P={key,pts}}
- const P=N1P.pts.map(p=>({x:wrap(p.x-gx*.62,TW)-w*.25,y:hz+p.y,s:1+p.f*2.2,f:p.f,b:p.b}));
+ const P=N1P.pts.map(p=>({x:wrap(p.x-gx*.62,TW)-w*.25,y:hz+p.y,s:(1+p.f*2.2)*p.z,f:p.f,b:p.b}));
  const NP=P.length;
  if(!N1F||N1F.n!==NP)N1F={n:NP,fr:[{z:1,p:-1,q:-1,t0:0,nx:0,d:1},{z:.6,p:-1,q:-1,t0:0,nx:1.2,d:-1}]};
  const vis=p=>p.x>w*.1&&p.x<w*.9,busy=(F,k)=>F.fr.some(o=>o!==F&&(o.p===k||o.q===k));
  N1F.fr.forEach(F=>{
   if(F.p<0){const c=P.map((p,k)=>k).filter(k=>vis(P[k])&&!busy(N1F,k)&&!N1F.fr.some(o=>o.p===k));F.p=c[Math.floor(Math.random()*c.length)]??0;F.q=-1;F.nx=t+1+Math.random()}
   if(F.q<0&&t>=F.nx){const a=P[F.p],ahead=a.x<w*.4;
-   const c=P.map((p,k)=>k).filter(k=>{const b=P[k],dx=b.x-a.x,dy=(b.y-a.y)*1.6,d=Math.hypot(dx,dy);return k!==F.p&&vis(b)&&!N1F.fr.some(o=>o!==F&&(o.p===k||o.q===k))&&d>10&&d<(F.z>.9?56:48)*(ahead?1.15:1)&&(!ahead||dx>0)});
+   const c=P.map((p,k)=>k).filter(k=>{const b=P[k],dx=b.x-a.x,dy=(b.y-a.y)*1.6,d=Math.hypot(dx,dy);return k!==F.p&&vis(b)&&!N1F.fr.some(o=>o!==F&&(o.p===k||o.q===k))&&d>8&&d<(F.z>.9?66:54)*(ahead?1.15:1)&&(!ahead||dx>0)});
    if(c.length){F.q=c[Math.floor(Math.random()*c.length)];F.t0=t;F.d=P[F.q].x>=a.x?1:-1}else F.nx=t+.6}
   if(F.q>=0&&t-F.t0>=(F.z>.9?.5:.4)){F.p=F.q;F.q=-1;F.nx=t+1+Math.random()*1.8}});
  const fsz=(F,f)=>Math.round(F.z*(.55+.5*f)*20)/20,fy=(p)=>p.y-.4*p.s;
