@@ -2134,7 +2134,7 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 
 function ask(){wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
- const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini')); // just the prompt, so the scene stays in view
+ const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini'));ovMeasure(); // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Your answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
@@ -2661,7 +2661,18 @@ function rocks(g,X0){for(let i=Math.floor(X0/31)-1;i<(X0+w)/31+1;i++){if(hsh(i*3
 function crescent(x,y,r,sky){const R=Math.ceil(r+6); // the same moon in every night sky, halo and all, painted once
  stamp('moon'+r+sky,R,R,R*2,R*2,()=>{halo(0,0,r+1.5,r+5,'#fff0c8',.08,.2,3);disc(0,0,r,'#fff3c4');disc(-r*.45,-1,r*.85,sky)},x,y)}
 let DUSK=0,moonP=0; // the night's clock: the moon rises in from the right as the sun sets, then drifts slowly leftward, gliding during each transition
-const MOON=()=>{const p=Math.max(0,Math.min(1,moonP)),q=Math.max(0,Math.min(1,moonP-1));return [w*(.36+.16*(1-p)-.2*q),h*(.2+.08*(1-p)+.02*q),Math.round((h*.05+2)*2)/2]};
+const MOON0=()=>{const p=Math.max(0,Math.min(1,moonP)),q=Math.max(0,Math.min(1,moonP-1));return [w*(.36+.16*(1-p)-.2*q),h*(.2+.08*(1-p)+.02*q),Math.round((h*.05+2)*2)/2]};
+// keep the moon where you can see it: if the prompt boxes would cover it, slide it into the open sky beside them, or just below them
+let OVB=null;const MV={x:null,y:null};
+function ovMeasure(){const T=$('top');if(!T||!T.firstElementChild||!w)return;const a=T.getBoundingClientRect(),b=scene.getBoundingClientRect(),k=2*ZOOM;
+ OVB={l:(a.left-b.left)/k,r:(a.right-b.left)/k,b:(a.bottom-b.top)/k+3}}
+function moonFit(x,y,r){if(!OVB)return [x,y];const R=r+7;if(x+R<OVB.l||x-R>OVB.r||y-R>OVB.b)return [x,y];
+ const left=OVB.l,right=w-OVB.r;
+ if(Math.max(left,right)>=2*R+6)return [left>=right?left/2:OVB.r+right/2,y]; // room beside the boxes
+ return [x,Math.min(G-h*.3,OVB.b+R)]} // otherwise drop it into the clear sky under them
+const MOON=()=>{const [x0,y0,r]=MOON0(),[tx,ty]=moonFit(x0,y0,r);
+ if(MOON._t!==t){MOON._t=t;if(MV.x===null||still){MV.x=tx;MV.y=ty}else{MV.x+=(tx-MV.x)*.06;MV.y+=(ty-MV.y)*.06}} // glides, never jumps
+ return [Math.round(MV.x*2)/2,Math.round(MV.y*2)/2,r]};
 function bN1(yo){
  const g=G+yo,hz=yo+h*.5,mid=yo+(hz-yo)*.6,wa=y=>gradAt('#5a78a8','#14254a',hz,yo+h,y);
  grad('#0e1b40','#3d5f9a',yo,mid,12);grad('#3d5f9a','#e0ae86',mid,hz,10);stars(yo,h*.32,40,.6,11);
@@ -3037,7 +3048,7 @@ function resize(){
  // paint the heavy strips ahead of time, one per pause, so no stage change ever waits on them
  clearTimeout(resize._f);const jobs=[()=>FOREST||buildForest(),()=>MDW.n||buildMeadow(FLOOR),()=>OCN||buildOcean()];let j=0;
  const next=()=>{if(j<jobs.length&&w){withCtx(mainCtx,jobs[j++]);resize._f=setTimeout(next,150)}};resize._f=setTimeout(next,60);
- draw()} // repaint at once so a resize never shows an empty frame
+ ovMeasure();draw()} // repaint at once so a resize never shows an empty frame
 const ro=new ResizeObserver(resize);ro.observe(scene);
 function resetScene(){db=cur();tr=null;TR.length=0;amp=db?1:0;if(!db)gx=0}
 
@@ -3051,7 +3062,7 @@ function draw(){
   // the night sky turning: the edge pivots on the bottom-right corner and swings counterclockwise, the way the sun and moon travel.
   // The new scene rises on the right, crosses the top from right to left, then sets down the left side, behind a stepped pixel border
   BIOME[tr.from](0);
-  if(DUSK>0){const q=DUSK*DUSK*(3-2*DUSK),r=Math.round((h*.05+2)*2)/2,top=G-h*.33-r;crescent(w*(.72-.2*q),top-(top-h*.28)*q,r,mix('#1a3466','#0e1b40',DUSK))} // and the moon climbs up over the far hills
+  if(DUSK>0){const q=DUSK*DUSK*(3-2*DUSK),r=Math.round((h*.05+2)*2)/2,top=G-h*.33-r,[ex,ey]=moonFit(w*.52,h*.28,r);crescent(w*.72+(ex-w*.72)*q,top-(top-ey)*q,r,mix('#1a3466','#0e1b40',DUSK))} // and the moon climbs up over the far hills
   const a=Math.PI/2-.3+e*(Math.PI/2+.6);
   if(a>Math.PI/2){const full=a>=Math.PI,ct=1/Math.tan(a),ex=y=>Math.ceil((w+(h-y-1)*ct)/2)*2;
    ctx.save();ctx.beginPath();if(full)ctx.rect(0,0,w,h);else for(let y=0;y<h;y+=2){const xb=ex(y);if(xb<w)ctx.rect(xb,y,w-xb,2)}
