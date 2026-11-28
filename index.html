@@ -1571,11 +1571,11 @@ function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,ch=CHD[((
  if(c.hat&&i%c.hat===0)mz(a,T,.03,R?.2:c.hat>4?.07:.1,R?7000:5000,'highpass');
  if(Math.random()<c.crk*.5)mz(a,t+Math.random()*d,.006,.03+Math.random()*.05,2500,'highpass')}
 function musTick(){const a=AC;if(!a||!MUS.on||MUS.off||a.state!=='running')return;const ahead=a.currentTime+.25;
- if(MUS.next<a.currentTime)MUS.next=a.currentTime+.05;
+ if(MUS.next<a.currentTime)MUS.next=a.currentTime+.02;
  const st=tr?tr.to:typeof db==='number'?db:0;
  // a new stage never restarts the song: the groove keeps its place while tempo, tone and volume glide to the new stage
- if(st!==MUS.st){const now=a.currentTime,c=MST[st],first=MUS.st<0;MUS.st=st;if(first){MUS.bpm=c.bpm;MUS.next=now+.05}
-  MF.frequency.setTargetAtTime(c.cut,now,first?.05:st===4?.4:1.2);MG.gain.setTargetAtTime(c.vol,now,first?.12:.8)}
+ if(st!==MUS.st){const now=a.currentTime,c=MST[st],first=MUS.st<0;MUS.st=st;if(first){MUS.bpm=c.bpm;MUS.next=now+.01}
+  MF.frequency.setTargetAtTime(c.cut,now,first?.05:st===4?.4:1.2);(first?MG.gain.setValueAtTime(c.vol,now):MG.gain.setTargetAtTime(c.vol,now,.8))}
  while(MUS.next<ahead){
   const c=MST[MUS.st];MUS.bpm+=(c.bpm-MUS.bpm)*(MUS.st===4?.12:.05);if(Math.abs(c.bpm-MUS.bpm)<.3)MUS.bpm=c.bpm;const d=60/MUS.bpm/4;mstep(a,c,MUS.step,MUS.next,d);MUS.q.push([MUS.next,MUS.step,d]);if(MUS.q.length>48)MUS.q.shift();MUS.next+=d;MUS.step++}}
 // where the music is right now, in beats, so the sheep's brainwave can ride the same pulse
@@ -1586,7 +1586,10 @@ function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e)
 try{musStart()}catch(e){}
 // the gate lifts on the first tap or key, which is also what lets the browser play the music
 {const g=$('gate');if(!matchMedia('(pointer:coarse)').matches)$('gtap').textContent='CLICK TO BEGIN';
- const lift=()=>{if(g.classList.contains('out'))return;musStart();audio();g.classList.add('out');setTimeout(()=>g.remove(),700)};
+ const lift=()=>{if(g.classList.contains('out'))return;musStart();const a=audio();
+  // iOS only opens the speaker once a sound starts inside the tap itself, so play a silent blip, then schedule the first beat the moment audio is live
+  if(a){try{const b=a.createBufferSource();b.buffer=a.createBuffer(1,1,22050);b.connect(a.destination);b.start(0)}catch(e){}
+   const go=()=>{MUS.next=0;musTick()};if(a.state==='running')go();else a.resume().then(go).catch(()=>{})}g.classList.add('out');setTimeout(()=>g.remove(),700)};
  g.addEventListener('click',e=>{e.stopPropagation();lift()});addEventListener('keydown',lift,{once:true});
  if(AC&&AC.state==='running')g.remove();else g.focus({preventScroll:true})}
 
