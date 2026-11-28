@@ -190,21 +190,6 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 }
 /* short phones (iPhone SE and similar): tighter type so the button stays in view */
 @media(max-width:620px) and (max-height:700px){.q{font-size:17px!important;margin:2px 0 4px}.rbadge{padding:6px 12px;margin:4px 0 8px}.rbadge b{font-size:21px}.rbadge span{font-size:18px}.px.main .row #nx{min-height:48px}.px{padding:10px 12px}.qn{margin:0}}
-/* the tap-to-begin gate: the live game shows through a night tint; one tap unlocks sound */
-.gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.5vh,22px);padding:24px;cursor:pointer;text-align:center;
- background:radial-gradient(ellipse at 50% 42%,rgba(17,26,44,.5),rgba(8,12,24,.88) 72%);transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
-.gate.out{opacity:0;pointer-events:none}
-@media(max-width:620px){.gate{background:linear-gradient(rgba(8,12,24,.35),rgba(8,12,24,.72) 30%,rgba(8,12,24,.94) 62%)}}
-.gate h2{margin:0;white-space:nowrap;font:600 clamp(34px,11vw,84px)/1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);letter-spacing:.03em;text-shadow:0 4px 0 #0a101c,0 0 28px rgba(240,198,116,.25)}
-.gate .gsheep{position:relative;width:clamp(150px,30vw,220px);aspect-ratio:1;animation:gbob 2.4s steps(6) infinite}
-.gate .gsheep img{width:100%;height:100%;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(8,12,24,.6))}
-.gate .gz{position:absolute;right:2%;top:4%;font:500 22px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);opacity:0;animation:gz 3s steps(8) infinite}
-.gate .gz:nth-child(3){animation-delay:1s;font-size:17px}.gate .gz:nth-child(4){animation-delay:2s;font-size:13px}
-.gate .gtap{font:500 clamp(20px,3.4vw,26px)/1.2 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);letter-spacing:.12em;animation:gblink 1.6s steps(2) infinite}
-.gate .gsub{color:var(--mute);font-size:15px;margin-top:-6px}
-@keyframes gbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes gz{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(22px,-38px)}}
-@keyframes gblink{0%{opacity:1}50%{opacity:.45}}
 /* ===== full-screen game: the scene fills the window on every device; the prompt floats at the top, the answer sits on the ground ===== */
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .band{position:fixed;inset:0;padding:0!important;height:auto!important}
@@ -233,7 +218,7 @@ html.ending .endwrap{margin:0 auto}
 /* the stage, its brainwave and the points ride along in the prompt box's header line */
 .ov-top .vig.ctx{font-size:14px;line-height:1.35;margin:2px 0 0;color:#aebad0}
 @media(max-width:620px){.ov-top .vig.ctx{font-size:12.5px}}
-.mrow{position:relative}.q-box{text-align:center}.qrow .stg b.rainb{background:linear-gradient(90deg,#ff6b6b,#ffb35c,#ffe66b,#7ee08a,#6bc8ff,#9a8cff,#e58cff);-webkit-background-clip:text;background-clip:text;color:transparent!important}.qrow .hmini{display:block;width:100%;height:58px;margin:0;image-rendering:pixelated} /* the night so far, tucked in the prompt header beside the stage line */
+.mrow{position:relative}.q-box{text-align:center}.qrow .stg{white-space:nowrap}@media(max-width:620px){.qrow .stg{font-size:clamp(10px,3vw,13px)}}.qrow .stg b.rainb{background:linear-gradient(90deg,#ff6b6b,#ffb35c,#ffe66b,#7ee08a,#6bc8ff,#9a8cff,#e58cff);-webkit-background-clip:text;background-clip:text;color:transparent!important}.qrow .hmini{display:block;width:100%;height:58px;margin:0;image-rendering:pixelated} /* the night so far, tucked in the prompt header beside the stage line */
 .qrow{display:flex;flex-direction:column;align-items:center;gap:5px}
 .qrow .stg{color:var(--mint)}.qrow .stg b{color:var(--gold);font-weight:500}
 body.rem .qrow .stg b{color:#f6d697}
@@ -257,9 +242,9 @@ body.rem .ovp.q-box{box-shadow:0 -3px 0 var(--gold),0 3px 0 var(--gold),-3px 0 0
 .ov-top{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(6px,env(safe-area-inset-top,0px)) + 44px);width:min(720px,calc(100% - 420px))}
 :root{--bar:calc(78px + env(safe-area-inset-bottom,0px))}
 html.ending{--bar:0px}
-.scene{bottom:var(--bar)!important}
+.scene{bottom:0!important} /* the scene runs to the bottom edge; the ground is drawn on down behind the answer box */
 /* the answer lives on a strip of earth under the scene, so the whole landscape stays visible above it */
-.strip{position:absolute;left:0;right:0;bottom:0;height:var(--bar);background:linear-gradient(#1a1622,#0c0f19 60%);box-shadow:inset 0 3px 0 #2a2433,inset 0 4px 0 #0a0810}
+.strip{position:absolute;left:0;right:0;bottom:0;height:var(--bar);visibility:hidden;pointer-events:none} /* only measured: how much ground to add under the landscape */
 html.ending .strip{display:none}
 .ov-bot{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + var(--kb,0px));width:min(600px,calc(100% - 16px));transition:bottom .15s}
 .ov-bot .ovp{background:none;box-shadow:none;padding:0}
@@ -309,12 +294,6 @@ html.ending .strip{display:none}
 </head>
 <body>
 
-<div class="gate" id="gate" role="button" tabindex="0" aria-label="Tap to begin">
- <h2>BLACK SHEEP</h2>
- <div class="gsheep"><img src="icons/favicon-192.png" alt="" width="192" height="192"><span class="gz">z</span><span class="gz">z</span><span class="gz">z</span></div>
- <div class="gtap" id="gtap">TAP TO BEGIN</div>
- <div class="gsub">♪ best with sound</div>
-</div>
 <div class="band">
 <div class="game">
  <header>
@@ -1729,7 +1708,7 @@ DATE: 2026-12-05
 const STAGES=[
  {n:'Wake',name:'grazing',wave:'beta, eyes open',col:'#ecd3a0',toast:''},
  {n:'N1',name:'drifting off',wave:'theta waves',col:'#e3b3c6',toast:'Drifting off. Out over the still lake.'},
- {n:'N2',name:'light sleep',wave:'spindles and K-complexes',col:'#a7d6e0',toast:'Light sleep. Into the misty forest.'},
+ {n:'N2',name:'light sleep',wave:'spindles, K-complexes',col:'#a7d6e0',toast:'Light sleep. Into the misty forest.'},
  {n:'N3',name:'deep sleep',wave:'delta waves',col:'#9bb0dc',toast:'Slow-wave sleep. The deepest point of the night.'},
  {n:'REM',name:'dreaming',wave:'sawtooth waves',col:'#e3a0b8',toast:'Paradoxical sleep. The brain lights up and the sheep rises into the dream.'}];
 const T=[0,30,100,180,380]; // REM takes a mix of uncommon and rarer answers; seven common answers stop in N3
@@ -1889,14 +1868,12 @@ function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e)
 // start right away when the browser allows it; otherwise the very first tap or key unlocks it
 ['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,()=>{musStart();audio()},{passive:true}));
 try{musStart()}catch(e){}
-// the gate lifts on the first tap or key, which is also what lets the browser play the music
-{const g=$('gate');if(!matchMedia('(pointer:coarse)').matches)$('gtap').textContent='CLICK TO BEGIN';
- const lift=()=>{if(g.classList.contains('out'))return;musStart();const a=audio();
+// no start gate: the first tap or key anywhere (e.g. START THE NIGHT) is what lets the browser play the music
+{let un=false;const lift=()=>{if(un)return;musStart();const a=audio();if(!a)return;un=true;
   // iOS only opens the speaker once a sound starts inside the tap itself, so play a silent blip, then schedule the first beat the moment audio is live
-  if(a){try{const b=a.createBufferSource();b.buffer=a.createBuffer(1,1,22050);b.connect(a.destination);b.start(0)}catch(e){}
-   const go=()=>{MUS.next=0;musTick()};if(a.state==='running')go();else a.resume().then(go).catch(()=>{})}g.classList.add('out');setTimeout(()=>g.remove(),700)};
- g.addEventListener('click',e=>{e.stopPropagation();lift()});addEventListener('keydown',lift,{once:true});
- if(AC&&AC.state==='running')g.remove();else g.focus({preventScroll:true})}
+  try{const b=a.createBufferSource();b.buffer=a.createBuffer(1,1,22050);b.connect(a.destination);b.start(0)}catch(e){}
+  const go=()=>{MUS.next=0;musTick()};if(a.state==='running')go();else a.resume().then(go).catch(()=>{})};
+ ['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,lift,{passive:true,capture:true}))}
 
 function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
 $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem('bs-music',MUS.off?'off':'on')}catch(e){}
@@ -2154,7 +2131,7 @@ function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c
 
 /* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
-let GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
+let GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,EXT=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
 const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
 // turning around, lazily: the sheep pauses a moment, then does a slow, low hop and lands facing the other way
 const TURN={};function turnS(k,target){const st=TURN[k]||(TURN[k]={f:target,tgt:target,t0:-9});if(target!==st.tgt){st.tgt=target;st.t0=t}
@@ -2666,8 +2643,8 @@ function W(b,st){ // b = beats into the music; each stage's brainwave locks to i
  const p=((b%1)+1)%1;return 5*(p<.8?p/.8:(1-p)/.2)-2.5+.8*Math.sin(b*24)}                                                         // sawtooth that drops on every kick
 
 function resize(){
- const cw=scene.clientWidth,ch=scene.clientHeight;if(!cw)return;
- w=Math.ceil(cw/2);h=Math.ceil(ch/2);cv.width=w*2;cv.height=h*2;mainCtx.imageSmoothingEnabled=false;G=Math.round(h*.84);TR.length=0;OCN=null;REEF=null;MDW={};FOREST=null;STAMP={};
+ const cw=scene.clientWidth,bar=document.querySelector('.strip')?.offsetHeight||0,ch=scene.clientHeight-bar;if(!cw)return;
+ w=Math.ceil(cw/2);h=Math.ceil(ch/2);EXT=Math.max(0,Math.ceil(scene.clientHeight/2)-h);cv.width=w*2;cv.height=(h+EXT)*2;mainCtx.imageSmoothingEnabled=false;G=Math.round(h*.84);TR.length=0;OCN=null;REEF=null;MDW={};FOREST=null;STAMP={};
  // paint the heavy strips ahead of time, one per pause, so no stage change ever waits on them
  clearTimeout(resize._f);const jobs=[()=>FOREST||buildForest(),()=>MDW.n||buildMeadow(FLOOR),()=>OCN||buildOcean()];let j=0;
  const next=()=>{if(j<jobs.length&&w){withCtx(mainCtx,jobs[j++]);resize._f=setTimeout(next,150)}};resize._f=setTimeout(next,60);
@@ -2717,6 +2694,9 @@ function draw(){
  if(idle)fr(bx-12,G+1,26,2,mix('#4a8c40','#1f4a22',.3));
  const TB=turnS('B',idle&&am.face<0?-1:1);drawSheep(ctx,bx,by-TB.hop,{gp:gait.p,ga:idle?gait.a:0,fx:TB.fx,hf:TB.hf,tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.53?'none':'drag'});
  if(shown>=1&&skinNow()!=="gunner"&&!(lie>0&&lie<.75)){const n=Math.min(shown,3); /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=shown===4?(ph<.45?'#1d3f7a':ph<.68?'#3f6fb8':'#7aa8e0'):(ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8');["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
+ if(EXT>0){const c=mainCtx,k=Math.max(2,Math.min(12,Math.floor((h-G)*.4)))*2,H0=h*2;c.setTransform(1,0,0,1,0,0); // more ground below the landscape: the soil keeps going down behind the answer box
+  for(let y=H0,f=0;y<cv.height;y+=k,f^=1){c.save();if(f){c.translate(0,y*2+k);c.scale(1,-1)}c.drawImage(cv,0,H0-k,cv.width,k,0,f?y:y,cv.width,k);c.restore()}
+  const g=c.createLinearGradient(0,H0,0,cv.height);g.addColorStop(0,'rgba(6,8,16,.15)');g.addColorStop(1,'rgba(6,8,16,.55)');c.fillStyle=g;c.fillRect(0,H0,cv.width,cv.height-H0);c.setTransform(2,0,0,2,0,0)}
 }
 
 function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;FDT=Math.max(dt,1e-3);
