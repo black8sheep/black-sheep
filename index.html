@@ -213,6 +213,14 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 
 /* the pixel font's H has a notch that reads like a W in the big title: draw a plain, square H in its place */
 .pxH{display:inline-block;width:.435em;height:.642em;margin:0 .121em 0 .091em;vertical-align:-.008em;overflow:visible} /* drawn on the font's own 8x11 pixel grid, with the same drop shadow as the letters (under the crossbar too) */
+
+/* lobby: each sheep on its own soft dawn panel so the black fleece reads clearly; you warm, your friend cool */
+.vs-p.lb.me{background:linear-gradient(170deg,#f6c3a0,#e0909f 55%,#b77aa6)!important}
+.vs-p.lb.them{background:linear-gradient(170deg,#b9c8ec,#8f9fdb 55%,#7a6cb8)!important}
+.vs-p.lb.me .vs-n,.vs-p.lb.them .vs-n{color:#1b1430;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.vs-p.lb.me .lb-st,.vs-p.lb.them .lb-st{color:#2c2140}
+.vs-p.lb.rdy{box-shadow:inset 0 0 0 3px #2f6b55,inset 0 0 0 5px rgba(159,227,191,.9)!important}
+.vs-p.lb.rdy .lb-st{color:#1f5a44!important;font-weight:600}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -408,6 +416,8 @@ header,.note{display:none!important}
 @keyframes nudge{50%{transform:translate(-50%,5px)}}
 /* morning: the night stays on screen; the results sit below it and you scroll down to them */
 html.ending,html.ending body{height:auto;overflow:auto;overflow-x:clip}
+html.ending body{overflow:visible;overscroll-behavior:auto} /* body must not trap the wheel: let it scroll the page (desktop mice and trackpads) */
+html.ending{overscroll-behavior:auto}
 html.ending .band{position:relative}
 html.ending .scene{position:relative!important;height:100vh!important;height:100svh!important} /* svh, not dvh: the phone's address bar sliding away on scroll must not resize (and blank) the canvas */
 html.ending #card.ov-card{position:relative;inset:auto;display:block;overflow:visible;padding:34px 16px 48px;background:linear-gradient(#0d1526,var(--bg) 160px);box-shadow:0 -4px 0 var(--edge)}
@@ -2298,9 +2308,9 @@ function vsCard(A,B){
 // after a vs card is in the page: draw both sheep and both hypnograms
 function vsPaint(A,B){vsSheep();card.querySelectorAll('.vs-hyp canvas').forEach(c=>drawHyp(c,(c.dataset.who==='a'?A:B).res))}
 function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); // backing store at the screen's own pixel density, so the sprite stays crisp
- card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',win=el.dataset.c==='1', // the sprite's full extent around its centre, facing right (the gunner's kit reaches further)
-  lose=el.dataset.c==='0',L=win?-26:gun?-38.5:-17.5,Rt=win?30:24.5,T=gun?-37.5:lose?-20:-18.5,B=win?22.5:17.5,W=Rt-L,H=B-T,sx0=-L,sy0=-T,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
-  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>{const cx=f?W-sx0:sx0;if(win)bedBack(cx,sy0);drawSheep(ctx,cx,sy0+(win?2:0),{skin:el.dataset.skin||'plain',legs:win?'none':'stand',eyes:'closed',fx:f?-1:1,tw:0,groggy:el.dataset.c==='0'});if(win)bedFront(cx,sy0);if(lose)megaphone(cx+(f?-1:1)*EAR[0],sy0+EAR[1],f?-1:1)});
+ card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',win=el.dataset.c==='1',cap=!!el.dataset.cap, // the sprite's full extent around its centre, facing right (the gunner's kit reaches further)
+  lose=el.dataset.c==='0',L=win?-26:gun?-38.5:-17.5,Rt=win?30:cap?30:24.5,T=gun?-37.5:lose?-20:-18.5,B=win?22.5:17.5,W=Rt-L,H=B-T,sx0=-L,sy0=-T,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
+  const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>{const cx=f?W-sx0:sx0;if(win)bedBack(cx,sy0);drawSheep(ctx,cx,sy0+(win?2:0),{skin:el.dataset.skin||'plain',legs:win?'none':'stand',eyes:'closed',fx:f?-1:1,tw:0,groggy:el.dataset.c==='0'});if(win)bedFront(cx,sy0);if(lose)megaphone(cx+(f?-1:1)*EAR[0],sy0+EAR[1],f?-1:1);if(el.dataset.cap)surgeon(cx,sy0,f?-1:1)});
   c.className='vs-shc';c.style.width=W*2+'px';c.style.height=H*2+'px';
   const w=document.createElement('span');w.className='vs-shw';w.appendChild(c);
   if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+2+CRX[1])*2+'px';w.appendChild(cr)}
@@ -2375,7 +2385,7 @@ function liveState(){const m=LV.st,me=liveMe(),op=liveOpp();if(!me)return;
  liveOppBar();
  if(S.phase==='end')liveEnd()}
 function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
- const slot=(X,flip)=>X?`<div class="vs-p lb${X.ready?' rdy':''}"><span class="vs-sh" data-skin="plain" data-f="${flip?1:0}"></span><b class="vs-n">${X.you?'You':esc(X.n||'Friend')}</b>
+ const slot=(X,flip)=>X?`<div class="vs-p lb ${X.you?'me':'them'}${X.ready?' rdy':''}"><span class="vs-sh" data-skin="plain" data-f="${flip?1:0}"${X.you?'':' data-cap="1"'}></span><b class="vs-n">${X.you?'You':esc(X.n||'Friend')}</b>
    <span class="lb-st">${X.ready?'READY':X.on?'not ready':'away'}</span></div>`:`<div class="vs-p lb empty"><span class="lb-wait">z<i>z</i><i>z</i></span><b class="vs-n">Waiting…</b><span class="lb-st">send the link</span></div>`;
  const html=`<div class="px main intro live">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
@@ -2525,6 +2535,25 @@ function megaphone(ex,ey,d){const S=40,c=document.createElement('canvas');c.widt
   if(sx<0||sy<0||sx>=S*2||sy>=S*2)continue;const a=(sy*S*2+sx)*4,b=(y*S*2+X)*4;for(let q=0;q<4;q++)out.data[b+q]=src.data[a+q]}
  const r=document.createElement('canvas');r.width=r.height=S*2;r.getContext('2d').putImageData(out,0,0);
  const pi=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;ctx.drawImage(r,ex-S/2,ey-S/2,S,S);ctx.imageSmoothingEnabled=pi}
+// the friend's sheep in the lobby is your rival: an angry surgeon. Teal scrub cap, furious brows, a scalpel raised and glinting
+function surgeon(cx,cy,d){const X=a=>cx+d*a,O='#0d2624',C='#3fb3a8',Cl='#8fe3d8',Cd='#2a8279';
+ // scrub cap over the tuft, ties fluttering off the back
+ const hx=X(15),hy=cy-12.2;for(let yy=-4;yy<=1;yy+=.5){const hw=yy<0?Math.sqrt(Math.max(0,1-(yy/4.5)**2))*7:7;fr(hx-hw-.5,hy+yy-.5,hw*2+1,1,O)}
+ for(let yy=-3.5;yy<=.5;yy+=.5){const hw=yy<0?Math.sqrt(Math.max(0,1-(yy/4.5)**2))*6.5:6.5;fr(hx-hw,hy+yy,hw*2,.5,yy>-.2?Cd:C)}
+ fr(hx-d*2.5-1.5,hy-3,3,1,Cl);[[0,0],[1,1.5],[2.5,2]].forEach(([a,b])=>{fr(X(15-7.5-a)-.75,hy+b-.75,1.5,1.5,O);fr(X(15-7.5-a)-.25,hy+b-.25,.5,.5,C)}); // highlight, ties
+ // furious eyes: the sleepy u's are painted over with a glare whose top edge slants down to the middle, under heavy brows
+ const F='#1b1922',W='#f4eefc',P='#3a0f2a';
+ const EYE=['WWW....','WWWWW..','WWWPPWW','.WWPPW.'],BROW=['BB.....','BBBB...','..BBBBB','.....BB'];
+ [[14,-7,1],[18.6,-7.6,-1]].forEach(([ex,ey,inner])=>{fr(X(ex)-2.5,cy+ey-1.75,5,4.5,F); // wipe the sleepy eye
+  const g=(rows,oy,map)=>rows.forEach((row,r)=>[...row].forEach((ch,c)=>{if(!map[ch])return;const cc=inner>0?c:6-c,lx=ex-1.75+cc*.5;fr(X(lx)-(d<0?.5:0),cy+ey+oy+r*.5,.5,.5,map[ch])}));
+  g(EYE,-.75,{W,P});g(BROW,-2.75,{B:W})});
+ // the scalpel, clamped in its teeth: handle in the mouth, blade jutting forward and glinting
+ const mx=X(19),my=cy-3.4,L=n=>mx+d*n;
+ fr(Math.min(L(0),L(6.5))-.5,my-.75,7.5,1.75,O);fr(Math.min(L(.25),L(6.25)),my-.25,6.5,.75,'#9aa4b8');fr(Math.min(L(.5),L(6)),my-.25,6,.25,'#c9d0dc'); // steel handle
+ const BLADE=['.......OO','OOOOOOOHO','OWWWWHWWO','OWWWWWWO.','.OOOOOO..']; // a #10 blade: straight spine, round belly, tip curling up
+ BLADE.forEach((row,r)=>[...row].forEach((ch,c)=>{const col=ch==='O'?O:ch==='W'?'#dfe4ee':ch==='H'?'#ffffff':null;if(col)fr(L(6.5+c*.5)-(d<0?.5:0),my-1.75+r*.5,.5,.5,col)}));
+ fr(L(1)-.5,my+.4,1.5,.5,'#f4eefc');fr(L(-.5)-.25,my+.4,.75,.5,'#f4eefc'); // teeth biting down
+ const gx=L(10),gy=my-2.2;fr(gx-.25,gy-1.25,.5,1,'#fff6c8');fr(gx-.25,gy+.5,.5,1,'#fff6c8');fr(gx-1.25,gy-.25,1,.5,'#fff6c8');fr(gx+.5,gy-.25,1,.5,'#fff6c8')}
 function bedBack(cx,cy){const [x0,x1]=bedX(cx),n=Math.round((x1-x0)*2),C=BED;
  for(let i=0;i<=n;i++){const t=i/n,e=bedE(t),xx=x0+i*.5, // a high rolled back that sweeps down evenly to both ends
   top=Math.round((cy+5-11*Math.pow(e,.6))*2)/2,bot=cy+7;if(top>=bot)continue;
