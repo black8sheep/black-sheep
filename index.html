@@ -2021,7 +2021,7 @@ function end(){wakeVis();
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">WAKE UP</button></div>
  <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div>
- <div class="px"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"${i===0?' open':''}><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
+ <div class="px"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
   <p class="vsub">${esc(P[i].q)}</p><p class="pearl">${esc(P[i].pearl)}</p>${answerList(P[i],r.k)}</details>`).join('')}</div></div>`;
  drawHyp($('scH'));
  $('cp').onclick=async()=>{const b=$('cp');let ok=false;
