@@ -2254,7 +2254,7 @@ function bREM(yo){
    px=sx+Math.cos(a)*sp*tau,py=surf-(-Math.sin(a)*sp*tau-40*tau*tau);if(py>surf-1)continue;
    const big=k%3===0,z=big?2:1;fr(px-.5,py-.5,z+1,z+1,'#3f8fe0');fr(px,py,z,z,tau<.45?'#ffffff':'#d8f4ff')}});
  // the big friendly dolphin
- {const x=wrap(w*.72-gx*.25+Math.sin(t*.2)*30,w*1.5)-w*.25,y=surf+h*.17+Math.sin(t*.8)*2.5;dolphin(x,y,3,Math.PI,.12*Math.sin(t*2.2),-1)}
+ {const x=wrap(w*.72-gx+Math.sin(t*.2)*20,w*1.5)-w*.25,y=surf+h*.17+Math.sin(t*1.3)*2.5;dolphin(x,y,3,Math.PI,.14*Math.sin(t*4),-1)} // swims left as fast as the sheep flies right
  // reef
  {const o=wrap(gx,W2);ctx.drawImage(REEF,Math.round(-o*2)/2,Math.round(yo*2)/2,W2,h);ctx.drawImage(REEF,Math.round((W2-o)*2)/2,Math.round(yo*2)/2,W2,h)}
  for(let i=0;i<14;i++){const x=wrap(hsh(i*5.1)*W2-gx,W2);if(x>w+4)continue;const by=yo+h*.9+Math.sin((x+gx)*.05)*h*.02,ht=8+hsh(i*2.7)*10,A=new Path2D(),B=new Path2D(); // seaweed, banded in two greens
