@@ -1516,15 +1516,15 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
  if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
 /* ---------- music: lofi chiptune that slows with each sleep stage and goes wild in REM ---------- */
-const MUS={on:false,next:0,step:0,st:-1,iv:0,off:false,mi:3,bpm:86};try{MUS.off=localStorage.getItem('bs-music')==='off'}catch(e){}let MG=null,MF=null,NZ=null,PWV=null,PWS=null;
+const MUS={on:false,next:0,step:0,st:-1,iv:0,off:false,mi:3,bpm:86,q:[]};try{MUS.off=localStorage.getItem('bs-music')==='off'}catch(e){}let MG=null,MF=null,NZ=null,PWV=null,PWS=null;
 const mf=m=>440*Math.pow(2,(m-69)/12),PENT=[60,62,64,67,69,72,74,76];
 const CHD=[{r:38,t:[62,65,69,72]},{r:43,t:[62,65,67,71]},{r:36,t:[60,64,67,71]},{r:45,t:[60,64,67,69]}];
 // per stage: tempo, lowpass cutoff, swing, bass style, arp spacing (16ths, 0 = held pad), melody density, drums, vinyl crackle
 const MST=[
  {bpm:86,cut:1700,sw:.08,bass:2,arp:2,mel:.5,kick:[0,8],snr:[4,12],hat:2,crk:.18,vol:.055,pad:.045},
  {bpm:74,cut:1350,sw:.08,bass:2,arp:2,mel:.4,kick:[0,8],snr:[8],hat:2,crk:.2,vol:.055,pad:.05},
- {bpm:64,cut:1050,sw:.08,bass:2,arp:4,mel:.3,kick:[0,8],snr:[],hat:4,crk:.24,vol:.052,pad:.055},
- {bpm:54,cut:800,sw:0,bass:1,arp:4,mel:.2,kick:[0],snr:[],hat:8,crk:.28,vol:.05,pad:.065},
+ {bpm:64,cut:1050,sw:.08,bass:2,arp:4,mel:.3,kick:[],snr:[],hat:4,kc:1,sp:1,crk:.24,vol:.052,pad:.055},
+ {bpm:54,cut:800,sw:0,bass:2,arp:4,mel:.2,kick:[0,8],snr:[],hat:8,crk:.28,vol:.05,pad:.065},
  {bpm:152,cut:5200,sw:0,bass:3,arp:1,mel:.6,kick:[0,4,8,12],snr:[4,12],hat:1,crk:0,vol:.06,pad:0}];
 function musInit(a){MG=a.createGain();MG.gain.value=0;MF=a.createBiquadFilter();MF.type='lowpass';MF.frequency.value=1700;MF.Q.value=.6;MG.connect(MF).connect(a.destination);
  {const dl=a.createDelay(1),fb=a.createGain(),lp=a.createBiquadFilter(),wet=a.createGain();dl.delayTime.value=.36;fb.gain.value=.3;lp.type='lowpass';lp.frequency.value=1100;wet.gain.value=.28;MF.connect(dl);dl.connect(lp).connect(fb).connect(dl);lp.connect(wet).connect(a.destination)}
@@ -1545,7 +1545,9 @@ function mstep(a,c,s,t,d){const R=c===MST[4],b=Math.floor(s/16),i=s%16,ch=CHD[(R
  if(c.pad&&i===0)ch.t.forEach(n=>mn(a,n,T,d*17,'triangle',c.pad,.4));
  const me=R?1:2;if(i%me===0&&Math.random()<c.mel){MUS.mi=Math.max(0,Math.min(7,MUS.mi+(R?Math.floor(Math.random()*7)-3:[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)])));mn(a,PENT[MUS.mi]+(R?12:0),T,d*me*(R?1.1:2.8),R?'p':'s',R?.1:.1,R?.008:.04)}
  if(R&&b%4===3&&i>=12)[0,.5].forEach((o,k)=>mn(a,PENT[((i-12)*2+k)%8]+24,T+o*d,d*.6,'p',.08));
- if(c.kick.includes(i))mk(a,T,R?.9:.45);
+ if(c.kick.includes(i))mk(a,T,R?.9:MUS.st===3?.32:.45);
+ if(c.kc&&i===0){const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(95,T);o.frequency.exponentialRampToValueAtTime(34,T+d*2.2);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(.7,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d*3);o.connect(g).connect(MG);o.start(T);o.stop(T+d*3.1)}
+ if(c.sp&&i===8){const n=12,dt=d*4*.85/n;for(let k=0;k<n;k++){const u=k/n;mn(a,ch.t[k%2?2:3]+12,T+k*dt,dt*1.6,'s',.06*Math.sin(Math.PI*u),.004)}}
  if(c.snr.includes(i))R?mz(a,T,.13,.5,1800,'bandpass'):mz(a,T,.22,.16,1200,'lowpass');
  if(c.hat&&i%c.hat===0)mz(a,T,.03,R?.2:c.hat>4?.07:.1,R?7000:5000,'highpass');
  if(Math.random()<c.crk*.5)mz(a,t+Math.random()*d,.006,.03+Math.random()*.05,2500,'highpass')}
@@ -1556,7 +1558,9 @@ function musTick(){const a=AC;if(!a||!MUS.on||MUS.off||a.state!=='running')retur
  if(st!==MUS.st){const now=a.currentTime,c=MST[st],first=MUS.st<0;MUS.st=st;if(first){MUS.bpm=c.bpm;MUS.next=now+.05}
   MF.frequency.setTargetAtTime(c.cut,now,first?.05:st===4?.4:1.2);MG.gain.setTargetAtTime(c.vol,now,first?.12:.8)}
  while(MUS.next<ahead){
-  const c=MST[MUS.st];MUS.bpm+=(c.bpm-MUS.bpm)*(MUS.st===4?.12:.05);if(Math.abs(c.bpm-MUS.bpm)<.3)MUS.bpm=c.bpm;const d=60/MUS.bpm/4;mstep(a,c,MUS.step,MUS.next,d);MUS.next+=d;MUS.step++}}
+  const c=MST[MUS.st];MUS.bpm+=(c.bpm-MUS.bpm)*(MUS.st===4?.12:.05);if(Math.abs(c.bpm-MUS.bpm)<.3)MUS.bpm=c.bpm;const d=60/MUS.bpm/4;mstep(a,c,MUS.step,MUS.next,d);MUS.q.push([MUS.next,MUS.step,d]);if(MUS.q.length>48)MUS.q.shift();MUS.next+=d;MUS.step++}}
+// where the music is right now, in beats, so the sheep's brainwave can ride the same pulse
+function beatNow(){const a=AC;if(!a||!MUS.on||MUS.off||a.state!=='running')return null;const now=a.currentTime-(a.outputLatency||a.baseLatency||0);let e=null;for(let k=MUS.q.length-1;k>=0;k--)if(MUS.q[k][0]<=now){e=MUS.q[k];break}return e?(e[1]+(now-e[0])/e[2])/4:null}
 function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e){return}MUS.on=true;MUS.next=a.currentTime+.15;MUS.iv=setInterval(musTick,40)}
 // start right away when the browser allows it; otherwise the very first tap or key unlocks it
 ['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,()=>{musStart();audio()},{passive:true}));
@@ -1570,7 +1574,10 @@ try{musStart()}catch(e){}
 function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
 $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem('bs-music',MUS.off?'off':'on')}catch(e){}
  if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(MUS.off?0:MST[Math.max(0,MUS.st)].vol,AC.currentTime,.15)}if(!MUS.off){MUS.next=0;MUS.st=-1}musBtn()});musBtn();
-document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+// leaving or refreshing: fade the music out first so nothing gets clipped into a stray ting, then go quiet
+function musHush(){if(!AC)return;try{if(MG){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(0,AC.currentTime,.015)}MUS.q.length=0;MUS.next=AC.currentTime+9}catch(e){}setTimeout(()=>{if(document.hidden&&AC)AC.suspend()},120)}
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)musHush();else{AC.resume();MUS.next=0;if(MG&&!MUS.off&&MUS.st>=0)MG.gain.setTargetAtTime(MST[MUS.st].vol,AC.currentTime,.4)}});
+addEventListener('pagehide',musHush);
 const MQ=matchMedia('(max-width:620px)');
 const TOUCH=matchMedia('(pointer:coarse)').matches||MQ.matches;
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
@@ -1793,7 +1800,7 @@ function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c
 
 /* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
-let N1F=null,N2R=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
+let GB=0,N1F=null,N2R=null,w=0,h=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
 const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
 function amble(T,P,A){const q=(((T%P)+P)%P)/P*4,ph=Math.floor(q),f=q-ph,sm=f*f*(3-2*f),graze=Math.min(1,f*5,(1-f)*5);
  return ph===0?{x:-A+2*A*sm,gz:0,face:1}:ph===1?{x:A,gz:graze,face:1}:ph===2?{x:A-2*A*sm,gz:0,face:-1}:{x:-A,gz:graze,face:-1}}
@@ -2253,13 +2260,16 @@ function anchor(b){if(b===0)return G-15;if(b===1)return Math.round(h*.62);if(b==
 const sxPos=()=>Math.round(w*.36);
 const TRAILBG=['#6f9fd4','#4a6694','#16285a','#160e30','#6aa8f2']; // what sits behind the trail in each stage, for fading into
 
-function W(tt,st){
+function W(b,st){ // b = beats into the music; each stage's brainwave locks to its groove
  const s2=Math.PI*2;
- if(st===0)return .8*Math.sin(s2*tt*7)+.5*Math.sin(s2*tt*13);
- if(st===1)return 4*Math.sin(s2*tt*1.6)+1.2*Math.sin(s2*tt*4.7);
- if(st===2){const c=((tt%3.6)+3.6)%3.6;let v=2.5*Math.sin(s2*tt*1.9);if(c>.8&&c<1.6)v+=3*Math.sin(s2*tt*7)*Math.sin((c-.8)/.8*Math.PI);if(c>2.3&&c<3.1){const u=(c-2.3)/.8;v+=-11*Math.sin(u*Math.PI)*Math.exp(-u*2.2)+4*Math.sin(u*Math.PI*2)*(u>.35?1:0)}return v}
- if(st===3)return 9*Math.sin(s2*tt*.4)+2*Math.sin(s2*tt*1.05+1);
- const s=(((tt*1.5)%1)+1)%1;return 5*(s<.8?s/.8:(1-s)/.2)-2.5+.8*Math.sin(tt*19)}
+ if(st===0)return .8*Math.sin(s2*b*4)+.5*Math.sin(s2*b*9);
+ if(st===1)return -4*Math.cos(s2*b)+1.2*Math.sin(s2*b*4);
+ if(st===2){const c=((b%4)+4)%4;let v=-2.5*Math.cos(s2*b);
+  if(c<.9){const u=c/.9;v+=-11*Math.sin(u*Math.PI)*Math.exp(-u*2.2)+4*Math.sin(u*Math.PI*2)*(u>.35?1:0)}                 // K-complex on beat 1, with the deep thump
+  if(c>=2&&c<2.85)v+=3*Math.sin(s2*b*7)*Math.sin((c-2)/.85*Math.PI);                                                              // spindle on beat 3, with the trill
+  return v}
+ if(st===3)return -9*Math.cos(s2*b/2)+2*Math.sin(s2*b*1.5+1);                                                                     // one delta wave per bass swell
+ const p=((b%1)+1)%1;return 5*(p<.8?p/.8:(1-p)/.2)-2.5+.8*Math.sin(b*24)}                                                         // sawtooth that drops on every kick
 
 function resize(){
  const cw=scene.clientWidth,ch=scene.clientHeight;if(!cw)return;
@@ -2291,7 +2301,7 @@ function draw(){
  const shown=tr?tr.to:db;
  if(draw._tag!==shown){draw._tag=shown;$('tagN').textContent=`${STAGES[shown].n.toUpperCase()} · ${STAGES[shown].name.toUpperCase()}`;$('tagW').textContent='EEG: '+STAGES[shown].wave}
  const rem=shown===4?(tr?ease(tr.p):1):0,calm=rem>.5?.5:1;
- const y=sy+W(t,st)*amp*calm;
+ const y=sy+W(GB,st)*amp*calm;
  // trail: the sheep's path, carrying its stage's wave
  if(!still&&amp>0){TR.push([gx,y,st]);while(TR.length&&gx-TR[0][0]>sx)TR.shift()}
  for(let i=1;i<TR.length;i++){const [,y0,s0]=TR[i-1],[g1,y1]=TR[i];const x=Math.round(sx-14-(gx-g1));if(x<0)continue;
@@ -2309,6 +2319,7 @@ function draw(){
 }
 
 function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;FDT=Math.max(dt,1e-3);
+ {const bn=beatNow(),bp=(MUS.st>=0&&!MUS.off?MUS.bpm:MST[tr?tr.to:db||0].bpm)/60;GB+=dt*bp;if(bn!==null){const e=bn-GB;GB=Math.abs(e)>.5?bn:GB+e*Math.min(1,dt*4)}}
  if(db===null)resetScene();
  const c=cur();if(db>c){resetScene()}
  if(!tr&&db<c){tr={from:db,to:c,p:0}}
