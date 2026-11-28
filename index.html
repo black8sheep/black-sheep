@@ -153,6 +153,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .rv summary b{font-weight:400;color:var(--mute);white-space:nowrap}
 .rv summary::after{content:'+';color:var(--gold)}.rv[open] summary::after{content:'−'}
 .rv .list{max-height:none}
+.gtag{font-style:normal;font-size:.72em;color:#151d2e;background:var(--gold);padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .sbtns{display:flex;position:absolute;right:10px;top:156px;z-index:3;width:184px}
 .sbtns #mus{flex:none;margin-left:auto;padding:0 10px}.sbtns #wake{margin-right:8px}
 .sbtns .snd{margin:0;flex:1;min-height:28px;padding:0 4px;font-size:11px;letter-spacing:.02em;background:rgba(13,21,38,.82);box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge)}
@@ -241,7 +242,9 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 #   CASE:  one-line vignette shown under the prompt
 #   PEARL: teaching point shown after answering
 #   DATE:  optional, YYYY-MM-DD. Pins the prompt to that day and hides it until then.
-#   - Answer | % of players who give it | other accepted spellings, comma separated
+#   - Answer | % of players who give it | other accepted spellings, comma separated | gunner
+#     Add "| gunner" to only the 1-2 rarest answers per prompt: obscure but technically correct, the kind
+#     a gunner pulls out on rounds. Gunner answers turn the sheep into the Gunner.
 # Each day the game serves 7: prompts dated today first, then a rotation of the rest,
 # the same 7 for everyone on the same date. Lines starting with # are ignored.
 
@@ -268,8 +271,8 @@ PEARL: Young woman with new psychosis plus seizures, dyskinesias or autonomic in
 - Acute intermittent porphyria | 1 | porphyria, aip, acute intermittent porphyria
 - Hypercalcemia | 1 | hypercalcemia, hyperparathyroidism
 - Pellagra (niacin deficiency) | 0.5 | pellagra, niacin, niacin deficiency, b3
-- Niemann-Pick type C | 0.5 | niemann pick, niemann pick type c, npc
-- Metachromatic leukodystrophy | 0.4 | metachromatic leukodystrophy, mld
+- Niemann-Pick type C | 0.5 | niemann pick, niemann pick type c, npc | gunner
+- Metachromatic leukodystrophy | 0.4 | metachromatic leukodystrophy, mld | gunner
 
 Q: Name a cause of catatonia.
 CASE: Mute, posturing, waxy flexibility on exam.
@@ -287,8 +290,8 @@ PEARL: Catatonia is most often due to a mood disorder. Lorazepam challenge first
 - Hepatic encephalopathy | 1 | hepatic encephalopathy, liver failure
 - Wilson disease | 1 | wilson, wilsons, wilson disease
 - Hyponatremia | 1 | hyponatremia, low sodium
-- Down syndrome regression disorder | 0.6 | down syndrome, down syndrome regression, dsrd, trisomy 21
-- Prader-Willi syndrome | 0.5 | prader willi, pws
+- Down syndrome regression disorder | 0.6 | down syndrome, down syndrome regression, dsrd, trisomy 21 | gunner
+- Prader-Willi syndrome | 0.5 | prader willi, pws | gunner
 
 Q: Name a medication or substance that can precipitate mania.
 CASE: 38M started on something new 10 days ago. Now sleeping 2 hours a night.
@@ -306,8 +309,8 @@ PEARL: Steroid-induced mania is dose related, typically at or above 40 mg/day of
 - Dextromethorphan | 1 | dextromethorphan, dxm
 - St John's wort | 1 | st johns wort, st john wort, hypericum
 - Isoniazid | 0.8 | isoniazid, inh
-- Efavirenz | 0.5 | efavirenz
-- Baclofen withdrawal | 0.3 | baclofen, baclofen withdrawal
+- Efavirenz | 0.5 | efavirenz | gunner
+- Baclofen withdrawal | 0.3 | baclofen, baclofen withdrawal | gunner
 
 Q: Name something you monitor in a patient on lithium.
 CASE: Started on lithium for bipolar I, now at maintenance.
@@ -320,7 +323,7 @@ PEARL: Lithium monitoring: level, renal function, TSH, and calcium. Thiazides, N
 - ECG | 5 | ecg, ekg, electrocardiogram, qtc
 - Pregnancy test | 3 | pregnancy, hcg, beta hcg, pregnancy test, upt
 - Weight | 2 | weight, bmi
-- Urine osmolality / polyuria | 1.5 | urine osmolality, urine osm, polyuria, urine specific gravity, nephrogenic di, diabetes insipidus
+- Urine osmolality / polyuria | 1.5 | urine osmolality, urine osm, polyuria, urine specific gravity, nephrogenic di, diabetes insipidus | gunner
 - Tremor / neuro exam | 1 | tremor, neuro exam, neurologic exam, ataxia
 - CBC (leukocytosis) | 1 | cbc, wbc, leukocytosis, white count
 
@@ -338,8 +341,8 @@ PEARL: No absolute contraindications to ECT. Highest risk: recent MI, recent str
 - Severe depression in pregnancy | 2.5 | pregnancy, depression in pregnancy, pregnant, perinatal depression
 - Delirious mania | 1.5 | delirious mania, bell mania, bells mania
 - Self-injury in autism | 1 | autism, self injurious behavior, sib, autism self injury, asd
-- Parkinson disease | 1 | parkinson, parkinsons, parkinson disease
-- Refractory status epilepticus | 0.5 | status epilepticus, refractory status epilepticus, super refractory status
+- Parkinson disease | 1 | parkinson, parkinsons, parkinson disease | gunner
+- Refractory status epilepticus | 0.5 | status epilepticus, refractory status epilepticus, super refractory status | gunner
 
 Q: Name a side effect of clozapine.
 CASE: Treatment-resistant schizophrenia, starting clozapine next week.
@@ -359,8 +362,8 @@ PEARL: Clozapine: check the ANC at baseline and during treatment. Myocarditis us
 - Nocturnal enuresis | 1 | enuresis, nocturnal enuresis, urinary incontinence, bedwetting
 - Hepatitis / transaminitis | 0.8 | hepatitis, transaminitis, elevated lfts, elevated liver enzymes, hepatotoxicity
 - Venous thromboembolism | 0.5 | vte, pe, dvt, pulmonary embolism, venous thromboembolism, blood clot
-- Pancreatitis | 0.4 | pancreatitis
-- Interstitial nephritis | 0.3 | interstitial nephritis, nephritis, ain
+- Pancreatitis | 0.4 | pancreatitis | gunner
+- Interstitial nephritis | 0.3 | interstitial nephritis, nephritis, ain | gunner
 
 Q: Name a medication used to treat alcohol use disorder.
 CASE: 45M wants to stop drinking. Completed detox last week.
@@ -373,8 +376,8 @@ PEARL: Naltrexone is contraindicated with opioid use and acute hepatitis or live
 - Baclofen | 3 | baclofen
 - Nalmefene | 1.5 | nalmefene
 - Varenicline | 1 | varenicline, chantix
-- Ondansetron | 0.5 | ondansetron, zofran
-- Sodium oxybate | 0.5 | sodium oxybate, oxybate, ghb, xyrem
+- Ondansetron | 0.5 | ondansetron, zofran | gunner
+- Sodium oxybate | 0.5 | sodium oxybate, oxybate, ghb, xyrem | gunner
 
 # ---- Week of 2026-11-28 to 2026-12-04 ----
 
@@ -391,8 +394,8 @@ DATE: 2026-11-28
 - Decreased spontaneous movement | 2 | decreased spontaneous movement, psychomotor poverty
 - Poor eye contact | 2 | poor eye contact, decreased eye contact
 - Thought blocking | 1.5 | thought blocking, blocking
-- Increased response latency | 1 | response latency, increased latency of response
-- Social inattentiveness | 1 | inattention, social inattentiveness, inattentiveness
+- Increased response latency | 1 | response latency, increased latency of response | gunner
+- Social inattentiveness | 1 | inattention, social inattentiveness, inattentiveness | gunner
 - Anergia | 1 | anergia, lack of energy
 
 Q: Name a sign or symptom of opioid withdrawal.
@@ -415,7 +418,7 @@ DATE: 2026-11-28
 - Tachycardia | 1.5 | tachycardia
 - Hypertension | 1 | hypertension, high blood pressure
 - Hot and cold flashes | 1 | hot flashes, chills, hot and cold flashes
-- Dysphoric mood | 0.5 | dysphoria, dysphoric mood
+- Dysphoric mood | 0.5 | dysphoria, dysphoric mood | gunner
 
 Q: Name a symptom of generalized anxiety disorder.
 CASE: 42F, "I worry about everything," for over a year. Can't turn it off.
@@ -432,7 +435,7 @@ DATE: 2026-11-28
 - Trembling / shakiness | 2 | trembling, shaky, shakiness, tremor, twitching
 - Sweating | 1.5 | sweating, diaphoresis
 - Nausea / diarrhea | 1.5 | nausea, diarrhea, gi upset, ibs, irritable bowel
-- Exaggerated startle | 1 | exaggerated startle, startle, startle response
+- Exaggerated startle | 1 | exaggerated startle, startle, startle response | gunner
 - Headache | 1 | headache, headaches
 
 Q: Name a defense mechanism.
@@ -458,8 +461,8 @@ DATE: 2026-11-28
 - Identification | 1 | identification, identification with the aggressor
 - Undoing | 1 | undoing
 - Passive aggression | 1 | passive aggression, passive aggressive
-- Projective identification | 0.5 | projective identification
-- Anticipation | 0.5 | anticipation
+- Projective identification | 0.5 | projective identification | gunner
+- Anticipation | 0.5 | anticipation | gunner
 
 Q: Name a risk factor for delirium in a hospitalized older adult.
 CASE: 84F, post-op day 2 after hip fracture repair, now confused at night and pulling at lines.
@@ -479,7 +482,7 @@ DATE: 2026-11-28
 - Electrolyte abnormalities | 2.5 | electrolytes, electrolyte abnormality, hyponatremia, hypernatremia
 - Alcohol use | 2 | alcohol, alcohol use, alcohol withdrawal
 - Malnutrition | 1.5 | malnutrition, low albumin
-- Urinary retention / constipation | 1.5 | urinary retention, constipation, fecal impaction
+- Urinary retention / constipation | 1.5 | urinary retention, constipation, fecal impaction | gunner
 - ICU stay | 1 | icu, icu stay, intensive care
 - Depression | 1 | depression
 - Frailty | 0.8 | frailty, frail
@@ -507,7 +510,7 @@ DATE: 2026-11-28
 - Droperidol | 1 | droperidol, inapsine
 - Paliperidone | 0.8 | paliperidone, invega
 - Hydroxyzine | 0.7 | hydroxyzine, atarax, vistaril
-- Mesoridazine | 0.5 | mesoridazine
+- Mesoridazine | 0.5 | mesoridazine | gunner
 - Mirtazapine | 0.5 | mirtazapine, remeron
 
 Q: Name a medical complication of anorexia nervosa.
@@ -531,8 +534,8 @@ DATE: 2026-11-28
 - Elevated liver enzymes | 1 | transaminitis, elevated lfts, hepatitis, liver injury
 - Hypercholesterolemia | 1 | hypercholesterolemia, high cholesterol
 - Brain pseudoatrophy | 1 | brain atrophy, cerebral atrophy, pseudoatrophy
-- Superior mesenteric artery syndrome | 0.8 | sma syndrome, superior mesenteric artery syndrome
-- Hypercarotenemia | 0.7 | hypercarotenemia, carotenemia, orange skin
+- Superior mesenteric artery syndrome | 0.8 | sma syndrome, superior mesenteric artery syndrome | gunner
+- Hypercarotenemia | 0.7 | hypercarotenemia, carotenemia, orange skin | gunner
 
 Q: Name a clinical feature of serotonin syndrome.
 CASE: 29F on sertraline started tramadol for back pain. Now agitated, febrile and shaking.
@@ -554,7 +557,7 @@ DATE: 2026-11-29
 - Flushing | 1 | flushing, skin flushing
 - Shivering | 1 | shivering
 - Seizures | 0.5 | seizures, seizure
-- Rhabdomyolysis | 0.5 | rhabdomyolysis, rhabdo, elevated ck
+- Rhabdomyolysis | 0.5 | rhabdomyolysis, rhabdo, elevated ck | gunner
 
 Q: Name a symptom of a manic episode.
 CASE: 23M brought in by roommates. Hasn't slept in 4 days and maxed out three credit cards.
@@ -571,8 +574,8 @@ DATE: 2026-11-29
 - Irritability | 4 | irritability, irritable
 - Increased energy | 3 | increased energy, energy
 - Psychotic features | 2 | psychosis, psychotic features, delusions, hallucinations
-- Hyperreligiosity | 1 | hyperreligiosity, religious preoccupation
-- Clang associations | 1 | clang associations, clanging, rhyming
+- Hyperreligiosity | 1 | hyperreligiosity, religious preoccupation | gunner
+- Clang associations | 1 | clang associations, clanging, rhyming | gunner
 - Poor oral intake / weight loss | 0.5 | weight loss, poor oral intake, not eating
 
 Q: Name a medication used to treat OCD.
@@ -590,8 +593,8 @@ DATE: 2026-11-29
 - Risperidone (augmentation) | 3 | risperidone, risperdal
 - Aripiprazole (augmentation) | 3 | aripiprazole, abilify
 - Haloperidol (augmentation, tic-related OCD) | 1 | haloperidol, haldol
-- Memantine (augmentation) | 1 | memantine, namenda
-- N-acetylcysteine | 0.8 | n acetylcysteine, nac
+- Memantine (augmentation) | 1 | memantine, namenda | gunner
+- N-acetylcysteine | 0.8 | n acetylcysteine, nac | gunner
 - Venlafaxine | 0.7 | venlafaxine, effexor
 
 Q: Name a DSM-5-TR symptom of ADHD.
@@ -615,7 +618,7 @@ DATE: 2026-11-29
 - Difficulty organizing tasks | 2 | disorganized, disorganization, difficulty organizing
 - Doesn't follow through on instructions | 1.5 | doesnt follow through, fails to finish, fails to finish schoolwork, does not follow through on instructions
 - Avoids tasks needing sustained mental effort | 1 | avoids sustained mental effort, avoids homework, reluctant to do homework
-- Difficulty playing quietly | 1 | difficulty playing quietly, cant play quietly, loud play
+- Difficulty playing quietly | 1 | difficulty playing quietly, cant play quietly, loud play | gunner
 
 Q: Name a potentially reversible cause of cognitive impairment.
 CASE: 74M, 6 months of memory decline. Family asks whether anything can be fixed.
@@ -636,9 +639,9 @@ DATE: 2026-11-29
 - Obstructive sleep apnea | 1.5 | osa, sleep apnea, obstructive sleep apnea
 - Hyponatremia | 1 | hyponatremia
 - Folate deficiency | 1 | folate, folate deficiency
-- Autoimmune encephalitis | 0.8 | autoimmune encephalitis, limbic encephalitis
+- Autoimmune encephalitis | 0.8 | autoimmune encephalitis, limbic encephalitis | gunner
 - Hepatic encephalopathy | 0.7 | hepatic encephalopathy, liver disease
-- Wilson disease | 0.5 | wilson, wilsons, wilson disease
+- Wilson disease | 0.5 | wilson, wilsons, wilson disease | gunner
 
 Q: Name a sign or symptom of alcohol withdrawal.
 CASE: 52M, post-op day 2, last drink 3 days ago. Tremulous and sweaty.
@@ -657,7 +660,7 @@ DATE: 2026-11-29
 - Fever | 2 | fever, hyperthermia
 - Headache | 1.5 | headache
 - Mydriasis | 1.5 | mydriasis, dilated pupils
-- Hyperreflexia | 1 | hyperreflexia
+- Hyperreflexia | 1 | hyperreflexia | gunner
 - Tachypnea | 1 | tachypnea
 - Craving | 1 | craving, cravings
 
@@ -678,7 +681,7 @@ DATE: 2026-11-29
 - Emergency care by the treating team | 2 | emergency, medical emergency, treating team
 - Partner notification for HIV | 1.5 | partner notification, notify partner
 - Impaired physician or colleague | 1 | impaired physician, impaired colleague
-- Workers' compensation claims | 0.5 | workers compensation, workers comp
+- Workers' compensation claims | 0.5 | workers compensation, workers comp | gunner
 
 Q: Name a risk factor for suicide.
 CASE: 68M, recently widowed, lives alone, owns a handgun. Presents for "trouble sleeping."
@@ -699,7 +702,7 @@ DATE: 2026-11-30
 - Psychosis | 2 | psychosis, schizophrenia, command hallucinations
 - Borderline personality disorder | 1.5 | borderline, bpd, borderline personality disorder
 - Organized plan | 1.5 | plan, organized plan, suicide plan, specific plan
-- Insomnia | 1 | insomnia
+- Insomnia | 1 | insomnia | gunner
 - Veteran status | 1 | veteran, veterans, military
 - Impulsivity | 0.5 | impulsivity, impulsive
 
@@ -724,9 +727,9 @@ DATE: 2026-11-30
 - Olanzapine | 1.5 | olanzapine, zyprexa
 - Lurasidone | 1 | lurasidone, latuda
 - Pimozide | 1 | pimozide, orap
-- Reserpine | 1 | reserpine
+- Reserpine | 1 | reserpine | gunner
 - Tricyclic antidepressants | 0.8 | tca, tcas, tricyclic, clomipramine, amitriptyline
-- Cimetidine | 0.7 | cimetidine, tagamet
+- Cimetidine | 0.7 | cimetidine, tagamet | gunner
 
 Q: Name a cause of excessive daytime sleepiness.
 CASE: 22M falls asleep in lectures and once while driving. Sleeps 8 hours a night.
@@ -748,7 +751,7 @@ DATE: 2026-11-30
 - Parkinson disease | 1 | parkinson, parkinsons
 - Stimulant withdrawal | 1 | stimulant withdrawal, cocaine withdrawal, amphetamine withdrawal
 - Traumatic brain injury | 0.8 | tbi, traumatic brain injury, post traumatic hypersomnia, concussion
-- Myotonic dystrophy | 0.5 | myotonic dystrophy
+- Myotonic dystrophy | 0.5 | myotonic dystrophy | gunner
 
 Q: Name a feature of borderline personality disorder.
 CASE: 24F with multiple ED visits after breakups. Idealizes, then devalues, each new therapist.
@@ -766,7 +769,7 @@ DATE: 2026-11-30
 - Transient paranoia or dissociation | 3 | paranoia, dissociation, transient paranoia, stress related paranoia, micropsychotic episodes, transient psychosis
 - Rejection sensitivity | 1.5 | rejection sensitivity
 - Projective identification | 1 | projective identification
-- Impaired mentalization | 0.5 | mentalization, impaired mentalization, poor mentalization
+- Impaired mentalization | 0.5 | mentalization, impaired mentalization, poor mentalization | gunner
 
 Q: Name a feature of autism spectrum disorder.
 CASE: 3M, few words, lines up toy cars, doesn't point to show interest. Melts down with any change in routine.
@@ -786,9 +789,9 @@ DATE: 2026-11-30
 - Lack of pretend play | 2 | pretend play, lack of pretend play, no imaginative play, imaginative play
 - Not responding to name | 2 | not responding to name, no response to name
 - Abnormal gestures or facial expression | 1.5 | gestures, lack of gestures, facial expressions, nonverbal communication
-- Pronoun reversal | 1 | pronoun reversal
+- Pronoun reversal | 1 | pronoun reversal | gunner
 - Overly literal language | 0.8 | literal thinking, literal interpretation, idioms, sarcasm
-- Toe walking | 0.5 | toe walking
+- Toe walking | 0.5 | toe walking | gunner
 - Abnormal prosody | 0.5 | prosody, monotone speech, flat prosody
 
 Q: Name a DSM-5-TR specifier for major depressive disorder.
@@ -807,7 +810,7 @@ DATE: 2026-11-30
 - Single episode or recurrent | 3 | single episode, recurrent, recurrent episode
 - In partial remission | 1.5 | partial remission, in partial remission
 - In full remission | 1 | full remission, in full remission, remission
-- Mood-congruent or mood-incongruent psychotic features | 0.5 | mood congruent, mood incongruent, mood congruent psychotic features, mood incongruent psychotic features
+- Mood-congruent or mood-incongruent psychotic features | 0.5 | mood congruent, mood incongruent, mood congruent psychotic features, mood incongruent psychotic features | gunner
 
 Q: Name a medical condition that commonly causes or presents with depression.
 CASE: 61M with new low mood, fatigue and weight loss. Never depressed before.
@@ -831,7 +834,7 @@ DATE: 2026-11-30
 - Obstructive sleep apnea | 1.5 | osa, sleep apnea
 - Chronic pain | 1 | chronic pain, fibromyalgia
 - Hypogonadism | 1 | hypogonadism, low testosterone
-- Apathetic hyperthyroidism | 0.5 | apathetic hyperthyroidism, hyperthyroidism
+- Apathetic hyperthyroidism | 0.5 | apathetic hyperthyroidism, hyperthyroidism | gunner
 - Folate deficiency | 0.5 | folate, folate deficiency
 
 Q: Name a movement disorder caused by antipsychotics.
@@ -844,12 +847,12 @@ DATE: 2026-12-01
 - Drug-induced parkinsonism | 15 | parkinsonism, drug induced parkinsonism, pseudoparkinsonism, bradykinesia, cogwheel rigidity
 - Neuroleptic malignant syndrome | 6 | nms, neuroleptic malignant syndrome
 - Tremor | 3 | tremor
-- Rabbit syndrome | 2 | rabbit syndrome, perioral tremor
+- Rabbit syndrome | 2 | rabbit syndrome, perioral tremor | gunner
 - Tardive dystonia | 1.5 | tardive dystonia
 - Tardive akathisia | 1 | tardive akathisia
 - Withdrawal-emergent dyskinesia | 1 | withdrawal emergent dyskinesia, withdrawal dyskinesia
 - Pisa syndrome | 0.8 | pisa syndrome, pleurothotonus
-- Tardive tics (tourettism) | 0.4 | tardive tourettism, tardive tics
+- Tardive tics (tourettism) | 0.4 | tardive tourettism, tardive tics | gunner
 
 Q: Name a substance or withdrawal state that causes dilated pupils.
 CASE: 19M brought to the ED from a music festival. Pupils 7 mm, tachycardic, agitated.
@@ -864,7 +867,7 @@ DATE: 2026-12-01
 - Psilocybin | 5 | psilocybin, mushrooms, shrooms, magic mushrooms
 - Alcohol withdrawal | 4 | alcohol withdrawal, delirium tremens
 - Synthetic cathinones (bath salts) | 3 | bath salts, cathinones, synthetic cathinones, mephedrone, flakka
-- Mescaline (peyote) | 2 | mescaline, peyote
+- Mescaline (peyote) | 2 | mescaline, peyote | gunner
 - Serotonin syndrome | 2 | serotonin syndrome
 - Tricyclic antidepressant overdose | 2 | tca overdose, tricyclic overdose, tca, tricyclic, amitriptyline
 - Sedative or benzodiazepine withdrawal | 1.5 | benzodiazepine withdrawal, benzo withdrawal, sedative withdrawal
@@ -888,8 +891,8 @@ DATE: 2026-12-01
 - Choking sensation | 3 | choking, choking sensation
 - Derealization / depersonalization | 1.8 | derealization, depersonalization
 - Chills or heat sensations | 1.5 | chills, hot flushes, hot flashes, heat sensations
-- Tinnitus (culture-specific) | 0.5 | tinnitus, ringing in ears
-- Neck soreness (culture-specific) | 0.3 | neck soreness, neck pain
+- Tinnitus (culture-specific) | 0.5 | tinnitus, ringing in ears | gunner
+- Neck soreness (culture-specific) | 0.3 | neck soreness, neck pain | gunner
 
 Q: Name a component of cognitive behavioral therapy for insomnia (CBT-I).
 CASE: 47F with 2 years of trouble staying asleep. Wants to get off zolpidem.
@@ -902,7 +905,7 @@ DATE: 2026-12-01
 - Relaxation training | 8 | relaxation, relaxation training, progressive muscle relaxation, pmr, breathing exercises
 - Sleep diary | 5 | sleep diary, sleep log
 - Consistent wake time | 3 | consistent wake time, fixed wake time, regular schedule, consistent schedule
-- Paradoxical intention | 2 | paradoxical intention
+- Paradoxical intention | 2 | paradoxical intention | gunner
 - Mindfulness / meditation | 2 | mindfulness, meditation
 - Biofeedback | 1 | biofeedback
 - Psychoeducation about sleep | 1 | psychoeducation, education
@@ -922,11 +925,11 @@ DATE: 2026-12-01
 - Autonomic dysfunction | 3 | autonomic dysfunction, orthostatic hypotension, orthostasis, dysautonomia, constipation, urinary incontinence
 - Lewy bodies (alpha-synuclein) | 3 | lewy bodies, alpha synuclein, synucleinopathy
 - Visuospatial deficits | 2 | visuospatial deficits, visuospatial, visuospatial dysfunction
-- Syncope / transient unresponsiveness | 1.5 | syncope, transient unresponsiveness, loss of consciousness
+- Syncope / transient unresponsiveness | 1.5 | syncope, transient unresponsiveness, loss of consciousness | gunner
 - Delusions | 1.5 | delusions, paranoia
 - Hypersomnia | 1 | hypersomnia, daytime sleepiness, excessive daytime sleepiness
 - Hyposmia | 1 | anosmia, hyposmia, loss of smell
-- Reduced uptake on DaTscan | 0.5 | datscan, dat scan, reduced dopamine transporter uptake
+- Reduced uptake on DaTscan | 0.5 | datscan, dat scan, reduced dopamine transporter uptake | gunner
 - Depression / apathy | 0.5 | depression, apathy, anxiety
 
 Q: Name a risk factor for postpartum depression.
@@ -949,7 +952,7 @@ DATE: 2026-12-01
 - Pregnancy or delivery complications | 2 | pregnancy complications, preeclampsia, gestational diabetes, emergency c section, cesarean
 - Substance use | 1.5 | substance use, alcohol, drug use
 - Breastfeeding difficulties | 1.5 | breastfeeding difficulties, breastfeeding problems
-- Thyroid dysfunction | 1 | thyroid, postpartum thyroiditis, hypothyroidism
+- Thyroid dysfunction | 1 | thyroid, postpartum thyroiditis, hypothyroidism | gunner
 - Relationship conflict | 1 | marital conflict, relationship problems, partner conflict
 
 Q: Name a finding that should raise concern for child physical abuse.
@@ -972,7 +975,7 @@ DATE: 2026-12-01
 - Torn frenulum | 1.5 | frenulum tear, torn frenulum
 - Skull fracture | 1.5 | skull fracture
 - Abdominal organ injury | 1 | duodenal hematoma, liver laceration, abdominal trauma, pancreatic injury
-- Scapular or sternal fracture | 0.8 | scapular fracture, sternal fracture
+- Scapular or sternal fracture | 0.8 | scapular fracture, sternal fracture | gunner
 - Subconjunctival hemorrhage | 0.5 | subconjunctival hemorrhage
 
 Q: Name a clinical or lab feature of neuroleptic malignant syndrome.
@@ -991,7 +994,7 @@ DATE: 2026-12-02
 - Mutism / catatonic features | 1.5 | mutism, catatonia
 - Tremor | 1 | tremor
 - Normal or decreased reflexes | 1 | hyporeflexia, bradyreflexia, decreased reflexes, normal reflexes
-- Low serum iron | 1 | low iron, low serum iron
+- Low serum iron | 1 | low iron, low serum iron | gunner
 - Elevated LFTs | 0.5 | elevated lfts, transaminitis
 - Sialorrhea / dysphagia | 0.5 | sialorrhea, drooling, dysphagia
 
@@ -1012,9 +1015,9 @@ DATE: 2026-12-02
 - Asenapine | 1.5 | asenapine, saphris
 - Lumateperone | 1 | lumateperone, caplyta
 - Iloperidone | 1 | iloperidone, fanapt
-- Pimavanserin | 0.5 | pimavanserin, nuplazid
+- Pimavanserin | 0.5 | pimavanserin, nuplazid | gunner
 - Amisulpride | 0.5 | amisulpride, solian
-- Olanzapine-samidorphan | 0.3 | olanzapine samidorphan, lybalvi, samidorphan
+- Olanzapine-samidorphan | 0.3 | olanzapine samidorphan, lybalvi, samidorphan | gunner
 
 Q: Name a treatment for PTSD.
 CASE: 29M veteran with nightmares, hypervigilance and avoidance for 2 years after deployment.
@@ -1031,8 +1034,8 @@ DATE: 2026-12-02
 - Venlafaxine | 4 | venlafaxine, effexor, snri
 - Fluoxetine | 3 | fluoxetine, prozac
 - Written exposure therapy | 1.5 | written exposure therapy, wet
-- Stellate ganglion block | 1 | stellate ganglion block, sgb
-- Narrative exposure therapy | 0.5 | narrative exposure therapy, net
+- Stellate ganglion block | 1 | stellate ganglion block, sgb | gunner
+- Narrative exposure therapy | 0.5 | narrative exposure therapy, net | gunner
 
 Q: Name a DSM-5-TR personality disorder.
 CASE: Didactics on the three personality disorder clusters.
@@ -1048,7 +1051,7 @@ DATE: 2026-12-02
 - Paranoid | 5 | paranoid, paranoid personality disorder, ppd
 - Schizoid | 4 | schizoid, schizoid personality disorder
 - Dependent | 4 | dependent, dependent personality disorder, dpd
-- Personality change due to another medical condition | 1.5 | personality change due to another medical condition, personality change
+- Personality change due to another medical condition | 1.5 | personality change due to another medical condition, personality change | gunner
 - Other specified personality disorder | 1 | other specified personality disorder, other specified
 - Unspecified personality disorder | 0.5 | unspecified personality disorder, unspecified
 
@@ -1069,7 +1072,7 @@ DATE: 2026-12-02
 - Sedation / drowsiness | 2 | sedation, drowsiness, sleepiness
 - Psychosis / hallucinations | 2 | psychosis, hallucinations
 - Social withdrawal | 1.5 | social withdrawal, withdrawal
-- Orthostatic hypotension | 1 | orthostatic hypotension, orthostasis, hypotension
+- Orthostatic hypotension | 1 | orthostatic hypotension, orthostasis, hypotension | gunner
 - Slowed reaction time | 1 | slowed reaction time, reaction time
 - Depersonalization / derealization | 0.5 | depersonalization, derealization
 
@@ -1087,9 +1090,9 @@ DATE: 2026-12-02
 - Tetrabenazine | 3 | tetrabenazine, xenazine
 - Topiramate | 2 | topiramate, topamax
 - Botulinum toxin | 2 | botox, botulinum toxin, botulinum
-- Deep brain stimulation | 1.5 | dbs, deep brain stimulation
+- Deep brain stimulation | 1.5 | dbs, deep brain stimulation | gunner
 - Fluphenazine | 1 | fluphenazine
-- Exposure and response prevention | 0.8 | erp, exposure and response prevention
+- Exposure and response prevention | 0.8 | erp, exposure and response prevention | gunner
 - Ziprasidone | 0.5 | ziprasidone, geodon
 
 Q: Name a neurologic or neuropsychiatric complication of chronic heavy alcohol use.
@@ -1109,9 +1112,9 @@ DATE: 2026-12-02
 - Osmotic demyelination syndrome | 2 | central pontine myelinolysis, cpm, osmotic demyelination, ods
 - Subdural hematoma | 2 | subdural, subdural hematoma, sdh
 - Blackouts | 1.5 | blackouts, blackout
-- Marchiafava-Bignami disease | 1 | marchiafava bignami
+- Marchiafava-Bignami disease | 1 | marchiafava bignami | gunner
 - Pellagra | 0.8 | pellagra, niacin deficiency
-- Nutritional optic neuropathy | 0.5 | tobacco alcohol amblyopia, optic neuropathy, nutritional optic neuropathy
+- Nutritional optic neuropathy | 0.5 | tobacco alcohol amblyopia, optic neuropathy, nutritional optic neuropathy | gunner
 - Alcoholic myopathy | 0.5 | myopathy, alcoholic myopathy
 
 Q: Name a DSM-5-TR symptom of a major depressive episode.
@@ -1128,7 +1131,7 @@ DATE: 2026-12-03
 - Decreased appetite / weight loss | 5 | decreased appetite, weight loss, appetite, poor appetite, appetite change
 - Psychomotor retardation | 4 | psychomotor retardation, slowing, psychomotor slowing, psychomotor changes
 - Hypersomnia | 1.8 | hypersomnia, oversleeping, sleeping too much
-- Increased appetite / weight gain | 1.5 | increased appetite, weight gain
+- Increased appetite / weight gain | 1.5 | increased appetite, weight gain | gunner
 - Psychomotor agitation | 1.5 | psychomotor agitation, agitation
 
 Q: Name a drug or food that interacts dangerously with an MAOI.
@@ -1148,13 +1151,13 @@ DATE: 2026-12-03
 - St John's wort | 2 | st johns wort, hypericum
 - Linezolid | 2 | linezolid, zyvox
 - Cocaine | 2 | cocaine
-- Methylene blue | 1.5 | methylene blue
+- Methylene blue | 1.5 | methylene blue | gunner
 - Methadone / fentanyl | 1.5 | methadone, fentanyl
 - Bupropion | 1 | bupropion, wellbutrin
 - Buspirone | 1 | buspirone, buspar
 - Cyclobenzaprine | 0.5 | cyclobenzaprine, flexeril
 - MDMA | 0.5 | mdma, ecstasy
-- Carbamazepine | 0.3 | carbamazepine, tegretol
+- Carbamazepine | 0.3 | carbamazepine, tegretol | gunner
 
 Q: Name a physical finding or complication of bulimia nervosa.
 CASE: 20F with a normal BMI, swollen cheeks and calluses on her knuckles.
@@ -1172,10 +1175,10 @@ DATE: 2026-12-03
 - Elevated amylase | 2 | amylase, elevated amylase, hyperamylasemia
 - Subconjunctival hemorrhage | 1.5 | subconjunctival hemorrhage
 - Aspiration pneumonia | 1.5 | aspiration, aspiration pneumonia
-- Ipecac cardiomyopathy | 1 | ipecac, ipecac cardiomyopathy, cardiomyopathy
+- Ipecac cardiomyopathy | 1 | ipecac, ipecac cardiomyopathy, cardiomyopathy | gunner
 - Cathartic colon (laxative misuse) | 1 | cathartic colon, laxative abuse, laxative dependence
 - Irregular menses | 1 | irregular menses, oligomenorrhea, menstrual irregularity
-- Pseudo-Bartter syndrome / rebound edema | 0.5 | pseudo bartter, edema, rebound edema
+- Pseudo-Bartter syndrome / rebound edema | 0.5 | pseudo bartter, edema, rebound edema | gunner
 - Hypomagnesemia | 0.5 | hypomagnesemia, low magnesium
 
 Q: Name a finding that favors psychogenic nonepileptic seizures over epileptic seizures.
@@ -1195,8 +1198,8 @@ DATE: 2026-12-03
 - Crying during or after the event | 3 | crying, ictal crying, weeping
 - Gradual onset | 2 | gradual onset
 - Events only when witnessed, not from sleep | 2 | witnessed, occurs with witnesses, not from sleep, no events from sleep
-- Ictal stuttering | 1 | stuttering, ictal stuttering
-- Tongue-tip biting (vs lateral) | 1 | tip of tongue biting, tongue tip biting
+- Ictal stuttering | 1 | stuttering, ictal stuttering | gunner
+- Tongue-tip biting (vs lateral) | 1 | tip of tongue biting, tongue tip biting | gunner
 - Back arching (arc de cercle) | 1 | arc de cercle, back arching, opisthotonus
 - Failure of multiple antiseizure medications | 0.5 | refractory to medications, failed antiseizure medications, treatment resistant
 
@@ -1217,11 +1220,11 @@ DATE: 2026-12-03
 - Psychosis or mania | 2 | psychosis, mania, hallucinations
 - Dry mouth | 1.5 | dry mouth
 - Misuse or diversion | 1 | misuse, diversion, abuse, addiction
-- Raynaud phenomenon | 1 | raynaud, raynauds, peripheral vasculopathy
+- Raynaud phenomenon | 1 | raynaud, raynauds, peripheral vasculopathy | gunner
 - Priapism | 0.8 | priapism
 - Sudden cardiac death | 0.7 | sudden cardiac death, sudden death, arrhythmia
 - Seizures | 0.5 | seizures, lowered seizure threshold
-- Chemical leukoderma (patch) | 0.5 | leukoderma, chemical leukoderma, skin depigmentation
+- Chemical leukoderma (patch) | 0.5 | leukoderma, chemical leukoderma, skin depigmentation | gunner
 
 Q: Name an adverse effect of ECT.
 CASE: 70F after her 4th ECT session for psychotic depression. Her daughter asks what to watch for.
@@ -1240,8 +1243,8 @@ DATE: 2026-12-03
 - Anesthesia complications | 2 | anesthesia complications, aspiration, malignant hyperthermia, succinylcholine
 - Fatigue | 1.5 | fatigue, tiredness
 - Fractures | 0.8 | fracture, fractures, compression fracture
-- Prolonged apnea (pseudocholinesterase deficiency) | 0.5 | prolonged apnea, pseudocholinesterase deficiency, apnea
-- Takotsubo cardiomyopathy | 0.3 | takotsubo, stress cardiomyopathy
+- Prolonged apnea (pseudocholinesterase deficiency) | 0.5 | prolonged apnea, pseudocholinesterase deficiency, apnea | gunner
+- Takotsubo cardiomyopathy | 0.3 | takotsubo, stress cardiomyopathy | gunner
 
 Q: Name a type of delusion.
 CASE: 63M insists his wife has been replaced by an identical impostor.
@@ -1262,9 +1265,9 @@ DATE: 2026-12-03
 - Guilt | 1.5 | guilt, delusions of guilt, sin
 - Fregoli | 1 | fregoli
 - Shared delusion (folie a deux) | 0.5 | folie a deux, shared psychotic disorder, shared delusion
-- Reduplicative paramnesia | 0.5 | reduplicative paramnesia
+- Reduplicative paramnesia | 0.5 | reduplicative paramnesia | gunner
 - Poverty | 0.3 | poverty, delusions of poverty
-- Intermetamorphosis | 0.2 | intermetamorphosis
+- Intermetamorphosis | 0.2 | intermetamorphosis | gunner
 
 Q: Name a risk factor for schizophrenia.
 CASE: 19M with first-episode psychosis. His parents ask, "why him?"
@@ -1281,12 +1284,12 @@ DATE: 2026-12-04
 - Childhood adversity | 3 | childhood trauma, adverse childhood experiences, aces, childhood adversity
 - Prenatal infection | 3 | prenatal infection, maternal infection, influenza, prenatal influenza, toxoplasmosis, rubella
 - Male sex | 2 | male, male sex
-- Prenatal famine | 1.5 | famine, prenatal famine, maternal malnutrition
+- Prenatal famine | 1.5 | famine, prenatal famine, maternal malnutrition | gunner
 - Stimulant use | 1.5 | stimulants, amphetamines, methamphetamine
 - Low socioeconomic status | 1.5 | low socioeconomic status, poverty, low ses, social adversity
 - Low premorbid IQ | 1 | low iq, developmental delay
 - Maternal diabetes | 0.5 | maternal diabetes, gestational diabetes
-- Rh incompatibility | 0.5 | rh incompatibility
+- Rh incompatibility | 0.5 | rh incompatibility | gunner
 
 Q: Name a side effect of SSRIs.
 CASE: 28F started sertraline 2 weeks ago for depression. Calls with concerns.
@@ -1310,8 +1313,8 @@ DATE: 2026-12-04
 - Sweating | 1 | sweating, hyperhidrosis, diaphoresis
 - Switch to mania | 1 | mania, hypomania, manic switch
 - Bone loss / fractures | 0.5 | osteoporosis, fractures, bone loss
-- Yawning | 0.3 | yawning
-- Persistent pulmonary hypertension of the newborn | 0.3 | pphn, persistent pulmonary hypertension
+- Yawning | 0.3 | yawning | gunner
+- Persistent pulmonary hypertension of the newborn | 0.3 | pphn, persistent pulmonary hypertension | gunner
 
 Q: Name a medication used for opioid use disorder, withdrawal or overdose.
 CASE: 34M with heroin use disorder in the ED after a naloxone reversal. Wants help quitting.
@@ -1330,7 +1333,7 @@ DATE: 2026-12-04
 - Hydroxyzine | 1 | hydroxyzine, vistaril
 - NSAIDs / acetaminophen | 1 | nsaids, ibuprofen, acetaminophen, tylenol, naproxen
 - Methocarbamol | 0.5 | methocarbamol, robaxin
-- Tizanidine | 0.3 | tizanidine, zanaflex
+- Tizanidine | 0.3 | tizanidine, zanaflex | gunner
 
 Q: Name a parasomnia.
 CASE: 7M found walking in the kitchen at 1 a.m., eyes open, no memory of it in the morning.
@@ -1345,10 +1348,10 @@ DATE: 2026-12-04
 - Confusional arousals | 4 | confusional arousals, confusional arousal, sleep drunkenness
 - Sleep enuresis | 4 | enuresis, bedwetting, nocturnal enuresis, sleep enuresis
 - Sleep-related eating disorder | 3 | sleep eating, sleep related eating disorder, nocturnal eating
-- Exploding head syndrome | 2 | exploding head syndrome
+- Exploding head syndrome | 2 | exploding head syndrome | gunner
 - Sleep-related hallucinations | 1.5 | hypnagogic hallucinations, hypnopompic hallucinations, sleep related hallucinations
 - Medication-induced complex sleep behaviors | 1 | complex sleep behaviors, sleep driving, zolpidem, ambien
-- Catathrenia (sleep groaning) | 0.5 | catathrenia, sleep groaning
+- Catathrenia (sleep groaning) | 0.5 | catathrenia, sleep groaning | gunner
 
 Q: Name a feature of behavioral-variant frontotemporal dementia.
 CASE: 56M, previously reserved, now makes crude comments to strangers and eats only sweets.
@@ -1366,9 +1369,9 @@ DATE: 2026-12-04
 - Memory relatively spared early | 3 | spared memory, preserved memory, memory relatively spared
 - Pick bodies / tau | 2 | pick bodies, tau, tauopathy
 - Lack of insight | 1.5 | lack of insight, anosognosia, poor insight
-- Utilization behavior | 1 | utilization behavior
+- Utilization behavior | 1 | utilization behavior | gunner
 - Association with ALS | 1 | als, motor neuron disease, amyotrophic lateral sclerosis
-- C9orf72 expansion | 0.5 | c9orf72
+- C9orf72 expansion | 0.5 | c9orf72 | gunner
 - TDP-43 inclusions | 0.5 | tdp 43, tdp43
 - Hypersexuality | 0.5 | hypersexuality
 
@@ -1391,9 +1394,9 @@ DATE: 2026-12-04
 - Excess thyroid hormone | 2 | levothyroxine, thyroid hormone, synthroid
 - Angina / acute coronary syndrome | 1.5 | angina, mi, acute coronary syndrome, acs
 - Hyperparathyroidism | 1 | hyperparathyroidism, hypercalcemia
-- Carcinoid syndrome | 1 | carcinoid, carcinoid syndrome
+- Carcinoid syndrome | 1 | carcinoid, carcinoid syndrome | gunner
 - Cushing syndrome | 1 | cushing, cushings
-- Mitral valve prolapse | 0.5 | mitral valve prolapse, mvp
+- Mitral valve prolapse | 0.5 | mitral valve prolapse, mvp | gunner
 - Temporal lobe epilepsy | 0.5 | temporal lobe epilepsy, tle, seizures
 - Vestibular dysfunction | 0.3 | vestibular, vertigo
 
@@ -1413,8 +1416,8 @@ DATE: 2026-12-04
 - Diazepam | 1.5 | diazepam, valium
 - Aripiprazole | 1.5 | aripiprazole, abilify
 - Risperidone (oral) | 1 | risperidone, risperdal
-- Inhaled loxapine | 0.5 | loxapine, adasuve
-- Sublingual dexmedetomidine | 0.5 | dexmedetomidine, igalmi, precedex
+- Inhaled loxapine | 0.5 | loxapine, adasuve | gunner
+- Sublingual dexmedetomidine | 0.5 | dexmedetomidine, igalmi, precedex | gunner
 - Quetiapine | 0.5 | quetiapine, seroquel
 - Hydroxyzine | 0.5 | hydroxyzine, vistaril
 </script>
@@ -1438,7 +1441,7 @@ function parseBank(txt){const out=[];let cur=null;
  for(const raw of txt.split('\n')){const line=raw.trim();if(!line||line[0]==='#')continue;
   const m=line.match(/^(Q|CASE|PEARL|DATE)\s*:\s*(.*)$/i);
   if(m){const k=m[1].toUpperCase();if(k==='Q'){cur={q:m[2],v:'',pearl:'',date:'',a:[]};out.push(cur)}else if(cur)cur[{CASE:'v',PEARL:'pearl',DATE:'date'}[k]]=m[2];continue}
-  if(line[0]==='-'&&cur){const [n,p,al]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n&&pct>=0)cur.a.push([n,pct,(al||'').split(',').map(s=>s.trim()).filter(Boolean)])}}
+  if(line[0]==='-'&&cur){const [n,p,al,fl]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n&&pct>=0)cur.a.push([n,pct,(al||'').split(',').map(s=>s.trim()).filter(Boolean),/^gunner$/i.test(fl||'')])}}
  return out.filter(p=>p.q&&p.a.length>1)}
 const pad2=n=>String(n).padStart(2,'0'),TODAY=(d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`)(new Date());
 const DAYN=Math.max(1,Math.round((new Date(TODAY+'T12:00')-new Date('2026-11-27T12:00'))/864e5)+1); // Black Sheep #1 was 27 Nov 2026
@@ -1491,9 +1494,9 @@ const card=$('card');
 let tick=null,left=25;
 const total=()=>S.res.reduce((t,r)=>t+r.p,0);
 const cur=()=>stageOfScore(total());
-// the sheep's look follows the rarity of its latest answer: common plain, uncommon cotton candy, rare gold, very rare gunner
-const lookOf=pct=>['plain','cotton','gold','gunner'][tierOf(pct)];
-const skinNow=()=>{const r=S.res[S.res.length-1];return r&&r.k>=0?lookOf(r.pct):'plain'};
+// the sheep's look follows its latest answer: common plain, uncommon cotton candy, rare or very rare gold; only the 1-2 flagged gunner answers per prompt make the Gunner
+const lookOf=r=>r.g?'gunner':['plain','cotton','gold','gold'][tierOf(r.pct)];
+const skinNow=()=>{const r=S.res[S.res.length-1];return r&&r.k>=0?lookOf(r):'plain'};
 const LOOK={plain:'',cotton:'Its fleece turns to cotton candy.',gold:'Its fleece turns gold.',gunner:'Gunner mode. Strapped and ready to pimp the attending back.'};
 const LOOKN={cotton:'COTTON CANDY',gold:'GOLDEN FLEECE',gunner:'GUNNER'};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1669,7 +1672,7 @@ function ask(){wakeVis();
 
 function answer(txt){
  clearInterval(tick);const p=P[S.i];const k=txt?match(txt,p.a):-1;
- const r=k<0?{t:txt,k:-1,p:0,pct:100}:{t:txt,k,pct:p.a[k][1],p:pts(p.a[k][1])};
+ const r=k<0?{t:txt,k:-1,p:0,pct:100}:{t:txt,k,pct:p.a[k][1],p:pts(p.a[k][1]),g:!!p.a[k][3]};
  const before=skinNow(),stB=cur();
  S.res.push(r);S.phase='show';meta();
  const after=skinNow(),stA=cur();r.look=after!==before?after:null;
@@ -1680,13 +1683,13 @@ function answer(txt){
  show()}
 
 // every answer for a prompt, most common first, with the player's own highlighted
-function answerList(p,k){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k?'you':''}"><span>${esc(a[0])}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
+function answerList(p,k){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k?'you':''}"><span>${esc(a[0])}${a[3]?' <em class="gtag">GUNNER</em>':''}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
 const yours=(r,i)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0]);
 function showQuiet(p,r){wakeVis(); // phone reveal: rarity up front as a badge and meter; the full answer spread waits for the end screen
  const last=S.i===P.length-1,c=cur(),tr=r.k<0?-1:tierOf(r.pct),TC=['#ecd3a0','#e3a983','#a8a0d8','#f0c674'];
  const meter=`<div class="rmeter" aria-hidden="true">${TIERS.map((_,i)=>`<span class="${i===tr?'on':''}${i<=tr?' lit':''}" style="--c:${TC[i]}"></span>`).join('')}</div>`;
  const head=r.k<0?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">${r.t?'Not in the answer bank.':'Time ran out.'} No points this round.</p>`
-  :`<div class="rbadge" style="--c:${TC[tr]}"><b>${TIERS[tr][0].toUpperCase()}</b><span>+${r.p}</span></div>${meter}
+  :`<div class="rbadge" style="--c:${TC[tr]}"><b>${r.g?'GUNNER':TIERS[tr][0].toUpperCase()}</b><span>+${r.p}</span></div>${meter}
   <p class="vsub">${esc(p.a[r.k][0])}: ${p.a[r.k][1]}% of players${r.look&&LOOK[r.look]?'. '+LOOK[r.look]:''}</p>`;
  card.innerHTML=`<div class="px main"><p class="qn">Prompt ${S.i+1} of ${P.length} · now in ${STAGES[c].n}${c<4?`, ${T[c+1]-total()} to ${STAGES[c+1].n}`:''}</p><p class="q" style="font-size:19px">${esc(p.q)}</p>${head}
  <p class="pearl">${esc(p.pearl)}</p><div class="row"><button id="nx">${last?'MORNING':'NEXT'}</button></div></div>`;
@@ -1696,7 +1699,7 @@ function show(){wakeVis();
  const p=P[S.i],r=S.res[S.i];const c=cur();
  if(MQ.matches)return showQuiet(p,r); // phones: rarity now, the full answer spread at the end
  const head=r.k<0?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">${r.t?`"${esc(r.t)}" is not in the answer bank. Flagged for review.`:'Time ran out.'}</p>`
-  :`<p class="verdict">+${r.p} · ${TIERS[tierOf(r.pct)][0].toUpperCase()}</p><p class="vsub">${esc(p.a[r.k][0])}: ${p.a[r.k][1]}% of players${r.look&&LOOK[r.look]?'. '+LOOK[r.look]:''}</p>`;
+  :`<p class="verdict">+${r.p} · ${r.g?'GUNNER':TIERS[tierOf(r.pct)][0].toUpperCase()}</p><p class="vsub">${esc(p.a[r.k][0])}: ${p.a[r.k][1]}% of players${r.look&&LOOK[r.look]?'. '+LOOK[r.look]:''}</p>`;
  const last=S.i===P.length-1;
  card.innerHTML=`<div class="px main"><p class="qn">Prompt ${S.i+1} of ${P.length} · now in ${STAGES[c].n}${c<4?`, ${T[c+1]-total()} to ${STAGES[c+1].n}`:''}</p><p class="q" style="font-size:21px">${esc(p.q)}</p>${head}
  <p class="pearl">${esc(p.pearl)}</p><div class="row"><button id="nx">${last?'MORNING':'NEXT'}</button></div></div>
@@ -1715,7 +1718,7 @@ function end(){wakeVis();
  const tot=total(),c=cur();
  const day=DAYN;
  // rarity per prompt as moon phases: the fuller the moon, the rarer the answer (new moon = no points)
- const lvl=r=>r.k<0?0:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕'],moons=S.res.map(r=>MOONS[lvl(r)]).join('');
+ const lvl=r=>r.k<0?0:r.g?4:Math.min(3,tierOf(r.pct)+1),MOONS=['🌑','🌒','🌓','🌔','🌕'],moons=S.res.map(r=>MOONS[lvl(r)]).join('');
  const txt=`Black Sheep #${day}\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'} · ${tot} pts\n${moons}\n${SLEEPQ[c]}\n${SITE}`;
  card.innerHTML=`<div>
  <div class="sharecard ${c===4?'rem':''}">
@@ -1730,9 +1733,9 @@ function end(){wakeVis();
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">WAKE UP</button></div>
  <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${MQ.matches?COFFEE('Enjoyed the night? Buy the sheep a coffee'):''}</div>
- ${MQ.matches?`<div class="px"><p class="h3">Your night, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
+ ${MQ.matches?`<div class="px"><p class="h3">Your night, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span>${i+1}. ${yours(r,i)}</span><b>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></summary>
   <p class="vsub">${esc(P[i].q)}</p><p class="pearl">${esc(P[i].pearl)}</p>${answerList(P[i],r.k)}</details>`).join('')}</div>`
- :`<div class="endside"><div class="px"> <p class="h3">Your night</p><ul class="list">${S.res.map((r,i)=>`<li><span>${yours(r,i)}</span><b>${r.k<0?'+0':`${TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></li>`).join('')}</ul></div>
+ :`<div class="endside"><div class="px"> <p class="h3">Your night</p><ul class="list">${S.res.map((r,i)=>`<li><span>${yours(r,i)}</span><b>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</b></li>`).join('')}</ul></div>
  <a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><b>Keep the sheep dreaming</b>
   <span>Black Sheep is free, with fresh prompts every night. If it helped you study, a coffee keeps it going.</span><i>BUY ME A COFFEE</i></a></div>`}`;
  drawHyp($('scH'));
