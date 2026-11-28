@@ -134,6 +134,11 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 
 .vs-anger{position:absolute;transform:translate(-50%,-100%);font-size:17px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(10,16,28,.7));animation:vsang 1.1s steps(2,jump-none) infinite}
 @keyframes vsang{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-100%) scale(1.25) rotate(8deg)}}
+
+/* big screens: the panels grow with the screen too, a bit more gently than the pixel world behind them */
+.ov-top,.ov-bot,.topc,.flash,.cd,.toast,.more,.howbox,html:not(.ending) #card.ov-card>.px{zoom:var(--uz)}
+
+@media(max-width:620px){.howbox .legend{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -358,7 +363,7 @@ body.rem .gauge .gt i{background:linear-gradient(var(--gold),var(--pink))}
 .ovp{background:rgba(13,21,38,.88);box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge),0 7px 0 rgba(5,10,20,.5);padding:14px 18px}
 body.rem .ovp.q-box{box-shadow:0 -3px 0 var(--gold),0 3px 0 var(--gold),-3px 0 0 var(--gold),3px 0 0 var(--gold),0 7px 0 rgba(5,10,20,.5)}
 .ov-top{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(6px,env(safe-area-inset-top,0px)) + 44px);width:min(720px,calc(100% - 420px))}
-:root{--bar:calc(78px + env(safe-area-inset-bottom,0px))}
+:root{--uz:1;--bar:calc(78px * var(--uz) + env(safe-area-inset-bottom,0px))}
 html.ending{--bar:0px}
 .scene{bottom:0!important} /* the scene runs to the bottom edge; the ground is drawn on down behind the answer box */
 /* the answer lives on a strip of earth under the scene, so the whole landscape stays visible above it */
@@ -441,13 +446,11 @@ html.ending .strip{display:none}
  <div id="card" class="ov-card"></div>
  <div id="howto" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="howbox">
   <p class="h3" id="howH">HOW TO PLAY</p>
-  <p>Each night has 7 psychiatry prompts. Type one answer for each, and you have 25 seconds.</p>
-  <p>Every correct answer earns points, and <b>the rarer your answer, the more points</b>. Common answers barely nudge the sheep; the answers nobody else thinks of send it deep.</p>
-  <p>Points carry the black sheep down through the stages of sleep:</p>
+  <p>7 psychiatry prompts. One answer each, 25 seconds.</p>
+  <p><b>Rarer answers score more</b> and sink the sheep deeper into sleep:</p>
   <div class="legend" id="howL"></div>
-  <p>Rare answers also change the sheep's fleece. The rarest of all, the obscure answers only a gunner would know, unlock a secret look.</p>
-  <p>The full list of answers for every prompt waits for you in the morning, with your results.</p>
-  <p>Play a friend <b>live 1v1</b>: make a room from the start page, send the link, and you both play the same night at the same time. You can also challenge a friend from your results after a night.</p>
+  <p>Rare answers change its fleece. The rarest unlock a secret look.</p>
+  <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
  <p class="note">Seven prompts a day. Player percentages are hand-seeded estimates for now. Not medical advice.</p>
 </div>
@@ -2478,7 +2481,7 @@ function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c
 
 /* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
-let GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,EXT=0,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
+let GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,EXT=0,ZOOM=1,ZOOMH=470,ZOOMW=470,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
 const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
 // turning around, lazily: the sheep pauses a moment, then does a slow, low hop and lands facing the other way
 const TURN={};function turnS(k,target){const st=TURN[k]||(TURN[k]={f:target,tgt:target,t0:-9});if(target!==st.tgt){st.tgt=target;st.t0=t}
@@ -2991,7 +2994,12 @@ function W(b,st){ // b = beats into the music; each stage's brainwave locks to i
 
 function resize(){
  const cw=scene.clientWidth,bar=document.querySelector('.strip')?.offsetHeight||0,ch=scene.clientHeight-bar;if(!cw)return;
- const nw=Math.ceil(cw/2),nh=Math.ceil(ch/2),ne=Math.max(0,Math.ceil(scene.clientHeight/2)-nh);if(nw===w&&nh===h&&ne===EXT)return; // unchanged: resetting the canvas would blank it for a frame
+ // zoom: phones draw 1 canvas pixel per CSS pixel; bigger screens blow the pixels up so the world comes closer instead of shrinking into the distance.
+ // Steps are chosen so each canvas pixel covers a whole number of screen pixels wherever possible (crisp edges)
+ const dpr=window.devicePixelRatio||1,q=Math.max(2,Math.round(dpr)),Zt=Math.min(3,scene.clientHeight/ZOOMH,cw/ZOOMW),nz=Math.max(1,Math.round(Zt*q)/q);
+ const nw=Math.ceil(cw/2/nz),nh=Math.ceil(ch/2/nz),ne=Math.max(0,Math.ceil(scene.clientHeight/2/nz)-nh);
+ {const uz=Math.max(1,Math.min(1.6,innerHeight/820,innerWidth/1150));const v=String(Math.round(uz*20)/20);if(document.documentElement.style.getPropertyValue('--uz')!==v)document.documentElement.style.setProperty('--uz',v)}
+ if(nw===w&&nh===h&&ne===EXT)return;ZOOM=nz; // unchanged: resetting the canvas would blank it for a frame
  w=nw;h=nh;EXT=ne;cv.width=w*2;cv.height=(h+EXT)*2;mainCtx.imageSmoothingEnabled=false;G=Math.round(h*.84);TR.length=0;OCN=null;REEF=null;MDW={};FOREST=null;STAMP={};
  // paint the heavy strips ahead of time, one per pause, so no stage change ever waits on them
  clearTimeout(resize._f);const jobs=[()=>FOREST||buildForest(),()=>MDW.n||buildMeadow(FLOOR),()=>OCN||buildOcean()];let j=0;
