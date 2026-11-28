@@ -212,7 +212,7 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .end-r .vsform{flex-direction:column}.end-r .vsform>*{flex:none;width:100%}
 
 /* the pixel font's H has a notch that reads like a W in the big title: draw a plain, square H in its place */
-.pxH{display:inline-block;width:.477em;height:.638em;margin:0 .1em 0 .07em;vertical-align:-.012em;background:linear-gradient(currentColor,currentColor) left/.118em 100% no-repeat,linear-gradient(currentColor,currentColor) right/.118em 100% no-repeat,linear-gradient(currentColor,currentColor) center 50%/100% .118em no-repeat;filter:drop-shadow(0 3px 0 #0a101c)}
+.pxH{display:inline-block;width:.477em;height:.642em;margin:0 .1em 0 .07em;vertical-align:-.008em;overflow:visible} /* drawn on the font's own 8x11 pixel grid, with the same drop shadow as the letters (under the crossbar too) */
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -2113,7 +2113,7 @@ function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preve
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
 function intro(){clearInterval(tick);wakeVis();clearOv();
  card.innerHTML=`<div class="px main intro">
- <p class="mtitle" aria-label="Black Sheep">BLACK S<span class="pxH" aria-hidden="true"></span>EEP</p>
+ <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 8 11" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 .85h2v11H0zM6 .85h2v11H6zM2 5.35h4v2H2z" fill="#0a101c"/><path d="M0 0h2v11H0zM6 0h2v11H6zM2 4.5h4v2H2z" fill="currentColor"/></svg>EEP</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · 1v1':''}</p>
  <p class="q">Don't follow the flock.</p>${vsIntro()}
  <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>
@@ -2378,7 +2378,7 @@ function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both
  const slot=(X,flip)=>X?`<div class="vs-p lb${X.ready?' rdy':''}"><span class="vs-sh" data-skin="plain" data-f="${flip?1:0}"></span><b class="vs-n">${X.you?'You':esc(X.n||'Friend')}</b>
    <span class="lb-st">${X.ready?'READY':X.on?'not ready':'away'}</span></div>`:`<div class="vs-p lb empty"><span class="lb-wait">z<i>z</i><i>z</i></span><b class="vs-n">Waiting…</b><span class="lb-st">send the link</span></div>`;
  const html=`<div class="px main intro live">
- <p class="mtitle" aria-label="Black Sheep">BLACK S<span class="pxH" aria-hidden="true"></span>EEP</p>
+ <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 8 11" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 .85h2v11H0zM6 .85h2v11H6zM2 5.35h4v2H2z" fill="#0a101c"/><path d="M0 0h2v11H0zM6 0h2v11H6zM2 4.5h4v2H2z" fill="currentColor"/></svg>EEP</p>
  <p class="qn">Live 1v1 · Night #${DAYN} · room ${ROOM.c}</p>
  <div class="vs-head lb-head">${slot(me||{you:true,on:true},false)}<span class="vs-mid">VS</span>${slot(op,true)}</div>
  <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p>
@@ -2404,8 +2404,8 @@ function liveOppBar(){const el=$('opp'),op=liveOpp();if(!el)return;if(!op||!LV.s
  const key=op.r.length+':'+t+':'+op.on;if(el.dataset.k===key&&!el.hidden)return;const bump=el.dataset.k&&el.dataset.k.split(':')[0]!==String(op.r.length);el.dataset.k=key;
  el.innerHTML=`<span class="dot${op.on?' on':''}"></span><b>${esc(op.n||'Friend')}</b><span class="om">${moons}</span><span class="os" style="color:${HYC[st]}">${STAGES[st].n}</span><span class="op">${t}</span>`;el.hidden=false;
  if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
-function liveFull(){clearOv();S.phase='full';card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<span class="pxH" aria-hidden="true"></span>EEP</p><p class="q">This room is full</p><p class="vig">Two sheep are already in this 1v1.</p><div class="row"><button id="lvSolo" class="play">PLAY BLACK SHEEP</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
-function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<span class="pxH" aria-hidden="true"></span>EEP</p><p class="q">Live rooms are napping</p><p class="vig">The live 1v1 couldn't connect right now. You can still play tonight's night solo, then challenge a friend from your results.</p><div class="row"><button id="lvSolo" class="play">PLAY SOLO</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
+function liveFull(){clearOv();S.phase='full';card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 8 11" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 .85h2v11H0zM6 .85h2v11H6zM2 5.35h4v2H2z" fill="#0a101c"/><path d="M0 0h2v11H0zM6 0h2v11H6zM2 4.5h4v2H2z" fill="currentColor"/></svg>EEP</p><p class="q">This room is full</p><p class="vig">Two sheep are already in this 1v1.</p><div class="row"><button id="lvSolo" class="play">PLAY BLACK SHEEP</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
+function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 8 11" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 .85h2v11H0zM6 .85h2v11H6zM2 5.35h4v2H2z" fill="#0a101c"/><path d="M0 0h2v11H0zM6 0h2v11H6zM2 4.5h4v2H2z" fill="currentColor"/></svg>EEP</p><p class="q">Live rooms are napping</p><p class="vig">The live 1v1 couldn't connect right now. You can still play tonight's night solo, then challenge a friend from your results.</p><div class="row"><button id="lvSolo" class="play">PLAY SOLO</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
 // results: the friend still playing shows as a waiting card that fills in live, then turns into the full comparison
 function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  const key=op.r.length+':'+liveTot(op.r)+':'+op.on+':'+esc(op.n);if(box.dataset.k===key)return;const was=box.dataset.k;box.dataset.k=key;
