@@ -1718,7 +1718,7 @@ function end(){wakeVis();
  const tot=total(),c=cur();
  const day=DAYN;
  // rarity per prompt as moon phases: the fuller the moon, the rarer the answer (new moon = no points)
- const lvl=r=>r.k<0?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','☀️'],moons=S.res.map(r=>MOONS[lvl(r)]).join('');
+ const lvl=r=>r.k<0?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','🌞'],moons=S.res.map(r=>MOONS[lvl(r)]).join('');
  const txt=`Black Sheep #${day}\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'} · ${tot} pts\n${moons}\n${SLEEPQ[c]}\n${SITE}`;
  card.innerHTML=`<div>
  <div class="sharecard ${c===4?'rem':''}">
@@ -1726,7 +1726,7 @@ function end(){wakeVis();
   <p class="sc-big">${c===4?'REACHED REM':'REACHED '+STAGES[c].n.toUpperCase()}</p>
   <p class="sc-pts"><b>${tot}</b> points</p><p class="sc-joke">${SLEEPQ[c]}</p>
   <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>+${r.p}</small></div>`).join('')}</div>
-  <p class="tiles-cap">The fuller the moon, the rarer the answer. ☀️ = gunner.</p>
+  <p class="tiles-cap">The fuller the moon, the rarer the answer. 🌞 = gunner.</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
  </div>
  <p class="bubble-cap">What your friends will see</p>
