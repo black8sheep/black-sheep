@@ -2281,7 +2281,7 @@ function vsIntro(){if(!VS)return '';
  return ''}
 const VSBOX={new:['⚔ 1v1','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
  invite:['⚔ 1v1',"Your friend plays tonight's prompts first and sends you their night. You play it next, then you both see who slept deeper.",'SEND INVITE'],
- live:['⚔ Live 1v1',"Make a room and send the link. You both play tonight's 7 prompts at the same time, and the night starts once you've both pressed start.",'CREATE ROOM'],
+ live:['⚔ Live 1v1',"Send a friend the link. Same 7 prompts, same time.",'CREATE ROOM'],
  back:['Send it back','Send your result to WHO so they see who won too.','SEND RESULT'],
  reply:['Your turn to send','Send your night to WHO. They play it next, then you both see who slept deeper.','SEND TO WHO']};
 function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',kind==='reply'?(VS.p[0].n?who.toUpperCase():'FRIEND'):who));
@@ -2342,7 +2342,7 @@ function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both
  <p class="mtitle">BLACK SHEEP</p>
  <p class="qn">Live 1v1 · Night #${DAYN} · room ${ROOM.c}</p>
  <div class="vs-head lb-head">${slot(me||{you:true,on:true},false)}<span class="vs-mid">VS</span>${slot(op,true)}</div>
- <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send this link to a friend. The night starts once you have both pressed start.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p>
+ <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p>
  <div class="row"><button id="lvGo" class="play lvgo${meR?' on':''}" ${both?'':'disabled'}>${meR?'CANCEL':both?"I'M READY":'WAITING FOR A FRIEND'}</button></div>
  <div class="vsbox lb-share"><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="lvShare" class="vsbtn">${both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
  <button class="howlink" id="lvSolo">Play solo instead</button></div>`;
