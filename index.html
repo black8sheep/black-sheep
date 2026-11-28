@@ -1494,7 +1494,9 @@ MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(again){if(newDay()){location.reload();return}clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
 // the start page: tonight's number, how it works, and nothing runs until the player is ready
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ ${t}</a>`;
-function intro(){clearInterval(tick);
+// Wake Up only appears on the end screen, so a night can't be abandoned halfway
+const wakeVis=()=>{$('wake').style.display=S.phase==='end'?'':'none'};
+function intro(){clearInterval(tick);wakeVis();
  card.innerHTML=`<div class="px main intro" style="grid-column:1/-1">
  <p class="mtitle">BLACK SHEEP</p>
  <p class="qn">Night #${DAYN} · ${new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p>
@@ -1531,7 +1533,7 @@ function meta(){
  if(still&&w){db=c;tr=null;amp=0;draw()}} // reduced motion: no animation loop, so jump straight to the new stage
 function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textContent=s;t.classList.toggle('rem',!!rem);t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3600)}
 
-function ask(){
+function ask(){wakeVis();
  const p=P[S.i];left=25;if(!p){card.innerHTML='<div class="px main"><p class="q">No prompts in the bank today.</p></div>';return}
  card.innerHTML=`<div class="px main" style="grid-column:1/-1"><p class="qn">Prompt ${S.i+1} of ${P.length}</p><p class="q">${esc(p.q)}</p><p class="vig">${esc(p.v)}</p>
  <form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="One answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
@@ -1566,7 +1568,7 @@ function answer(txt){
 // every answer for a prompt, most common first, with the player's own highlighted
 function answerList(p,k){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k?'you':''}"><span>${esc(a[0])}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
 const yours=(r,i)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0]);
-function showQuiet(p,r){ // phone reveal: rarity up front as a badge and meter; the full answer spread waits for the end screen
+function showQuiet(p,r){wakeVis(); // phone reveal: rarity up front as a badge and meter; the full answer spread waits for the end screen
  const last=S.i===P.length-1,c=cur(),tr=r.k<0?-1:tierOf(r.pct),TC=['#ecd3a0','#e3a983','#a8a0d8','#f0c674'];
  const meter=`<div class="rmeter" aria-hidden="true">${TIERS.map((_,i)=>`<span class="${i===tr?'on':''}${i<=tr?' lit':''}" style="--c:${TC[i]}"></span>`).join('')}</div>`;
  const head=r.k<0?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">${r.t?'Not in the answer bank.':'Time ran out.'} No points this round.</p>`
@@ -1576,7 +1578,7 @@ function showQuiet(p,r){ // phone reveal: rarity up front as a badge and meter; 
  <p class="pearl">${esc(p.pearl)}</p><div class="row"><button id="nx">${last?'MORNING':'NEXT'}</button></div></div>`;
  $('nx').onclick=()=>{if(last){S.phase='end';end()}else{S.i++;S.phase='ask';ask()}};
  setTimeout(()=>{const n=$('nx');if(n&&S.phase==='show')n.focus({preventScroll:true})},450)}
-function show(){
+function show(){wakeVis();
  const p=P[S.i],r=S.res[S.i];const c=cur();
  if(MQ.matches)return showQuiet(p,r); // phones: rarity now, the full answer spread at the end
  const head=r.k<0?`<p class="verdict miss">STILL AWAKE</p><p class="vsub">${r.t?`"${esc(r.t)}" is not in the answer bank. Flagged for review.`:'Time ran out.'}</p>`
@@ -1595,7 +1597,7 @@ const SLEEPQ=['Lay awake replaying an awkward conversation from 2014.',
  'Slept like a rock. Pillow drool achieved.',
  'Chased your unconscious desires all night. Still out of reach. Always will be.'];
 const SITE='https://sleepblacksheep.org';
-function end(){
+function end(){wakeVis();
  const tot=total(),c=cur();
  const day=DAYN;
  // rarity per prompt as bars, taller = rarer, so it reads at a glance in any chat app
