@@ -2077,6 +2077,7 @@ const SUNSET=['#d8a8a4','#f4c9b4','#ffe4d0','#fff6ee'],DREAMSKY=['#a6c8f2','#dce
 function bWake(yo){
  const g=G+yo,hz=g-h*.18,mid=yo+(hz-yo)*.55,D=DUSK,c1=mix('#1a3466','#0e1b40',D),c2=mix('#6f9fd4','#3d5f9a',D),c3=mix('#ffd9ab','#e8957a',D);
  grad(c1,c2,yo,mid,12);grad(c2,c3,mid,hz,10);fr(0,hz,w,h*.18,c3);
+ if(D>0)stars(yo,h*.3,26,D*.9,4); // stars come out one by one as the sky deepens
  {const p=Math.max(0,Math.min(1,Math.max(moonP,D*1.6))),r=Math.round((h*.065+2)*2)/2,R=Math.ceil(r+h*.23); // sinks behind the hills as the night sweeps in
   stamp('sun'+r,R+1,R+1,R*2+2,R*2+2,()=>{halo(0,0,r+2,R,'#ffe2b4',.06,.3,6);disc(0,0,r+1,'#fff0c8');disc(0,0,r,'#fff7de');disc(-r*.2,-r*.2,r*.7,'#fffbec')},w*(.16-.04*p),g-h*.25+p*h*.2)}
  for(let i=0;i<5;i++){const x=wrap(hsh(i)*w*1.5-t*1.5-gx*.05,w*1.5)-w*.25,y=yo+h*(.1+hsh(i+9)*.26);dawnCloud(x,y,.7+hsh(i+3)*.7,i,SUNSET)}
