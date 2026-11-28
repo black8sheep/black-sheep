@@ -2582,6 +2582,8 @@ function bWake(yo){
  {const p=Math.max(0,Math.min(1,Math.max(moonP,D*1.6))),r=Math.round((h*.065+2)*2)/2,R=Math.ceil(r+h*.23); // sinks behind the hills as the night sweeps in
   stamp('sun'+r,R+1,R+1,R*2+2,R*2+2,()=>{halo(0,0,r+2,R,'#ffe2b4',.06,.3,6);disc(0,0,r+1,'#fff0c8');disc(0,0,r,'#fff7de');disc(-r*.2,-r*.2,r*.7,'#fffbec')},w*(.16-.04*p),g-h*.25+p*h*.2)}
  for(let i=0;i<5;i++){const x=wrap(hsh(i)*w*1.5-t*1.5-gx*.05,w*1.5)-w*.25,y=yo+h*(.1+hsh(i+9)*.26);dawnCloud(x,y,.7+hsh(i+3)*.7,i,SUNSET)}
+ {const r=Math.round((h*.05+2)*2)/2,mx=w*.9,ry=g-h*.24-ridge(mx+gx*.08)*h*.06,y0=ry+r*.3,q=DUSK*DUSK*(3-2*DUSK),[ex,ey]=moonFit(w*.86,h*.28,r); // the crescent's upper tip peeks over the far hills on the right; at dusk it climbs out
+  crescent(mx+(ex-mx)*q,y0+(yo+ey-y0)*q,r)}
  {const ys=cols(x=>g-h*.24-ridge(x+gx*.08)*h*.06),lit=i=>(ys[i-3]??ys[i])>(ys[i+3]??ys[i]),dim=i=>!lit(i); // slopes facing the sun catch the light
   sil(ys,g,'#5d76a6');lip(ys,2.5,'#7e98c6',lit);lip(ys,2.5,'#6880ae',dim);lip(ys,.5,'#d2e0f5',lit);lip(ys,.5,'#9fb4d8',dim)}
  {const ys=cols(x=>g-h*.16-Math.sin((x+gx*.15)*.05)*1.5-Math.sin((x+gx*.15)*.13)*.8);sil(ys,g,'#7a92ba');lip(ys,.5,'#9fb4d6')}
@@ -3089,7 +3091,7 @@ function draw(){
   // the night sky turning: the edge pivots on the bottom-right corner and swings counterclockwise, the way the sun and moon travel.
   // The new scene rises on the right, crosses the top from right to left, then sets down the left side, behind a stepped pixel border
   BIOME[tr.from](0);
-  if(DUSK>0){const q=DUSK*DUSK*(3-2*DUSK),r=Math.round((h*.05+2)*2)/2,top=G-h*.33-r,[ex,ey]=moonFit(w*.86,h*.28,r);crescent(w*.9+(ex-w*.9)*q,top-(top-ey)*q,r,mix('#1a3466','#0e1b40',DUSK))} // and the moon climbs up over the far hills
+
   const a=Math.PI/2-.3+e*(Math.PI/2+.6);
   if(a>Math.PI/2){const full=a>=Math.PI,ct=1/Math.tan(a),ex=y=>Math.ceil((w+(h-y-1)*ct)/2)*2;
    ctx.save();ctx.beginPath();if(full)ctx.rect(0,0,w,h);else for(let y=0;y<h;y+=2){const xb=ex(y);if(xb<w)ctx.rect(xb,y,w-xb,2)}
