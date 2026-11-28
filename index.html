@@ -1533,11 +1533,13 @@ function musTick(){const a=AC;if(!a||!MUS.on||MUS.off||a.state!=='running')retur
  const st=tr?tr.to:typeof db==='number'?db:0;
  if(st!==MUS.st){const now=a.currentTime,c=MST[st],first=MUS.st<0;MUS.st=st;MUS.step=0;MUS.next=now+.03;
   if(MB){const old=MB;old.gain.setTargetAtTime(0,now,.12);setTimeout(()=>old.disconnect(),1500)}MB=a.createGain();MB.connect(MG);
-  MF.frequency.setTargetAtTime(c.cut,now,first?.05:.25);MG.gain.setTargetAtTime(c.vol,now,first?.6:.2)}
+  MF.frequency.setTargetAtTime(c.cut,now,first?.05:.25);MG.gain.setTargetAtTime(c.vol,now,first?.12:.2)}
  while(MUS.next<ahead){
   const c=MST[MUS.st],d=60/c.bpm/4;mstep(a,c,MUS.step,MUS.next,d);MUS.next+=d;MUS.step++}}
 function musStart(){const a=audio();if(!a||MUS.on)return;try{musInit(a)}catch(e){return}MUS.on=true;MUS.next=a.currentTime+.15;MUS.iv=setInterval(musTick,40)}
-['pointerdown','keydown'].forEach(e=>addEventListener(e,musStart,{passive:true}));
+// start right away when the browser allows it; otherwise the very first tap or key unlocks it
+['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,()=>{musStart();audio()},{passive:true}));
+try{musStart()}catch(e){}
 function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
 $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem('bs-music',MUS.off?'off':'on')}catch(e){}
  if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(MUS.off?0:MST[Math.max(0,MUS.st)].vol,AC.currentTime,.15)}if(!MUS.off){MUS.next=0;MUS.st=-1;MUS.step=0}musBtn()});musBtn();
