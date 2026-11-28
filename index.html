@@ -1494,6 +1494,7 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
  if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
 const MQ=matchMedia('(max-width:620px)');
+const TOUCH=matchMedia('(pointer:coarse)').matches||MQ.matches;
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
 MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(again){if(newDay()){location.reload();return}clearInterval(tick);S=fresh();$('toast').hidden=true;resetScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
@@ -1546,7 +1547,7 @@ function ask(){wakeVis();
  <p class="ac" id="ac" aria-live="polite" hidden></p>
  <div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>
  `;
- const inp=$('ans');inp.focus({preventScroll:true});
+ const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
  let pend=null;const ac=$('ac');
  const clearPend=()=>{pend=null;ac.hidden=true;inp.classList.remove('pend');$('go').textContent='DESCEND'};
  inp.addEventListener('input',()=>{if(pend&&norm(inp.value)!==norm(pend))clearPend()});
