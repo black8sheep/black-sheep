@@ -2640,7 +2640,7 @@ const fr=(x,y,ww,hh,c)=>{const [col,ca]=splitAlpha(c),a=ctx.globalAlpha*ca;
 // many rects in one colour go into one path and one fill: the same pixels as separate fr() calls, a fraction of the work
 function rowsFill(c,body){const [col,ca]=splitAlpha(c),a=ctx.globalAlpha*ca;if(a<.04)return;ctx.beginPath();
  body((x,y,ww,hh)=>ctx.rect(Math.round(x*2)/2,Math.round(y*2)/2,Math.ceil(ww*2)/2,Math.ceil(hh*2)/2));
- if(a<.97){const ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=dpat(col,a);ctx.fill();ctx.globalAlpha=ga}else{ctx.fillStyle=col;ctx.fill()}}
+ if(a<.97&&!SMOOTH){const ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=dpat(col,a);ctx.fill();ctx.globalAlpha=ga}else{ctx.fillStyle=col;ctx.fill()}}
 function disc(cx,cy,r,c){r=Math.round(r*2)/2;rowsFill(c,R=>{for(let y=-r;y<=r;y+=.5){const hw=Math.floor(Math.sqrt(Math.max(0,r*r-y*y))*2)/2;R(cx-hw,cy+y,hw*2+.5,.5)}})}
 const wrap=(v,s)=>((v%s)+s)%s;
 const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
@@ -2650,7 +2650,9 @@ const GRC=new Map();function grad(c0,c1,y0,y1,n){n*=3;const key=c0+c1+n;let C=GR
 const MIXC=new Map();
 function mix(a,b,f){f=Math.round(Math.max(0,Math.min(1,f))*32)/32;const k=a+b+f;let v=MIXC.get(k);if(!v){v=css(mixc(hex(a),hex(b),f));if(MIXC.size>4000)MIXC.clear();MIXC.set(k,v)}return v}
 const gradAt=(c0,c1,y0,y1,y)=>mix(c0,c1,(y-y0)/(y1-y0));
-function halo(x,y,r,R,col,a0,a1,n){for(let i=0;i<n;i++){const f=i/(n-1);ctx.globalAlpha=a0+(a1-a0)*f;disc(x,y,R-(R-r)*f,col)}ctx.globalAlpha=1}
+// glows are clean stepped rings of real translucency (dithered rings stacked on each other read as static)
+let SMOOTH=false;
+function halo(x,y,r,R,col,a0,a1,n){SMOOTH=true;for(let i=0;i<n;i++){const f=i/(n-1);ctx.globalAlpha=a0+(a1-a0)*f;disc(x,y,R-(R-r)*f,col)}ctx.globalAlpha=1;SMOOTH=false}
 // static pieces (sun, moon, clouds) are painted once into a sprite, then stamped on the half-unit grid
 let STAMP={};
 function stamp(key,ox,oy,W,H,fn,x,y){const c=STAMP[key]||(STAMP[key]=offscreen(W,H,()=>{ctx.translate(ox,oy);fn()}));ctx.drawImage(c,Math.round((x-ox)*2)/2,Math.round((y-oy)*2)/2,W,H)}
