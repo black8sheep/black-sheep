@@ -2026,14 +2026,18 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- sound: a tiny synthesized bleat and chime ---------- */
 let AC=null; // sound is always on; players use their device volume
-function audio(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
-function note(a,f,t0,dur,type,vol){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+// two buses into a gentle limiter: the music sits up front, the bleeps and chimes sit under it (tuned on headphones)
+let SFXB=null,MUSB=null;const SFXV=.42,MUSV=3.2;
+function buses(a){const lim=a.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=8;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;lim.connect(a.destination);
+ SFXB=a.createGain();SFXB.gain.value=SFXV;SFXB.connect(lim);MUSB=a.createGain();MUSB.gain.value=MUSV;MUSB.connect(lim)}
+function audio(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();buses(AC)}if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+function note(a,f,t0,dur,type,vol){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(SFXB);o.start(t0);o.stop(t0+dur+.05)}
 function bleat(a,f,t0,dur,fall){const o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*(fall||.92),t0+dur);
  lf.frequency.value=19;lg.gain.value=f*.05;lf.connect(lg).connect(o.frequency);
  flt.type='bandpass';flt.frequency.value=f*2.4;flt.Q.value=1.4;
  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.16,t0+.03);g.gain.setValueAtTime(.16,t0+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
- o.connect(flt).connect(g).connect(a.destination);o.start(t0);lf.start(t0);o.stop(t0+dur+.05);lf.stop(t0+dur+.05)}
+ o.connect(flt).connect(g).connect(SFXB);o.start(t0);lf.start(t0);o.stop(t0+dur+.05);lf.stop(t0+dur+.05)}
 function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='blip'){note(a,880,t0,.08,'sine',.08);note(a,1320,t0+.05,.08,'sine',.06)}
  if(kind==='miss')bleat(a,300,t0,.55,.8);
@@ -2057,8 +2061,8 @@ const MST=[
  {bpm:64,cut:1050,sw:.08,bass:2,arp:4,mel:.22,hk:{v:.1,l:1.8,o:0,dbl:1,skip:n=>n[2]<2},kick:[],snr:[],hat:4,kc:1,sp:1,crk:.24,vol:.052,pad:.055},
  {bpm:54,cut:800,sw:0,bass:2,arp:4,mel:.14,hk:{v:.12,l:2.2,o:-12,w:'triangle',skip:n=>n[0]%4>0},kick:[0,8],snr:[],hat:8,crk:.28,vol:.05,pad:.065},
  {bpm:152,cut:5200,sw:0,bass:3,arp:1,mel:.6,hk:{v:.11,l:1,o:12,w:'p',dbl:1},kick:[0,4,8,12],snr:[4,12],hat:1,crk:0,vol:.06,pad:0}];
-function musInit(a){MG=a.createGain();MG.gain.value=0;MF=a.createBiquadFilter();MF.type='lowpass';MF.frequency.value=1700;MF.Q.value=.6;MG.connect(MF).connect(a.destination);
- {const dl=a.createDelay(1),fb=a.createGain(),lp=a.createBiquadFilter(),wet=a.createGain();dl.delayTime.value=.36;fb.gain.value=.3;lp.type='lowpass';lp.frequency.value=1100;wet.gain.value=.28;MF.connect(dl);dl.connect(lp).connect(fb).connect(dl);lp.connect(wet).connect(a.destination)}
+function musInit(a){MG=a.createGain();MG.gain.value=0;MF=a.createBiquadFilter();MF.type='lowpass';MF.frequency.value=1700;MF.Q.value=.6;MG.connect(MF).connect(MUSB);
+ {const dl=a.createDelay(1),fb=a.createGain(),lp=a.createBiquadFilter(),wet=a.createGain();dl.delayTime.value=.36;fb.gain.value=.3;lp.type='lowpass';lp.frequency.value=1100;wet.gain.value=.28;MF.connect(dl);dl.connect(lp).connect(fb).connect(dl);lp.connect(wet).connect(MUSB)}
  NZ=a.createBuffer(1,a.sampleRate>>1,a.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const N=24,re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++)re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*.25);PWV=a.createPeriodicWave(re,im);
  const rs=new Float32Array(8),is=new Float32Array(8);for(let n=1;n<8;n++)rs[n]=2/(n*n*Math.PI)*Math.sin(n*Math.PI*.25);PWS=a.createPeriodicWave(rs,is)}
