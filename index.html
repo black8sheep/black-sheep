@@ -399,6 +399,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  form{flex-wrap:nowrap;gap:8px}#ans{min-width:0;flex:1}form button{padding:0 14px;flex:none}
  .tag,.hud,.sbtns .snd{background:rgba(13,21,38,.93)}
  .mtitle{display:block}
+ #card .px.main.intro .sndtip{margin:6px 0 12px}
  .intro .q{font-size:20px;margin:2px 0}.px.main.intro .row{order:-1;margin:8px 0 6px}.px.main.intro .mtitle,.px.main.intro .qn{order:-2}.intro .legend{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.intro .legend span{padding:5px 4px;font-size:13px;text-align:center;white-space:nowrap}
  .px.main .row #nx{flex:1;min-height:56px;font-size:18px;margin:4px}
  .toast{padding:6px 9px}.toast b{font-size:14px}.toast span{font-size:12px;line-height:1.3}
@@ -485,6 +486,12 @@ html.ending .strip{display:none}
 .ov-card .intro .mtitle{display:block;font-size:clamp(34px,6vw,56px);margin:2px 0 6px}
 .ov-card .intro .row{justify-content:center}
 .ov-card .intro .daily{margin:10px 0 4px}
+.sndtip{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;font:500 clamp(14px,1.3vw,16px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.08em;color:#d9c3ef}
+.sndtip svg{width:17px;height:15px;color:#f0c674;flex:none}
+.sndtip .eq{display:flex;align-items:flex-end;gap:2px;height:12px}.sndtip .eq b{display:block;width:3px;height:12px;background:#f2a9b8;transform-origin:bottom;animation:eq 1.1s steps(4) infinite}
+.sndtip .eq b:nth-child(2){background:#f0c674;animation-delay:-.45s}.sndtip .eq b:nth-child(3){background:#9ad9c8;animation-delay:-.8s}
+@keyframes eq{0%,100%{transform:scaleY(.34)}25%{transform:scaleY(1)}50%{transform:scaleY(.6)}75%{transform:scaleY(.85)}}
+.px.main.intro .sndtip{order:-1;margin:16px 0 2px}
 .howlink{background:none!important;box-shadow:none!important;color:var(--mint)!important;text-decoration:underline;text-underline-offset:4px;font-size:16px!important;min-height:36px!important;margin:6px auto 0!important;display:block}
 .howto{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,10,20,.72)}
 .howto[hidden]{display:none}
@@ -2128,6 +2135,8 @@ const wakeVis=()=>{$('wake').style.display='none'};
 if(window.visualViewport){const vv=visualViewport,kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',(k>60?k:0)+'px');if(k>60)scrollTo(0,0)};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
 const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span>START THE NIGHT</span><svg class="ps" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v7H3zM0 3h7v1H0zM2 2h3v3H2z" fill="currentColor"/></svg></button>`;
+// a quiet nudge under the start button: pixel headphones and a little equalizer that dances
+const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 11 10" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h5v1H3zM2 1h1v1H2zM8 1h1v1H8zM1 2h1v3H1zM9 2h1v3H9zM0 5h3v5H0zM8 5h3v5H8z" fill="currentColor"/><path d="M1 6h1v3H1zM9 6h1v3H9z" fill="#0d1526" opacity=".35"/></svg><span>Best with sound on</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></p>`;
 // how to play: only reachable from the start screen, as a pop-up
 function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('');$('howto').hidden=false;sfx('blip');$('howX').focus({preventScroll:true})}
 function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preventScroll:true})}
@@ -2137,7 +2146,7 @@ function intro(){clearInterval(tick);wakeVis();clearOv();
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · 1v1':''}</p>
  <p class="q">Don't follow the flock.</p>${vsIntro()}
- <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}
  <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink vslink" id="vsStart" aria-expanded="false">⚔ Play a friend live</button>'}</div>${VS?'':`<div class="vsstart" id="vsStartBox" hidden>${vsBox('live')}</div>`}
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
