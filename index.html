@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>Black Sheep</title>
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
@@ -2603,7 +2603,7 @@ function rifleSprite(k){return spriteCanvas('rifle',64,20,c=>{c.translate(1,1);c
 
 /* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
-let GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,EXT=0,ZOOM=1,ZOOMH=470,ZOOMW=470,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
+let EXTC={},GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,EXT=0,ZOOM=1,ZOOMH=470,ZOOMW=470,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
 const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
 // turning around, lazily: the sheep pauses a moment, then does a slow, low hop and lands facing the other way
 const TURN={};function turnS(k,target){const st=TURN[k]||(TURN[k]={f:target,tgt:target,t0:-9});if(target!==st.tgt){st.tgt=target;st.t0=t}
@@ -2611,7 +2611,7 @@ const TURN={};function turnS(k,target){const st=TURN[k]||(TURN[k]={f:target,tgt:
  return {fx:st.f,hf:false,hop:turning&&el>.5?Math.sin(Math.PI*Math.min(1,(el-.5)/.5))*1.1:0}}
 function amble(T,P,A){const q=(((T%P)+P)%P)/P*4,ph=Math.floor(q),f=q-ph,sm=f*f*(3-2*f),graze=Math.min(1,f*5,(1-f)*5);
  return ph===0?{x:-A+2*A*sm,gz:0,face:1}:ph===1?{x:A,gz:graze,face:1}:ph===2?{x:A-2*A*sm,gz:0,face:-1}:{x:-A,gz:graze,face:-1}}
-const hex=s=>[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)];
+const HEXC=new Map(),hex=s=>{let v=HEXC.get(s);if(!v){v=[parseInt(s.slice(1,3),16),parseInt(s.slice(3,5),16),parseInt(s.slice(5,7),16)];if(HEXC.size>4000)HEXC.clear();HEXC.set(s,v)}return v};
 const css=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
 const mixc=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];
 const hsh=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -2624,10 +2624,15 @@ function splitAlpha0(c){const m=c.match(/^(rgba|hsla)\((.*),\s*([\d.]+)\)$/);if(
 const fr=(x,y,ww,hh,c)=>{const [col,ca]=splitAlpha(c),a=ctx.globalAlpha*ca;
  if(a<.97){if(a<.04)return;const ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=dpat(col,a);ctx.fillRect(Math.round(x*2)/2,Math.round(y*2)/2,Math.ceil(ww*2)/2,Math.ceil(hh*2)/2);ctx.globalAlpha=ga;return}
  ctx.fillStyle=col;ctx.fillRect(Math.round(x*2)/2,Math.round(y*2)/2,Math.ceil(ww*2)/2,Math.ceil(hh*2)/2)};
-function disc(cx,cy,r,c){r=Math.round(r*2)/2;for(let y=-r;y<=r;y+=.5){const hw=Math.floor(Math.sqrt(Math.max(0,r*r-y*y))*2)/2;fr(cx-hw,cy+y,hw*2+.5,.5,c)}}
+// many rects in one colour go into one path and one fill: the same pixels as separate fr() calls, a fraction of the work
+function rowsFill(c,body){const [col,ca]=splitAlpha(c),a=ctx.globalAlpha*ca;if(a<.04)return;ctx.beginPath();
+ body((x,y,ww,hh)=>ctx.rect(Math.round(x*2)/2,Math.round(y*2)/2,Math.ceil(ww*2)/2,Math.ceil(hh*2)/2));
+ if(a<.97){const ga=ctx.globalAlpha;ctx.globalAlpha=1;ctx.fillStyle=dpat(col,a);ctx.fill();ctx.globalAlpha=ga}else{ctx.fillStyle=col;ctx.fill()}}
+function disc(cx,cy,r,c){r=Math.round(r*2)/2;rowsFill(c,R=>{for(let y=-r;y<=r;y+=.5){const hw=Math.floor(Math.sqrt(Math.max(0,r*r-y*y))*2)/2;R(cx-hw,cy+y,hw*2+.5,.5)}})}
 const wrap=(v,s)=>((v%s)+s)%s;
 const ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2;
-function grad(c0,c1,y0,y1,n){n*=3;const a=hex(c0),b=hex(c1);for(let i=0;i<n;i++){const ya=y0+(y1-y0)*i/n;fr(0,ya,w,(y1-y0)/n+.5,css(mixc(a,b,i/(n-1))))}}
+const GRC=new Map();function grad(c0,c1,y0,y1,n){n*=3;const key=c0+c1+n;let C=GRC.get(key);if(!C){const a=hex(c0),b=hex(c1);C=Array.from({length:n},(_,i)=>css(mixc(a,b,i/(n-1))));if(GRC.size>500)GRC.clear();GRC.set(key,C)} // band colours worked out once
+ for(let i=0;i<n;i++){const ya=y0+(y1-y0)*i/n;fr(0,ya,w,(y1-y0)/n+.5,C[i])}}
 // one art rule: glows, fades and reflections are solid colours pre-mixed with what sits behind them; only sun and moon halos are dithered
 const MIXC=new Map();
 function mix(a,b,f){f=Math.round(Math.max(0,Math.min(1,f))*32)/32;const k=a+b+f;let v=MIXC.get(k);if(!v){v=css(mixc(hex(a),hex(b),f));if(MIXC.size>4000)MIXC.clear();MIXC.set(k,v)}return v}
@@ -2646,10 +2651,12 @@ function stem(x,base,ht,lean,c0,c1,split){const n=Math.ceil(ht*2);let j0=0,px=0,
   if(j===n||j>0&&(X!==px||C!==pc)){fr(px,base-(j-1)/2,.5,(j-j0)/2,pc);j0=j}px=X;pc=C}}
 const ridge=X=>Math.sin(X*.012)+Math.sin(X*.029+1)*.6+Math.abs(Math.sin(X*.061))*.4;
 function pines(base,X0,sp,h0,h1,col,hi,seed){for(let i=Math.floor(X0/sp)-2;i<(X0+w)/sp+2;i++){const tx=Math.round((i*sp+hsh(i+seed)*sp*.5-X0)*2)/2,th=h0+hsh(i*2.3+seed)*(h1-h0);
- for(let k=0;k<th;k+=.5){const ww=.5+Math.floor(((k%3.5)*.55+k*.3)*2)/2;fr(tx-ww,base-th+k,ww*2+.5,.5,col);if(hi)fr(tx-ww,base-th+k,.5+(k%3.5<1?.5:0),.5,hi)}fr(tx-.5,base,1.5,2.5,col)}}
+ if(tx<-th||tx>w+th)continue;pine(tx,base,th,col,hi)}} // trees off screen are skipped
 function stars(yo,y1,n,a,seed){for(let i=0;i<n;i++){const x=hsh(i*3.1+seed)*w,y=yo+hsh(i*7.7+seed)*y1,ph=hsh(i*1.9+seed),b=a*(.4+.6*((Math.sin(t*2+ph*30)+1)/2));if(b<.28)continue; // twinkle by stepping colour, not by dithering
  const sz=ph>.8?1:.5,c=b>.6?(ph>.85?'#ffe9a8':'#ffffff'):b>.42?'#c8d0f0':'#8494c4';fr(x,y,sz,sz,c);if(ph>.95&&b>.42){fr(x-1,y+.25,.5,.5,'#8494c4');fr(x+1.5,y+.25,.5,.5,'#8494c4');fr(x+.25,y-1,.5,.5,'#8494c4');fr(x+.25,y+1.5,.5,.5,'#8494c4')}}}
-function grass(g,c1,c2,flowers,X0){const o=Math.floor(X0*2);for(let q=0;q<w*2;q++){const X=q+o,x=q/2-(X0*2-o)/2,v=hsh(X*.37),bl=v>.5?Math.floor(v*6)/2:0;if(bl)fr(x,g-bl,.5,bl,v>.85?c2:c1);
+function grass(g,c1,c2,flowers,X0){const o=Math.floor(X0*2);
+ rowsFill(c1,R=>{for(let q=0;q<w*2;q++){const X=q+o,v=hsh(X*.37);if(v>.5&&v<=.85){const bl=Math.floor(v*6)/2;R(q/2-(X0*2-o)/2,g-bl,.5,bl)}}});rowsFill(c2,R=>{for(let q=0;q<w*2;q++){const X=q+o,v=hsh(X*.37);if(v>.85){const bl=Math.floor(v*6)/2;R(q/2-(X0*2-o)/2,g-bl,.5,bl)}}}); // blades: one fill per colour
+ for(let q=0;q<w*2;q++){const X=q+o,x=q/2-(X0*2-o)/2,v=hsh(X*.37);
  if(flowers&&v>.975){const fc=flowers[Math.floor(hsh(X*5)*flowers.length)];fr(x,g-3,.5,2.5,c1);fr(x-.5,g-3.5,1.5,1,fc);fr(x,g-4,.5,.5,fc)}if(v<.05)fr(x,g+2+hsh(X*3)*(h*.16),.5,.5,c1)}}
 
 /* WAKE: sunset hilltop meadow. The sun sets on the left, the way the moon will travel all night */
@@ -2754,7 +2761,7 @@ function buildMeadow(P){ // the grass rows are painted once into wide strips, th
   const n=Math.ceil(W2/sp);for(let i=0;i<n;i++){const bx=i*sp+hsh(i*3.1+ri*17)*sp*.8,by=g+D*fy+(hsh(i*7.3+ri)-.5)*D*.08;tuft(bx,by,i);if(bx>W2-8)tuft(bx-W2,by,i);if(bx<8)tuft(bx+W2,by,i)}}))}
 function meadow(g,yo,X0,P){
  const M=MDW[P.key]||buildMeadow(P),W2=w*2,top=G-14;grad(P.g0,P.g1,g,yo+h,6);
- M.forEach((c,ri)=>{const off=wrap(X0*(1+ri*.18),W2),y=Math.round((top+yo)*2)/2;ctx.drawImage(c,Math.round(-off*2)/2,y,W2,h-top);ctx.drawImage(c,Math.round((W2-off)*2)/2,y,W2,h-top)})}
+ M.forEach((c,ri)=>{const off=wrap(X0*(1+ri*.18),W2),y=Math.round((top+yo)*2)/2;ctx.drawImage(c,Math.round(-off*2)/2,y,W2,h-top);if(W2-off<w)ctx.drawImage(c,Math.round((W2-off)*2)/2,y,W2,h-top)})}
 function rocks(g,X0){for(let i=Math.floor(X0/31)-1;i<(X0+w)/31+1;i++){if(hsh(i*3.7)<.55)continue;const rx=i*31+hsh(i)*12-X0,r=1+hsh(i*2.2)*1.6;disc(rx,g+.5,r,'#8a8f98');disc(rx-r*.3,g-r*.2,r*.5,'#b8bcc6');fr(rx-r,g+.5,r*2,.5,'#5e6470')}}
 
 /* N1: drifting out over a still lake at dusk; mountains, moon and far-shore lights mirrored in the water */
@@ -2868,7 +2875,9 @@ function bN1(yo){
 
 /* N2: a dense, sleepy forest; only a strip of sky and the moon show through */
 let FOREST=null;
-function pine(tx,base,th,col,hi){for(let k=0;k<th;k+=.5){const ww=.5+Math.floor(((k%3.5)*.55+k*.3)*2)/2;fr(tx-ww,base-th+k,ww*2+.5,.5,col);if(hi)fr(tx-ww,base-th+k,.5+(k%3.5<1?.5:0),.5,hi)}fr(tx-.5,base,1.5,2.5,col)}
+function pine(tx,base,th,col,hi){const W=k=>.5+Math.floor(((k%3.5)*.55+k*.3)*2)/2;
+ rowsFill(col,R=>{for(let k=0;k<th;k+=.5){const ww=W(k);R(tx-ww,base-th+k,ww*2+.5,.5)}R(tx-.5,base,1.5,2.5)});
+ if(hi)rowsFill(hi,R=>{for(let k=0;k<th;k+=.5){const ww=W(k);R(tx-ww,base-th+k,.5+(k%3.5<1?.5:0),.5)}})}
 function fir(tx,base,th,C,seed){ // one bristly cone, lit from the left where the moon hangs: ragged needle edges, shadowed right side, scattered moonlit needles on the left
  const [dk,md,lt,tr]=C,trunkH=th*.1,tw=Math.max(1,Math.round(th*.06*2)/2);
  fr(tx-tw/2,base-trunkH-1,tw,trunkH+1.5,tr);
@@ -2886,18 +2895,18 @@ function buildForest(){ // layers painted once into wide strips, slid past at th
   [g-h*.13,9,36,54,['#142450','#1b2e60','#30498a','#13214a'],.18],
   [g-h*.04,12,44,62,['#0d1a3c','#13234c','#26407a','#0c1734'],.3],
   [g+2,19,56,80,['#070f24','#0b1730','#1d3462','#070d1e'],.5]];
- FOREST=L.map(([base,sp,h0,h1,C,par],li)=>({par,base,col:C[0],c:offscreen(W2,h,()=>{
+ FOREST=L.map(([base,sp,h0,h1,C,par],li)=>{const top=Math.max(0,Math.floor(base-h1-6));return {par,base,top,col:C[0],c:offscreen(W2,h-top,()=>{ctx.translate(0,-top); // only the band the trees occupy, not the empty sky above
   fr(0,base,W2,h-base,C[0]);
   const n=Math.ceil(W2/sp),seed=li*97;
   for(let i=0;i<n;i++){const tx=Math.round((i*sp+hsh(i+seed)*sp*.7)*2)/2,th=h0+hsh(i*2.3+seed)*(h1-h0),b=base+hsh(i*5.1+seed)*3;
-   for(const off of [0,W2,-W2]){const x=tx+off;if(x>-th*.4&&x<W2+th*.4)fir(x,b,th,C,i+seed)}}})}));
+   for(const off of [0,W2,-W2]){const x=tx+off;if(x>-th*.4&&x<W2+th*.4)fir(x,b,th,C,i+seed)}}})}});
 }
-function slideStrip(c,par,yo){const W2=w*2,o=wrap(gx*par,W2),y=Math.round(yo*2)/2;ctx.drawImage(c,Math.round(-o*2)/2,y,W2,h);ctx.drawImage(c,Math.round((W2-o)*2)/2,y,W2,h)}
+function slideStrip(c,par,yo,top=0){const W2=w*2,o=wrap(gx*par,W2),y=Math.round((yo+top)*2)/2,H=h-top;ctx.drawImage(c,Math.round(-o*2)/2,y,W2,H);if(W2-o<w)ctx.drawImage(c,Math.round((W2-o)*2)/2,y,W2,H)} // the second copy only when it reaches the screen
 function bN2(yo){
  if(!FOREST)buildForest();const g=G+yo;
  grad('#0a1440','#2a4078',yo,yo+h*.42,10);fr(0,yo+h*.42,w,h*.3,'#2a4078');stars(yo,h*.3,40,.8,21);
  {const [mx,my,mr]=MOON();crescent(mx,yo+my,mr,mix('#0a1440','#2a4078',.45))}
- FOREST.forEach((L,i)=>{slideStrip(L.c,L.par,yo);if(i===1||i===2)mist(L.base+yo+2,i,mix(L.col,'#c8d4ff',.14));
+ FOREST.forEach((L,i)=>{slideStrip(L.c,L.par,yo,L.top);if(i===1||i===2)mist(L.base+yo+2,i,mix(L.col,'#c8d4ff',.14));
   if(i===3)owl(wrap(w*.66-gx*.3,w*1.4)-w*.2,L.base+yo-34)});
  meadow(g+1,yo,gx,FLOOR);grass(g+1,'#1f4a4a','#3a7a6a',null,gx);
  for(let i=Math.floor(gx/18)-1;i<(gx+w)/18+1;i++){if(hsh(i*3.3)<.6)continue;const fx=i*18-gx;[[0,0],[-1,-1],[1,-1],[-2,-2],[2,-2],[0,-2],[0,-3]].forEach(([a,b])=>fr(fx+a,g+b,1,1,'#2a6a5a'))}
@@ -2988,7 +2997,9 @@ function bN3(yo){
  for(let i=0;i<8;i++){const x=wrap(hsh(i*7.3)*w*1.3-gx*.3,w*1.3)-w*.15,y=yo+h*(.3+hsh(i*2.1)*.3),pul=.12+.06*Math.sin(t*1.2+i);
   disc(x,y+4,8,mix(BG,'#c08aff',pul*.9));disc(x,y+4,5.5,mix(BG,'#c08aff',pul*1.6));
   disc(x,y+10,5,'#1c1440');fr(x-6,y+8.5,12,2,'#1c1440');fr(x-5.5,y+8.5,11,.5,'#3a2c66');disc(x-1,y+12,3,'#160f34');
-  [[0,9,2.2],[-3.5,6,1.6],[3,5,1.4]].forEach(([dx,ht,hw])=>{const bx=x+dx,base=y+8;for(let k=0;k<ht;k+=.5){const ww=Math.max(.5,Math.round(hw*Math.min(1,k/(ht*.35))*2)/2),yy=base-k;fr(bx-ww,yy,ww,.5,k>ht*.75?'#ffffff':'#e8ccff');fr(bx,yy,ww,.5,'#9a6ae8')}fr(bx-.25,base-ht,.5,ht*.6,'#f6eaff')})}
+  {const SP=[[0,9,2.2],[-3.5,6,1.6],[3,5,1.4]],each=f=>SP.forEach(([dx,ht,hw])=>{const bx=x+dx,base=y+8;for(let k=0;k<ht;k+=.5)f(bx,base,ht,k,Math.max(.5,Math.round(hw*Math.min(1,k/(ht*.35))*2)/2))}); // spikes, one fill per colour
+   rowsFill('#e8ccff',R=>each((bx,base,ht,k,ww)=>{if(k<=ht*.75)R(bx-ww,base-k,ww,.5)}));rowsFill('#ffffff',R=>each((bx,base,ht,k,ww)=>{if(k>ht*.75)R(bx-ww,base-k,ww,.5)}));
+   rowsFill('#9a6ae8',R=>each((bx,base,ht,k,ww)=>R(bx,base-k,ww,.5)));rowsFill('#f6eaff',R=>SP.forEach(([dx,ht])=>R(x+dx-.25,y+8-ht,.5,ht*.6)))}}
  // ceiling with stalactites and drips
  {const ys=cols(x=>{const X=Math.floor(x+gx*.8),base=h*.1+ridge(X*1.6)*h*.04,i=Math.floor(X/9),d=Math.abs((X%9)-4.5)/4.5;return yo+base+(hsh(i*5.1)>.35?(1-d)*hsh(i*2.7)*h*.14:0)});
   sil(ys,yo,'#22183f');ctx.fillStyle='#3a2c66';ctx.beginPath();for(let i=0;i<ys.length;i++)ctx.rect(i/2,ys[i]-1,.5,1);ctx.fill()}
@@ -3001,7 +3012,8 @@ function bN3(yo){
  // floor
  {const ys=cols(fl);sil(ys,yo+h,'#1a1236');lip(ys,1,'#3a2c66')}
  for(let x=0;x<w;x+=1){if(hsh(Math.floor(x+gx))<.05)fr(x,fl(x)+3+hsh(x)*8,1,1,'#2c2250')}
- for(let i=Math.floor(gx/23)-1;i<(gx+w)/23+1;i++){if(hsh(i*6.6)<.55)continue;const sx=i*23-gx,sh=4+hsh(i)*10;for(let k=0;k<sh;k+=.5){const ww=Math.floor(k/3*2)/2+.5;fr(sx-ww,fl(sx)-sh+k,ww*2,.5,'#241a48');fr(sx-ww,fl(sx)-sh+k,.5,.5,'#3a2c66')}}
+ {const each=f=>{for(let i=Math.floor(gx/23)-1;i<(gx+w)/23+1;i++){if(hsh(i*6.6)<.55)continue;const sx=i*23-gx,sh=4+hsh(i)*10;for(let k=0;k<sh;k+=.5)f(sx,fl(sx)-sh+k,Math.floor(k/3*2)/2+.5)}}; // stalagmites, one fill per colour
+  rowsFill('#241a48',R=>each((sx,y,ww)=>R(sx-ww,y,ww*2,.5)));rowsFill('#3a2c66',R=>each((sx,y,ww)=>R(sx-ww,y,.5,.5)))}
  MS.forEach(([mx,y,cc,s])=>fr(mx-4*s,y,8*s,1,mix('#3a2c66',cc[0],.45)));
  // domed caps with spots and gills, ringed stems, little ones beside
  const shroom=(mx,y,s,cc)=>{
@@ -3064,12 +3076,14 @@ function dolphin(x,y,s,th,curv,belly){
  pts.forEach(([a,b,an],i)=>{if(i<1||i>12)return;const [nx,ny]=nrm(an);disc(a+nx*R[i]*s*.45,b+ny*R[i]*s*.45,R[i]*s*.5,'#d4ecff');if(i>2&&i<10)fr(a-nx*R[i]*s*.55,b-ny*R[i]*s*.55,.5,.5,'#9cc8ff')});
  {const [fx,fy,fa]=pts[5],[nx,ny]=nrm(fa);disc(fx+nx*R[5]*s*.9-Math.cos(fa)*s,fy+ny*R[5]*s*.9-Math.sin(fa)*s,1*s,'#3a6ab8')}
  {const [ex,ey,ea]=pts[2],[nx,ny]=nrm(ea);fr(ex-nx*s*.7,ey-ny*s*.7,.5*Math.ceil(s),.5*Math.ceil(s),'#0e1a33');fr(ex-nx*s*.7-.5,ey-ny*s*.7-.5,.5,.5,'#ffffff');const [mx,my]=[pts[0][0]+Math.cos(ea)*.6*s+nx*s*.5,pts[0][1]+Math.sin(ea)*.6*s+ny*s*.5];fr(mx,my,.5,.5,'#1d3f7a')}}
-function balloon(x,y,s,cols){
+function balloon(x,y,s,cols){const r0=3.2*s,R0=Math.ceil(r0)+1;stamp('bal'+s.toFixed(2)+cols.join(''),R0,R0,R0*2,Math.ceil(R0+r0*1.3+1.5*s+2),()=>balloon0(0,0,s,cols),x,y)} // painted once, then stamped
+function balloon0(x,y,s,cols){
  const r=3.2*s;for(let yy=-r;yy<=r*.75;yy+=.5){const k=yy>r*.3?Math.sqrt(Math.max(0,1-((yy-r*.3)/(r*.6))**2))*Math.sqrt(1-(r*.3/r)**2):Math.sqrt(1-(yy/r)**2),hw=Math.floor(r*k*2)/2;
   for(let xx=-hw;xx<hw;xx+=.5)fr(x+xx,y+yy,.5,.5,cols[Math.floor((xx+r)/(r*.5))%cols.length])}
  for(let yy=-r+.5;yy<r*.3;yy+=.5){const hw=Math.sqrt(1-(yy/r)**2)*r;fr(x-hw+.5,y+yy,.5,.5,'#ffffff')}
  fr(x-r*.45,y+r*.75,.5,r*.55,'#5a4a3a');fr(x+r*.45-.5,y+r*.75,.5,r*.55,'#5a4a3a');fr(x-r*.5,y+r*1.3,r,1.5*s,'#a0703a');fr(x-r*.5,y+r*1.3,r,.5,'#c99a5a')}
-function fish(x,y,type,dir){
+function fish(x,y,type,dir){stamp('fish'+type+dir,4,2,8,4,()=>fish0(0,0,type,dir),x,y)} // painted once per kind and direction
+function fish0(x,y,type,dir){
  const T=[['#ff8a2a','#ffffff'],['#ffe14a','#ffb81a'],['#4ab8ff','#1d6fd0'],['#ff6fb0','#b44ad0']][type],rows=[[-1.5,1.5],[-1,3],[-.5,4],[0,4],[.5,3.5],[1,2]];
  rows.forEach(([yy,ww])=>fr(x-ww/2,y+yy,ww,.5,T[0]));
  fr(x-dir*2.5-(dir<0?0:1),y-1,1,2.5,T[1]);fr(x-dir*3-(dir<0?0:.5),y-1.5,.5,3.5,T[1]);
@@ -3097,7 +3111,8 @@ function bREM(yo){
  // water
  const wat=y=>gradAt('#2a9af0','#0a3478',surf,yo+h,y);
  grad('#2a9af0','#0a3478',surf,yo+h,14);
- for(let k=0;k<6;k++){const x0=wrap(k*w*.22+t*4-gx*.1,w*1.3)-w*.15;for(let yy=0;yy<h*.48;yy+=.5)fr(x0+yy*.35,surf+yy,6+yy*.06,.5,mix(wat(surf+yy),'#ffffff',.08))}
+ {const D=h*.48,SW=Math.ceil(D*.35+6+D*.06+2);for(let k=0;k<6;k++){const x0=wrap(k*w*.22+t*4-gx*.1,w*1.3)-w*.15; // light shafts: one sprite painted once, slid along
+  stamp('shaft'+h,0,0,SW,Math.ceil(D)+1,()=>{for(let yy=0;yy<D;yy+=.5)fr(yy*.35,yy,6+yy*.06,.5,mix(wat(surf+yy),'#ffffff',.08))},x0,surf)}}
  LEAP.forEach(([x,y,s2,th,cv])=>dolphin(x,y,s2,th,cv,1)); // drawn over the water so they stay visible below the surface; the surface line then crosses them
  {const ys=cols(x=>surf+Math.sin(x*.15+t*2)*.8+Math.sin(x*.05-t)*1);lip(ys.map(v=>v-.5),1,'#e8fbff');lip(ys.map(v=>v+.5),1,'#7fd0ff')}
  // splashes: a widening foam ring on the surface and droplets thrown up and falling back
@@ -3111,7 +3126,7 @@ function bREM(yo){
  // the big friendly dolphin
  {const x=wrap(w*.72-gx+Math.sin(t*.2)*20,w*1.5)-w*.25,y=surf+h*.17+Math.sin(t*1.3)*2.5;dolphin(x,y,3,Math.PI,.14*Math.sin(t*4),-1)} // swims left as fast as the sheep flies right
  // reef
- {const o=wrap(gx,W2);ctx.drawImage(REEF,Math.round(-o*2)/2,Math.round(yo*2)/2,W2,h);ctx.drawImage(REEF,Math.round((W2-o)*2)/2,Math.round(yo*2)/2,W2,h)}
+ {const o=wrap(gx,W2);ctx.drawImage(REEF,Math.round(-o*2)/2,Math.round(yo*2)/2,W2,h);if(W2-o<w)ctx.drawImage(REEF,Math.round((W2-o)*2)/2,Math.round(yo*2)/2,W2,h)}
  for(let i=0;i<14;i++){const x=wrap(hsh(i*5.1)*W2-gx,W2);if(x>w+4)continue;const by=yo+h*.9+Math.sin((x+gx)*.05)*h*.02,ht=8+hsh(i*2.7)*10,A=new Path2D(),B=new Path2D(); // seaweed, banded in two greens
   for(let k=0;k<ht;k+=.5)(k%3<1.5?A:B).rect(Math.round((x+Math.sin(t*1.5+k*.3+i)*k*.12)*2)/2,Math.round((by-k)*2)/2,1,.5);
   ctx.fillStyle='#3ac06a';ctx.fill(A);ctx.fillStyle='#5ae08a';ctx.fill(B)}
@@ -3207,8 +3222,11 @@ function draw(){
  const TB=turnS('B',idle&&am.face<0?-1:1);drawSheep(ctx,bx,by-TB.hop,{gp:gait.p,ga:idle?gait.a:0,fx:TB.fx,hf:TB.hf,tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.53?'none':'drag'});
  if(shown>=1&&skinNow()!=="gunner"&&!(lie>0&&lie<.75)){const n=Math.min(shown,3); /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=shown===4?(ph<.45?'#1d3f7a':ph<.68?'#3f6fb8':'#7aa8e0'):(ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8');["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
  if(EXT>0){const c=mainCtx,k=Math.max(2,Math.min(12,Math.floor((h-G)*.4)))*2,H0=h*2;c.setTransform(1,0,0,1,0,0); // more ground below the landscape: the soil keeps going down behind the answer box
-  for(let y=H0,f=0;y<cv.height;y+=k,f^=1){c.save();if(f){c.translate(0,y*2+k);c.scale(1,-1)}c.drawImage(cv,0,H0-k,cv.width,k,0,f?y:y,cv.width,k);c.restore()}
-  const g=c.createLinearGradient(0,H0,0,cv.height);g.addColorStop(0,'rgba(6,8,16,.15)');g.addColorStop(1,'rgba(6,8,16,.55)');c.fillStyle=g;c.fillRect(0,H0,cv.width,cv.height-H0);c.setTransform(2,0,0,2,0,0)}
+  // copy the bottom strip once into a small scratch canvas (copying the canvas onto itself would snapshot the whole screen every time), then tile it down, every other copy mirrored
+  const E=EXTC.c||(EXTC.c=document.createElement('canvas'));if(E.width!==cv.width||E.height!==k){E.width=cv.width;E.height=k;EXTC.g=null}const ex=E.getContext('2d');ex.clearRect(0,0,E.width,k);ex.drawImage(cv,0,H0-k,cv.width,k,0,0,cv.width,k);
+  for(let y=H0,f=0;y<cv.height;y+=k,f^=1){if(f){c.save();c.translate(0,y*2+k);c.scale(1,-1);c.drawImage(E,0,y);c.restore()}else c.drawImage(E,0,y)}
+  if(!EXTC.g||EXTC.h!==cv.height||EXTC.h0!==H0){EXTC.g=c.createLinearGradient(0,H0,0,cv.height);EXTC.g.addColorStop(0,'rgba(6,8,16,.15)');EXTC.g.addColorStop(1,'rgba(6,8,16,.55)');EXTC.h=cv.height;EXTC.h0=H0}
+  c.fillStyle=EXTC.g;c.fillRect(0,H0,cv.width,cv.height-H0);c.setTransform(2,0,0,2,0,0)}
 }
 
 function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;FDT=Math.max(dt,1e-3);
@@ -3223,7 +3241,11 @@ function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;
 
 // warm-up: quietly paint each deeper scene once offscreen while the player is still reading, so every sprite, pad layout and
 // terrain cache already exists when the night sweeps in (the first frame of a new scene used to stall while building them)
-function warmScenes(){let k=1;const next=()=>{if(k>4||!w)return;const sm=moonP;try{offscreen(w,h,()=>{moonP=k;BIOME[k](0)})}catch(e){}moonP=sm;k++;
+// every fleece (and each turn of the tie-dye) is painted ahead of time, one sprite per idle moment, so a new look never stalls a frame mid-game
+function warmSheep(){const jobs=[];Object.keys(SK).forEach(sk=>{const n=sk==='rainbow'?12:1;for(let ph=0;ph<n;ph++)jobs.push(()=>{bodySprite(sk,ph);headSprite(sk,ph,'closed')})});
+ const run=d=>{let n=0;while(jobs.length&&(n++<1||(d&&d.timeRemaining&&d.timeRemaining()>8)))jobs.shift()();if(jobs.length)(window.requestIdleCallback||(f=>setTimeout(f,60)))(run,{timeout:800})};
+ (window.requestIdleCallback||(f=>setTimeout(f,300)))(run,{timeout:2000})}
+function warmScenes(){let k=1;const next=()=>{if(k>4||!w){if(k>4&&!warmSheep.done){warmSheep.done=1;warmSheep()}return}const sm=moonP;try{offscreen(w,h,()=>{moonP=k;BIOME[k](0)})}catch(e){}moonP=sm;k++;
  (window.requestIdleCallback||(f=>setTimeout(f,200)))(next,{timeout:1500})};setTimeout(next,1200)}
 function start(){resize();meta();LIVE?liveInit():VS&&VS.mode==='match'?matchView():S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}}
 start();
