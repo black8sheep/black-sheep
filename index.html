@@ -16,6 +16,8 @@
 <meta name="theme-color" content="#3a3478">
 <meta name="description" content="A daily psychiatry trivia game. Rarer answers send a black sheep deeper into sleep, from Wake to REM.">
 <link rel="preload" href="fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pixelify-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pixelify-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Pixelify Sans, SIL Open Font License 1.1, see fonts/OFL.txt */
 /* Atkinson Hyperlegible (Braille Institute), SIL Open Font License 1.1, see fonts/OFL-atkinson-hyperlegible.txt: plain, very readable text for instructions */
@@ -415,7 +417,7 @@ header,.note{display:none!important}
 .tag small{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
 .hud{display:none!important}
 /* sleep depth gauge: a slim bar down the right edge, filling with points; ticks mark where each stage begins */
-.flash{position:absolute;z-index:5;left:50%;top:36%;transform:translate(-50%,-50%);text-align:center;cursor:pointer;animation:flash 2.4s ease-out forwards;pointer-events:auto;white-space:nowrap}
+.flash{position:absolute;z-index:7;will-change:opacity,transform;left:50%;top:36%;transform:translate(-50%,-50%);text-align:center;cursor:pointer;animation:flash 2.4s ease-out forwards;pointer-events:auto;white-space:nowrap}
 .flash b{display:block;font:600 clamp(30px,6vw,52px)/1 "Pixelify Sans",system-ui,sans-serif;color:var(--c);letter-spacing:.05em;text-shadow:0 3px 0 #0a101c,0 0 18px rgba(10,16,28,.8)}
 .flash span{display:block;margin-top:8px;font:500 clamp(15px,2vw,19px)/1.2 "Pixelify Sans",system-ui,sans-serif;color:#e9eef6;text-shadow:0 2px 0 #0a101c,0 0 10px rgba(10,16,28,.9)}
 @keyframes flash{0%{opacity:0;transform:translate(-50%,-30%) scale(.9)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}20%{transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
@@ -2240,7 +2242,9 @@ function show(){wakeVis();card.innerHTML='';clearOv();
  const f=document.createElement('div');f.className='flash'+(r.k<0?' miss':'');f.style.setProperty('--c',r.k<0?'#c9d2e3':FLASHC[tr]);f.setAttribute('role','status');
  f.innerHTML=`<b>${big}</b><span>${sub}</span>`;scene.querySelectorAll('.flash').forEach(e=>e.remove());scene.appendChild(f);
  const go=()=>{if(S.phase!=='show'||show._s!==r)return;f.remove();if(last){S.phase='end';end()}else{S.i++;S.phase='ask';ask()}};show._s=r;
- setTimeout(go,2400);f.addEventListener('click',go)}
+ // the word's own fade decides when the next prompt comes, so a busy frame (a stage change, the keyboard closing) can never cut it short;
+ // the timer is only a backstop, started once the word is actually on screen
+ f.addEventListener('animationend',e=>{if(e.target===f)go()});f.addEventListener('click',go);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(go,still?2400:3400)))}
 
 const SLEEPQ=['Lay awake replaying an awkward conversation from 2014.',
  'Dozed off, then did the falling-off-a-cliff jolt.',
