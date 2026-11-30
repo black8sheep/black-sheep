@@ -432,7 +432,7 @@ html.ending,html.ending body{height:auto!important;overflow:visible!important;ov
 html.ending .band{overflow-x:clip}
 html.ending{scrollbar-width:none}html.ending::-webkit-scrollbar{display:none} /* no scrollbar popping in, so the scene never jumps sideways */
 html.ending .band{position:relative}
-html.ending .scene{position:relative!important;height:100vh!important;height:100svh!important} /* svh, not dvh: the phone's address bar sliding away on scroll must not resize (and blank) the canvas */
+html.ending .scene{position:relative!important;height:100vh!important;height:100svh!important;height:var(--sceneH,100svh)!important} /* svh, not dvh: the phone's address bar sliding away on scroll must not resize (and blank) the canvas */
 html.ending #card.ov-card{position:relative;inset:auto;display:block;overflow:visible;padding:34px 16px 48px;background:linear-gradient(#0d1526,var(--bg) 160px);box-shadow:0 -4px 0 var(--edge)}
 html.ending .endwrap{margin:0 auto}
 /* the stage, its brainwave and the points ride along in the prompt box's header line */
@@ -2132,7 +2132,7 @@ const MQ=matchMedia('(max-width:620px)');
 const TOUCH=matchMedia('(pointer:coarse)').matches||MQ.matches;
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
 MQ.addEventListener?.('change',placeBtns);placeBtns();
-function restart(again){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');$('more')?.remove();S=fresh();$('toast').hidden=true;wakeScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
+function restart(again){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');document.documentElement.style.removeProperty('--sceneH');$('more')?.remove();S=fresh();$('toast').hidden=true;wakeScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
 // the start page: tonight's number, how it works, and nothing runs until the player is ready
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ ${t}</a>`;
 // Wake Up only appears on the end screen, so a night can't be abandoned halfway
@@ -2272,7 +2272,7 @@ function end(){wakeVis();
  // rarity per prompt as moon phases: the fuller the moon, the rarer the answer (new moon = no points)
  const moons=S.res.map(r=>MOONS[lvl(r)]).join('');
  const txt=`Black Sheep #${day}\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'} · ${tot} pts\n${moons}\n${SLEEPQ[c]}\n${SITE}`;
- clearOv();document.documentElement.classList.add('ending');
+ clearOv();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(VS||LIVE?'1V1 RESULT':'YOUR NIGHT')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  const ch=VS&&VS.mode==='challenge',mine=ch?{n:MYNAME,res:resOf(meP(),true),me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null;
  const side=LIVE?'':ch?vsBox('back'):VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new');
@@ -2292,7 +2292,10 @@ function end(){wakeVis();
  <div class="end-r${side?'':' solo'}">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><b>Buy the sheep a coffee</b><span>Black Sheep is free. Tips keep new prompts coming every week.</span><i>BUY A COFFEE</i></a></div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(P[i].q)}</span>
   <span class="rv-you${r.k<0?' miss':''}"><i>${MOONS[lvl(r)]}</i><span>You said <b>${yours(r,i)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span></summary>
-  <div class="rv-body"><p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],r.k)}</div></details>`).join('')}</div>`;
+  <div class="rv-body" data-i="${i}"></div></details>`).join('')}</div>`;
+ // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
+ card.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
+  bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],S.res[i].k)}`}));
  drawHyp($('scH'));vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
  $('cp').onclick=async()=>{const b=$('cp');let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
@@ -2459,7 +2462,7 @@ function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
 function matchView(){clearInterval(tick);wakeVis();clearOv();S.phase='match';
  const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a,VSSAME),me:mi>=0},B={n:b.n,res:resOf(b,VSSAME),me:false};
- S.res=A.res;resetScene();meta();document.documentElement.classList.add('ending');
+ S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='1V1 RESULT<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  card.innerHTML=`<div class="endwrap solo"><div>${vsCard(A,B)}
  <div class="row"><button class="copybtn" id="vsHome">${mi>=0?'PLAY BLACK SHEEP':'PLAY TONIGHT'}</button></div>${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div></div>`;
@@ -3183,8 +3186,11 @@ function W(b,st){ // b = beats into the music; each stage's brainwave locks to i
  if(st===3)return -9*Math.cos(s2*b/2)+2*Math.sin(s2*b*1.5+1);                                                                     // one delta wave per bass swell
  const p=((b%1)+1)%1;return 5*(p<.8?p/.8:(1-p)/.2)-2.5+.8*Math.sin(b*24)}                                                         // sawtooth that drops on every kick
 
+function pinScene(){const H=scene.clientHeight;if(H&&!document.documentElement.classList.contains('ending'))document.documentElement.style.setProperty('--sceneH',H+'px')}
 function resize(){
- const cw=scene.clientWidth,bar=document.querySelector('.strip')?.offsetHeight||0,ch=scene.clientHeight-bar;if(!cw)return;
+ // on the results page the scene keeps the exact size it had at the last prompt (its height is pinned, and the hidden bottom strip still counts),
+ // so switching to the results never rebuilds the canvas, which would stall and jump the picture
+ const ending=document.documentElement.classList.contains('ending'),cw=scene.clientWidth,bar=ending?(resize.bar||0):(resize.bar=document.querySelector('.strip')?.offsetHeight||0),ch=scene.clientHeight-bar;if(!cw)return;
  // zoom: phones draw 1 canvas pixel per CSS pixel; bigger screens blow the pixels up so the world comes closer instead of shrinking into the distance.
  // Steps are chosen so each canvas pixel covers a whole number of screen pixels wherever possible (crisp edges)
  const dpr=window.devicePixelRatio||1,q=Math.max(2,Math.round(dpr)),Zt=Math.min(3,scene.clientHeight/ZOOMH,cw/ZOOMW),nz=Math.max(1,Math.round(Zt*q)/q);
@@ -3285,7 +3291,9 @@ function warmSheep(){const jobs=[];Object.keys(SK).forEach(sk=>{const n=sk==='ra
  (window.requestIdleCallback||(f=>setTimeout(f,300)))(run,{timeout:2000})}
 function warmScenes(){let k=1;const next=()=>{if(k>4||!w){if(k>4&&!warmSheep.done){warmSheep.done=1;warmSheep()}return}const sm=moonP;try{offscreen(w,h,()=>{moonP=k;BIOME[k](0)})}catch(e){}moonP=sm;k++;
  (window.requestIdleCallback||(f=>setTimeout(f,200)))(next,{timeout:1500})};setTimeout(next,1200)}
-function start(){resize();meta();LIVE?liveInit():VS&&VS.mode==='match'?matchView():S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}}
+function start(){resize();meta();LIVE?liveInit():VS&&VS.mode==='match'?matchView():S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}
+ // the results page's reading font loads in the background during the night, so the results never wait on it or reflow when it arrives
+ setTimeout(()=>{try{document.fonts.load('400 16px "Atkinson Hyperlegible"');document.fonts.load('700 16px "Atkinson Hyperlegible"')}catch(e){}},3000)}
 start();
 // canvas text (hypnogram labels, flag, dream bubbles) needs the pixel font; redraw once it has loaded
 document.fonts?.ready?.then(()=>{meta();const c=$('scH');if(c)drawHyp(c)});
