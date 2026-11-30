@@ -2656,7 +2656,7 @@ function revolverSprite(k,far){return spriteCanvas('rev2'+far,50,32,g=>{const F=
  g.translate(7,0);
  // like an old service revolver: the grip drops from the frame leaning a little back, the back strap bulging out in one smooth
  // hump below the hammer, the front strap nearly straight, a broad squared-off butt
- const N=14,xl=r=>Math.round(5-.35*r-1.8*Math.sin(Math.PI*r/(N+1))),xr=r=>Math.round(13-.35*r);
+ const N=14,xl=r=>Math.round(5-.35*r-1.8*Math.sin(Math.PI*r/(N+1))),xr=r=>Math.round(11.5-.35*r-.7*Math.sin(Math.PI*r/(N+1)));
  for(let r=0;r<N;r++)F(xl(r)-1,11+r,xr(r)-xl(r)+2,1,O);F(xl(N-1),11+N,xr(N-1)-xl(N-1),1,O);
  for(let r=0;r<N;r++){const a=xl(r),b=xr(r)-1;F(a,11+r,b-a+1,1,W);F(a,11+r,1,1,Wl);F(b,11+r,1,1,Wd);if(r>2&&r<N-2)for(let q=a+2;q<b-1;q++)if((q+r)%2===0)F(q,11+r,1,1,Wd)}
  F(xl(N-1)-1,11+N-1,1,1,O);F(Math.round((xl(5)+xr(5))/2),15,2,2,M);
