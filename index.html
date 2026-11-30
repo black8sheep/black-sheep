@@ -2020,7 +2020,7 @@ const cur=()=>stageOfScore(total());
 // the sheep's look follows its latest answer: common plain, uncommon cotton candy, rare gold, very rare rainbow; only the 1-2 flagged gunner answers per prompt make the Gunner
 const lookOf=r=>r.g?'gunner':['plain','cotton','gold','rainbow'][tierOf(r.pct)];
 const skinNow=()=>{const r=S.res[S.res.length-1];return r&&r.k>=0?lookOf(r):'plain'};
-const LOOK={plain:'',cotton:'Its fleece turns to cotton candy.',gold:'Its fleece turns gold.',rainbow:'Its fleece turns rainbow.',gunner:'Gunner mode. Hat on, bandana up, quickest draw on rounds.'};
+const LOOK={plain:'',cotton:'Its fleece turns to cotton candy.',gold:'Its fleece turns gold.',rainbow:'Its fleece turns rainbow.',gunner:'Gunner mode.'};
 const LOOKN={cotton:'COTTON CANDY',gold:'GOLDEN FLEECE',rainbow:'RAINBOW FLEECE',gunner:'GUNNER'};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2519,11 +2519,11 @@ function headSprite(skin,ph=0,eyes='closed'){ // the head drawn once per look, c
    else if(eyes==='open'){for(let i=-3;i<=3;i++){const yy=ey+Math.round(.16*i*i);P(ex+i,yy,'#cfc6e6');if(Math.abs(i)<3)P(ex+i,yy-1,'#cfc6e6')}} // awake: happy upside-down u's
    else if(eyes==='half'){R(ex-3,ey+1,7,2,'#cfc6e6')} // in between: a flat sleepy line
    else closed(ex,ey)});
-  if(skin==='gunner')outlaw(P,R,E,k,hx,hy,inH);
+  if(skin==='gunner')outlaw(c,P,R,E,k,hx,hy,inH);
 })}
 // the Gunner: a red bandana pulled up over the muzzle like an outlaw, star eyes peeking over it, and a tan cowboy hat on the tuft
 const OUT={r:'#c8302f',rl:'#e45048',rd:'#8e1e22',dot:'#f6e7d6',ht:'#b47a42',hl:'#d69a5a',hd:'#8a5a2c',hs:'#68401e',band:'#3a2414',con:'#d8dde6'};
-function outlaw(P,R,E,k,hx,hy,inH){const C=OUT;
+function outlaw(c,P,R,E,k,hx,hy,inH){const C=OUT;
  // bandana: everything below a line just under the eyes, plus a point hanging below the chin
  const top=a=>5+Math.round(-a*.12),tip=(a,b)=>b>=10&&b<=18&&Math.abs(a-3)<=(18-b)*.95;
  const inB=(a,b)=>(inH(a,b)&&b>=top(a))||tip(a,b);
@@ -2533,25 +2533,23 @@ function outlaw(P,R,E,k,hx,hy,inH){const C=OUT;
   else if(inB(a+1,b)||inB(a-1,b)||inB(a,b+1)||inB(a,b-1)){if(!inH(a,b)||b>=top(a)-1)P(hx+a,hy+b,k.ol)}}
  // the knot at the back of the head, two short tails flapping
  E(hx-12,hy+4,2.6,2.2,k.ol);E(hx-12,hy+4,1.6,1.3,C.rd);R(hx-17,hy+3,4,2,k.ol);R(hx-16,hy+3,3,1,C.r);R(hx-17,hy+6,4,2,k.ol);R(hx-16,hy+6,3,1,C.r);
- // cowboy hat: a big brim that sweeps up hard at the front and back, a tall crown with the classic crease pinched into the top,
- // dark band with a silver concho. Tipped back to sit with the head
- const P0=P,hc=document.createElement('canvas');hc.width=hc.height=64;const hg=hc.getContext('2d');P=(x,y,col)=>{hg.fillStyle=col;hg.fillRect(Math.round(x),Math.round(y),1,1)};R=(x,y,w,h,col)=>{hg.fillStyle=col;hg.fillRect(Math.round(x),Math.round(y),w,h)};
- const by=hy-7,BW2=46,bl=hx-1-BW2/2;
- const curl=u=>Math.round(7*Math.abs(u)**2.6),thick=u=>Math.abs(u)>.8?2:3;
- for(let i=0;i<BW2;i++){const u=(i+.5-BW2/2)/(BW2/2),y=by-curl(u);R(bl+i,y-1,1,thick(u)+2,k.ol)}
- for(let i=1;i<BW2-1;i++){const u=(i+.5-BW2/2)/(BW2/2),y=by-curl(u),t=thick(u);R(bl+i,y,1,t,C.ht);P(bl+i,y,C.hl);P(bl+i,y+t-1,C.hd)}
- const CW=22,cl=hx-1-CW/2,CH=15;
- const ctop=i=>{const m=(i+.5-CW/2)/(CW/2),crease=Math.max(0,3-Math.abs(m)*9),edge=Math.abs(m)>.8?Math.round((Math.abs(m)-.8)*12):0;return by-CH+Math.round(crease)+edge};
- const side=(i,y)=>{const f=(by-y)/CH;return i<Math.round(f*2)||i>CW-1-Math.round(f*2)}; // the crown narrows a little toward the top
- for(let i=-1;i<=CW;i++)for(let y=by-CH-1;y<by;y++){const inside=i>=0&&i<CW&&y>=ctop(i)&&!side(i,y);
-  const nb=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const j=i+dx,z=y+dy;return j>=0&&j<CW&&z>=ctop(j)&&z<by&&!side(j,z)});
-  if(inside){const m=(i+.5-CW/2)/(CW/2);P(cl+i,y,y===ctop(i)?C.hl:m<-.45?C.hd:m>.35?C.hl:Math.abs(m)<.12&&y<by-6?C.hd:C.ht)}else if(nb)P(cl+i,y,k.ol)}
- R(cl+1,by-4,CW-2,3,C.band);R(cl+CW-7,by-4,2,3,C.con);P(cl+CW-7,by-2,'#9aa0ac');R(cl+1,by-1,CW-2,1,C.hs);
- // the whole hat, crown and brim together, tipped back a little about the middle of the brim: each pixel is looked up from the
- // level drawing (nearest neighbour), so it stays crisp pixel art instead of smearing
- const ang=-.17,cs=Math.cos(ang),sn=Math.sin(ang),px=hx-1,py=by,src=hg.getImageData(0,0,64,64).data;
- for(let y=0;y<64;y++)for(let x=0;x<64;x++){const dx=x-px,dy=y-py,sx=Math.round(px+dx*cs+dy*sn),sy=Math.round(py-dx*sn+dy*cs);
-  if(sx<0||sy<0||sx>63||sy>63)continue;const i=(sy*64+sx)*4;if(src[i+3]>128)P0(x,y,`rgb(${src[i]},${src[i+1]},${src[i+2]})`)}}
+ // cowboy hat, tipped back to sit with the head. It is described as shapes in the hat's own tilted frame and every pixel of the
+ // sprite asks which part of the hat it falls in, so the tilt stays crisp: one clean outline, no doubled or missing pixels.
+ // A wide brim curling up at front and back, a tall crown narrowing a touch with the classic crease, dark band, silver concho
+ const ang=-.15,cs=Math.cos(ang),sn=Math.sin(ang),px=hx-1,py=hy-6,BW=46,CW=22,CH=15;
+ const curl=u=>7*Math.abs(u/(BW/2))**2.6;
+ const part=(u,v)=>{ // u along the brim (front = +), v down; null = not hat
+  if(Math.abs(u)<=BW/2){const top=-curl(u)-(Math.abs(u)>BW/2-4?2:3);if(v>=top&&v<=-curl(u))return v<top+1?'bt':v>-curl(u)-1?'bb':'b'}
+  const half=CW/2-2*Math.max(0,-v)/CH,m=u/half;
+  if(v<=0&&v>=-CH-1&&Math.abs(u)<=half){const crease=Math.max(0,2.6-Math.abs(m)*7),round=Math.abs(m)>.82?(Math.abs(m)-.82)*10:0;
+   if(v>=-CH+crease+round)return v>=-4.5&&v<-1.5?(u>half-7&&u<half-4.5?'con':'band'):v>=-1.5?'hs':v<-CH+crease+round+1?'ct':m<-.45?'cd':m>.4?'cl':Math.abs(m)<.1&&v<-7?'cd':'c'}
+  return null};
+ const COL={b:C.ht,bt:C.hl,bb:C.hd,c:C.ht,cd:C.hd,cl:C.hl,ct:C.hl,band:C.band,con:C.con,hs:C.hs};
+ const at=(x,y)=>{const dx=x-px,dy=y-py;return part(dx*cs+dy*sn,-dx*sn+dy*cs)};
+ // nothing of the head shows above the brim: the hat sits down over the crown of the head
+ for(let y=hy-34;y<hy+2;y++)for(let x=hx-30;x<hx+30;x++){const dx=x-px,dy=y-py,u=dx*cs+dy*sn,v=-dx*sn+dy*cs;if(Math.abs(u)<=BW/2&&v<-curl(u)-2)c.clearRect(x,y,1,1)}
+ for(let y=hy-34;y<hy+2;y++)for(let x=hx-30;x<hx+30;x++){const q=at(x,y);
+  if(q)P(x,y,COL[q]);else if(at(x+1,y)||at(x-1,y)||at(x,y+1)||at(x,y-1))P(x,y,k.ol)}}
 function drawSheep(c,x,y,o){
  // x,y = body centre in scene units. o: skin, graze 0..1, legs 'stand'|'drag', gp/ga walk phase and amount, tw (time), scale, flip
  const skin=o.skin||'plain',k=SK[skin],sc=o.scale||1,tw=o.tw||0;
@@ -2641,7 +2639,7 @@ function bedFront(cx,cy){const [x0,x1]=bedX(cx),n=Math.round((x1-x0)*2),C=BED;
   fr(xx,bot+1+len,.5,.5,C.g4)}}
 function drawKit(c,k,tw){ // flag planted in the fleece and a six-shooter held out front
  const {P,R,E}=painter(c,k);
- R(-19,-68,2.5,58,'#5a3a24');R(-18.5,-68,1,58,'#8a6a4a');E(-18,-69,2,2,'#ffd54a');R(-22,-15,8.5,3,'#4a3020');R(-22,-15,8.5,1,'#6a4630');
+ R(-19,-68,2.5,58,'#5a3a24');R(-18.5,-68,1,58,'#8a6a4a'); // just the pole
  const wave=q=>Math.round(Math.sin(q*.25-tw*5)*1.6*(q/54));
  for(let q=0;q<54;q++){const wv=wave(q),fx=-20-q;R(fx,-67+wv,1,18,q%2?'#d83a3a':'#c83030');R(fx,-67+wv,1,1,'#ff6a5a');R(fx,-50+wv,1,1,'#8a1e1e')}
  c.font='600 11px "Pixelify Sans",system-ui,sans-serif';c.textBaseline='middle';c.fillStyle='#ffffff';
