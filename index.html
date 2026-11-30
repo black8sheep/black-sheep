@@ -2534,8 +2534,8 @@ function outlaw(P,R,E,k,hx,hy,inH){const C=OUT;
  // the knot at the back of the head, two short tails flapping
  E(hx-12,hy+4,2.6,2.2,k.ol);E(hx-12,hy+4,1.6,1.3,C.rd);R(hx-17,hy+3,4,2,k.ol);R(hx-16,hy+3,3,1,C.r);R(hx-17,hy+6,4,2,k.ol);R(hx-16,hy+6,3,1,C.r);
  // cowboy hat: a big brim that sweeps up hard at the front and back, a tall crown with the classic crease pinched into the top,
- // dark band with a silver concho. Tipped back to sit with the head (a pixel shear keeps every edge crisp)
- {const tilt=-.17,P0=P;P=(x,y,col)=>P0(x,y+Math.round((x-hx)*tilt),col);R=(x,y,w,h,col)=>{for(let i=0;i<w;i++)for(let j=0;j<h;j++)P(x+i,y+j,col)}}
+ // dark band with a silver concho. Tipped back to sit with the head
+ const P0=P,hc=document.createElement('canvas');hc.width=hc.height=64;const hg=hc.getContext('2d');P=(x,y,col)=>{hg.fillStyle=col;hg.fillRect(Math.round(x),Math.round(y),1,1)};R=(x,y,w,h,col)=>{hg.fillStyle=col;hg.fillRect(Math.round(x),Math.round(y),w,h)};
  const by=hy-7,BW2=46,bl=hx-1-BW2/2;
  const curl=u=>Math.round(7*Math.abs(u)**2.6),thick=u=>Math.abs(u)>.8?2:3;
  for(let i=0;i<BW2;i++){const u=(i+.5-BW2/2)/(BW2/2),y=by-curl(u);R(bl+i,y-1,1,thick(u)+2,k.ol)}
@@ -2546,7 +2546,12 @@ function outlaw(P,R,E,k,hx,hy,inH){const C=OUT;
  for(let i=-1;i<=CW;i++)for(let y=by-CH-1;y<by;y++){const inside=i>=0&&i<CW&&y>=ctop(i)&&!side(i,y);
   const nb=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const j=i+dx,z=y+dy;return j>=0&&j<CW&&z>=ctop(j)&&z<by&&!side(j,z)});
   if(inside){const m=(i+.5-CW/2)/(CW/2);P(cl+i,y,y===ctop(i)?C.hl:m<-.45?C.hd:m>.35?C.hl:Math.abs(m)<.12&&y<by-6?C.hd:C.ht)}else if(nb)P(cl+i,y,k.ol)}
- R(cl+1,by-4,CW-2,3,C.band);R(cl+CW-7,by-4,2,3,C.con);P(cl+CW-7,by-2,'#9aa0ac');R(cl+1,by-1,CW-2,1,C.hs)}
+ R(cl+1,by-4,CW-2,3,C.band);R(cl+CW-7,by-4,2,3,C.con);P(cl+CW-7,by-2,'#9aa0ac');R(cl+1,by-1,CW-2,1,C.hs);
+ // the whole hat, crown and brim together, tipped back a little about the middle of the brim: each pixel is looked up from the
+ // level drawing (nearest neighbour), so it stays crisp pixel art instead of smearing
+ const ang=-.17,cs=Math.cos(ang),sn=Math.sin(ang),px=hx-1,py=by,src=hg.getImageData(0,0,64,64).data;
+ for(let y=0;y<64;y++)for(let x=0;x<64;x++){const dx=x-px,dy=y-py,sx=Math.round(px+dx*cs+dy*sn),sy=Math.round(py-dx*sn+dy*cs);
+  if(sx<0||sy<0||sx>63||sy>63)continue;const i=(sy*64+sx)*4;if(src[i+3]>128)P0(x,y,`rgb(${src[i]},${src[i+1]},${src[i+2]})`)}}
 function drawSheep(c,x,y,o){
  // x,y = body centre in scene units. o: skin, graze 0..1, legs 'stand'|'drag', gp/ga walk phase and amount, tw (time), scale, flip
  const skin=o.skin||'plain',k=SK[skin],sc=o.scale||1,tw=o.tw||0;
@@ -2563,6 +2568,7 @@ function drawSheep(c,x,y,o){
     for(let r=0;r<len-2;r++){R(x0-1,top+r,8,1,k.ol);R(x0,top+r,6,1,far?'#221f2a':'#2a2634');if(!far)R(x0+1,top+r,1,1,'#3e3850')}
     const hx0=x0+3,hy0=top+len-1.5;E(hx0,hy0,4,3,k.ol);E(hx0,hy0,3.2,2.2,'#121016');P(hx0-1.5,hy0-1,'#3a3446')})}}
  const ph=skin==='rainbow'?Math.floor(tw*5)%12:0; // the tie-dye slowly turns
+ if(skin==='gunner')c.drawImage(revolverSprite(k,1),20,-6); // the second revolver, held on the far side: behind the fleece, only its barrel and cylinder peek out ahead
  c.drawImage(bodySprite(skin,ph),-BCX,-BCY);
  const g=o.graze||0,hx=30+Math.round(g*4);if(o.hf){c.save();c.translate(hx,0);c.scale(-1,1);c.translate(-hx,0)}
  c.drawImage(headSprite(skin,ph,o.eyes||'closed'),hx-32,-14+Math.round(g*24)-34);if(o.hf)c.restore();
@@ -2633,16 +2639,16 @@ function bedFront(cx,cy){const [x0,x1]=bedX(cx),n=Math.round((x1-x0)*2),C=BED;
   fr(xx,bot,.5,.5,m%2?C.g3:C.g1);fr(xx,bot+.5,.5,.5,C.g2);
   const len=3.5+((m*7)%5)*.25*e+e*.5;for(let y=bot+1;y<bot+1+len;y+=.5)fr(xx,y,.5,.5,(m+Math.round(y*2))%3===0?C.g4:m%2?C.g1:C.g2);
   fr(xx,bot+1+len,.5,.5,C.g4)}}
-function drawKit(c,k,tw){ // flag planted in the fleece, a gun belt with two old six-shooters in their holsters
+function drawKit(c,k,tw){ // flag planted in the fleece and a six-shooter held out front
  const {P,R,E}=painter(c,k);
  R(-19,-68,2.5,58,'#5a3a24');R(-18.5,-68,1,58,'#8a6a4a');E(-18,-69,2,2,'#ffd54a');R(-22,-15,8.5,3,'#4a3020');R(-22,-15,8.5,1,'#6a4630');
  const wave=q=>Math.round(Math.sin(q*.25-tw*5)*1.6*(q/54));
  for(let q=0;q<54;q++){const wv=wave(q),fx=-20-q;R(fx,-67+wv,1,18,q%2?'#d83a3a':'#c83030');R(fx,-67+wv,1,1,'#ff6a5a');R(fx,-50+wv,1,1,'#8a1e1e')}
  c.font='600 11px "Pixelify Sans",system-ui,sans-serif';c.textBaseline='middle';c.fillStyle='#ffffff';
  {const word='GUNNER';let lx=-47-c.measureText(word).width/2;for(const ch of word){const cw=c.measureText(ch).width;c.fillText(ch,Math.round(lx),-57.5+wave(-20-(lx+cw/2)));lx+=cw}}
- c.drawImage(beltSprite(k),-BCX,-BCY);
- // a pair of six-shooters held out front, hammers back, ready to fire: the far one a shade darker, the near one in full light
- c.drawImage(revolverSprite(k,1),15,-3);c.drawImage(revolverSprite(k,0),11,2)}
+
+ // the near six-shooter held out front, hammer back, ready to fire (its twin is drawn behind the body, in the far 'hand')
+ c.drawImage(revolverSprite(k,0),11,2)}
 // an old single-action revolver side on, barrel to the right: long barrel and ejector rod, fluted cylinder, cocked hammer,
 // round trigger guard, and a walnut grip that flows out of the back of the frame and curves down to a rounded butt
 function revolverSprite(k,far){return spriteCanvas('rev'+far,42,28,g=>{const F=(a,b,w,h,col)=>{g.fillStyle=col;g.fillRect(a,b,w,h)},O=k.ol;
@@ -2662,15 +2668,6 @@ function revolverSprite(k,far){return spriteCanvas('rev'+far,42,28,g=>{const F=(
  F(1,0,6,3,O);F(2,1,4,1,Gk);F(5,2,2,2,Gk);F(0,0,2,2,O);
  // round trigger guard with the trigger curled inside
  F(12,14,8,1,O);F(19,15,2,4,O);F(12,19,8,1,O);F(11,15,2,4,O);F(18,15,1,4,G);F(13,18,6,1,G);F(14,14,2,2,Gk);F(15,16,1,2,Gk)})}
-// the belt follows the fleece's own outline (masked by the body sprite); the holsters hang at the front and back hips
-function beltSprite(k){return spriteCanvas('gunbelt',BW,BH,c=>{const {P,R}=painter(c,k),L='#7a4a26',Ll='#a0683a',Ld='#4e2c14',Br='#e8c070',Bd='#a07a34';
- c.translate(BCX,BCY);
- const by=a=>5+Math.round((a/30)**2*-2.5); // a gentle curve, as if wrapping round the belly
- for(let a=-34;a<=34;a++){const y=by(a);R(a,y-1,1,6,k.ol);R(a,y,1,4,L);P(a,y,Ll);P(a,y+3,Ld);if(a%3===0&&a>-26&&a<20)R(a,y+1,1,2,(a/3)%2?Br:Bd)}
- c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-in';c.drawImage(bodySprite('gunner'),0,0);c.globalCompositeOperation='source-over';c.translate(BCX,BCY);
- // buckle
- {const y=by(-6);R(-9,y-2,7,8,k.ol);R(-8,y-1,5,6,'#f0c674');R(-7,y,3,4,L);R(-8,y-1,5,1,'#fff0b0');P(-6,y+1,'#c99e45')}
- })}
 
 /* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
