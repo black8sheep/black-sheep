@@ -2567,7 +2567,7 @@ function drawSheep(c,x,y,o){
     for(let r=0;r<len-2;r++){R(x0-1,top+r,8,1,k.ol);R(x0,top+r,6,1,far?'#221f2a':'#2a2634');if(!far)R(x0+1,top+r,1,1,'#3e3850')}
     const hx0=x0+3,hy0=top+len-1.5;E(hx0,hy0,4,3,k.ol);E(hx0,hy0,3.2,2.2,'#121016');P(hx0-1.5,hy0-1,'#3a3446')})}}
  const ph=skin==='rainbow'?Math.floor(tw*5)%12:0; // the tie-dye slowly turns
- if(skin==='gunner')c.drawImage(revolverSprite(k,1),13,-6); // the second revolver, held on the far side: behind the fleece, only its barrel and cylinder peek out ahead
+ if(skin==='gunner'){drawFlag(c,k,tw);c.drawImage(revolverSprite(k,1),13,-6)} // the second revolver, held on the far side: behind the fleece, only its barrel and cylinder peek out ahead
  c.drawImage(bodySprite(skin,ph),-BCX,-BCY);
  const g=o.graze||0,hx=30+Math.round(g*4);if(o.hf){c.save();c.translate(hx,0);c.scale(-1,1);c.translate(-hx,0)}
  c.drawImage(headSprite(skin,ph,o.eyes||'closed'),hx-32,-14+Math.round(g*24)-34);if(o.hf)c.restore();
@@ -2638,14 +2638,15 @@ function bedFront(cx,cy){const [x0,x1]=bedX(cx),n=Math.round((x1-x0)*2),C=BED;
   fr(xx,bot,.5,.5,m%2?C.g3:C.g1);fr(xx,bot+.5,.5,.5,C.g2);
   const len=3.5+((m*7)%5)*.25*e+e*.5;for(let y=bot+1;y<bot+1+len;y+=.5)fr(xx,y,.5,.5,(m+Math.round(y*2))%3===0?C.g4:m%2?C.g1:C.g2);
   fr(xx,bot+1+len,.5,.5,C.g4)}}
-function drawKit(c,k,tw){ // flag planted in the fleece and a six-shooter held out front
+function drawFlag(c,k,tw){ // the GUNNER flag, planted behind the sheep: the pole disappears behind its back
  const {P,R,E}=painter(c,k);
- R(-19,-68,2.5,58,'#5a3a24');R(-18.5,-68,1,58,'#8a6a4a'); // just the pole
+ R(-19,-68,2.5,52,'#5a3a24');R(-18.5,-68,1,52,'#8a6a4a'); // just the pole
  const wave=q=>Math.round(Math.sin(q*.25-tw*5)*1.6*(q/54));
  for(let q=0;q<54;q++){const wv=wave(q),fx=-20-q;R(fx,-67+wv,1,18,q%2?'#d83a3a':'#c83030');R(fx,-67+wv,1,1,'#ff6a5a');R(fx,-50+wv,1,1,'#8a1e1e')}
  c.font='600 11px "Pixelify Sans",system-ui,sans-serif';c.textBaseline='middle';c.fillStyle='#ffffff';
  {const word='GUNNER';let lx=-47-c.measureText(word).width/2;for(const ch of word){const cw=c.measureText(ch).width;c.fillText(ch,Math.round(lx),-57.5+wave(-20-(lx+cw/2)));lx+=cw}}
-
+}
+function drawKit(c,k,tw){
  // the near six-shooter held out front, hammer back, ready to fire (its twin is drawn behind the body, in the far 'hand')
  c.drawImage(revolverSprite(k,0),4,2)}
 // an old single-action revolver side on, barrel to the right: long barrel and ejector rod, fluted cylinder, cocked hammer,
