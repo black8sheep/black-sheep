@@ -3200,8 +3200,11 @@ const ro=new ResizeObserver(resize);ro.observe(scene);
 // the sweeping edge as one unbroken stepped line: each 2-unit row reaches across to where the next row starts, so a shallow
 // angle reads as a staircase instead of a dotted trail
 const SW={on:false,full:false,ex:null};
-function sweepEdge(y0,y1){const ex=SW.ex;for(let y=y0;y<y1;y+=2){const xb=ex(y);if(xb>=w)continue;const xn=Math.min(w,ex(y+2)),x1=Math.max(xb,xn-1.5);
- fr(xb-1.5,y,x1-xb+1.5,2,'#ffd54a');fr(xb-.5,y,.5,2,'#ffffff');if(x1>xb)fr(xb,y,x1-xb,.5,'#ffffff')}}
+function sweepEdge(y0,y1){const ex=SW.ex,rows=[];for(let y=y0;y<y1;y+=2){const xb=ex(y);if(xb>=w)continue;rows.push(y,xb,Math.max(xb,Math.min(w,ex(y+2))-1.5))}
+ rowsFill('#ffd54a',R=>{for(let i=0;i<rows.length;i+=3)R(rows[i+1]-1.5,rows[i],rows[i+2]-rows[i+1]+1.5,2)}); // one fill for the gold, one for the white rim
+ rowsFill('#ffffff',R=>{for(let i=0;i<rows.length;i+=3){const y=rows[i],xb=rows[i+1],x1=rows[i+2];R(xb-.5,y,.5,2);if(x1>xb)R(xb,y,x1-xb,.5)}})}
+// the region right of the edge as a single stepped outline (one path instead of a rectangle per row: much cheaper to clip with)
+function stairPath(c,ex,y0,y1,k){c.moveTo(w*k,y0*k);for(let y=y0;y<y1;y+=2){const xb=Math.min(w,ex(y));c.lineTo(xb*k,y*k);c.lineTo(xb*k,Math.min(y+2,y1)*k)}c.lineTo(w*k,y1*k);c.closePath()}
 function extStrip(n){const k=extK(),H0=h*2,E=EXTC[n]||(EXTC[n]=document.createElement('canvas'));if(E.width!==cv.width||E.height!==k){E.width=cv.width;E.height=k}
  const c=E.getContext('2d');c.clearRect(0,0,E.width,k);c.drawImage(cv,0,H0-k,cv.width,k,0,0,cv.width,k);return E}
 const extK=()=>Math.max(2,Math.min(12,Math.floor((h-G)*.4)))*2;
@@ -3219,13 +3222,13 @@ function draw(){
   DUSK=tr.from===0?Math.min(1,tr.p/.47):0;
   // the night sky turning: the edge pivots on the bottom-right corner and swings counterclockwise, the way the sun and moon travel.
   // The new scene rises on the right, crosses the top from right to left, then sets down the left side, behind a stepped pixel border
-  BIOME[tr.from](0);SW.on=false;if(EXT>0)extStrip('a');
+  BIOME[tr.from](0);SW.on=false;if(SW.tr!==tr){SW.tr=tr;SW.n=0;SW.b=0}SW.n++;if(EXT>0&&(SW.n&1||!EXTC.a))extStrip('a'); // each scene's soil strip is refreshed every other frame, alternating, so a transition costs no more copies than a normal frame
 
   const a=Math.PI/2-.3+e*(Math.PI/2+.6);
   // the pivot is the true bottom-right corner of the screen, below the extended ground too
   if(a>Math.PI/2){const full=a>=Math.PI,ct=1/Math.tan(a),HB=h+EXT,ex=y=>Math.ceil((w+(HB-y-1)*ct)/2)*2;
-   ctx.save();ctx.beginPath();if(full)ctx.rect(0,0,w,h);else for(let y=0;y<h;y+=2){const xb=ex(y);if(xb<w)ctx.rect(xb,y,w-xb,2)}
-   ctx.clip();BIOME[tr.to](0);ctx.restore();if(EXT>0)extStrip('b');
+   ctx.save();ctx.beginPath();if(full)ctx.rect(0,0,w,h);else stairPath(ctx,ex,0,h,1)
+   ctx.clip();BIOME[tr.to](0);ctx.restore();if(EXT>0&&(!(SW.n&1)||!SW.b)){extStrip('b');SW.b=1}
    Object.assign(SW,{on:true,full,ex});if(!full)sweepEdge(0,h)}
   st=tr.to;sy=anchor(tr.from)+(anchor(tr.to)-anchor(tr.from))*e;
   if(tr.from===0){const l=Math.min(1,tr.p/.28),q=Math.max(0,(tr.p-.49)/.51),qe=q*q*(3-2*q);sy=anchor(0)+5*l*l*(3-2*l)+(anchor(tr.to)-anchor(0)-5)*qe}
@@ -3258,7 +3261,7 @@ function draw(){
   // copy the bottom strip once into a small scratch canvas (copying the canvas onto itself would snapshot the whole screen every time), then tile it down, every other copy mirrored.
   // Mid-sweep each scene tiles its own strip on its own side of the edge, so the line never gets copied into the soil
   const tile=E=>{for(let y=H0,f=0;y<cv.height;y+=k,f^=1){if(f){c.save();c.translate(0,y*2+k);c.scale(1,-1);c.drawImage(E,0,y);c.restore()}else c.drawImage(E,0,y)}};
-  if(tr&&SW.on&&!SW.full){tile(EXTC.a);c.save();c.beginPath();for(let y=h;y<h+EXT;y+=2){const xb=SW.ex(y);if(xb<w)c.rect(xb*2,y*2,(w-xb)*2,4)}c.clip();tile(EXTC.b);c.restore()}
+  if(tr&&SW.on&&!SW.full){tile(EXTC.a);c.save();c.beginPath();stairPath(c,SW.ex,h,h+EXT,2);c.clip();tile(EXTC.b);c.restore()}
   else if(tr&&SW.on)tile(EXTC.b);else if(tr)tile(EXTC.a);else tile(extStrip('c'));
   if(!EXTC.g||EXTC.h!==cv.height||EXTC.h0!==H0){EXTC.g=c.createLinearGradient(0,H0,0,cv.height);EXTC.g.addColorStop(0,'rgba(6,8,16,.15)');EXTC.g.addColorStop(1,'rgba(6,8,16,.55)');EXTC.h=cv.height;EXTC.h0=H0}
   c.fillStyle=EXTC.g;c.fillRect(0,H0,cv.width,cv.height-H0);c.setTransform(2,0,0,2,0,0);if(tr&&SW.on&&!SW.full)sweepEdge(h,h+EXT)}
