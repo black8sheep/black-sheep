@@ -1927,6 +1927,52 @@ DATE: 2026-12-05
 - Attenuated psychosis syndrome | 0.4 | attenuated psychosis, attenuated psychosis syndrome, aps, clinical high risk | gunner
 - Delusional symptoms in partner of someone with delusional disorder (folie à deux) | 0.3 | folie a deux, shared psychotic disorder, induced delusional disorder, shared delusional disorder | gunner
 </script>
+<script type="text/plain" id="dreams">
+# REM dreams: the gunner fever dreams that float past in REM. One set per week: the game shows the newest WEEK
+# that is on or before the night being played. Write each line in capitals, about 48 characters or fewer, straight quotes only.
+WEEK: 2026-11-01
+- 18 PUBLICATIONS (17 CASE REPORTS)
+- PRE-ROUNDED ON THE WHOLE HOSPITAL
+- ANSWERED THE PIMP QUESTION BEFORE IT WAS ASKED
+- UWORLD: 100% (THIRD PASS)
+- ANKI STREAK: 1,412 DAYS
+- MY H&P WAS 14 PAGES
+- PRESIDENT OF 6 INTEREST GROUPS
+- MATCHED DERM, ORTHO AND PLASTICS. TOOK ALL 3
+- CORRECTED THE ATTENDING. POLITELY.
+- 11 QUESTIONS AT GRAND ROUNDS
+- LETTER: "BEST STUDENT IN 40 YEARS"
+- NAMED A SYNDROME AFTER MYSELF
+- VOLUNTEERED FOR THE 3 AM ADMIT
+- STEP 2: 280. STILL MAD STEP 1 IS P/F
+- CITED A TRIAL ON ROUNDS. IT WAS MINE
+- STAYED LATE. ATTENDING NOTICED.
+- OUT-SCRUBBED THE SCRUB TECH
+- RESIDENTS ASKED ME TO SLOW DOWN
+- HONORS. IN EVERYTHING. FOREVER.
+- PRESENTED THE PATIENT FROM MEMORY. AND THEIR COUSIN
+WEEK: 2026-12-01
+- PRIOR AUTH APPROVED ON THE FIRST CALL
+- THE PAGE SAID "NO RUSH". IT MEANT IT.
+- EPIC LOADED BEFORE I FORGOT WHY I OPENED IT
+- CONSULT QUESTION WAS NOT "PT SAD PLS EVAL"
+- SOCIAL WORK FOUND A BED. TODAY.
+- SIGN-OUT TOOK 5 MIN. NOTHING HAPPENED OVERNIGHT.
+- PATIENT TOOK THE MEDS EXACTLY AS PRESCRIBED
+- ADMITTED A PATIENT WITH A COMPLETE MED LIST
+- RESIDENT SAID "GO HOME, I'LL WRITE THE NOTES"
+- NOON CONFERENCE HAD FOOD LEFT FOR STUDENTS
+- UWORLD EMAILED: "YOU WERE RIGHT, WE WERE WRONG"
+- PIMPED ON THE ONE THING I READ LAST NIGHT
+- THE FAX MACHINE RETIRED WITH FULL HONORS
+- DOOR CODE WORKED ON THE FIRST TRY
+- FOUND A WORKSTATION ON WHEELS THAT ROLLS
+- INSURANCE COVERED THE ONE THAT ACTUALLY WORKS
+- DISCHARGED BEFORE NOON. ALL OF THEM.
+- ATTENDING SAID "GREAT QUESTION" AND MEANT IT
+- SLEPT 8 HOURS. ON PURPOSE.
+- THE HOSPITAL WIFI HELD FOR A WHOLE UWORLD BLOCK
+</script>
 
 <script>
 {
@@ -3222,7 +3268,11 @@ function bREM(yo){
  for(let x=0;x<w;x+=3){const tw=Math.sin(t*4+x*1.7);if(tw>.6)sparkle(x,surf+Math.sin(x*.15+t*2)*.8,tw>.85?1.5:1,'#ffffff')}
  for(let i=0;i<70;i++){const tw=Math.sin(t*2.2+i*1.9);if(tw<.3)continue;const x=wrap(hsh(i*4.1)*w-gx*.1,w),y=yo+hsh(i*6.7)*h*.95,big=hsh(i*3.3)>.75;sparkle(x,y,(big?2.5:1)+tw*1.4,tw>.6?(i%3?'#ffffff':'#fff6a0'):'#c4e8ff')}}
 const BIOME=[bWake,bN1,bN2,bN3,bREM];
-const DREAMS=['18 PUBLICATIONS (17 CASE REPORTS)','PRE-ROUNDED ON THE WHOLE HOSPITAL','ANSWERED THE PIMP QUESTION BEFORE IT WAS ASKED','UWORLD: 100% (THIRD PASS)','ANKI STREAK: 1,412 DAYS','MY H&P WAS 14 PAGES','PRESIDENT OF 6 INTEREST GROUPS','MATCHED DERM, ORTHO AND PLASTICS. TOOK ALL 3','CORRECTED THE ATTENDING. POLITELY.','11 QUESTIONS AT GRAND ROUNDS','LETTER: "BEST STUDENT IN 40 YEARS"','NAMED A SYNDROME AFTER MYSELF','VOLUNTEERED FOR THE 3 AM ADMIT','STEP 2: 280. STILL MAD STEP 1 IS P/F','CITED A TRIAL ON ROUNDS. IT WAS MINE','STAYED LATE. ATTENDING NOTICED.','OUT-SCRUBBED THE SCRUB TECH','RESIDENTS ASKED ME TO SLOW DOWN','HONORS. IN EVERYTHING. FOREVER.','PRESENTED THE PATIENT FROM MEMORY. AND THEIR COUSIN'];
+// the REM dreams change every week: the newest set on or before tonight, from the plain-text block below the bank
+const DREAMS=(()=>{let week='',cur=[],pick=[];for(const raw of (document.getElementById('dreams')?.textContent||'').split('\n')){const l=raw.trim();
+ const m=l.match(/^WEEK\s*:\s*(\d{4}-\d\d-\d\d)/i);if(m){week=m[1];cur=[];if(week<=NIGHT)pick=cur;continue}
+ if(l.startsWith('- ')&&week)cur.push(l.slice(2).trim().toUpperCase())}
+ return pick.length?pick:['SLEPT 8 HOURS. ON PURPOSE.']})();
 let dreamT=0,dreamI=Math.floor(Math.random()*DREAMS.length);
 const DR=[];
 function dreamTick(dt,on){if(!on){DR.length=0;dreamT=0;return}DR.forEach(d=>d.x-=dt*d.v);while(DR.length&&DR[0].x<-200)DR.shift();dreamT-=dt;if(dreamT>0)return;dreamT=2.4+Math.random()*1.4;
