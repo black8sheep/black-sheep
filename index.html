@@ -1121,13 +1121,13 @@ CASE: 3M brought in by his parents, who are worried after a well-child visit. Hi
 PEARL: ASD needs persistent social-communication deficits plus 2 of 4 restricted or repetitive behaviors, present from early development. Screen with the M-CHAT at 18 and 24 months; get a hearing test and genetic testing (chromosomal microarray, fragile X).
 DATE: 2026-11-30
 - Poor eye contact | 21 | poor eye contact, lack of eye contact, decreased eye contact, eye contact
-- Insistence on sameness / rigid routines | 14 | insistence on sameness, routine, rigid routines, inflexibility, resistance to change, need for routine
-- Repetitive movements (stereotypies) | 11 | stereotypies, stereotypy, hand flapping, flapping, rocking, repetitive movements, stimming
+- Insistence on sameness / rigid routines | 14 | insistence on sameness, routine, rigid routines, inflexibility, resistance to change, need for routine, rituals, ritualistic behavior, ritualized behavior, ritualism, ritualized patterns, inflexible routines, distress at small changes, rigidity, rigid thinking
+- Repetitive movements (stereotypies) | 11 | stereotypies, stereotypy, hand flapping, flapping, rocking, repetitive movements, stimming, stereotyped movements, motor stereotypies, repetitive behaviors, restricted repetitive behaviors, restricted and repetitive behaviors, rrb, rrbs, spinning
 - Delayed or absent speech | 9 | speech delay, language delay, delayed speech, nonverbal, absent speech
-- Restricted, intense interests | 8 | restricted interests, intense interests, special interests, fixated interests
+- Restricted, intense interests | 8 | restricted interests, intense interests, special interests, fixated interests, circumscribed interests, preoccupations, perseverative interests, obsessive interests
 - Social communication deficits | 7 | social deficits, social communication deficits, poor social skills, social reciprocity, poor social reciprocity
 - Sensory hyper- or hyporeactivity | 7 | sensory sensitivity, sensory issues, hypersensitivity to sound, sensory processing, sensory hyperreactivity, sensory hyporeactivity, indifference to pain
-- Lining up objects | 5 | lining up toys, lining up objects, lining up
+- Lining up objects | 5 | lining up toys, lining up objects, lining up, lines up toys, ordering objects
 - Echolalia | 5 | echolalia
 - Lack of joint attention | 4 | joint attention, lack of joint attention, no pointing, lack of pointing, protodeclarative pointing
 - Difficulty with peer relationships | 3 | difficulty making friends, lack of friends, no interest in peers, difficulty with relationships
@@ -1978,19 +1978,30 @@ const PH=strHash(P.map(p=>p.q).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH; /
 
 const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+// word families: an answer also counts in another grammatical form, in another word order, and with a generic word like
+// "behavior" or "symptoms" tacked on, so "ritualistic behavior" meets "rituals" and "restrictive and repetitive" meets
+// "restricted, repetitive". Only whole words are compared, and nothing may be added or missing, so different things stay apart
+const FILL=new Set(['a','an','the','of','with','in','on','to','and','or','for','by','as','at','is','are','being','having']);
+const GEN=new Set(['behavior','behaviors','behaviour','behaviours','behavioral','behavioural','symptom','symptoms','sign','signs','feature','features','pattern','patterns']);
+const SUF=['istically','istic','ization','izations','ized','izing','ize','isms','ism','ically','ical','ations','ation','ness','ities','ity','ments','ment','ings','ing','ives','ive','ions','ion','ally','al','ies','ied','ic','ed','es','s','y','e'];
+const stemW=w=>{if(w.length<=4||/^\d/.test(w))return w;for(const x of SUF)if(w.endsWith(x)&&w.length-x.length>=4)return w.slice(0,-x.length);return w};
+const wkey=s=>{const w=norm(s).split(' ').filter(x=>x&&!FILL.has(x)),core=w.filter(x=>!GEN.has(x)).map(stemW).sort(),gen=w.filter(x=>GEN.has(x)).length;return {k:core.join(' '),gen,ok:core.some(x=>x.length>=4)}};
 function match(input,ans){
  const x=norm(input);if(x.length<2)return -1;
+ const xi=wkey(input);
  let best=-1,bs=9;
- ans.forEach(([name,,al],i)=>{[norm(name),...al.map(norm)].forEach(a=>{
+ ans.forEach(([name,,al],i)=>{[name,...al].forEach(raw=>{const a=norm(raw);
   let s=9;
   if(x===a)s=0;
   else if(a.length>=4&&(` ${x} `).includes(` ${a} `))s=1;
   else if(x.length>=6&&a.length>=6&&lev(x,a)<=(a.length>10?2:1))s=2;
+  else{const ai=wkey(raw);if(ai.ok&&ai.k===xi.k&&ai.gen<=xi.gen)s=1.5}
   if(s<bs||(s===bs&&best>=0&&ans[i][1]<ans[best][1])){bs=s;best=i}})});
  return bs<9?best:-1}
 // autocorrect: finds the closest answer in the bank; exact hits need no confirmation
 function suggest(input,ans){
  const x=norm(input);if(x.length<2)return{k:-1};
+ if(!ans.some(([n,,al])=>[n,...al].some(r=>norm(r)===x))){const xi=wkey(input);if(xi.ok){let w=-1;ans.forEach(([name,,al],i)=>{if([name,...al].some(r=>{const ai=wkey(r);return ai.ok&&ai.k===xi.k&&ai.gen<=xi.gen})&&(w<0||ans[i][1]<ans[w][1]))w=i});if(w>=0)return{k:w,exact:true}}} // another form of an answer goes straight through
  let best=-1,bs=9;
  ans.forEach(([name,,al],i)=>{[norm(name),...al.map(norm)].forEach(a=>{
   let sc=9;
