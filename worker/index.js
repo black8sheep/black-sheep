@@ -1,5 +1,5 @@
 // Black Sheep live 1v1 rooms.
-// Static files are served straight from the assets; only /api/room/<CODE> reaches this script.
+// Static files are served straight from the assets; only /api/room/<CODE> and /api/scores/<DATE> reach this script.
 // Each room is one Durable Object: two players connect over WebSockets, the room keeps who joined,
 // when the night starts and every answer, and sends the whole state to both players on each change.
 
@@ -89,10 +89,48 @@ export class Room {
   async alarm() { await this.ctx.storage.deleteAll(); }
 }
 
+// Nightly scores for the percentile curve. One Durable Object per night keeps a histogram of total points
+// (one slot per point, 0 to 700) and the id of everyone counted, so each player counts once: their first finished night.
+const SCORES = /^\/api\/scores\/(\d{4}-\d\d-\d\d)$/;
+const MAXPTS = 700;
+const KEEP_SCORES = 60 * 24 * 3600 * 1000;
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+export class Day {
+  constructor(ctx, env) { this.ctx = ctx; this.env = env; }
+
+  async fetch(req) {
+    let h = await this.ctx.storage.get('h');
+    if (req.method === 'POST') {
+      let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad body' }, 400); }
+      const id = pid(b && b.id), s = Math.round(Number(b && b.s));
+      if (!id || !Number.isFinite(s) || s < 0 || s > MAXPTS) return json({ error: 'bad score' }, 400);
+      const key = 'p:' + id;
+      if ((await this.ctx.storage.get(key)) === undefined) {
+        if (!h) { h = new Array(MAXPTS + 1).fill(0); await this.ctx.storage.setAlarm(Date.now() + KEEP_SCORES); }
+        h[s]++;
+        await this.ctx.storage.put({ h, [key]: s });
+      }
+    } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
+    h = h || [];
+    return json({ n: h.reduce((a, c) => a + c, 0), h });
+  }
+
+  async alarm() { await this.ctx.storage.deleteAll(); }
+}
+
+// a score can only go into tonight's (or a neighbouring night's, across time zones) histogram
+const nearToday = d => Math.abs(new Date(d + 'T12:00:00Z') - Date.now()) < 2 * 24 * 3600 * 1000;
+
 export default {
   async fetch(req, env) {
     const m = new URL(req.url).pathname.match(CODE);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
+    const sc = new URL(req.url).pathname.match(SCORES);
+    if (sc) {
+      if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
+      return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
+    }
     return env.ASSETS.fetch(req);
   }
 };
