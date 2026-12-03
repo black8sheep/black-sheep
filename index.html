@@ -2397,7 +2397,7 @@ function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=54,T
  let acc=0,lo=0,hi=MAXPTS;for(let i=0;i<=MAXPTS;i++){acc+=h[i];if(acc>=n*.01){lo=i;break}}acc=0;for(let i=MAXPTS;i>=0;i--){acc+=h[i];if(acc>=n*.01){hi=i;break}}
  lo=Math.max(0,Math.min(lo,s)-30);hi=Math.min(MAXPTS,Math.max(hi,s)+30);if(hi-lo<160){const m=(hi+lo)/2;lo=Math.max(0,Math.round(m-80));hi=Math.min(MAXPTS,lo+160)}
  // smooth the histogram into a curve (Gaussian kernel), then draw it as pixel columns
- let mu=0,v=0;h.forEach((c,i)=>mu+=c*i);mu/=n;h.forEach((c,i)=>v+=c*(i-mu)**2);const sd=Math.sqrt(v/n)||30,bw=Math.max(10,1.06*sd*Math.pow(n,-.2));
+ let mu=0,v=0;h.forEach((c,i)=>mu+=c*i);mu/=n;h.forEach((c,i)=>v+=c*(i-mu)**2);const sd=Math.sqrt(v/n)||30,bw=Math.max(24,.7*sd) // wide kernel: a smooth bell rather than every bump in the night;
  // smooth the histogram into one curve (Gaussian kernel), sampled finely so it draws as a clean line
  const N=240,dens=[];for(let k=0;k<=N;k++){const xv=lo+k*(hi-lo)/N;let d=0;for(let i=0;i<=MAXPTS;i++)if(h[i])d+=h[i]*Math.exp(-.5*((xv-i)/bw)**2);dens.push(d)}
  const mx=Math.max(...dens)||1,X=k=>k/N*W,Y=k=>Tp+(H-Tp-B)*(1-dens[k]/mx),base=H-B,fy=Math.max(0,Math.min(N,(s-lo)/(hi-lo)*N)),px=Math.round(fy/N*W);
@@ -2533,7 +2533,7 @@ function end(){wakeVis();
   <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>+${r.p}</small></div>`).join('')}</div>
   <p class="tiles-cap">The fuller the moon, the rarer the answer.${S.res.some(r=>r.g)?' 🌞 = gunner.':''}</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
-  <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><canvas id="flC" width="1040" height="300" aria-hidden="true"></canvas><p class="flock-cap" id="flS">&nbsp;</p></div>
+  <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><canvas id="flC" width="1040" height="440" aria-hidden="true"></canvas><p class="flock-cap" id="flS">&nbsp;</p></div>
  </div>
  <p class="bubble-cap">What your friends will see</p>
  <div class="bubble" id="bub">${esc(txt)}</div>
