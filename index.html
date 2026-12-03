@@ -19,6 +19,7 @@
 <link rel="preload" href="fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pixelify-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-600-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Pixelify Sans, SIL Open Font License 1.1, see fonts/OFL.txt */
 /* Atkinson Hyperlegible (Braille Institute), SIL Open Font License 1.1, see fonts/OFL-atkinson-hyperlegible.txt: plain, very readable text for instructions */
@@ -27,6 +28,7 @@
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pixelify-sans-400.woff2) format('woff2')}
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/pixelify-sans-500.woff2) format('woff2')}
 @font-face{font-family:'Pixelify Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-600.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-600-italic.woff2) format('woff2')}
 
 /* prompt box: the stage header sits in its own faintly tinted band, closed off by a dashed rule in the stage's colour, so the question reads on its own */
 .ovp.q-box{--px:18px;--py:14px;padding:var(--py) var(--px);background:rgba(13,21,38,.5)} /* see-through enough for the moon and scenery; the text carries its own dark halo */
@@ -498,6 +500,64 @@ html.ending .strip{display:none}
 .sndtip .eq b:nth-child(2){background:#f0c674;animation-delay:-.45s}.sndtip .eq b:nth-child(3){background:#9ad9c8;animation-delay:-.8s}
 @keyframes eq{0%,100%{transform:scaleY(.34)}25%{transform:scaleY(1)}50%{transform:scaleY(.6)}75%{transform:scaleY(.85)}}
 .px.main.intro .sndtip{order:-1;margin:16px 0 2px}
+/* ---------- start page, open sky: no panel. The words sit in the sky up top, the links on the grass at the bottom,
+   and the hills, barn and grazing sheep in between stay in view ---------- */
+#card.ov-card:has(>.intro.open){display:block;padding:0;overflow-y:auto}
+#card.ov-card:has(>.intro.open)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:30%;pointer-events:none;z-index:-1;background:linear-gradient(rgba(6,10,20,0),rgba(6,10,20,.55))}
+.ov-card .intro.open{display:flex;flex-direction:column;justify-content:space-between;width:min(640px,100%);min-height:calc(100% / var(--uz));margin:0 auto;padding:clamp(44px,9vh,96px) 18px max(14px,env(safe-area-inset-bottom,0px));background:none;box-shadow:none}
+.intro.open .sky,.intro.open .grass{display:flex;flex-direction:column;align-items:center}
+.intro.open .sky>*,.intro.open .grass>*{max-width:100%}
+.intro.open .mtitle{font-size:clamp(40px,min(12.5vw,10.5vh),88px)!important;margin:0 0 8px;text-shadow:0 4px 0 rgba(10,16,28,.55)}
+.intro.open .qn,.intro.open .q,.intro.open .sndtip,.intro.open .daily,.intro.open .howlink{text-shadow:0 2px 0 rgba(10,16,28,.9),0 0 10px rgba(10,16,28,.6)}
+.intro.open .qn{color:#e6e0f2}
+.intro.open .sndtip{color:#f1e6fb}
+.intro.open .grass{gap:2px}
+.intro.open .sndtip{order:1!important;margin:14px 0 0!important}
+.intro.open .row{width:min(520px,100%);align-self:center}
+.intro.open .coffee{font-size:clamp(12px,1.15vw,16px)}
+@media(min-width:621px) and (max-height:700px){.intro.open .sndtip{margin:10px 0 0!important}.intro.open .q{margin:4px 0 8px}}.intro.open .howlink{font-size:clamp(14px,1.25vw,17px)!important}
+.intro.open .howlink{color:#f4f7fb!important;text-decoration-color:rgba(244,247,251,.5)}
+.intro.open .daily{background:none;box-shadow:none;padding:2px 8px;margin:4px 0 2px!important;color:#f4f7fb;font-size:clamp(13px,1.3vw,16px)!important}
+.intro.open .coffee{background:none;box-shadow:none;margin:2px 0 0;padding:4px 8px;color:var(--gold);text-shadow:0 2px 0 rgba(10,16,28,.9);text-decoration:underline;text-decoration-color:rgba(240,198,116,.45);text-underline-offset:4px}
+.intro.open .coffee:hover{text-decoration-color:var(--gold)}
+.intro.open .vsstart{width:100%}
+@media(max-width:620px){
+ .ov-card .intro.open{padding-top:max(112px,calc(env(safe-area-inset-top,0px) + 104px))}
+ .intro.open .sndtip{order:-1!important;margin:10px 0 2px!important}
+ .intro.open .introlinks{flex-wrap:nowrap;gap:0 18px}.intro.open .howlink{font-size:14px!important;min-height:34px!important;margin:0!important;white-space:nowrap}
+ .intro.open .daily{font-size:12px!important;line-height:1.35}.intro.open .coffee{font-size:12px}
+}
+@media(max-width:620px) and (max-height:600px){.ov-card .intro.open{padding-top:max(104px,calc(env(safe-area-inset-top,0px) + 98px))}.intro.open .mtitle{font-size:40px!important;margin:0 0 4px}.intro.open .qn{font-size:13px!important}.intro.open .q{font-size:16px!important;margin:4px 0 0}.intro.open .sndtip{margin:8px 0 0!important}}
+
+/* ---------- the sibling game: Constellation's logo (Ophiuchus, real star positions) tucked into the top-right corner ---------- */
+.cnl{color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.cnl .cnfig{display:block;flex:none;overflow:visible;transition:transform .25s ease}
+.cnl .cnw{display:flex;flex-direction:column;align-items:center;line-height:1.05;text-align:center}
+.cnl small{font:400 11px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;color:#dfe6f2;letter-spacing:.02em;text-shadow:0 1px 2px rgba(6,10,20,.9);white-space:nowrap}
+.cnl b{font:italic 600 21px/1 "Cormorant Garamond",Georgia,serif;color:#f3d993;letter-spacing:.01em;text-shadow:0 1px 3px rgba(6,10,20,.85);white-space:nowrap}
+.cnl.corner{position:absolute;top:max(6px,env(safe-area-inset-top,0px));right:max(6px,env(safe-area-inset-right,0px));z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 6px;transform:rotate(22deg);transform-origin:50% 50%;transition:transform .25s ease}
+.cnl.corner .cnfig{width:58px;height:58px;filter:drop-shadow(0 0 6px rgba(243,217,147,.25))}
+.cnl.corner:hover,.cnl.corner:focus-visible{transform:rotate(26deg) translateY(-3px)}
+.cnl.corner:hover .cnfig,.cnl.corner:focus-visible .cnfig{transform:scale(1.04)}
+.cnl:focus-visible{outline:2px solid #f3d993;outline-offset:2px}
+.cntw{position:absolute;inset:0;pointer-events:none}
+.cntw i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6dc;box-shadow:0 0 4px 1px rgba(243,217,147,.6);opacity:.3;animation:cntw 2.8s ease-in-out infinite}
+.cntw i:nth-child(1){left:-4px;top:8px}
+.cntw i:nth-child(2){right:-6px;top:22px;animation-delay:-.9s;width:2px;height:2px}
+.cntw i:nth-child(3){left:6px;bottom:18px;animation-delay:-1.7s;width:2px;height:2px}
+.cntw i:nth-child(4){right:2px;bottom:-4px;animation-delay:-2.3s}
+@keyframes cntw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@media(min-width:900px) and (min-height:601px){.cnl.corner{top:18px;right:26px}.cnl.corner .cnfig{width:84px;height:84px}.cnl.corner small{font-size:13px}.cnl.corner b{font-size:27px}}
+@media(max-width:620px){.cnl.corner{top:max(4px,env(safe-area-inset-top,0px));right:max(2px,env(safe-area-inset-right,0px));padding:2px 4px;transform:rotate(20deg)}.cnl.corner:hover,.cnl.corner:focus-visible{transform:rotate(24deg) translateY(-3px)}.cnl.corner .cnfig{width:42px;height:42px}.cnl.corner small{font-size:9.5px}.cnl.corner b{font-size:17px}}
+@media(max-width:620px) and (prefers-reduced-motion:reduce){.cnl.corner:hover,.cnl.corner:focus-visible{transform:rotate(20deg)}}
+/* results: a small version under the coffee card */
+.cnl.res{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px;padding:10px 12px}
+.cnl.res .cnfig{width:54px;height:54px}
+.cnl.res .cnw{align-items:flex-start;text-align:left}
+.cnl.res small{font-size:12px;color:var(--mute);text-shadow:none}
+.cnl.res b{font-size:22px;text-shadow:none}
+.cnl.res:hover .cnfig,.cnl.res:focus-visible .cnfig{transform:rotate(-6deg) translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.cnl.corner,.cnl .cnfig{transition:none}.cnl.corner:hover,.cnl.corner:focus-visible{transform:rotate(22deg)}.cnl.corner:hover .cnfig,.cnl.res:hover .cnfig,.cnl.corner:focus-visible .cnfig,.cnl.res:focus-visible .cnfig{transform:none}.cntw i{animation:none;opacity:.6}}
 .howlink{background:none!important;box-shadow:none!important;color:var(--mint)!important;text-decoration:underline;text-underline-offset:4px;font-size:16px!important;min-height:36px!important;margin:6px auto 0!important;display:block}
 .howto{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,10,20,.72)}
 .howto[hidden]{display:none}
@@ -2337,6 +2397,14 @@ MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(again){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');document.documentElement.style.removeProperty('--sceneH');$('more')?.remove();S=fresh();$('toast').hidden=true;wakeScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
 // the start page: tonight's number, how it works, and nothing runs until the player is ready
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ ${t}</a>`;
+// the sibling game, Constellation: its logo (Ophiuchus, drawn from real star positions), and its signature bell on hover
+const CN_URL='https://medconstellation.org',CNFIG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" class="cnfig" aria-hidden="true"><defs><radialGradient id="cnSh"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".3" stop-color="#f3d993" stop-opacity=".3"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="#8fcbb0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><polyline points="214.0,41.7 228.0,62.8 218.9,80.6 212.2,89.0 213.6,123.3 182.5,128.8 115.2,164.1 97.7,175.2 93.4,164.3 74.3,150.8 72.1,124.4 49.6,121.0 12.0,90.3"/><line x1="216.6" y1="23.2" x2="210.1" y2="29.9"/><line x1="210.1" y1="29.9" x2="203.2" y2="40.6"/><line x1="203.2" y1="40.6" x2="214.0" y2="41.7"/><line x1="214.0" y1="41.7" x2="216.6" y2="23.2"/></g><g stroke="#dcb560" stroke-width="1.5" stroke-linecap="round" opacity=".9"><line x1="100.3" y1="54.0" x2="139.8" y2="67.8"/><line x1="100.3" y1="54.0" x2="90.5" y2="88.7"/><line x1="139.8" y1="67.8" x2="169.0" y2="99.9"/><line x1="169.0" y1="99.9" x2="186.9" y2="124.4"/><line x1="186.9" y1="124.4" x2="182.5" y2="128.8"/><line x1="90.5" y1="88.7" x2="85.7" y2="96.7"/><line x1="85.7" y1="96.7" x2="74.3" y2="150.8"/><line x1="139.8" y1="67.8" x2="161.6" y2="154.2"/><line x1="161.6" y1="154.2" x2="126.1" y2="176.6"/><line x1="126.1" y1="176.6" x2="90.5" y2="88.7"/><line x1="126.1" y1="176.6" x2="115.2" y2="199.9"/><line x1="115.2" y1="199.9" x2="114.4" y2="216.8"/></g><circle cx="100.3" cy="54.0" r="10.3" fill="url(#cnSh)"/><circle cx="100.3" cy="54.0" r="3.4" fill="#fff8e6"/><circle cx="139.8" cy="67.8" r="7.2" fill="url(#cnSh)"/><circle cx="139.8" cy="67.8" r="2.4" fill="#fff8e6"/><circle cx="90.5" cy="88.7" r="8.3" fill="url(#cnSh)"/><circle cx="90.5" cy="88.7" r="2.8" fill="#fff8e6"/><circle cx="85.7" cy="96.7" r="5.5" fill="url(#cnSh)"/><circle cx="85.7" cy="96.7" r="1.8" fill="#fff8e6"/><circle cx="74.3" cy="150.8" r="6.9" fill="url(#cnSh)"/><circle cx="74.3" cy="150.8" r="2.3" fill="#fff8e6"/><circle cx="169.0" cy="99.9" r="5.5" fill="url(#cnSh)"/><circle cx="169.0" cy="99.9" r="1.8" fill="#fff8e6"/><circle cx="186.9" cy="124.4" r="8.6" fill="url(#cnSh)"/><circle cx="186.9" cy="124.4" r="2.9" fill="#fff8e6"/><circle cx="182.5" cy="128.8" r="7.2" fill="url(#cnSh)"/><circle cx="182.5" cy="128.8" r="2.4" fill="#fff8e6"/><circle cx="161.6" cy="154.2" r="8.9" fill="url(#cnSh)"/><circle cx="161.6" cy="154.2" r="3.0" fill="#fff8e6"/><circle cx="126.1" cy="176.6" r="9.4" fill="url(#cnSh)"/><circle cx="126.1" cy="176.6" r="3.1" fill="#fff8e6"/><circle cx="114.4" cy="216.8" r="6.9" fill="url(#cnSh)"/><circle cx="114.4" cy="216.8" r="2.3" fill="#fff8e6"/><circle cx="115.2" cy="199.9" r="3.8" fill="url(#cnSh)"/><circle cx="115.2" cy="199.9" r="1.3" fill="#fff8e6"/><circle cx="214.0" cy="41.7" r="5.8" fill="url(#cnSh)"/><circle cx="214.0" cy="41.7" r="1.9" fill="#fff8e6"/><circle cx="203.2" cy="40.6" r="5.2" fill="url(#cnSh)"/><circle cx="203.2" cy="40.6" r="1.7" fill="#fff8e6"/><circle cx="210.1" cy="29.9" r="4.7" fill="url(#cnSh)"/><circle cx="210.1" cy="29.9" r="1.6" fill="#fff8e6"/><circle cx="216.6" cy="23.2" r="3.5" fill="url(#cnSh)"/><circle cx="216.6" cy="23.2" r="1.2" fill="#fff8e6"/><circle cx="228.0" cy="62.8" r="5.5" fill="url(#cnSh)"/><circle cx="228.0" cy="62.8" r="1.8" fill="#fff8e6"/><circle cx="218.9" cy="80.6" r="8.9" fill="url(#cnSh)"/><circle cx="218.9" cy="80.6" r="3.0" fill="#fff8e6"/><circle cx="212.2" cy="89.0" r="5.8" fill="url(#cnSh)"/><circle cx="212.2" cy="89.0" r="1.9" fill="#fff8e6"/><circle cx="213.6" cy="123.3" r="6.4" fill="url(#cnSh)"/><circle cx="213.6" cy="123.3" r="2.1" fill="#fff8e6"/><circle cx="115.2" cy="164.1" r="4.1" fill="url(#cnSh)"/><circle cx="115.2" cy="164.1" r="1.4" fill="#fff8e6"/><circle cx="97.7" cy="175.2" r="6.4" fill="url(#cnSh)"/><circle cx="97.7" cy="175.2" r="2.1" fill="#fff8e6"/><circle cx="93.4" cy="164.3" r="4.1" fill="url(#cnSh)"/><circle cx="93.4" cy="164.3" r="1.4" fill="#fff8e6"/><circle cx="72.1" cy="124.4" r="3.3" fill="url(#cnSh)"/><circle cx="72.1" cy="124.4" r="1.1" fill="#fff8e6"/><circle cx="49.6" cy="121.0" r="6.9" fill="url(#cnSh)"/><circle cx="49.6" cy="121.0" r="2.3" fill="#fff8e6"/><circle cx="12.0" cy="90.3" r="4.7" fill="url(#cnSh)"/><circle cx="12.0" cy="90.3" r="1.6" fill="#fff8e6"/></svg>`;
+const CNL=k=>`<a class="cnl ${k}" href="${CN_URL}" target="_blank" rel="noopener" aria-label="Constellation, our sibling game: relight the night sky">${k==='corner'?'<span class="cntw" aria-hidden="true"><i></i><i></i><i></i><i></i></span>':''}${CNFIG}<span class="cnw"><small>Relight the night sky</small><b>Constellation</b></span></a>`;
+let CNGEST=false,CNT=0;addEventListener('pointerdown',()=>CNGEST=true,{capture:true,once:true});addEventListener('keydown',()=>CNGEST=true,{capture:true,once:true});
+function cnBell(f,t0,dur,vol){const a=AC;[[1,1],[2.76,.28],[5.4,.09]].forEach(([h,v])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol*v,t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+dur/h**.5);o.connect(g).connect(SFXB);o.start(t0);o.stop(t0+dur+.1)})}
+function cnChime(){const n=performance.now();if(!CNGEST||n-CNT<700)return;CNT=n;const a=audio();if(!a||!SFXB)return;const t0=a.currentTime+.02;[523.25,659.25,783.99].forEach((f,i)=>cnBell(f,t0+i*.11,1.6,.08))}
+addEventListener('pointerover',e=>{const l=e.target.closest?.('.cnl');if(l&&e.pointerType==='mouse'&&!l.contains(e.relatedTarget))cnChime()});
+addEventListener('click',e=>{if(e.target.closest?.('.cnl'))cnChime()});
 // Wake Up only appears on the end screen, so a night can't be abandoned halfway
 const wakeVis=()=>{$('wake').style.display='none'};
 if(window.visualViewport){const vv=visualViewport,kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',(k>60?k:0)+'px');if(k>60)scrollTo(0,0)};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
@@ -2349,14 +2417,14 @@ function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}
 function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preventScroll:true})}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
 function intro(){clearInterval(tick);wakeVis();clearOv();
- card.innerHTML=`<div class="px main intro">
+ card.innerHTML=`<div class="px main intro open"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · 1v1':''}</p>
  <p class="q">Don't follow the flock.</p>${vsIntro()}
- <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}
- <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink vslink" id="vsStart" aria-expanded="false">⚔ Play a friend live</button>'}</div>${VS?'':`<div class="vsstart" id="vsStartBox" hidden>${vsBox('live')}</div>`}
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink vslink" id="vsStart" aria-expanded="false">⚔ Play a friend live</button>'}</div>${VS?'':`<div class="vsstart" id="vsStartBox" hidden>${vsBox('live')}</div>`}
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
- ${COFFEE('Free to play. Tips keep new prompts coming')}</div>`;
+ ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${CNL('corner')}`;
  $('how').onclick=howOpen;vsSheep();
  if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip');if(open)$('vsStartBox').scrollIntoView({behavior:'smooth',block:'nearest'})};vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
  if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep 1v1: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
@@ -2539,7 +2607,7 @@ function end(){wakeVis();
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">WAKE UP</button></div>
  <p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
- <div class="end-r${side?'':' solo'}">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><b>Buy the sheep a coffee</b><span>Black Sheep is free. Tips keep new prompts coming every week.</span><i>BUY A COFFEE</i></a></div></div>
+ <div class="end-r${side?'':' solo'}">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><b>Buy the sheep a coffee</b><span>Black Sheep is free. Tips keep new prompts coming every week.</span><i>BUY A COFFEE</i></a>${CNL('res')}</div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(P[i].q)}</span>
   <span class="rv-you${r.k<0?' miss':''}"><i>${MOONS[lvl(r)]}</i><span>You said <b>${yours(r,i)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span></summary>
   <div class="rv-body" data-i="${i}"></div></details>`).join('')}</div>`;
