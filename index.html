@@ -2398,14 +2398,21 @@ function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=54,T
  lo=Math.max(0,Math.min(lo,s)-30);hi=Math.min(MAXPTS,Math.max(hi,s)+30);if(hi-lo<160){const m=(hi+lo)/2;lo=Math.max(0,Math.round(m-80));hi=Math.min(MAXPTS,lo+160)}
  // smooth the histogram into a curve (Gaussian kernel), then draw it as pixel columns
  let mu=0,v=0;h.forEach((c,i)=>mu+=c*i);mu/=n;h.forEach((c,i)=>v+=c*(i-mu)**2);const sd=Math.sqrt(v/n)||30,bw=Math.max(10,1.06*sd*Math.pow(n,-.2));
- const cols=80,cw=W/cols,dens=[];for(let k=0;k<cols;k++){const xv=lo+(k+.5)*(hi-lo)/cols;let d=0;for(let i=0;i<=MAXPTS;i++)if(h[i])d+=h[i]*Math.exp(-.5*((xv-i)/bw)**2);dens.push(d)}
- const mx=Math.max(...dens)||1,ys=s=>Tp+(H-Tp-B)*(1-s),you=Math.max(0,Math.min(cols-1,Math.floor((s-lo)/(hi-lo)*cols)));
- for(let k=0;k<cols;k++){const top=Math.round(ys(dens[k]/mx)),x0=Math.round(k*cw),w=Math.round((k+1)*cw)-x0-2;
-  x.fillStyle=k<you?'#86c5be':k===you?'#f0c674':'#34496b';x.fillRect(x0,top,w,H-B-top);
-  x.fillStyle=k<you?'#bfe6e0':k===you?'#ffe3a3':'#4a6390';x.fillRect(x0,top,w,4)}
- x.fillStyle='rgba(200,212,230,.35)';x.fillRect(0,H-B,W,3);
- // you: a marker over your column
- const px=Math.round(you*cw+cw/2),py=ys(dens[you]/mx);x.fillStyle='#fff';x.fillRect(px-3,Tp-6,6,py-Tp+2);
+ // smooth the histogram into one curve (Gaussian kernel), sampled finely so it draws as a clean line
+ const N=240,dens=[];for(let k=0;k<=N;k++){const xv=lo+k*(hi-lo)/N;let d=0;for(let i=0;i<=MAXPTS;i++)if(h[i])d+=h[i]*Math.exp(-.5*((xv-i)/bw)**2);dens.push(d)}
+ const mx=Math.max(...dens)||1,X=k=>k/N*W,Y=k=>Tp+(H-Tp-B)*(1-dens[k]/mx),base=H-B,fy=Math.max(0,Math.min(N,(s-lo)/(hi-lo)*N)),px=Math.round(fy/N*W);
+ const path=()=>{x.beginPath();x.moveTo(0,base);for(let k=0;k<=N;k++)x.lineTo(X(k),Y(k));x.lineTo(W,base);x.closePath()};
+ // fill: the part of the flock you slept deeper than, then the rest
+ x.save();path();x.clip();
+ let g=x.createLinearGradient(0,Tp,0,base);g.addColorStop(0,'rgba(134,197,190,.55)');g.addColorStop(1,'rgba(134,197,190,.08)');x.fillStyle=g;x.fillRect(0,0,px,base);
+ g=x.createLinearGradient(0,Tp,0,base);g.addColorStop(0,'rgba(74,99,144,.45)');g.addColorStop(1,'rgba(74,99,144,.06)');x.fillStyle=g;x.fillRect(px,0,W-px,base);x.restore();
+ // the curve itself
+ x.lineWidth=6;x.lineJoin='round';x.lineCap='round';x.beginPath();for(let k=0;k<=N;k++)k?x.lineTo(X(k),Y(k)):x.moveTo(X(k),Y(k));
+ g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#86c5be');g.addColorStop(Math.min(1,px/W),'#bfe6e0');g.addColorStop(Math.min(1,px/W+.001),'#6f88b6');g.addColorStop(1,'#6f88b6');x.strokeStyle=g;x.stroke();
+ x.fillStyle='rgba(200,212,230,.35)';x.fillRect(0,base,W,3);
+ // you: one line from the baseline up past the curve
+ const ky=Math.round(fy),py=Y(ky);x.fillStyle='#f0c674';x.fillRect(px-3,Tp-6,6,base-Tp+6);x.beginPath();x.arc(px,py,11,0,Math.PI*2);x.fillStyle='#fff';x.fill();x.lineWidth=5;x.strokeStyle='#f0c674';x.stroke();
+ x.fillStyle='#f0c674';
  x.font='500 38px "Pixelify Sans",system-ui,sans-serif';x.textBaseline='bottom';x.textAlign=px<80?'left':px>W-80?'right':'center';x.fillText('YOU',px<80?px-3:px>W-80?px+3:px,Tp-10);
  x.font='400 34px "Pixelify Sans",system-ui,sans-serif';x.fillStyle='rgba(200,212,230,.8)';x.textBaseline='top';
  x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
