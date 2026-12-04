@@ -523,7 +523,12 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 .intro.open .daily{background:none;box-shadow:none;padding:2px 8px;margin:4px 0 2px!important;color:#f4f7fb;font-size:clamp(13px,1.3vw,16px)!important}
 .intro.open .coffee{background:none;box-shadow:none;margin:2px 0 0;padding:4px 8px;color:var(--gold);text-shadow:0 2px 0 rgba(10,16,28,.9);text-decoration:underline;text-decoration-color:rgba(240,198,116,.45);text-underline-offset:4px}
 .intro.open .coffee:hover{text-decoration-color:var(--gold)}
-.intro.open .vsstart{width:100%}
+.livepop{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,10,20,.72)}
+.livepop[hidden]{display:none}
+.livebox{width:min(520px,100%);max-height:100%;overflow-y:auto;zoom:var(--uz);background:var(--panel);padding:20px 22px;text-align:left;box-shadow:0 -4px 0 #f28fbd,0 4px 0 #f28fbd,-4px 0 0 #f28fbd,4px 0 0 #f28fbd,0 10px 0 var(--shadow)}
+.livebox .vsbox{margin:0;padding:0;background:none;box-shadow:none}
+.livebox .vsbox-h{font-size:22px}
+.livebox .row{margin-top:14px}.livebox .row button{flex:1}
 @media(max-width:620px){
  .ov-card .intro.open{padding-top:max(112px,calc(env(safe-area-inset-top,0px) + 104px))}
  .intro.open .sndtip{order:-1!important;margin:10px 0 2px!important}
@@ -2419,17 +2424,20 @@ const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 11 10" aria-hidden="true" shap
 function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('');$('howto').hidden=false;sfx('blip');$('howX').focus({preventScroll:true})}
 function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preventScroll:true})}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
+addEventListener('keydown',e=>{const b=$('vsStartBox');if(e.key==='Escape'&&b&&!b.hidden)$('vsX').onclick()});
 function intro(){clearInterval(tick);wakeVis();clearOv();
  card.innerHTML=`<div class="px main intro open"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · 1v1':''}</p>
  <p class="q">Don't follow the flock.</p>${vsIntro()}
  <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
- <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink vslink" id="vsStart" aria-expanded="false">⚔ Play a friend live</button>'}</div>${VS?'':`<div class="vsstart" id="vsStartBox" hidden>${vsBox('live')}</div>`}
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink vslink" id="vsStart" aria-expanded="false">⚔ Play a friend live</button>'}</div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
- ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${CNL('corner')}`;
+ ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
  $('how').onclick=howOpen;vsSheep();
- if(!VS){$('vsStart').onclick=()=>{const bx=$('vsStartBox'),open=bx.hidden;bx.hidden=!open;$('vsStart').setAttribute('aria-expanded',open);sfx('blip');if(open)$('vsStartBox').scrollIntoView({behavior:'smooth',block:'nearest'})};vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
+ if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
+  $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
+  bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
  if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep 1v1: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
