@@ -504,7 +504,10 @@ html.ending .strip{display:none}
    and the hills, barn and grazing sheep in between stay in view ---------- */
 #card.ov-card:has(>.intro.open){display:block;padding:0;overflow-y:auto}
 #card.ov-card:has(>.intro.open)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:30%;pointer-events:none;z-index:-1;background:linear-gradient(rgba(6,10,20,0),rgba(6,10,20,.55))}
-.ov-card .intro.open{display:flex;flex-direction:column;justify-content:space-between;width:min(640px,100%);min-height:calc(100% / var(--uz));margin:0 auto;padding:clamp(44px,9vh,96px) 18px max(14px,env(safe-area-inset-bottom,0px));background:none;box-shadow:none}
+/* the open page itself is not zoomed (zoom would shrink its full height on big screens and lift the links off the ground); its two groups are */
+html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
+.intro.open>.sky,.intro.open>.grass{zoom:var(--uz)}
+.ov-card .intro.open{display:flex;flex-direction:column;justify-content:space-between;width:min(calc(640px * var(--uz)),100%);min-height:100%;margin:0 auto;padding:clamp(44px,9vh,96px) 18px max(14px,env(safe-area-inset-bottom,0px));background:none;box-shadow:none}
 .intro.open .sky,.intro.open .grass{display:flex;flex-direction:column;align-items:center}
 .intro.open .sky>*,.intro.open .grass>*{max-width:100%}
 .intro.open .mtitle{font-size:clamp(40px,min(12.5vw,10.5vh),88px)!important;margin:0 0 8px;text-shadow:0 4px 0 rgba(10,16,28,.55)}
