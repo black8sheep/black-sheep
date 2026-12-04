@@ -2993,7 +2993,7 @@ function revolverSprite(k,far){return spriteCanvas('rev2'+far,50,32,g=>{const F=
 /* ---------- scenes: one per stage, revealed as the sheep gets there ---------- */
 const cv=$('cv'),mainCtx=cv.getContext('2d'),scene=$('scene');let ctx=mainCtx;
 let EXTC={},GB=0,N1P=null,N1F=null,N1SPL=[],N2R=null,w=0,h=0,EXT=0,ZOOM=1,ZOOMH=470,ZOOMW=470,t=0,gx=0,last=0,G=0,db=null,tr=null,amp=0;
-const TR=[];let wander=0,FDT=1/60;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
+const TR=[];let wander=0,FDT=1/60,AMB=7;const gait={p:0,a:0},WFP=[],WFX=[],WFA=[];
 // turning around, lazily: the sheep pauses a moment, then does a slow, low hop and lands facing the other way
 const TURN={};function turnS(k,target){const st=TURN[k]||(TURN[k]={f:target,tgt:target,t0:-9});if(target!==st.tgt){st.tgt=target;st.t0=t}
  const el=t-st.t0;if(st.f!==st.tgt&&el>=.75)st.f=st.tgt;const turning=el<1&&st.t0>-9;
@@ -3624,7 +3624,8 @@ function draw(){
   fr(x,lo,1,hi-lo+1.5,mix(TRAILBG[s0],s0===4?RAIN[(((Math.floor((x*5-t*120)/30))%7)+7)%7]:STAGES[s0].col,f))}
  drawDreams();
  // grazing cycle at Wake: head up a moment, then down to nibble
- const idle=shown===0&&!tr,am=amble(t+4,56,Math.max(w*.1,28));if(tr&&tr.from===0){const q=Math.max(0,(tr.p-.49)/.51);wander=(draw._w0??0)*(1-q*q*(3-2*q))}else{wander+=((idle?am.x:0)-wander)*.08;draw._w0=wander} /* after lying down it drifts back to centre smoothly as it rises */
+ const idle=shown===0&&!tr;if(idle){if(!draw._idle)AMB=7;AMB+=FDT}draw._idle=idle; /* the amble has its own clock, started at centre stage each time the sheep comes to rest (page load, waking up), so it never slides over to catch up with a cycle already under way */
+ const am=amble(AMB,56,Math.max(w*.1,28));if(tr&&tr.from===0){const q=Math.max(0,(tr.p-.49)/.51);wander=(draw._w0??0)*(1-q*q*(3-2*q))}else{wander+=((idle?am.x:0)-wander)*.08;draw._w0=wander} /* after lying down it drifts back to centre smoothly as it rises */
  const mv=wander-(draw._w??wander);draw._w=wander;gait.p+=Math.abs(mv)/4;gait.a+=(Math.min(1,Math.abs(mv)/FDT/2)-gait.a)*.2;
  const walking=idle&&gait.a>.25,bx=sx+wander;
  // first answer: the sheep lies down where it stands, its eyes drift shut, then it floats off into sleep
