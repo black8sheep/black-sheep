@@ -3658,13 +3658,17 @@ const wakeVis=()=>{$('wake').style.display='none'};
 // shrink innerHeight and slide the page), so measure how far the answer box's container runs below the visible bottom (--kb)
 // and lift the box by that much. While typing, the question rides directly above the answer box (--botH is the box's height)
 // with the stage panel folded away (html.kbd): question and answer sit together just above the keyboard, the scene stays clear
+const COARSE=matchMedia('(pointer:coarse)').matches;
 function isTyping(){const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(button|submit|checkbox|radio)$/.test(a.type)))}
 if(window.visualViewport){const vv=visualViewport,de=document.documentElement,kb=()=>{
  let b=0;const bp=BOT.offsetParent;
  if(isTyping()&&bp&&vv.scale<1.05)b=Math.max(0,Math.round(bp.getBoundingClientRect().bottom-(vv.offsetTop+vv.height)));
- const open=b>80;if(!open)b=0;
+ // touch screens switch to typing mode the moment the box is focused: Safari may not report the keyboard until the page
+ // scrolls, but with the question already sitting just above the box, Safari's own slide to show the box shows both
+ const typing=isTyping()&&vv.scale<1.05,open=typing&&(b>80||COARSE);if(b<=80)b=0;
  de.style.setProperty('--kb',b+'px');de.style.setProperty('--botH',BOT.offsetHeight+'px');de.classList.toggle('kbd',open)};
- const soon=()=>{kb();[60,200,400,700,1000].forEach(d=>setTimeout(kb,d))}; // the keyboard slides in over ~300 ms
+ // the keyboard slides in over ~300 ms, and Safari can be late to report it, so keep checking while the box has focus
+ let poll=0;const soon=()=>{kb();[60,200,400,700,1000].forEach(d=>setTimeout(kb,d));clearInterval(poll);if(isTyping())poll=setInterval(()=>{kb();if(!isTyping())clearInterval(poll)},250)};
  vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);addEventListener('scroll',kb,{passive:true});
  addEventListener('focusin',soon);addEventListener('focusout',soon);addEventListener('input',kb)}
 const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
