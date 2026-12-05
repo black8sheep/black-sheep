@@ -472,7 +472,11 @@ body.rem .gauge .gt i{background:linear-gradient(var(--gold),var(--pink))}
 .sbtns .snd{min-height:32px!important;font-size:13px!important;padding:0 10px!important}
 .ovp{background:rgba(13,21,38,.88);box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge),0 7px 0 rgba(5,10,20,.5);padding:14px 18px}
 body.rem .ovp.q-box{box-shadow:0 -3px 0 var(--gold),0 3px 0 var(--gold),-3px 0 0 var(--gold),3px 0 0 var(--gold),0 7px 0 rgba(5,10,20,.5)}
-.ov-top{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(6px,env(safe-area-inset-top,0px)) + 44px);width:min(720px,calc(100% - 420px))}
+.ov-top{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(6px,env(safe-area-inset-top,0px)) + 44px);width:min(720px,calc(100% - 420px));margin-top:var(--vvTop,0px)}
+/* keyboard open: the question moves to the top of the visible area and the stage panel folds away, so the question stays in view while typing */
+html.kbd .ov-top{top:max(6px,env(safe-area-inset-top,0px))!important}
+html.kbd .ovp.q-box.q-head{display:none}
+html.kbd .topc{opacity:0;pointer-events:none}
 :root{--uz:1;--bar:calc(78px * var(--uz) + env(safe-area-inset-bottom,0px))}
 html.ending{--bar:0px}
 .scene{bottom:0!important} /* the scene runs to the bottom edge; the ground is drawn on down behind the answer box */
@@ -3649,7 +3653,13 @@ addEventListener('pointerover',e=>{const l=e.target.closest?.('.cnl');if(l&&e.po
 addEventListener('click',e=>{if(e.target.closest?.('.cnl'))cnChime()});
 // Wake Up only appears on the end screen, so a night can't be abandoned halfway
 const wakeVis=()=>{$('wake').style.display='none'};
-if(window.visualViewport){const vv=visualViewport,kb=()=>{const k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',(k>60?k:0)+'px');if(k>60)scrollTo(0,0)};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
+// on-screen keyboard: lift the answer box above it, and since iPhone and iPad Safari also slide the whole page up to show the
+// box (pushing the question off the top), pin the question to the top of what is still visible (--vvTop) and fold the stage
+// panel away (html.kbd) so the question and the answer box both stay in view while typing
+if(window.visualViewport){const vv=visualViewport,de=document.documentElement,kb=()=>{
+ const open=vv.scale<1.05&&innerHeight-vv.height>120,top=open?Math.max(0,Math.round(vv.offsetTop)):0,k=open?Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop)):0;
+ de.style.setProperty('--kb',k+'px');de.style.setProperty('--vvTop',top+'px');de.classList.toggle('kbd',open);if(open&&!top)scrollTo(0,0)};
+ vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
 const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span>START THE NIGHT</span><svg class="ps" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v7H3zM0 3h7v1H0zM2 2h3v3H2z" fill="currentColor"/></svg></button>`;
 // a quiet nudge under the start button: pixel headphones and a little equalizer that dances
