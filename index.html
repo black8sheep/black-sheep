@@ -452,8 +452,10 @@ body.rem .qrow .stg b{color:#f6d697}
 .topc{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
 .moons{display:flex;gap:5px;font-size:15px;line-height:1.2;filter:drop-shadow(0 1px 1px rgba(5,10,20,.7))}
 .moons span{opacity:.32;transition:opacity .4s}.moons span.done{opacity:.95}.moons span.now{opacity:.95;transform:translateY(-1px);filter:drop-shadow(0 0 3px rgba(240,198,116,.9))}
-.topc .mus{pointer-events:auto;background:none!important;box-shadow:none!important;min-height:0!important;padding:1px 8px!important;margin:0!important;font-size:12px!important;letter-spacing:.06em;color:rgba(233,238,246,.62)!important;text-shadow:0 1px 0 #0a101c}
-.topc .mus:hover{color:var(--ink)!important}.topc .mus:active{transform:none}
+.topc .mus{pointer-events:auto;background:rgba(10,16,28,.55)!important;box-shadow:0 -2px 0 rgba(233,238,246,.32),0 2px 0 rgba(233,238,246,.32),-2px 0 0 rgba(233,238,246,.32),2px 0 0 rgba(233,238,246,.32)!important;min-height:0!important;padding:4px 11px 3px!important;margin:4px 0 0!important;font-size:14px!important;line-height:1.2;letter-spacing:.06em;color:#f4f7fb!important;text-shadow:0 1px 0 #0a101c}
+.topc .mus[aria-pressed="false"]{color:#aab6c9!important;background:rgba(10,16,28,.4)!important}
+.topc .mus:hover,.topc .mus:focus-visible{color:#fff!important;background:rgba(10,16,28,.75)!important}.topc .mus:active{transform:none}
+@media(min-width:900px) and (min-height:601px){.topc .mus{font-size:15px!important;padding:5px 13px 4px!important}}
 .gauge{display:none!important;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));top:max(58px,calc(env(safe-area-inset-top,0px) + 52px));height:min(42%,300px);width:46px;pointer-events:none}
 .gauge .gt{position:absolute;right:0;top:0;bottom:0;width:10px;background:rgba(13,21,38,.82);box-shadow:0 -2px 0 var(--edge),0 2px 0 var(--edge),-2px 0 0 var(--edge),2px 0 0 var(--edge)}
 .gauge .gt i{position:absolute;left:0;right:0;top:0;height:0;background:var(--gold);transition:height .8s}
@@ -502,7 +504,8 @@ html.ending .strip{display:none}
 .px.main.intro .sndtip{order:-1;margin:16px 0 2px}
 /* ---------- start page, open sky: no panel. The words sit in the sky up top, the links on the grass at the bottom,
    and the hills, barn and grazing sheep in between stay in view ---------- */
-#card.ov-card:has(>.intro.open){display:block;padding:0;overflow-y:auto}
+#card.ov-card:has(>.intro.open){display:block;padding:0;overflow-y:auto;pointer-events:none} /* full-screen, so let taps fall through to the header (music toggle) between the groups */
+#card.ov-card:has(>.intro.open) .sky,#card.ov-card:has(>.intro.open) .grass,#card.ov-card:has(>.intro.open) .livepop,#card.ov-card:has(>.intro.open) .cnl.corner{pointer-events:auto}
 #card.ov-card:has(>.intro.open)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:30%;pointer-events:none;z-index:-1;background:linear-gradient(rgba(6,10,20,0),rgba(6,10,20,.55))}
 /* the open page itself is not zoomed (zoom would shrink its full height on big screens and lift the links off the ground); its two groups are */
 html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
@@ -613,7 +616,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
   <canvas id="hyp" width="328" height="156" hidden></canvas>
   <div id="top" class="ov-top"></div>
   <div class="sbtns" id="sbtns"></div>
-  <div class="topc"><div class="mrow"><div class="moons" id="moons" aria-label="Prompt progress"></div></div><div class="opp" id="opp" hidden aria-live="polite"></div><button class="snd mus" id="mus" aria-pressed="true">♪ ON</button></div>
+  <div class="topc"><div class="mrow"><div class="moons" id="moons" aria-label="Prompt progress"></div></div><div class="opp" id="opp" hidden aria-live="polite"></div><button class="snd mus" id="mus" aria-pressed="true">♪ MUSIC ON</button></div>
   <div class="toast" id="toast" hidden><b id="tB"></b><span id="tS"></span></div>
  </div>
 
@@ -3455,7 +3458,7 @@ try{musStart()}catch(e){}
   const go=()=>{MUS.next=0;musTick()};if(a.state==='running')go();else a.resume().then(go).catch(()=>{})};
  ['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,lift,{passive:true,capture:true}))}
 
-function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
+function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ MUSIC OFF':'♪ MUSIC ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
 $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem('bs-music',MUS.off?'off':'on')}catch(e){}
  if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(MUS.off?0:MST[Math.max(0,MUS.st)].vol,AC.currentTime,.15)}if(!MUS.off){MUS.next=0;MUS.st=-1}musBtn()});musBtn();
 // leaving or refreshing: fade the music out first so nothing gets clipped into a stray ting, then go quiet
