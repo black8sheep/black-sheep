@@ -363,6 +363,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 /* 1v1: play a friend live, right beside Start in the 1v1 pink */
 .v1btn{flex:none;min-height:clamp(52px,6vw,60px);display:flex;align-items:center;justify-content:center;gap:.35em;white-space:nowrap;font:600 clamp(19px,5.4vw,27px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;color:#2a1426;
  background:linear-gradient(#f9bfd9 0 45%,#f28fbd 45% 100%);text-shadow:0 2px 0 #fcd9e8;padding:0 18px}
+@media(max-width:360px){.intro .row .v1btn{padding:0 9px;font-size:16px;letter-spacing:.03em}.intro .row .play{padding:0 8px}}
 .intro .row .v1btn{box-shadow:0 -4px 0 #b8577f,0 4px 0 #b8577f,-4px 0 0 #b8577f,4px 0 0 #b8577f,0 8px 0 var(--shadow)}
 .v1btn:hover{background:linear-gradient(#fbd3e5 0 45%,#f6a8cb 45% 100%)}
 .v1btn span{font-size:.85em}
@@ -677,8 +678,8 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
   <p>Links to other sites, such as Constellation and Buy Me a Coffee, are there for convenience, and those sites' own terms apply. Tips are voluntary and unlock nothing.</p>
   <p class="tlab">Privacy</p>
   <p>No accounts, no ads, no tracking cookies and no third-party analytics.</p>
-  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for 1v1, and your music setting.</p>
-  <p><b>Sent to the server:</b> when you finish a night, your total score with the random ID, to draw that night's percentile curve. Scores are deleted after about 60 days. In a live 1v1 room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
+  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, and your music setting.</p>
+  <p><b>Sent to the server:</b> when you finish a night, your total score with the random ID, to draw that night's percentile curve. Scores are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
   <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
   <p class="tlab">Changes and law</p>
@@ -3741,8 +3742,8 @@ function intro(){clearInterval(tick);wakeVis();clearOv();
  card.innerHTML=`<div class="px main intro open"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
- <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · 1v1':''}</p>${vsIntro()}
- <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="1v1: play a friend live"><span aria-hidden="true">⚔</span>1V1</button>')}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
+ <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · duel':''}</p>${vsIntro()}
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
  <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
@@ -3750,7 +3751,7 @@ function intro(){clearInterval(tick);wakeVis();clearOv();
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
- if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep 1v1: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
+ if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep duel: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
@@ -3913,7 +3914,7 @@ function end(){wakeVis();
  const moons=S.res.map(r=>MOONS[lvl(r)]).join('');
  let txt=`Black Sheep #${day}\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'} · ${tot} pts\n${moons}\n${SLEEPQ[c]}\n${SITE}`;
  clearOv();pinScene();document.documentElement.classList.add('ending');
- if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(VS||LIVE?'1V1 RESULT':'YOUR NIGHT')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
+ if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(VS||LIVE?'DUEL RESULT':'YOUR NIGHT')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  const ch=VS&&VS.mode==='challenge',mine=ch?{n:MYNAME,res:resOf(meP(),true),me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null;
  const side=LIVE?'':ch?vsBox('back'):VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new');
  card.innerHTML=`<div class="endwrap endgrid"><div class="end-l">${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':''}
@@ -3967,8 +3968,8 @@ function vsCard(A,B){
  const rows=A.res.map((r,i)=>{const q=B.res[i];return `<details class="vs-row"><summary>${side(r,i,r.p>q.p,'')}<span class="vs-no">${i+1}</span>${side(q,i,q.p>r.p,' r')}</summary>
   <div class="rv-body"><p class="rv-lab">Prompt</p><p class="vs-q">${esc(P[i].q)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],r.k,q.k)}</div></details>`}).join('');
  const nA=vsName(A),nB=vsName(B);
- return `<div class="vs" role="group" aria-label="1v1 result">
- <div class="sc-top"><b>1V1 · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
+ return `<div class="vs" role="group" aria-label="Duel result">
+ <div class="sc-top"><b>DUEL · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
  <div class="vs-head">${pl(A,ta,out,false)}<span class="vs-mid">VS</span>${pl(B,tb,-out,true)}</div>
  <p class="vs-res">${head}</p><p class="vs-sub">${sub}</p>
  <div class="vs-key"><span>${nA}</span><span>${nB}</span></div>
@@ -3993,16 +3994,16 @@ function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); /
 // a little pixel crown, centred on x with its base at y (scene units)
 const CRX=[14.5,-10],EAR=[7.75,-8.25]; // EAR: the ear the loser's megaphone aims at // where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
 function vsIntro(){if(!VS)return '';
- if(VS.mode==='mineinv')return `<div class="vsin"><p class="vsin-t">This is your 1v1 invite</p><p class="vsin-s">Send it to a friend. They play first and send their night back to you; you play it next and you both see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
+ if(VS.mode==='mineinv')return `<div class="vsin"><p class="vsin-t">This is your duel invite</p><p class="vsin-s">Send it to a friend. They play first and send their night back to you; you play it next and you both see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='invite')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
-  <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> invited you to a 1v1</p><p class="vsin-s">You go first. Play the 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}, then send your night back so they can play it.</p></div>`;
- if(VS.mode==='mine')return `<div class="vsin"><p class="vsin-t">This is your 1v1 link</p><p class="vsin-s">Send it to a friend. They play the same 7 prompts, then send their result back to you.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
+  <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> invited you to a duel</p><p class="vsin-s">You go first. Play the 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}, then send your night back so they can play it.</p></div>`;
+ if(VS.mode==='mine')return `<div class="vsin"><p class="vsin-t">This is your duel link</p><p class="vsin-s">Send it to a friend. They play the same 7 prompts, then send their result back to you.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='challenge')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
-  <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> challenged you to a 1v1</p><p class="vsin-s">Same 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}. Their score stays hidden until you finish.</p></div>`;
+  <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> challenged you to a duel</p><p class="vsin-s">Same 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}. Their score stays hidden until you finish.</p></div>`;
  return ''}
-const VSBOX={new:['⚔ 1v1','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
- invite:['⚔ 1v1',"Your friend plays tonight's prompts first and sends you their night. You play it next, then you both see who slept deeper.",'SEND INVITE'],
- live:['⚔ Live 1v1',"Send a friend the link. Same 7 prompts, same time.",'CREATE ROOM'],
+const VSBOX={new:['⚔ Duel','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
+ invite:['⚔ Duel',"Your friend plays tonight's prompts first and sends you their night. You play it next, then you both see who slept deeper.",'SEND INVITE'],
+ live:['⚔ Live duel',"Send a friend the link. Same 7 prompts, same time.",'CREATE ROOM'],
  back:['Send it back','Send your result to WHO so they see who won too.','SEND RESULT'],
  reply:['Your turn to send','Send your night to WHO. They play it next, then you both see who slept deeper.','SEND TO WHO']};
 function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',kind==='reply'?(VS.p[0].n?who.toUpperCase():'FRIEND'):who));
@@ -4015,13 +4016,13 @@ function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const
  go.onclick=()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}
   const tot=total(),c=cur(),st=c===4?'REM':STAGES[c].n;
   if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}`;return}
-  if(kind==='invite')return vsShare(`${MYNAME?MYNAME+' invited you':"You're invited"} to a Black Sheep 1v1 (Night #${DAYN}). Play it, then send me your result 🐑`,vsLink([{i:ME,n:MYNAME,r:[]}]),go,$('vsMsg'));
+  if(kind==='invite')return vsShare(`${MYNAME?MYNAME+' invited you':"You're invited"} to a Black Sheep duel (Night #${DAYN}). Play it, then send me your result 🐑`,vsLink([{i:ME,n:MYNAME,r:[]}]),go,$('vsMsg'));
   if(kind==='reply')return vsShare(`Your turn! I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Play it and see who slept deeper 🐑`,vsLink([meP()]),go,$('vsMsg'));
   if(kind==='new')vsShare(`I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Can you sleep deeper? 🐑`,vsLink([meP()]),go,$('vsMsg'));
-  else vsShare(`I took your Black Sheep 1v1 (Night #${DAYN}). See who slept deeper 🐑`,vsLink([VS.p[0],meP()]),go,$('vsMsg'))}}
+  else vsShare(`I took your Black Sheep duel (Night #${DAYN}). See who slept deeper 🐑`,vsLink([VS.p[0],meP()]),go,$('vsMsg'))}}
 // phones get the share sheet; everywhere else the message and link go on the clipboard
 async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
- if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Black Sheep 1v1',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Black Sheep duel',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError')return}}
  const all=`${text}\n${url}`;let ok=false;try{await navigator.clipboard.writeText(all);ok=true}catch(e){}
  if(!ok){try{const ta=document.createElement('textarea');ta.value=all;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
  if(ok){const o=btn.textContent;btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
@@ -4062,7 +4063,7 @@ function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both
    <span class="lb-st">${X.ready?'READY':X.on?'not ready':'away'}</span></div>`:`<div class="vs-p lb empty"><span class="lb-wait">z<i>z</i><i>z</i></span><b class="vs-n">Waiting…</b><span class="lb-st">send the link</span></div>`;
  const html=`<div class="px main intro live">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
- <p class="qn">Live 1v1 · Night #${DAYN} · room ${ROOM.c}</p>
+ <p class="qn">Live duel · Night #${DAYN} · room ${ROOM.c}</p>
  <div class="vs-head lb-head">${slot(me||{you:true,on:true},false)}<span class="vs-mid">VS</span>${slot(op,true)}</div>
  <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p>
  <div class="row"><button id="lvGo" class="play lvgo${meR?' on':''}" ${both?'':'disabled'}>${meR?'CANCEL':both?"I'M READY":'WAITING FOR A FRIEND'}</button></div>
@@ -4074,7 +4075,7 @@ function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both
  if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
  const inp=$('vsName');let nt=0;inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
  $('lvGo').onclick=()=>{sfx('blip');liveSend({t:'ready',on:!meR})};
- $('lvShare').onclick=()=>vsShare('⚔️ Black Sheep 1v1',liveURL(),$('lvShare'),$('vsMsg'));
+ $('lvShare').onclick=()=>vsShare('⚔️ Black Sheep duel',liveURL(),$('lvShare'),$('vsMsg'));
  $('lvSolo').onclick=()=>location.href=location.pathname}
 function liveCountdown(at){if(LV.cd)return;card.innerHTML='';S.phase='count';liveOppBar();
  const el=document.createElement('div');el.className='cd';scene.appendChild(el);let lastN=0;
@@ -4087,15 +4088,15 @@ function liveOppBar(){const el=$('opp'),op=liveOpp();if(!el)return;if(!op||!LV.s
  const key=op.r.length+':'+t+':'+op.on;if(el.dataset.k===key&&!el.hidden)return;const bump=el.dataset.k&&el.dataset.k.split(':')[0]!==String(op.r.length);el.dataset.k=key;
  el.innerHTML=`<span class="dot${op.on?' on':''}"></span><b>${esc(op.n||'Friend')}</b><span class="om">${moons}</span><span class="os" style="color:${HYC[st]}">${STAGES[st].n}</span><span class="op">${t}</span>`;el.hidden=false;
  if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
-function liveFull(){clearOv();S.phase='full';card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p><p class="q">This room is full</p><p class="vig">Two sheep are already in this 1v1.</p><div class="row"><button id="lvSolo" class="play">PLAY BLACK SHEEP</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
-function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p><p class="q">Live rooms are napping</p><p class="vig">The live 1v1 couldn't connect right now. You can still play tonight's night solo, then challenge a friend from your results.</p><div class="row"><button id="lvSolo" class="play">PLAY SOLO</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
+function liveFull(){clearOv();S.phase='full';card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p><p class="q">This room is full</p><p class="vig">Two sheep are already in this duel.</p><div class="row"><button id="lvSolo" class="play">PLAY BLACK SHEEP</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
+function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p><p class="q">Live rooms are napping</p><p class="vig">The live duel couldn't connect right now. You can still play tonight's night solo, then challenge a friend from your results.</p><div class="row"><button id="lvSolo" class="play">PLAY SOLO</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
 // results: the friend still playing shows as a waiting card that fills in live, then turns into the full comparison
 function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  const key=op.r.length+':'+liveTot(op.r)+':'+op.on+':'+esc(op.n);if(box.dataset.k===key)return;const was=box.dataset.k;box.dataset.k=key;
  const A={n:MYNAME,res:resOf({r:S.res.map(r=>[r.k,r.p])},true),me:true},B={n:op.n,res:resOf({r:op.r},true),me:false};
  if(op.r.length>=7){box.innerHTML=vsCard(A,B);vsPaint(A,B);if(was&&+was.split(':')[0]<7){const t=A.res.reduce((x,r)=>x+r.p,0),u=B.res.reduce((x,r)=>x+r.p,0);sfx(t>=u?'rem':'stage');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
  const ta=A.res.reduce((x,r)=>x+r.p,0),tb=B.res.reduce((x,r)=>x+r.p,0),nm=esc(op.n||'Your friend');
- box.innerHTML=`<div class="vs vs-wait"><div class="sc-top"><b>LIVE 1V1 · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
+ box.innerHTML=`<div class="vs vs-wait"><div class="sc-top"><b>LIVE DUEL · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
  <div class="vs-head">${vsPl(A,ta,0,false,'done')}<span class="vs-mid">VS</span>${vsPl(B,tb,0,true,`prompt ${Math.min(7,op.r.length+1)} of 7`)}</div>
  <p class="vs-res">WAITING FOR ${nm.toUpperCase()}</p><p class="vs-sub">${op.on?`${nm} is still dreaming. This fills in as they answer.`:`${nm} stepped away. Their answers will show up when they're back.`}</p>
  <div class="wait-moons">${B.res.map(r=>`<span>${MOONS[lvl(r)]}</span>`).join('')}${'<span class="e">·</span>'.repeat(7-B.res.length)}</div></div>`;vsSheep()}
@@ -4104,7 +4105,7 @@ function matchView(){clearInterval(tick);wakeVis();clearOv();S.phase='match';
  const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a,VSSAME),me:mi>=0},B={n:b.n,res:resOf(b,VSSAME),me:false};
  S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
- if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='1V1 RESULT<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
+ if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='DUEL RESULT<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  card.innerHTML=`<div class="endwrap solo"><div>${vsCard(A,B)}
  <div class="row"><button class="copybtn" id="vsHome">${mi>=0?'PLAY BLACK SHEEP':'PLAY TONIGHT'}</button></div>${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div></div>`;
  vsPaint(A,B);$('vsHome').onclick=()=>location.href=location.pathname}
