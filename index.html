@@ -360,6 +360,13 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .play{flex:1;min-height:clamp(52px,6vw,60px);display:flex;align-items:center;justify-content:center;gap:.5em;white-space:nowrap;font:600 clamp(19px,5.4vw,27px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;
  background:linear-gradient(#f8dc9c 0 45%,#f0c674 45% 100%);text-shadow:0 2px 0 #f9e6bd;padding:0 16px}
 .play:hover{background:linear-gradient(#fbe6b4 0 45%,#f6d697 45% 100%)}
+/* 1v1: play a friend live, right beside Start in the 1v1 pink */
+.v1btn{flex:none;min-height:clamp(52px,6vw,60px);display:flex;align-items:center;justify-content:center;gap:.35em;white-space:nowrap;font:600 clamp(19px,5.4vw,27px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;color:#2a1426;
+ background:linear-gradient(#f9bfd9 0 45%,#f28fbd 45% 100%);text-shadow:0 2px 0 #fcd9e8;padding:0 18px}
+.intro .row .v1btn{box-shadow:0 -4px 0 #b8577f,0 4px 0 #b8577f,-4px 0 0 #b8577f,4px 0 0 #b8577f,0 8px 0 var(--shadow)}
+.v1btn:hover{background:linear-gradient(#fbd3e5 0 45%,#f6a8cb 45% 100%)}
+.v1btn span{font-size:.85em}
+@media(max-width:420px){.intro .row .play{font-size:17px;letter-spacing:.03em;padding:0 10px;gap:.4em}.intro .row .v1btn{font-size:17px;padding:0 12px}}
 .play .pm{width:.95em;height:.95em;flex:none}.play .ps{width:.5em;height:.5em;flex:none;margin-top:-.7em;animation:twinkle 1.6s steps(2) infinite}
 @keyframes twinkle{50%{opacity:.25}}
 .coffee{display:block;margin:14px 4px 0;padding:10px 12px;text-align:center;font-size:15px;color:var(--gold);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge)}
@@ -584,6 +591,14 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 .howlink{background:none!important;box-shadow:none!important;color:var(--mint)!important;text-decoration:underline;text-underline-offset:4px;font-size:16px!important;min-height:36px!important;margin:6px auto 0!important;display:block}
 .howto{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,10,20,.72)}
 .howto[hidden]{display:none}
+.termsbox{width:min(620px,100%);text-align:left}
+.termsbox p{font:400 15px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:0;margin:0 0 8px;color:#dfe6f2}
+.termsbox p b{font-weight:700;color:#fff}
+.termsbox .h3{font-family:"Pixelify Sans",system-ui,sans-serif}
+.termsbox .tdate{font-size:13px;color:var(--mute);margin-bottom:12px}
+.termsbox .tlab{margin:14px 0 4px;font:500 13px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.termsbox a{color:var(--mint)}
+.termsbox .row{position:sticky;bottom:-20px;margin:12px -22px -20px;padding:12px 22px 16px;background:var(--panel)}
 .howbox{width:min(560px,100%);max-height:100%;overflow-y:auto;background:var(--panel);padding:20px 22px;box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold),0 10px 0 var(--shadow)}
 .howbox p{margin:0 0 12px;font-size:17px;line-height:1.5;color:#c2cde0}.howbox p b{color:var(--gold);font-weight:500}.howbox .h3{color:var(--gold);font-size:22px}
 .howbox .legend{margin:0 0 14px}.howbox .row button{flex:1}
@@ -643,6 +658,34 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
   <p>Rare answers change its fleece. The rarest unlock a secret look.</p>
   <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
+ <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
+  <p class="h3" id="termsH">TERMS &amp; PRIVACY</p>
+  <p class="tdate">Last updated December 5, 2026</p>
+  <p class="tlab">Not medical advice</p>
+  <p>Black Sheep is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient, or about your own health. In an emergency, call your local emergency number.</p>
+  <p class="tlab">No guarantees</p>
+  <p>Questions, answers, explanations and percentages are written with care, but they can contain errors, simplify, or fall out of date. Answer percentages are estimates, not data from real players. The game is provided as is, without warranties of any kind, and may change, pause or go offline at any time.</p>
+  <p class="tlab">Not affiliated</p>
+  <p>Black Sheep is an independent project. It is not affiliated with or endorsed by the NBME, USMLE, FSMB, the American Psychiatric Association, any medical school or any test-prep company. DSM-5-TR is a trademark of the American Psychiatric Association. Other names belong to their owners and appear only to identify them.</p>
+  <p class="tlab">Fair play</p>
+  <p>Play for personal, non-commercial use. Don't disrupt the site or live rooms, use abusive names, or copy the question bank to republish or sell it.</p>
+  <p class="tlab">Ownership</p>
+  <p>The game, its art and its question bank are &copy; 2026 blacksheep. Fonts are used under the SIL Open Font License.</p>
+  <p class="tlab">Liability</p>
+  <p>To the fullest extent the law allows, the creator is not liable for any loss or harm that comes from using the game or relying on its content.</p>
+  <p class="tlab">Links and tips</p>
+  <p>Links to other sites, such as Constellation and Buy Me a Coffee, are there for convenience, and those sites' own terms apply. Tips are voluntary and unlock nothing.</p>
+  <p class="tlab">Privacy</p>
+  <p>No accounts, no ads, no tracking cookies and no third-party analytics.</p>
+  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for 1v1, and your music setting.</p>
+  <p><b>Sent to the server:</b> when you finish a night, your total score with the random ID, to draw that night's percentile curve. Scores are deleted after about 60 days. In a live 1v1 room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
+  <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
+  <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
+  <p class="tlab">Changes and law</p>
+  <p>These terms may change, and the date above will change with them. Playing after an update means you accept the new version. These terms are governed by the laws of the State of New Jersey, USA.</p>
+  <p class="tlab">Contact</p>
+  <p>Questions or requests: open an issue at <a href="https://github.com/black8sheep/black-sheep/issues" target="_blank" rel="noopener">github.com/black8sheep/black-sheep</a>.</p>
+  <div class="row"><button id="termsX">CLOSE</button></div></div></div>
  <p class="note">Seven prompts a day. Player percentages are hand-seeded estimates for now. Not medical advice.</p>
 </div>
 </div>
@@ -3687,19 +3730,23 @@ const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" 
 const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 11 10" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h5v1H3zM2 1h1v1H2zM8 1h1v1H8zM1 2h1v3H1zM9 2h1v3H9zM0 5h3v5H0zM8 5h3v5H8z" fill="currentColor"/><path d="M1 6h1v3H1zM9 6h1v3H9z" fill="#0d1526" opacity=".35"/></svg><span>Best with sound on</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></p>`;
 // how to play: only reachable from the start screen, as a pop-up
 function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('');$('howto').hidden=false;sfx('blip');$('howX').focus({preventScroll:true})}
+function termsOpen(){$('terms').hidden=false;sfx('blip');$('termsX').focus({preventScroll:true})}
+function termsClose(){$('terms').hidden=true;const l=$('termsL');if(l)l.focus({preventScroll:true})}
 function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preventScroll:true})}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
+$('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 addEventListener('keydown',e=>{const b=$('vsStartBox');if(e.key==='Escape'&&b&&!b.hidden)$('vsX').onclick()});
 function intro(){clearInterval(tick);wakeVis();clearOv();
  card.innerHTML=`<div class="px main intro open"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · 1v1':''}</p>${vsIntro()}
- <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
- <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink vslink" id="vsStart" aria-expanded="false">⚔ Play a friend live</button>'}</div>
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="1v1: play a friend live"><span aria-hidden="true">⚔</span>1V1</button>')}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
- $('how').onclick=howOpen;requestAnimationFrame(fitIntro);vsSheep();
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;requestAnimationFrame(fitIntro);vsSheep();
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
