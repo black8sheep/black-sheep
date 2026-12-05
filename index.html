@@ -450,9 +450,11 @@ html.ending .endwrap{margin:0 auto}
 .qrow .stg{color:var(--mint)}.qrow .stg b{color:var(--gold);font-weight:500}
 body.rem .qrow .stg b{color:#f6d697}
 .topc{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
+/* the music toggle hangs off the left of the moons (which stay centred), not under them, so it never reaches the panels below */
+.topc .mus{position:absolute;right:calc(100% + 8px);top:0;white-space:nowrap}
 .moons{display:flex;gap:5px;font-size:15px;line-height:1.2;filter:drop-shadow(0 1px 1px rgba(5,10,20,.7))}
 .moons span{opacity:.32;transition:opacity .4s}.moons span.done{opacity:.95}.moons span.now{opacity:.95;transform:translateY(-1px);filter:drop-shadow(0 0 3px rgba(240,198,116,.9))}
-.topc .mus{pointer-events:auto;background:rgba(10,16,28,.28)!important;box-shadow:none!important;min-height:0!important;padding:2px 9px!important;margin:3px 0 0!important;font-size:13px!important;line-height:1.2;letter-spacing:.06em;color:#eef2f8!important;text-shadow:0 1px 0 #0a101c,0 0 6px rgba(10,16,28,.8)}
+.topc .mus{pointer-events:auto;background:rgba(10,16,28,.28)!important;box-shadow:none!important;min-height:0!important;padding:2px 8px!important;margin:0!important;font-size:13px!important;line-height:1.2;letter-spacing:.06em;color:#eef2f8!important;text-shadow:0 1px 0 #0a101c,0 0 6px rgba(10,16,28,.8)}
 .topc .mus[aria-pressed="false"]{color:#aab6c9!important}
 .topc .mus:hover,.topc .mus:focus-visible{color:#fff!important;background:rgba(10,16,28,.45)!important}.topc .mus:active{transform:none}
 .gauge{display:none!important;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));top:max(58px,calc(env(safe-area-inset-top,0px) + 52px));height:min(42%,300px);width:46px;pointer-events:none}
