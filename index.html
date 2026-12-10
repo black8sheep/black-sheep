@@ -4094,7 +4094,8 @@ function liveState(){const m=LV.st,me=liveMe(),op=liveOpp();if(!me)return;
  if(S.phase==='lobby')liveLobby();
  liveOppBar();
  if(S.phase==='end')liveEnd()}
-function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
+function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend who arrived by link without a name gets a name box
+ const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
  const slot=(X,flip)=>X?`<div class="vs-p lb ${X.you?'me':'them'}${X.ready?' rdy':''}"><span class="vs-sh" data-skin="plain" data-f="${flip?1:0}"${X.you?'':' data-cap="1"'}></span><b class="vs-n">${X.you?'You':esc(X.n||'Friend')}</b>
    <span class="lb-st">${X.ready?'READY':X.on?'not ready':'away'}</span></div>`:`<div class="vs-p lb empty"><span class="lb-wait">z<i>z</i><i>z</i></span><b class="vs-n">Waiting…</b><span class="lb-st">send the link</span></div>`;
  const html=`<div class="px main intro open live"><div class="sky">
@@ -4105,13 +4106,13 @@ function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both
  <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p></div>
  <div class="grass">
  <div class="row"><button id="lvGo" class="play lvgo${meR?' on':''}" ${both?'':'disabled'}>${meR?'CANCEL':both?"I'M READY":'WAITING FOR A FRIEND'}</button></div>
- <div class="lb-share"><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="lvShare" class="vsbtn">${both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
+ <div class="lb-share"><div class="vsform">${LV.askName?`<input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">`:''}<button id="lvShare" class="vsbtn">${both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
  <button class="howlink" id="lvSolo">Play solo instead</button></div></div>`;
- const key=html;if(key===LV.last)return;LV.last=key; // nothing new: leave the page (and the name box) alone
+ const key=html.replace(/value="[^"]*"/,'');if(key===LV.last)return;LV.last=key; // nothing new: leave the page (and any name box) alone
  const focus=document.activeElement?.id==='vsName',val=$('vsName')?.value;
  document.documentElement.classList.add('home');card.innerHTML=html;vsSheep();requestAnimationFrame(fitIntro);
  if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
- const inp=$('vsName');let nt=0;inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
+ const inp=$('vsName');let nt=0;inp?.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
  $('lvGo').onclick=()=>{sfx('blip');liveSend({t:'ready',on:!meR})};
  $('lvShare').onclick=()=>vsShare('⚔️ Black Sheep duel',liveURL(),$('lvShare'),$('vsMsg'));
  $('lvSolo').onclick=()=>location.href=location.pathname}
