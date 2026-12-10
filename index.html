@@ -119,7 +119,7 @@
 .lb-wait i{font-style:normal;font-size:16px;animation:lbz 1.8s steps(3) infinite}.lb-wait i+i{font-size:12px;animation-delay:.6s}
 @keyframes lbz{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
 .lb-msg{margin:6px 0 2px;text-align:center;color:#c2cde0;font-size:15px;min-height:2.6em}
-.lvgo:disabled{opacity:.55;cursor:default;filter:grayscale(.4)}
+.lvgo:disabled{cursor:default;background:#d9cfb8!important;color:#4a4258;box-shadow:0 0 0 4px #9d927c,0 4px 0 4px var(--shadow)!important}
 .lvgo.on{background:var(--mint)!important}
 .lb-share{margin:10px 0 0}
 .vs-note{font:500 12px/1.2 "Pixelify Sans",system-ui,sans-serif;color:var(--mute);letter-spacing:.04em}
@@ -535,6 +535,20 @@ button,.ov-bot #ans,.coffee-big i,.coffee{border-radius:10px}.sbtns .snd{border-
    and the hills, barn and grazing sheep in between stay in view ---------- */
 #card.ov-card:has(>.intro.open){display:block;padding:0;overflow-y:auto;pointer-events:none} /* full-screen, so let taps fall through to the header (music toggle) between the groups */
 #card.ov-card:has(>.intro.open) .sky,#card.ov-card:has(>.intro.open) .grass,#card.ov-card:has(>.intro.open) .livepop,#card.ov-card:has(>.intro.open) .cnl.corner{pointer-events:auto}
+/* duel lobby on the open sky, like the start page: no tinted panels */
+.intro.open.live .lb-head{width:min(460px,100%);margin:16px auto 2px!important;gap:4px!important;align-items:end}
+.intro.open .vs-p.lb,.intro.open .vs-p.lb.me,.intro.open .vs-p.lb.them,.intro.open .vs-p.lb.rdy,.intro.open .vs-p.lb.empty{background:none!important;box-shadow:none!important;border:0;padding:2px 2px 0!important;gap:6px;justify-content:flex-end}
+.intro.open .vs-p.lb .vs-sh{filter:drop-shadow(0 4px 0 rgba(10,16,28,.35))}
+.intro.open .vs-p.lb .vs-n{color:#f4f7fb!important;font-size:20px;text-shadow:0 2px 0 rgba(10,16,28,.9),0 0 10px rgba(10,16,28,.6)!important}
+.intro.open .vs-p.lb .lb-st{padding:5px 10px 4px;border-radius:999px;background:rgba(10,16,28,.55);color:#e6e0f2!important;font-size:12px;font-weight:500!important}
+.intro.open .vs-p.lb.rdy .lb-st{background:var(--mint);color:#0a101c!important}
+.intro.open .lb-wait{color:#f4f7fb;text-shadow:0 2px 0 rgba(10,16,28,.9)}
+.intro.open .lb-head .vs-mid{align-self:center;font-size:24px;text-shadow:0 3px 0 #0a101c,0 0 12px rgba(10,16,28,.6)}
+.intro.open .lb-msg{color:#f4f7fb;margin:12px 0 0;min-height:0;text-shadow:0 2px 0 rgba(10,16,28,.9),0 0 10px rgba(10,16,28,.6)}
+.intro.open .lb-share{width:min(520px,100%);margin:0 0 2px}
+.intro.open .lb-share .vsmsg{text-align:center;text-shadow:0 2px 0 rgba(10,16,28,.9)}
+.intro.open.live .grass{gap:4px}
+@media(max-height:620px){.intro.open.live .q{display:none}}
 #card.ov-card:has(>.intro.open)::after{content:"";position:fixed;left:0;right:0;bottom:0;height:30%;pointer-events:none;z-index:-1;background:linear-gradient(rgba(6,10,20,0),rgba(6,10,20,.55))}
 /* the open page itself is not zoomed (zoom would shrink its full height on big screens and lift the links off the ground); its two groups are */
 html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
@@ -4083,17 +4097,19 @@ function liveState(){const m=LV.st,me=liveMe(),op=liveOpp();if(!me)return;
 function liveLobby(){const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
  const slot=(X,flip)=>X?`<div class="vs-p lb ${X.you?'me':'them'}${X.ready?' rdy':''}"><span class="vs-sh" data-skin="plain" data-f="${flip?1:0}"${X.you?'':' data-cap="1"'}></span><b class="vs-n">${X.you?'You':esc(X.n||'Friend')}</b>
    <span class="lb-st">${X.ready?'READY':X.on?'not ready':'away'}</span></div>`:`<div class="vs-p lb empty"><span class="lb-wait">z<i>z</i><i>z</i></span><b class="vs-n">Waiting…</b><span class="lb-st">send the link</span></div>`;
- const html=`<div class="px main intro live">
+ const html=`<div class="px main intro open live"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
+ <p class="q">Don't follow the flock.</p>
  <p class="qn">Live duel · Night #${DAYN} · room ${ROOM.c}</p>
  <div class="vs-head lb-head">${slot(me||{you:true,on:true},false)}<span class="vs-mid">VS</span>${slot(op,true)}</div>
- <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p>
+ <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p></div>
+ <div class="grass">
  <div class="row"><button id="lvGo" class="play lvgo${meR?' on':''}" ${both?'':'disabled'}>${meR?'CANCEL':both?"I'M READY":'WAITING FOR A FRIEND'}</button></div>
- <div class="vsbox lb-share"><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="lvShare" class="vsbtn">${both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
- <button class="howlink" id="lvSolo">Play solo instead</button></div>`;
+ <div class="lb-share"><div class="vsform"><input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name"><button id="lvShare" class="vsbtn">${both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
+ <button class="howlink" id="lvSolo">Play solo instead</button></div></div>`;
  const key=html;if(key===LV.last)return;LV.last=key; // nothing new: leave the page (and the name box) alone
  const focus=document.activeElement?.id==='vsName',val=$('vsName')?.value;
- card.innerHTML=html;vsSheep();
+ document.documentElement.classList.add('home');card.innerHTML=html;vsSheep();requestAnimationFrame(fitIntro);
  if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
  const inp=$('vsName');let nt=0;inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
  $('lvGo').onclick=()=>{sfx('blip');liveSend({t:'ready',on:!meR})};
