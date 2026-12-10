@@ -149,7 +149,7 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 @keyframes vsang{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-100%) scale(1.25) rotate(8deg)}}
 
 /* big screens: the panels grow with the screen too, a bit more gently than the pixel world behind them */
-.ov-top,.ov-bot,.topc,.flash,.cd,.toast,.more,.howbox,html:not(.ending) #card.ov-card>.px{zoom:var(--uz)}
+.ov-top,.ov-bot,.topc,.homet,.flash,.cd,.toast,.more,.howbox,html:not(.ending) #card.ov-card>.px{zoom:var(--uz)}
 
 @media(max-width:620px){.howbox .legend{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
@@ -466,6 +466,13 @@ body.rem .qrow .stg b{color:#f6d697}
 .moons{display:flex;gap:5px;font-size:15px;line-height:1.2;filter:drop-shadow(0 1px 1px rgba(5,10,20,.7))}
 .moons span{opacity:.32;transition:opacity .4s}.moons span.done{opacity:.95}.moons span.now{opacity:.95;transform:translateY(-1px);filter:drop-shadow(0 0 3px rgba(240,198,116,.9))}
 .topc .mus{pointer-events:auto;background:rgba(10,16,28,.28)!important;box-shadow:none!important;min-height:0!important;padding:2px 8px!important;margin:0!important;font-size:13px!important;line-height:1.2;letter-spacing:.06em;color:#eef2f8!important;text-shadow:0 1px 0 #0a101c,0 0 6px rgba(10,16,28,.8)}
+.homet{position:absolute;z-index:5;left:max(12px,env(safe-area-inset-left,0px));top:max(5px,env(safe-area-inset-top,0px));font:600 17px/1.2 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;color:var(--gold);text-decoration:none;text-shadow:0 2px 0 #0a101c,0 0 8px rgba(10,16,28,.7);white-space:nowrap;padding:2px 2px}
+.homet:hover,.homet:focus-visible{color:#f8dc9c;outline:none}
+html.home .homet,html.home .topc{display:none}
+.topc{left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none;align-items:flex-end}
+html.kbd .homet{opacity:0;pointer-events:none}
+@media(max-width:420px){.homet{font-size:14px;letter-spacing:.03em}}
+@media(max-width:360px){.homet{font-size:12px;letter-spacing:.02em}.moons{gap:3px;font-size:13px}}
 .topc .mus[aria-pressed="false"]{color:#aab6c9!important}
 .topc .mus:hover,.topc .mus:focus-visible{color:#fff!important;background:rgba(10,16,28,.45)!important}.topc .mus:active{transform:none}
 .gauge{display:none!important;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));top:max(58px,calc(env(safe-area-inset-top,0px) + 52px));height:min(42%,300px);width:46px;pointer-events:none}
@@ -648,6 +655,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
   <canvas id="hyp" width="328" height="156" hidden></canvas>
   <div id="top" class="ov-top"></div>
   <div class="sbtns" id="sbtns"></div>
+  <a class="homet" id="homeT" href="./" aria-label="Black Sheep: back to the start">BLACK SHEEP</a>
   <div class="topc"><div class="mrow"><div class="moons" id="moons" aria-label="Prompt progress"></div></div><div class="opp" id="opp" hidden aria-live="polite"></div><button class="snd mus" id="mus" aria-pressed="true">♪ ON</button></div>
   <div class="toast" id="toast" hidden><b id="tB"></b><span id="tS"></span></div>
  </div>
@@ -3690,6 +3698,11 @@ const TOUCH=matchMedia('(pointer:coarse)').matches||MQ.matches;
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
 MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(again){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');document.documentElement.style.removeProperty('--sceneH');$('more')?.remove();S=fresh();$('toast').hidden=true;wakeScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
+
+// the little BLACK SHEEP in the top-left corner goes back to the start page; mid-night it asks first
+$('homeT').onclick=e=>{e.preventDefault();if(LIVE||VS){location.href=location.pathname;return}
+ if((S.phase==='ask'||S.phase==='show')&&S.res.length&&!confirm("Leave tonight's night? Your progress will be lost."))return;
+ sfx('blip');restart()};
 // the start page: tonight's number, how it works, and nothing runs until the player is ready
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ ${t}</a>`;
 // the sibling game, Constellation: its logo (Ophiuchus, drawn from real star positions), and its signature bell on hover
@@ -3742,7 +3755,7 @@ $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.i
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 addEventListener('keydown',e=>{const b=$('vsStartBox');if(e.key==='Escape'&&b&&!b.hidden)$('vsX').onclick()});
-function intro(){clearInterval(tick);wakeVis();clearOv();
+function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElement.classList.add('home');
  card.innerHTML=`<div class="px main intro open"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
@@ -3857,7 +3870,7 @@ function meta(){moonBar();drawHypMini($('hmini'));
  if(still&&w){db=c;tr=null;amp=0;draw()}} // reduced motion: no animation loop, so jump straight to the new stage
 function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textContent=s;t.classList.toggle('rem',!!rem);t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3600)}
 
-function ask(){wakeVis();card.innerHTML='';moonBar();
+function ask(){document.documentElement.classList.remove('home');wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
  const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini'));ovMeasure(); // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><span class="answ"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Your answer" aria-label="Your answer"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1" hidden>✕</button></span><button id="go">DESCEND</button></form>
@@ -3915,7 +3928,7 @@ const SLEEPQ=['Lay awake replaying an awkward conversation from 2014.',
  'Slept like a rock. Pillow drool achieved.',
  'Chased your unconscious desires all night. Still out of reach. Always will be.'];
 const SITE='https://sleepblacksheep.org';
-function end(){wakeVis();
+function end(){document.documentElement.classList.remove('home');wakeVis();
  const tot=total(),c=cur();
  const day=DAYN;
  // rarity per prompt as moon phases: the fuller the moon, the rarer the answer (new moon = no points)
