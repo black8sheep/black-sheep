@@ -539,12 +539,12 @@ button,.ov-bot #ans,.coffee-big i,.coffee{border-radius:10px}.sbtns .snd{border-
 .intro.open.live .lb-head{width:min(460px,100%);margin:16px auto 2px!important;gap:4px!important;align-items:end}
 .intro.open .vs-p.lb,.intro.open .vs-p.lb.me,.intro.open .vs-p.lb.them,.intro.open .vs-p.lb.rdy,.intro.open .vs-p.lb.empty{background:none!important;box-shadow:none!important;border:0;padding:2px 2px 0!important;gap:6px;justify-content:flex-end}
 .intro.open .vs-p.lb .vs-sh{filter:drop-shadow(0 4px 0 rgba(10,16,28,.35))}
-.intro.open .vs-p.lb .vs-n{color:#f4f7fb!important;font-size:20px;text-shadow:0 2px 0 rgba(10,16,28,.9),0 0 10px rgba(10,16,28,.6)!important}
+.intro.open .vs-p.lb .vs-n{color:#0a101c!important;font-size:21px;font-weight:600;text-shadow:0 1px 0 rgba(255,240,230,.45)!important}
 .intro.open .vs-p.lb .lb-st{padding:5px 10px 4px;border-radius:999px;background:rgba(10,16,28,.55);color:#e6e0f2!important;font-size:12px;font-weight:500!important}
 .intro.open .vs-p.lb.rdy .lb-st{background:var(--mint);color:#0a101c!important}
-.intro.open .lb-wait{color:#f4f7fb;text-shadow:0 2px 0 rgba(10,16,28,.9)}
+.intro.open .lb-wait{color:#0a101c;text-shadow:none}
 .intro.open .lb-head .vs-mid{align-self:center;font-size:24px;text-shadow:0 3px 0 #0a101c,0 0 12px rgba(10,16,28,.6)}
-.intro.open .lb-msg{color:#f4f7fb;margin:12px 0 0;min-height:0;text-shadow:0 2px 0 rgba(10,16,28,.9),0 0 10px rgba(10,16,28,.6)}
+.intro.open .lb-msg{color:#0a101c;font-weight:700;margin:12px 0 0;min-height:0;text-shadow:0 1px 0 rgba(255,240,230,.45)}
 .intro.open .lb-share{width:min(520px,100%);margin:0 0 2px}
 .intro.open .lb-share .vsmsg{text-align:center;text-shadow:0 2px 0 rgba(10,16,28,.9)}
 .intro.open.live .grass{gap:4px}
@@ -4057,7 +4057,11 @@ function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const
   if(kind==='new')vsShare(`I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Can you sleep deeper? 🐑`,vsLink([meP()]),go,$('vsMsg'));
   else vsShare(`I took your Black Sheep duel (Night #${DAYN}). See who slept deeper 🐑`,vsLink([VS.p[0],meP()]),go,$('vsMsg'))}}
 // phones get the share sheet; everywhere else the message and link go on the clipboard
+const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/i.test(navigator.userAgent);
 async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
+ // phones: copy the link too, then open Messages with the text filled in, ready to send
+ if(PHONE){const all=`${text}\n${url}`;try{await navigator.clipboard.writeText(all)}catch(e){}
+  location.href=(IOS?'sms:&body=':'sms:?body=')+encodeURIComponent(all);say('Opening Messages… The link is copied too.');return}
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Black Sheep duel',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError')return}}
  const all=`${text}\n${url}`;let ok=false;try{await navigator.clipboard.writeText(all);ok=true}catch(e){}
  if(!ok){try{const ta=document.createElement('textarea');ta.value=all;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
@@ -4103,10 +4107,10 @@ function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend w
  <p class="q">Don't follow the flock.</p>
  <p class="qn">Live duel · Night #${DAYN} · room ${ROOM.c}</p>
  <div class="vs-head lb-head">${slot(me||{you:true,on:true},false)}<span class="vs-mid">VS</span>${slot(op,true)}</div>
- <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send this link to a friend. You start when you both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p></div>
+ <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send a friend the link, then both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p></div>
  <div class="grass">
  <div class="row"><button id="lvGo" class="play lvgo${meR?' on':''}" ${both?'':'disabled'}>${meR?'CANCEL':both?"I'M READY":'WAITING FOR A FRIEND'}</button></div>
- <div class="lb-share"><div class="vsform">${LV.askName?`<input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">`:''}<button id="lvShare" class="vsbtn">${both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
+ <div class="lb-share"><div class="vsform">${LV.askName?`<input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">`:''}<button id="lvShare" class="vsbtn">${PHONE?'TEXT THE LINK':both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
  <button class="howlink" id="lvSolo">Play solo instead</button></div></div>`;
  const key=html.replace(/value="[^"]*"/,'');if(key===LV.last)return;LV.last=key; // nothing new: leave the page (and any name box) alone
  const focus=document.activeElement?.id==='vsName',val=$('vsName')?.value;
