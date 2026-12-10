@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png?v=4">
 <link rel="apple-touch-icon" href="icons/favicon-180.png?v=5">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:title" content="Black Sheep">
 <meta property="og:description" content="A daily neurology and psychiatry trivia game. Rarer answers send a black sheep deeper into sleep.">
 <link rel="canonical" href="https://sleepblacksheep.org/">
@@ -235,6 +236,7 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .vs-p.lb.them{box-shadow:0 -3px 0 #5a4fa6,0 3px 0 #5a4fa6,-3px 0 0 #5a4fa6,3px 0 0 #5a4fa6,inset 0 0 0 2px rgba(236,240,255,.55),0 8px 0 rgba(5,10,20,.45)!important}
 .vs-p.lb.rdy{box-shadow:0 -3px 0 #2f8a68,0 3px 0 #2f8a68,-3px 0 0 #2f8a68,3px 0 0 #2f8a68,inset 0 0 0 2px rgba(159,227,191,.95),0 8px 0 rgba(5,10,20,.45)!important}
 .lb-head .vs-mid{width:30px;text-align:center}
+.cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
 </style>
 <style>
 /* VOICE occasion, a daily arcade game
@@ -688,7 +690,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
  <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
   <p class="h3" id="termsH">TERMS &amp; PRIVACY</p>
-  <p class="tdate">Last updated December 5, 2026</p>
+  <p class="tdate">Last updated December 10, 2026</p>
   <p class="tlab">Not medical advice</p>
   <p>Black Sheep is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient, or about your own health. In an emergency, call your local emergency number.</p>
   <p class="tlab">No guarantees</p>
@@ -705,8 +707,8 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
   <p>Links to other sites, such as Constellation and Buy Me a Coffee, are there for convenience, and those sites' own terms apply. Tips are voluntary and unlock nothing.</p>
   <p class="tlab">Privacy</p>
   <p>No accounts, no ads, no tracking cookies and no third-party analytics.</p>
-  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, and your music setting.</p>
-  <p><b>Sent to the server:</b> when you finish a night, your total score with the random ID, to draw that night's percentile curve. Scores are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
+  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, and the tag of the link you first arrived from (such as a newsletter), if any.</p>
+  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. Scores are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
   <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
   <p class="tlab">Changes and law</p>
@@ -3840,13 +3842,31 @@ function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=54,T
  x.font='500 38px "Pixelify Sans",system-ui,sans-serif';x.textBaseline='bottom';x.textAlign=px<80?'left':px>W-80?'right':'center';x.fillText('YOU',px<80?px-3:px>W-80?px+3:px,Tp-10);
  x.font='400 34px "Pixelify Sans",system-ui,sans-serif';x.fillStyle='rgba(200,212,230,.8)';x.textBaseline='top';
  x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
+// ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
+const gget=k=>{try{return localStorage.getItem('bs-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('bs-'+k,v)}catch(e){}};
+// the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
+const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||'direct';gset('ref',v)}return v})();
+const dayBefore=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-1);return `${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`};
+const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
+// finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
+function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}
+ if(s&&s.d===TODAY)return;const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}))}
+const untilNext=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n),hh=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return hh?`${hh}h ${mm}m`:`${mm}m`};
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let INSTALL=null,CBT=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack()});
+function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
+ el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}New prompts in <b id="cbT">${untilNext()}</b></p>`+
+  (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">ADD TO HOME SCREEN</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'');
+ const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
+ clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return;
   t.innerHTML=`Slept deeper than <b>${Math.min(99,p)}%</b> of the flock`;
   s.textContent=real?`${n.toLocaleString()} sheep played tonight's prompts.`:`Estimated from how often each answer is given${n?` · ${n} sheep so far`:''}.`;
   drawFlock(c,h,tot);return p};
  const est=flockEst();show(est,false,0); // something right away; the real flock replaces it once it loads
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
  if(!d||!Array.isArray(d.h)||!$('flC'))return;
  const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(NIGHT===TODAY?1:0);
  if(NIGHT===TODAY&&h[tot]>0)h[tot]--; // compare against everyone else
@@ -3961,7 +3981,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
   <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>+${r.p}</small></div>`).join('')}</div>
   <p class="tiles-cap">The fuller the moon, the rarer the answer.${S.res.some(r=>r.g)?' 🌞 = gunner.':''}</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
-  <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><canvas id="flC" width="1040" height="440" aria-hidden="true"></canvas><p class="flock-cap" id="flS">&nbsp;</p></div>
+  <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><canvas id="flC" width="1040" height="440" aria-hidden="true"></canvas><p class="flock-cap" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>
  </div>
  <p class="bubble-cap">What your friends will see</p>
  <div class="bubble" id="bub">${esc(txt)}</div>
@@ -3974,7 +3994,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  card.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
   bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],S.res[i].k)}`}));
- drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
+ drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
  $('cp').onclick=async()=>{const b=$('cp');let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
   if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}

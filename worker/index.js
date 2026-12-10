@@ -109,11 +109,16 @@ export class Day {
       if ((await this.ctx.storage.get(key)) === undefined) {
         if (!h) { h = new Array(MAXPTS + 1).fill(0); await this.ctx.storage.setAlarm(Date.now() + KEEP_SCORES); }
         h[s]++;
-        await this.ctx.storage.put({ h, [key]: s });
+        // which link brought this player (first tag they arrived with); capped at 50 tags a night
+        const r = String((b && b.r) || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20) || 'direct';
+        const refs = (await this.ctx.storage.get('refs')) || {};
+        if (refs[r] !== undefined || Object.keys(refs).length < 50) refs[r] = (refs[r] || 0) + 1;
+        await this.ctx.storage.put({ h, refs, [key]: s });
       }
     } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
     h = h || [];
-    return json({ n: h.reduce((a, c) => a + c, 0), h });
+    const refs = (await this.ctx.storage.get('refs')) || {};
+    return json({ n: h.reduce((a, c) => a + c, 0), h, refs });
   }
 
   async alarm() { await this.ctx.storage.deleteAll(); }
