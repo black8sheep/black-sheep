@@ -282,11 +282,11 @@ body.rem .px.main{box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 v
 form{display:flex;gap:12px;flex-wrap:wrap}
 input{flex:1 1 200px;font:18px "Pixelify Sans",system-ui,sans-serif;padding:12px 14px;border:0;background:var(--deep);color:var(--ink);box-shadow:inset 0 0 0 3px var(--edge);margin:2px}
 input:focus{outline:none;box-shadow:inset 0 0 0 3px var(--gold)}
-button{font:500 16px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.05em;min-height:46px;padding:0 18px;border:0;background:var(--gold);color:#151d2e;cursor:pointer;margin:4px;box-shadow:0 -4px 0 #b48f4c,0 4px 0 #b48f4c,-4px 0 0 #b48f4c,4px 0 0 #b48f4c,0 8px 0 var(--shadow)}
+button{font:500 16px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.05em;min-height:46px;padding:0 18px;border:0;background:var(--gold);color:#151d2e;cursor:pointer;margin:4px;box-shadow:0 0 0 4px #b48f4c,0 4px 0 4px var(--shadow)}
 button:hover{background:#f6d697}
-button:active{transform:translateY(4px);box-shadow:0 -4px 0 #b48f4c,0 4px 0 #b48f4c,-4px 0 0 #b48f4c,4px 0 0 #b48f4c}
+button:active{transform:translateY(4px);box-shadow:0 0 0 4px #b48f4c}
 button:focus-visible{outline:3px solid var(--mint);outline-offset:6px}
-button.ghost{background:var(--panel);color:var(--ink);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),0 8px 0 var(--shadow)}
+button.ghost{background:var(--panel);color:var(--ink);box-shadow:0 0 0 4px var(--edge),0 4px 0 4px var(--shadow)}
 .timer{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin-top:16px}
 .timer i{height:10px;background:var(--mint)}
 .timer i.off{background:var(--track)}
@@ -315,7 +315,7 @@ input.pend{box-shadow:inset 0 0 0 3px var(--mint)}
 .shake{animation:shake .4s}
 input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.snd{min-height:40px;padding:0 12px;font-size:15px;background:var(--panel);color:var(--ink);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge)}
+.snd{min-height:40px;padding:0 12px;font-size:15px;background:var(--panel);color:var(--ink);box-shadow:0 0 0 4px var(--edge)}
 .snd:hover{background:var(--track)}
 #wake.arm{background:var(--gold);color:#151d2e}
 .sharecard{position:relative;background:linear-gradient(160deg,#22355a,#111a2c 72%);box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold),0 10px 0 var(--shadow);padding:18px 18px 16px;margin:4px}
@@ -364,7 +364,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .v1btn{flex:none;min-height:clamp(52px,6vw,60px);display:flex;align-items:center;justify-content:center;gap:.35em;white-space:nowrap;font:600 clamp(19px,5.4vw,27px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;color:#2a1426;
  background:linear-gradient(#f9bfd9 0 45%,#f28fbd 45% 100%);text-shadow:0 2px 0 #fcd9e8;padding:0 18px}
 @media(max-width:360px){.intro .row .v1btn{padding:0 9px;font-size:16px;letter-spacing:.03em}.intro .row .play{padding:0 8px}}
-.intro .row .v1btn{box-shadow:0 -4px 0 #b8577f,0 4px 0 #b8577f,-4px 0 0 #b8577f,4px 0 0 #b8577f,0 8px 0 var(--shadow)}
+.intro .row .v1btn{box-shadow:0 0 0 4px #b8577f,0 4px 0 4px var(--shadow)}
 .v1btn:hover{background:linear-gradient(#fbd3e5 0 45%,#f6a8cb 45% 100%)}
 .v1btn span{font-size:.85em}
 @media(max-width:420px){.intro .row .play{font-size:17px;letter-spacing:.03em;padding:0 10px;gap:.4em}.intro .row .v1btn{font-size:17px;padding:0 12px}}
@@ -393,7 +393,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .gtag{font-style:normal;font-size:.72em;color:#151d2e;background:var(--gold);padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .sbtns{display:flex;position:absolute;right:10px;top:156px;z-index:3;width:184px}
 .sbtns #mus{flex:none;margin-left:auto;padding:0 10px}.sbtns #wake{margin-right:8px}
-.sbtns .snd{margin:0;flex:1;min-height:28px;padding:0 4px;font-size:11px;letter-spacing:.02em;background:rgba(13,21,38,.82);box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge)}
+.sbtns .snd{margin:0;flex:1;min-height:28px;padding:0 4px;font-size:11px;letter-spacing:.02em;background:rgba(13,21,38,.82);box-shadow:0 0 0 3px var(--edge)}
 @media(max-width:620px){
  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
  .band{height:100vh;height:100dvh;height:var(--appH,100dvh);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
@@ -504,7 +504,11 @@ html.ending .strip{display:none}
 .pl summary{list-style:none;cursor:pointer;margin-top:8px;font-size:14px;color:var(--mint);letter-spacing:.06em}.pl summary::-webkit-details-marker{display:none}.pl summary::before{content:'+ '}.pl[open] summary::before{content:'− '}.pl:not([open])+*{}
 @media(min-width:621px){.pl summary{display:none}}.ov-top .vsub{font-size:16px}
 .ov-bot form{margin:0;flex-wrap:nowrap;gap:8px}.ov-bot #ans{min-width:0;flex:1;font-size:18px}.ov-bot form button{flex:none}
+button,.ov-bot #ans,.coffee-big i,.coffee{border-radius:10px}.sbtns .snd{border-radius:8px}
 .ov-bot .ac{margin:8px 2px 0}
+.ov-bot .answ{position:relative;flex:1;min-width:0;display:flex}.ov-bot .answ #ans{flex:1;width:100%;padding-right:46px}
+.ov-bot .answ .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;min-height:0;padding:0;margin:0;border-radius:50%;background:rgba(201,210,227,.16);color:var(--ink);box-shadow:none;font:600 15px/1 system-ui,sans-serif;letter-spacing:0;display:flex;align-items:center;justify-content:center;opacity:.75;cursor:pointer}
+.ov-bot .answ .clr:hover,.ov-bot .answ .clr:focus-visible{opacity:1;background:rgba(201,210,227,.28)}.ov-bot .answ .clr[hidden]{display:none}
 .ov-bot #nx{width:100%;min-height:54px;font-size:19px;margin:4px 0}
 .toast{bottom:auto!important} /* stage change notes sit in the upper right corner */
 #card.ov-card{position:absolute;inset:0;z-index:6;max-height:none!important;gap:0;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
@@ -3856,17 +3860,21 @@ function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textCon
 function ask(){wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];left=25;if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
  const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini'));ovMeasure(); // just the prompt, so the scene stays in view
- BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Your answer" aria-label="Your answer"><button id="go">DESCEND</button></form>
+ BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><span class="answ"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Your answer" aria-label="Your answer"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1" hidden>✕</button></span><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
  let pend=null;const ac=$('ac');
  const clearPend=()=>{pend=null;ac.hidden=true;inp.classList.remove('pend');$('go').textContent='DESCEND'};
- inp.addEventListener('input',()=>{if(pend&&norm(inp.value)!==norm(pend))clearPend()});
+ const clr=$('clr'),showClr=()=>{clr.hidden=!inp.value};
+ inp.addEventListener('input',()=>{showClr();if(pend&&norm(inp.value)!==norm(pend))clearPend()});
+ // the small x clears the box; pointerdown keeps the focus so a phone keyboard stays up
+ clr.addEventListener('pointerdown',e=>e.preventDefault());
+ clr.onclick=()=>{inp.value='';if(pend)clearPend();showClr();inp.focus({preventScroll:true})};
  $('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;
   if(pend&&norm(v)===norm(pend)){answer(v);return}
   const m=suggest(v,p.a);
   if(m.k<0){const g=$('go');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');inp.classList.add('bad');setTimeout(()=>inp.classList.remove('bad'),500);sfx('nope');return}
-  if(m.k>=0&&!m.exact){pend=p.a[m.k][0];inp.value=pend;inp.classList.add('pend');$('go').textContent='CONFIRM';
+  if(m.k>=0&&!m.exact){pend=p.a[m.k][0];inp.value=pend;showClr();inp.classList.add('pend');$('go').textContent='CONFIRM';
    ac.innerHTML=`Autocorrected to <b>${esc(pend)}</b>. Press <kbd>ENTER</kbd> again to confirm, or edit it.`;ac.hidden=false;sfx('blip');return}
   answer(v)};
  clearInterval(tick);tick=setInterval(()=>{left-=1;const tm=$('tm');if(tm){[...tm.children].forEach((c,i)=>c.classList.toggle('off',i>=left));tm.classList.toggle('low',left<=6)}if(left<=0)answer(pend||'')},1000)}
