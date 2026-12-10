@@ -4808,6 +4808,15 @@ function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const
   if(kind==='reply')return vsShare(`Your turn! I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Play it and see who slept deeper 🐑`,vsLink([meP()]),go,$('vsMsg'));
   if(kind==='new')vsShare(`I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Can you sleep deeper? 🐑`,vsLink([meP()]),go,$('vsMsg'));
   else vsShare(`I took your Black Sheep duel (Night #${DAYN}). See who slept deeper 🐑`,vsLink([VS.p[0],meP()]),go,$('vsMsg'))}}
+// live duel link: copy it first, then open the share sheet where the browser has one.
+// The share call starts in the same tap, before any await, so Safari keeps the gesture.
+function liveShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t},all=`${text}\n${url}`;
+ let ok=false;try{const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+ try{navigator.clipboard&&navigator.clipboard.writeText(url).then(()=>{ok=true},()=>{})}catch(e){}
+ const copied=()=>{const o=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000)};
+ if(navigator.share){copied();say('Link copied. Pick where to send it.');
+  navigator.share({title:'Black Sheep duel',text,url}).then(()=>say('Sent. Waiting for your friend to join.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else vsShare(text,url,btn,msg)});return}
+ setTimeout(()=>{if(ok){copied();say('Link copied. Paste it to your friend.')}else vsShare(text,url,btn,msg)},150)}
 // phones get the share sheet; everywhere else the message and link go on the clipboard
 const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/i.test(navigator.userAgent);
 async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
@@ -4862,7 +4871,7 @@ function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend w
  <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send a friend the link, then both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p></div>
  <div class="grass">
  <div class="row"><button id="lvGo" class="play lvgo${meR?' on':''}" ${both?'':'disabled'}>${meR?'CANCEL':both?"I'M READY":'WAITING FOR A FRIEND'}</button></div>
- <div class="lb-share"><div class="vsform">${LV.askName?`<input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">`:''}<button id="lvShare" class="vsbtn">${PHONE?'TEXT THE LINK':both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
+ <div class="lb-share"><div class="vsform">${LV.askName?`<input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">`:''}<button id="lvShare" class="vsbtn">${navigator.share?'SHARE LINK':both?'COPY ROOM LINK':'SEND LINK'}</button></div><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>
  <button class="howlink" id="lvSolo">Play solo instead</button></div></div>`;
  const key=html.replace(/value="[^"]*"/,'');if(key===LV.last)return;LV.last=key; // nothing new: leave the page (and any name box) alone
  const focus=document.activeElement?.id==='vsName',val=$('vsName')?.value;
@@ -4870,7 +4879,7 @@ function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend w
  if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
  const inp=$('vsName');let nt=0;inp?.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
  $('lvGo').onclick=()=>{sfx('blip');liveSend({t:'ready',on:!meR})};
- $('lvShare').onclick=()=>vsShare('⚔️ Black Sheep duel',liveURL(),$('lvShare'),$('vsMsg'));
+ $('lvShare').onclick=()=>liveShare('⚔️ Black Sheep duel',liveURL(),$('lvShare'),$('vsMsg'));
  $('lvSolo').onclick=()=>location.href=location.pathname}
 function liveCountdown(at){if(LV.cd)return;card.innerHTML='';S.phase='count';liveOppBar();
  const el=document.createElement('div');el.className='cd';scene.appendChild(el);let lastN=0;
