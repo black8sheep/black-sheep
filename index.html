@@ -660,6 +660,8 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
  .howbox .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* "Best with sound on" always sits in the top left corner of the screen, in portrait and landscape */
+html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px))!important;left:max(16px,calc(env(safe-area-inset-left,0px) + 12px))!important;right:auto!important;margin:0!important;z-index:3}
 </style>
 </head>
 <body>
