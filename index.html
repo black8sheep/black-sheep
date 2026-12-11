@@ -242,7 +242,7 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .lb-head .vs-mid{width:30px;text-align:center}
 .archlink{order:3;align-self:center;display:block;width:calc(100% - 16px);max-width:360px;margin:14px auto 4px!important;min-height:46px!important;padding:0 14px!important;font:500 17px/1 "Pixelify Sans",system-ui,sans-serif!important;letter-spacing:.04em;background:#c3b5f4!important;color:#1b1430!important;box-shadow:0 0 0 4px #7f6cc0,0 4px 0 4px var(--shadow)!important;text-decoration:none;text-shadow:none;white-space:nowrap;cursor:pointer}
 .archlink:hover{background:#d4c9f8!important}.archlink:active{transform:translateY(4px);box-shadow:0 0 0 4px #7f6cc0!important}
-.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.howbox.pastbox{display:flex;flex-direction:column;overflow:hidden}.pastbox>p{flex:none}.pastbox>.row{flex:none;margin-top:auto}.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .pastlist a{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.05);color:#f4f7fb;text-decoration:none;font:500 16px/1.2 "Pixelify Sans",system-ui,sans-serif}
 .pastlist a:hover,.pastlist a:focus-visible{background:rgba(240,198,116,.16)}
 .pastlist a.now{box-shadow:inset 0 0 0 2px var(--gold)}
