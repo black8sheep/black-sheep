@@ -46,7 +46,7 @@
 @media(max-width:620px){.ovp.q-box{--px:12px;--py:10px}.q-box .qrow{margin-bottom:10px;padding:7px var(--px) 9px}}
 @media(max-width:620px) and (max-height:700px){.ovp.q-box{--px:10px;--py:8px}}
 
-/* ---------- 1v1 ---------- */
+/* ---------- duel ---------- */
 .vs{position:relative;background:linear-gradient(165deg,#2b2a57,#161c34 62%,#1b1730);box-shadow:0 -4px 0 #f28fbd,0 4px 0 #f28fbd,-4px 0 0 #f28fbd,4px 0 0 #f28fbd,0 10px 0 var(--shadow);padding:18px 16px 14px;margin:4px 4px 22px}
 .vs .sc-top b{color:#f6b8d4}
 .vs-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:8px;margin:22px 0 8px}
@@ -113,10 +113,10 @@
 .vslink{color:#f6a3c8!important}
 .vsstart .vsbox{margin:8px 0 4px;text-align:left}
 
-/* ---------- live 1v1 ---------- */
+/* ---------- live duel ---------- */
 .live .lb-head{margin:14px 0 6px}
 .px.main.intro.live .row{order:0!important;margin:10px 0 4px}
-.vs-p.lb{gap:4px;padding:12px 6px}.vs-p.lb.rdy{box-shadow:inset 0 0 0 2px var(--mint);background:rgba(126,224,170,.1)}
+.vs-p.lb{gap:4px}.vs-p.lb.rdy{box-shadow:inset 0 0 0 2px var(--mint);background:rgba(126,224,170,.1)}
 .vs-p.lb .lb-st{font:500 12px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .vs-p.lb.rdy .lb-st{color:var(--mint)}
 .vs-p.empty{box-shadow:inset 0 0 0 2px rgba(163,177,200,.3);background:none;border:0;justify-content:center}
@@ -192,14 +192,13 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 /* morning layout: results on the left; the duel challenge (top) and the coffee (bottom) share the right; every answer gets the full width below */
 .endwrap.endgrid{align-items:stretch}
 .end-r{display:grid;grid-template-rows:1fr 1fr;gap:18px;min-width:0}.end-r.solo{grid-template-rows:1fr}
-.end-r .vsbox{margin:4px;padding:22px 22px 18px;display:flex;flex-direction:column;justify-content:center;background:var(--panel);box-shadow:0 -4px 0 #f28fbd,0 4px 0 #f28fbd,-4px 0 0 #f28fbd,4px 0 0 #f28fbd,0 10px 0 var(--shadow)}
-.end-r .vsbox-h{font-size:22px}.end-r .vsbox-s{font-size:16px!important;margin-bottom:14px}
+.end-r .vsbox{margin:4px;display:flex;flex-direction:column;justify-content:center;background:var(--panel);box-shadow:0 -4px 0 #f28fbd,0 4px 0 #f28fbd,-4px 0 0 #f28fbd,4px 0 0 #f28fbd,0 10px 0 var(--shadow)}
 .end-r .coffee-big{min-height:0}
 .end-all{width:min(980px,100%);margin:34px auto 0!important;min-height:calc(100svh - 120px);background:rgba(25,37,61,.95)}
-.end-all .h3{font-size:22px;margin-bottom:6px}
+.end-all .h3{margin-bottom:6px}
 @media(max-width:820px){.end-r{grid-template-rows:auto;gap:14px}.end-r .coffee-big{min-height:200px}.end-all{min-height:0}}
 
-/* the morning list and the 1v1 box use the room they have: bigger, plainer text */
+/* the morning list and the duel box use the room they have: bigger, plainer text */
 .end-all .rv-q,.end-all .rv-you,.end-all .pearl,.end-all .list li,.end-all .rv-lab span{font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
 .end-all .h3{font-size:26px}
 .end-all .rv{padding:16px 0}
@@ -230,7 +229,6 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .vs-p.lb.them{background:linear-gradient(170deg,#b9c8ec,#8f9fdb 55%,#7a6cb8)!important}
 .vs-p.lb.me .vs-n,.vs-p.lb.them .vs-n{color:#1b1430;text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .vs-p.lb.me .lb-st,.vs-p.lb.them .lb-st{color:#2c2140}
-.vs-p.lb.rdy{box-shadow:inset 0 0 0 3px #2f6b55,inset 0 0 0 5px rgba(159,227,191,.9)!important}
 .vs-p.lb.rdy .lb-st{color:#1f5a44!important;font-weight:600}
 
 /* lobby cards: a stepped pixel frame in each sheep's own colour, a fine light inner line, centred on the same edges as the button and box below */
@@ -263,7 +261,7 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:18px/1.5 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.015em;font-variant-ligatures:none;overflow-x:clip}
 .band{padding-block:clamp(16px,3vw,30px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.game{max-width:1180px;margin:0 auto;display:grid;gap:22px}
+.game{margin:0 auto;gap:22px}
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px}
 h1{font:600 clamp(34px,4.4vw,46px)/1.1 "Pixelify Sans",system-ui,sans-serif;margin:0;color:var(--gold);letter-spacing:.02em;text-shadow:0 3px 0 #0a101c}
 .sub{margin:10px 0 0;color:var(--mute)}
@@ -271,11 +269,11 @@ h1{font:600 clamp(34px,4.4vw,46px)/1.1 "Pixelify Sans",system-ui,sans-serif;marg
 .chip{background:var(--panel);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge);padding:8px 12px;text-align:center;margin:4px}
 .chip b{display:block;font:500 21px/1.15 "Pixelify Sans",system-ui,sans-serif;color:var(--gold);white-space:nowrap}
 .chip span{font-size:15px;color:var(--mute);white-space:nowrap}
-.scene{position:relative;height:clamp(340px,42vw,500px);margin:4px;box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),0 10px 0 var(--shadow);background:#142036;overflow:hidden}
+.scene{background:#142036;overflow:hidden}
 .scene canvas#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
-.tag{position:absolute;left:10px;top:10px;background:rgba(13,21,38,.72);padding:8px 10px;z-index:2}
+.tag{position:absolute;left:10px;top:10px;background:rgba(13,21,38,.72);z-index:2}
 .tag b{display:block;font:500 15px/1.3 "Pixelify Sans",system-ui,sans-serif;color:var(--gold)}
-.tag span{font-size:15px;color:var(--mint)}
+.tag span{color:var(--mint)}
 .hud{position:absolute;right:10px;top:10px;background:rgba(13,21,38,.72);padding:8px 10px 10px;z-index:2;width:184px}
 .hud canvas{display:block;width:164px;height:78px}
 .hud p{margin:6px 0 4px;font-size:14px;color:var(--mute);white-space:nowrap}
@@ -286,7 +284,7 @@ h1{font:600 clamp(34px,4.4vw,46px)/1.1 "Pixelify Sans",system-ui,sans-serif;marg
 .toast.rem b{color:#f6d697}
 .toast span{display:block;margin-top:2px;font-size:15px;line-height:1.35;color:var(--mute)}
 @keyframes tin{from{transform:translateY(-8px);opacity:0}}
-@media(max-width:620px){.hud{width:128px;padding:6px}.hud canvas{width:116px;height:56px}.hud p{font-size:11px}.tag b{font-size:13px}.tag span{font-size:12px}.tag{max-width:46%}}
+@media(max-width:620px){.hud{width:128px;padding:6px}.hud canvas{width:116px;height:56px}.hud p{font-size:11px}}
 #card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
 @media(max-width:780px){#card{grid-template-columns:minmax(0,1fr)}}
 .px{background:var(--panel);box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),0 10px 0 var(--shadow);padding:18px 20px;margin:4px}
@@ -406,17 +404,15 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .rv summary::after{content:'+';color:var(--gold)}.rv[open] summary::after{content:'−'}
 .rv .list{max-height:none}
 .gtag{font-style:normal;font-size:.72em;color:#151d2e;background:var(--gold);padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
-.sbtns{display:flex;position:absolute;right:10px;top:156px;z-index:3;width:184px}
+.sbtns{display:flex;position:absolute;right:10px;top:156px;z-index:3}
 .sbtns #mus{flex:none;margin-left:auto;padding:0 10px}.sbtns #wake{margin-right:8px}
-.sbtns .snd{margin:0;flex:1;min-height:28px;padding:0 4px;font-size:11px;letter-spacing:.02em;background:rgba(13,21,38,.82);box-shadow:0 0 0 3px var(--edge)}
+.sbtns .snd{margin:0;flex:1;letter-spacing:.02em;background:rgba(13,21,38,.82);box-shadow:0 0 0 3px var(--edge)}
 @media(max-width:620px){
- html,body{height:100%;overflow:hidden;overscroll-behavior:none}
- .band{height:100vh;height:100dvh;height:var(--appH,100dvh);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
- .game{height:100%;display:flex;flex-direction:column;gap:10px}
- header,.note{display:none}
- .scene{flex:1 1 0;min-height:0;height:auto;margin:4px}
- .sbtns{top:110px;width:128px}
- #card{flex:0 1 auto;max-height:40%;overflow-y:auto;overscroll-behavior:contain;gap:14px;padding:4px 0 8px}
+ .band{height:100vh;height:100dvh;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+ .game{flex-direction:column;gap:10px}
+ .scene{flex:1 1 0;min-height:0}
+ .sbtns{top:110px}
+ #card{flex:0 1 auto;overflow-y:auto;overscroll-behavior:contain;gap:14px;padding:4px 0 8px}
  .px{padding:12px 14px}
  .q{font-size:20px;margin:4px 0 6px}
  .vig{margin-bottom:10px}
@@ -475,7 +471,7 @@ html.ending .endwrap{margin:0 auto}
 .qrow{display:flex;flex-direction:column;align-items:center;gap:5px}
 .qrow .stg{color:var(--mint)}.qrow .stg b{color:var(--gold);font-weight:500}
 body.rem .qrow .stg b{color:#f6d697}
-.topc{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:max(6px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
+.topc{position:absolute;z-index:4;top:max(6px,env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:1px;pointer-events:none}
 /* the music toggle hangs off the left of the moons (which stay centred), not under them, so it never reaches the panels below */
 .topc .mus{position:absolute;right:calc(100% + 8px);top:0;white-space:nowrap}
 .moons{display:flex;gap:5px;font-size:15px;line-height:1.2;filter:drop-shadow(0 1px 1px rgba(5,10,20,.7))}
@@ -518,7 +514,7 @@ html.ending .strip{display:none}
 .ov-bot .ovp{background:none;box-shadow:none;padding:0}
 .ov-bot .timer{position:absolute;left:0;right:0;top:-9px;margin:0;gap:2px}.ov-bot .timer i{height:4px}
 .ov-bot form{position:relative}.ov-bot #ans{min-height:52px}.ov-bot form button{min-height:52px}
-.ov-bot .ac{position:absolute;left:0;right:0;bottom:calc(100% + 14px);margin:0;padding:6px 10px;background:rgba(13,21,38,.92)}
+.ov-bot .ac{position:absolute;left:0;right:0;bottom:calc(100% + 14px);padding:6px 10px;background:rgba(13,21,38,.92)}
 .ov-bot #nx{min-height:52px!important}
 .ov-top:empty,.ov-bot:empty{display:none}
 .ov-top .q{font-size:clamp(20px,2.2vw,26px);margin:4px 0 6px}.ov-top .vig{margin:0;font-size:16px}.ov-top .timer{margin-top:10px}.ov-top .timer i{height:7px}
@@ -854,7 +850,7 @@ function parseBank(txt){const out=[];let cur=null;
 const pad2=n=>String(n).padStart(2,'0'),TODAY=(d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`)(new Date());
 const dayNum=d=>Math.max(1,Math.round((new Date(d+'T12:00')-new Date('2026-11-27T12:00'))/864e5)+1); // Black Sheep #1 was 27 Nov 2026
 const strHash=s=>{let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);return x>>>0};
-/* ---------- 1v1: the whole challenge travels inside the link, no server ----------
+/* ---------- duel: the whole challenge travels inside the link, no server ----------
    ?vs=<base64url JSON {d: night date, h: prompt fingerprint, p: [{i: player id, n: name, r: [[answer index or -1, points], ...]}]}>
    one player = a challenge to play; two players = a finished match to look at */
 const b64e=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -867,7 +863,7 @@ const VS=(()=>{try{const q=new URLSearchParams(location.search).get('vs');if(!q|
  const p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,7).map(a=>[Number.isInteger(a?.[0])&&a[0]>=-1&&a[0]<60?a[0]:-1,Number.isInteger(a?.[1])&&a[1]>=0&&a[1]<=100?a[1]:0])}));
  if(p.some(x=>x.r.length!==7&&!(p.length===1&&x.r.length===0)))return null;
  const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
-// live 1v1: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
+// live duel: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
 const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase(),d=q.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&/^\d{4}-\d\d-\d\d$/.test(d)?{c,d}:null})(),LIVE=!!ROOM; // the short link carries only the room; the night comes from the room itself
 // a past night from the archive: /?d=2026-12-01 replays that night's prompts; it never counts toward the streak
 const ARCH=(()=>{const q=new URLSearchParams(location.search),d=q.get('d')||'';return !q.get('room')&&!q.get('vs')&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>='2026-11-27'&&d<TODAY?d:null})();
@@ -1127,10 +1123,6 @@ const VIEW=(()=>{const de=document.documentElement,vv=window.visualViewport;
  setInterval(()=>{if(changed()){settle();requestAnimationFrame(()=>after.forEach(f=>f()))}},500);
  document.fonts?.ready?.then(queue);changed();measure();
  return {measure:queue,settle,after:f=>after.push(f)}})();
-// ?kbdebug: a small live readout of what this browser reports about the on-screen keyboard (for fixing device-specific layout)
-if(/[?&]kbdebug\b/.test(location.search)){const d=document.createElement('pre');d.style.cssText='position:fixed;left:4px;top:4px;z-index:99;margin:0;padding:6px 8px;font:12px/1.35 ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.78);pointer-events:none;white-space:pre';document.body.appendChild(d);let n=0;
- const up=e=>{const v=window.visualViewport,a=document.activeElement,bp=BOT.offsetParent,r=bp?bp.getBoundingClientRect():null;d.textContent=['ev  '+(e&&e.type||'tick')+' #'+(++n),'focus '+(a?(a.id||a.tagName):'-'),'iH '+innerHeight+'  iW '+innerWidth,'vvH '+(v?Math.round(v.height):'-')+'  vvTop '+(v?Math.round(v.offsetTop):'-')+'  sc '+(v?v.scale.toFixed(2):'-'),'scrollY '+Math.round(scrollY)+'  docH '+document.documentElement.clientHeight,'botBox '+(r?Math.round(r.top)+'..'+Math.round(r.bottom):'-'),'--kb '+getComputedStyle(document.documentElement).getPropertyValue('--kb')+'  kbd '+document.documentElement.classList.contains('kbd'),'appH '+getComputedStyle(document.documentElement).getPropertyValue('--appH'),'vvW '+(v?Math.round(v.width):'-')+'  scr '+screen.width+'x'+screen.height+'  ang '+(screen.orientation?screen.orientation.angle:window.orientation)].join('\n')};
- ['resize','scroll'].forEach(k=>{window.visualViewport?.addEventListener(k,up);addEventListener(k,up,{passive:true})});addEventListener('focusin',up);addEventListener('focusout',up);setInterval(up,300);up()}
 const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span>START THE NIGHT</span><svg class="ps" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v7H3zM0 3h7v1H0zM2 2h3v3H2z" fill="currentColor"/></svg></button>`;
 // a quiet nudge under the start button: pixel headphones and a little equalizer that dances
 const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 14 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h6v1H4zM2 1h10v1H2zM1 2h3v1H1zM10 2h3v1H10zM1 3h2v1H1zM11 3h2v1H11zM0 4h2v1H0zM12 4h2v1H12zM0 5h2v1H0zM12 5h2v1H12zM0 6h3v1H0zM11 6h3v1H11zM0 7h3v1H0zM11 7h3v1H11zM0 8h3v1H0zM11 8h3v1H11zM0 9h3v1H0zM11 9h3v1H11zM0 10h3v1H0zM11 10h3v1H11zM1 11h2v1H1zM11 11h2v1H11z" fill="currentColor"/><path d="M3 6h1v1H3zM10 6h1v1H10zM3 7h1v1H3zM10 7h1v1H10zM3 8h1v1H3zM10 8h1v1H10zM3 9h1v1H3zM10 9h1v1H10zM3 10h1v1H3zM10 10h1v1H10zM3 11h1v1H3zM10 11h1v1H10z" fill="#3b4663"/></svg><span>Best with sound on</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></p>`;
@@ -1381,7 +1373,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
 
 
-/* ---------- 1v1 ---------- */
+/* ---------- duel ---------- */
 const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.k,r.p])});
 const vsLink=pl=>`${SITE}/?vs=${b64e(JSON.stringify({v:1,d:NIGHT,h:PH,p:pl}))}`;
 // rebuild a player's night from the link's [answer, points] pairs; when the prompts have changed since, keep their points and guess the rarity back from them
@@ -1476,7 +1468,7 @@ const CONF=['#f0c674','#f28fbd','#7fc0f0','#9fe3bf','#a99cf5','#ff8a6b','#fff3c4
 const vsPl=(X,t,win,flip,note)=>{const st=stageOfScore(t);return `<div class="vs-p${win>0?' win':win<0?' lose':''}" style="--sc:${HYC[st]}">${win>0?confetti():''}<span class="vs-sh" data-skin="${vsSkin(X.res)}" data-f="${flip?1:0}" data-c="${win>0?1:win<0?0:''}"></span>
   <b class="vs-n">${vsName(X)}</b><span class="vs-st${st===4?' rainb':''}">${STAGES[st].n.toUpperCase()}</span><span class="vs-pts"><b>${t}</b> pts</span>${note?`<span class="vs-note">${note}</span>`:''}</div>`};
 
-/* ---------- live 1v1: a room on the server, both players at once ---------- */
+/* ---------- live duel: a room on the server, both players at once ---------- */
 const LV={ws:null,st:null,off:0,tries:0,got:false,dead:false,cd:0,ping:0,last:''};
 const liveURL=()=>`${SITE}/?room=${ROOM.c}`;
 function liveSend(m){try{if(LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify(m))}catch(e){}}
@@ -1664,14 +1656,14 @@ function drawSheep(c,x,y,o){
  if(o.groggy)baggy(R,30+Math.round(g*4),-14+Math.round(g*24));
  if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k,tw)}
  c.restore()}
-// the 1v1 loser: up all night, heavy bags under droopy eyes
+// the duel loser: up all night, heavy bags under droopy eyes
 const GROG=['.OOOOO.','OLLLLLO','OLLLLLO','OOOOOOO','OWWPWWO','.OWWWO.','.BBBBB.','..CCC..'],GROGC={O:'#0e0c12',L:'#57506a',W:'#e9e4f2',P:'#16131c',B:'#7a6890',C:'#4f4264'};
 function baggy(R,hx,hy){[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>GROG.forEach((row,r)=>[...row].forEach((ch,c)=>{if(GROGC[ch])R(ex-3+c,ey-3+r,1,1,GROGC[ch])})))} // heavy lids, a sliver of eye, bags underneath
-// the 1v1 winner sleeps it off in a luxury pet bed: cognac velvet, a high rolled back, diamond tufting with buttons, gold bullion fringe.
+// the duel winner sleeps it off in a luxury pet bed: cognac velvet, a high rolled back, diamond tufting with buttons, gold bullion fringe.
 // Drawn in two passes around the sheep (centre cx,cy; scene units): the back wall behind it, the tufted front wall in front of it
 const BED={o:'#2e1608',hi:'#f0b878',lt:'#d8904c',md:'#b8692c',dk:'#8f4f1e',dd:'#6c3813',st:'#7a4116',bt:'#5a2c0e',g1:'#ecc76c',g2:'#c99e45',g3:'#f8e0a0',g4:'#a87c30'};
 const bedX=cx=>[cx-25,cx+28.5],bedC=cx=>cx+1.75,bedE=(t)=>Math.sqrt(Math.max(0,1-(2*t-1)**2));
-// the 1v1 loser gets a megaphone blaring into its ear. d = which way the sheep faces; (ex,ey) the ear it aims at
+// the duel loser gets a megaphone blaring into its ear. d = which way the sheep faces; (ex,ey) the ear it aims at
 function megaphoneFlat(ex,ey,d){const O='#1c1f2a',Wt='#eef1f6',Wg='#bcc2ce',Bl='#5d8fe0',Bd='#3d68b0',Bh='#8fb4f0',G='#8d93a3',mx=ex-d*3,my=ey+3;
  const X=(a,w)=>d>0?mx-a-w:mx+a; // a = distance back from the mouth, w = width
  for(let a=0;a<8;a+=.5){const h=Math.max(1.75,5-a*.5);fr(X(a,.5),my-h-.5,.5,2*h+1,O);fr(X(a,.5),my-h,.5,2*h,a<1.5?'#7d8394':Wt);fr(X(a,.5),my+h-1.5,.5,1.5,Wg)} // the bell, wide open at the ear
