@@ -251,19 +251,19 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .bsfoot .cnl.res{gap:18px}.bsfoot .cnl.res .cnfig{width:170px;height:170px}.bsfoot .cnl.res small{font-size:17px}.bsfoot .cnl.res b{font-size:38px}
 /* v2: in Black Sheep's tall column the tiles are two wide rows, in the game's own plain panel style (dark fill, colored pixel frame) */
 .bsfoot{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:26px;padding:6px 4px 10px}
-.bsfoot>a{flex-direction:row;justify-content:center;gap:22px;padding:18px 22px;text-align:left}
-.end-r .bsfoot .coffee-big{flex-direction:row;justify-content:center;gap:22px;padding:18px 22px;text-align:left;background:var(--deep)}
-.end-r .bsfoot .coffee-big .cup{font-size:64px}
-.end-r .bsfoot .coffee-big .cf-t{flex:1;align-items:flex-start;gap:6px}
-.end-r .bsfoot .coffee-big b{font-size:24px}
-.end-r .bsfoot .coffee-big span{font-size:16px;color:var(--mute)}
-.end-r .bsfoot .coffee-big i{padding:12px 22px;font-size:17px}
+.bsfoot>a{flex-direction:column;justify-content:center;gap:16px;padding:24px 20px;text-align:center}
+.end-r .bsfoot .coffee-big{flex-direction:column;justify-content:center;gap:16px;padding:24px 20px;text-align:center;background:var(--deep)}
+.end-r .bsfoot .coffee-big .cup{font-size:96px;line-height:1}
+.end-r .bsfoot .coffee-big .cf-t{flex:none;align-items:center;gap:8px}
+.end-r .bsfoot .coffee-big b{font-size:28px;white-space:nowrap}
+.end-r .bsfoot .coffee-big span{font-size:18px;color:var(--mute)}
+.end-r .bsfoot .coffee-big i{padding:14px 44px;font-size:19px}
 .bsfoot .cnl.res{background:var(--deep);box-shadow:0 -4px 0 var(--mint),0 4px 0 var(--mint),-4px 0 0 var(--mint),4px 0 0 var(--mint),0 10px 0 var(--shadow)}
-.bsfoot .cnl.res .cnfig{width:120px;height:120px}
-.bsfoot .cnl.res .cnw{align-items:flex-start;text-align:left;gap:6px}
-.bsfoot .cnl.res small{font-size:16px;color:var(--mute)}
-.bsfoot .cnl.res b{font-size:36px}
-@media(max-width:520px){.endbox{padding:20px 16px;gap:18px}.end-r .endbox .vsform{grid-template-columns:1fr}.bsfoot{gap:14px}.end-r .bsfoot .coffee-big .cup{font-size:42px}.end-r .bsfoot .coffee-big b{font-size:16px}.bsfoot .cnl.res .cnfig{width:72px;height:72px}.bsfoot .cnl.res b{font-size:22px}.bsfoot .cnl.res small{font-size:13px}}
+.bsfoot .cnl.res .cnfig{width:200px;height:200px}
+.bsfoot .cnl.res .cnw{align-items:center;text-align:center;gap:6px}
+.bsfoot .cnl.res small{font-size:18px;color:var(--mute)}
+.bsfoot .cnl.res b{font-size:46px}
+@media(max-width:520px){.endbox{padding:20px 16px;gap:18px}.end-r .endbox .vsform{grid-template-columns:1fr}.bsfoot{gap:16px}.bsfoot>a,.end-r .bsfoot .coffee-big{flex-direction:row;gap:14px;padding:16px;text-align:left}.end-r .bsfoot .coffee-big .cf-t,.bsfoot .cnl.res .cnw{flex:1;align-items:flex-start;text-align:left}.end-r .bsfoot .coffee-big .cup{font-size:44px}.end-r .bsfoot .coffee-big b{font-size:17px;white-space:normal}.end-r .bsfoot .coffee-big span{font-size:14px}.end-r .bsfoot .coffee-big i{padding:10px 16px;font-size:15px}.bsfoot .cnl.res .cnfig{width:76px;height:76px}.bsfoot .cnl.res b{font-size:26px}.bsfoot .cnl.res small{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.bsfoot>a{transition:none}.bsfoot>a:hover{transform:none}}
 
 
