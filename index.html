@@ -240,6 +240,12 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .vs-p.lb.them{box-shadow:0 -3px 0 #5a4fa6,0 3px 0 #5a4fa6,-3px 0 0 #5a4fa6,3px 0 0 #5a4fa6,inset 0 0 0 2px rgba(236,240,255,.55),0 8px 0 rgba(5,10,20,.45)!important}
 .vs-p.lb.rdy{box-shadow:0 -3px 0 #2f8a68,0 3px 0 #2f8a68,-3px 0 0 #2f8a68,3px 0 0 #2f8a68,inset 0 0 0 2px rgba(159,227,191,.95),0 8px 0 rgba(5,10,20,.45)!important}
 .lb-head .vs-mid{width:30px;text-align:center}
+.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.pastlist a{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.05);color:#f4f7fb;text-decoration:none;font:500 16px/1.2 "Pixelify Sans",system-ui,sans-serif}
+.pastlist a:hover,.pastlist a:focus-visible{background:rgba(240,198,116,.16)}
+.pastlist a.now{box-shadow:inset 0 0 0 2px var(--gold)}
+.pastlist .pn{color:var(--gold);min-width:4.2em}.pastlist .pd{flex:1;color:#c2cde0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:15px}.pastlist .pp{color:var(--mint);font-size:14px}
+.cb-p{margin-top:8px}
 .cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
 </style>
 <style>
@@ -692,7 +698,12 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
   <p>Rare answers change its fleece. The rarest unlock a secret look.</p>
   <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
- <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
+ <div id="past" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="pastH"><div class="howbox pastbox">
+   <p class="h3" id="pastH">PAST NIGHTS</p>
+   <p>Replay any night you missed. Past nights don't count toward your streak.</p>
+   <div class="pastlist" id="pastList"></div>
+   <div class="row"><button id="pastX">CLOSE</button></div></div></div>
+  <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
   <p class="h3" id="termsH">TERMS &amp; PRIVACY</p>
   <p class="tdate">Last updated December 10, 2026</p>
   <p class="tlab">Not medical advice</p>
@@ -4264,7 +4275,9 @@ const VS=(()=>{try{const q=new URLSearchParams(location.search).get('vs');if(!q|
  const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
 // live 1v1: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
 const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase(),d=q.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&/^\d{4}-\d\d-\d\d$/.test(d)?{c,d}:null})(),LIVE=!!ROOM; // the short link carries only the room; the night comes from the room itself
-const NIGHT=ROOM?ROOM.d:VS?VS.d:TODAY,DAYN=dayNum(NIGHT);if(LIVE)document.documentElement.classList.add('live');
+// a past night from the archive: /?d=2026-12-01 replays that night's prompts; it never counts toward the streak
+const ARCH=(()=>{const q=new URLSearchParams(location.search),d=q.get('d')||'';return !q.get('room')&&!q.get('vs')&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>='2026-11-27'&&d<TODAY?d:null})();
+const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT);if(LIVE)document.documentElement.classList.add('live');
 function pickDay(bank,day=NIGHT){ // prompts dated that day first, then a rotation of the undated and earlier-dated ones, the same for everyone that day
  const pinned=bank.filter(p=>p.date===day),pool=bank.filter(p=>!p.date||p.date<day).sort((x,y)=>strHash(x.q)-strHash(y.q));
  const out=pinned.slice(0,7),start=pool.length?((dayNum(day)-1)*7)%pool.length:0;
@@ -4508,10 +4521,18 @@ const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" 
 const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 14 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h6v1H4zM2 1h10v1H2zM1 2h3v1H1zM10 2h3v1H10zM1 3h2v1H1zM11 3h2v1H11zM0 4h2v1H0zM12 4h2v1H12zM0 5h2v1H0zM12 5h2v1H12zM0 6h3v1H0zM11 6h3v1H11zM0 7h3v1H0zM11 7h3v1H11zM0 8h3v1H0zM11 8h3v1H11zM0 9h3v1H0zM11 9h3v1H11zM0 10h3v1H0zM11 10h3v1H11zM1 11h2v1H1zM11 11h2v1H11z" fill="currentColor"/><path d="M3 6h1v1H3zM10 6h1v1H10zM3 7h1v1H3zM10 7h1v1H10zM3 8h1v1H3zM10 8h1v1H10zM3 9h1v1H3zM10 9h1v1H10zM3 10h1v1H3zM10 10h1v1H10zM3 11h1v1H3zM10 11h1v1H10z" fill="#3b4663"/></svg><span>Best with sound on</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></p>`;
 // how to play: only reachable from the start screen, as a pop-up
 function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('');$('howto').hidden=false;sfx('blip');$('howX').focus({preventScroll:true})}
+const pastDays=()=>{const out=[];let d=dayBefore(TODAY);while(d>='2026-11-27'&&out.length<400){out.push(d);d=dayBefore(d)}return out};
+const readPlayed=()=>{try{return JSON.parse(gget('played')||'{}')||{}}catch(e){return {}}};
+function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ const row=(d,href,lab)=>`<a href="${href}"${d===NIGHT?' class="now" aria-current="page"':''}><span class="pn">#${dayNum(d)}</span><span class="pd">${lab||fmt(d)}</span>${pl[d]!=null?`<span class="pp">${pl[d]} pts</span>`:''}</a>`;
+ $('pastList').innerHTML=row(TODAY,'/','Tonight')+pastDays().map(d=>row(d,'/?d='+d)).join('');
+ $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
+function pastClose(){$('past').hidden=true;const l=$('pastL')||$('cbP');if(l)l.focus({preventScroll:true})}
 function termsOpen(){$('terms').hidden=false;sfx('blip');$('termsX').focus({preventScroll:true})}
 function termsClose(){$('terms').hidden=true;const l=$('termsL');if(l)l.focus({preventScroll:true})}
 function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preventScroll:true})}
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
+$('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.id==='past')pastClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('past').hidden)pastClose()});
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 addEventListener('keydown',e=>{const b=$('vsStartBox');if(e.key==='Escape'&&b&&!b.hidden)$('vsX').onclick()});
@@ -4519,12 +4540,12 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  card.innerHTML=`<div class="px main intro open"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
- <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · duel':''}</p>${vsIntro()}
+ <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · duel':ARCH?' · past night':''}</p>${vsIntro()}
  <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
- <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink" id="pastL">Past nights</button>'}<button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;requestAnimationFrame(fitIntro);vsSheep();
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
@@ -4600,8 +4621,9 @@ let INSTALL=null,CBT=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack()});
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}New prompts in <b id="cbT">${untilNext()}</b></p>`+
-  (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">ADD TO HOME SCREEN</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'');
- const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
+  (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">ADD TO HOME SCREEN</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
+  (VS||LIVE?'':'<p class="cb-p"><button class="howlink" id="cbP">Play a past night</button></p>');
+ const pb=$('cbP');if(pb)pb.onclick=pastOpen;const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return;
@@ -4737,7 +4759,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  card.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
   bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],S.res[i].k)}`}));
- drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
+ drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
  $('cp').onclick=async()=>{const b=$('cp');let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
   if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
