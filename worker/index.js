@@ -1,4 +1,4 @@
-// Black Sheep live duel rooms, nightly scores, and the page with only the nights it may show.
+// Black Sheep live 1v1 rooms.
 // Static files are served straight from the assets; /api/room/<CODE>, /api/scores/<DATE> and the page itself (/) reach this script.
 // The page gets only the prompts for the nights it may show: the full bank (bank.txt) stays on the server, so no one can read
 // tomorrow's answers in the page source.
