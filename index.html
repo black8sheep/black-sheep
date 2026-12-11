@@ -543,7 +543,7 @@ button,.ov-bot #ans,.coffee-big i,.coffee{border-radius:10px}.sbtns .snd{border-
 .px.main.intro .sndtip{order:-1;margin:16px 0 2px}
 /* ---------- start page, open sky: no panel. The words sit in the sky up top, the links on the grass at the bottom,
    and the hills, barn and grazing sheep in between stay in view ---------- */
-#card.ov-card:has(>.intro.open){display:block;padding:0;overflow-y:auto;pointer-events:none} /* full-screen, so let taps fall through to the header (music toggle) between the groups */
+#card.ov-card:has(>.intro.open){display:block;padding:0;overflow-x:hidden;overflow-y:auto;pointer-events:none} /* full-screen, so let taps fall through to the header (music toggle) between the groups */
 #card.ov-card:has(>.intro.open) .sky,#card.ov-card:has(>.intro.open) .grass,#card.ov-card:has(>.intro.open) .livepop,#card.ov-card:has(>.intro.open) .cnl.corner{pointer-events:auto}
 /* duel lobby on the open sky, like the start page: no tinted panels */
 .intro.open.live .lb-head{width:min(460px,100%);margin:16px auto 2px!important;gap:4px!important;align-items:end}
@@ -1077,17 +1077,7 @@ const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
    late and in pieces, so after a turn or a focus change the pass is repeated for about a second (settle()). */
 const VIEW=(()=>{const de=document.documentElement,vv=window.visualViewport;
  const set=(k,v)=>{if(de.style.getPropertyValue(k)!==v)de.style.setProperty(k,v)};
- // Chrome, Edge and Firefox on iPhone and iPad (WebKit bug 238152, not Safari) do not give the page its new size when the
- // device turns, and "device-width" keeps the old value. In those browsers, once the page is seen stuck, the viewport tag
- // is given the true width for the way the screen is held (iPad screen sizes are always reported portrait) on every turn.
- const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'';
- const IOS3P=!!VPM&&IOS&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
- const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height);
- const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),wantW=()=>Math.abs(angle())===90?SMAX:SMIN;
- let pinned=false;
- const fixWidth=()=>{if(!IOS3P||isTyping())return;const other=wantW()===SMAX?SMIN:SMAX;
-  const stuck=pinned||Math.abs(de.clientHeight-innerHeight)>100||(Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-wantW())>50);
-  if(stuck){pinned=true;const c=VPC.replace('width=device-width','width='+wantW());if(VPM.content!==c){VPM.content=c;settle()}}};
+ const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0);
  // the window height. While typing it is held (the keyboard covers the lower scene rather than shrinking it)
  let appW=innerWidth;const height=()=>{if(isTyping()&&innerWidth===appW)return;appW=innerWidth;set('--appH',Math.round(innerHeight)+'px')};
  // the on-screen keyboard. Browsers report it differently (Chrome shrinks only the visual viewport; iPhone and iPad Safari
@@ -1106,7 +1096,7 @@ const VIEW=(()=>{const de=document.documentElement,vv=window.visualViewport;
   if(up)sawKb=true;else if(sawKb&&typing){sawKb=false;typing=false;document.activeElement.blur()}
   const open=typing&&(b>80||COARSE);set('--kb',(b>80?b:0)+'px');set('--botH',BOT.offsetHeight+'px');de.classList.toggle('kbd',open)};
  const after=[];
- function measure(){fixWidth();height();keyboard();fitIntro()}
+ function measure(){height();keyboard();fitIntro()}
  let raf=0,timers=[],poll=0;const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;measure()})};
  function settle(){queue();timers.forEach(clearTimeout);timers=[80,200,400,700,1200].map(t=>setTimeout(queue,t))}
  // a turn of the device, a window resize, Safari's bars or the keyboard moving
