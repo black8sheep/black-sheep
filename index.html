@@ -4346,16 +4346,23 @@ function fitIntro(){const c=card;if(!c||!c.querySelector(':scope>.intro.open'))r
  while(c.scrollHeight>c.clientHeight+1&&f>.62){f=Math.round((f-.04)*100)/100;c.style.setProperty('--fit',String(f))}}
 addEventListener('resize',()=>requestAnimationFrame(fitIntro));document.fonts?.ready?.then(()=>fitIntro());
 // turning the device: phones report the new size late and in pieces, so re-measure and refit for a full second
-// iPad Chrome can keep the page laid out at the old orientation's size after a turn (even after a reload): the layout
-// width stays at the portrait width while the window is landscape. Nudging the viewport tag makes it lay the page out again
+// ROOT CAUSE (WebKit bug 238152): in Chrome, Edge and Firefox on iPhone and iPad (not Safari), the browser does not hand the
+// page its new size when the device turns. The page stays laid out at the old orientation's size, and "device-width" itself
+// keeps the old value, so nothing the page measures afterwards is right. Safari is not affected.
+// Fix: in those browsers only, once the page is seen stuck, give the viewport tag the true width for the way the screen is
+// held now (iPad screen sizes are always reported portrait), and keep doing so on every later turn.
 const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'';
-// the width the page should have right now, from the screen and its rotation (iPad screen sizes are always given portrait)
-const angNow=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),sMin=()=>Math.min(screen.width,screen.height),sMax=()=>Math.max(screen.width,screen.height);
-// stuck: the page is exactly as wide as the screen held the other way (split view never matches that exactly)
-const stuckVP=()=>{if(isTyping())return false;const land=Math.abs(angNow())===90,want=land?sMax():sMin(),other=land?sMin():sMax();
- return Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-want)>50};
-let kickT=0,kickN=0,kickA=null;const kickVP=()=>{if(angNow()!==kickA){kickA=angNow();kickN=0}if(!VPM||isTyping()||kickN>=3||performance.now()-kickT<1500)return;kickN++;kickT=performance.now();const land=Math.abs(angNow())===90;
- VPM.content=VPC.replace('width=device-width','width='+(land?sMax():sMin()));setTimeout(()=>{VPM.content=VPC;setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},350)};
+const IOS3P=/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)&&(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+const angNow=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),isLand=()=>Math.abs(angNow())===90;
+const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height); // the screen itself never changes size
+const wantW=()=>isLand()?SMAX:SMIN;
+// stuck: the page's layout height disagrees with the window, or it is exactly as wide as the screen held the other way
+const stuckVP=()=>{if(!IOS3P||isTyping())return false;const de=document.documentElement,other=isLand()?SMIN:SMAX;
+ return Math.abs(de.clientHeight-innerHeight)>100||(Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-wantW())>50)};
+let pinned=false;const pinVP=()=>{if(!VPM)return;const c=VPC.replace('width=device-width','width='+wantW());if(VPM.content!==c){VPM.content=c;pinned=true;setTimeout(()=>{setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},120)}};
+const kickVP=()=>{if(IOS3P&&!isTyping())pinVP()};
+let lastAng=angNow();setInterval(()=>{const a=angNow();if(a!==lastAng){lastAng=a;if(pinned)pinVP()}},250);
+screen.orientation?.addEventListener?.('change',()=>{if(pinned)pinVP()});addEventListener('orientationchange',()=>{if(pinned)pinVP()});
 let rotW=innerWidth;const rotated=()=>[0,100,250,500,800,1200].forEach(t=>setTimeout(()=>{if(stuckVP())kickVP();setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},t));
 setTimeout(()=>{if(stuckVP())kickVP()},300);
 addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);addEventListener('resize',()=>{if(Math.abs(innerWidth-rotW)>40){rotW=innerWidth;rotated()}});
