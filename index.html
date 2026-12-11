@@ -936,14 +936,7 @@ function fitIntro(){const c=card;if(!c||!c.querySelector(':scope>.intro.open'))r
  while(c.scrollHeight>c.clientHeight+1&&f>.62){f=Math.round((f-.04)*100)/100;c.style.setProperty('--fit',String(f))}}
 addEventListener('resize',()=>requestAnimationFrame(fitIntro));document.fonts?.ready?.then(()=>fitIntro());
 // turning the device: phones report the new size late and in pieces, so re-measure and refit for a full second
-// iPad Chrome can keep the page laid out at the old orientation's size after a turn (even after a reload): the layout
-// width stays at the portrait width while the window is landscape. Nudging the viewport tag makes it lay the page out again
-const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'';
-const kickVP=()=>{if(!VPM||isTyping())return;VPM.content=VPC.replace('initial-scale=1','initial-scale=1.0001');requestAnimationFrame(()=>requestAnimationFrame(()=>{VPM.content=VPC;setAppH();fitIntro()}))};
-const stuckVP=()=>{const de=document.documentElement,land=screen.orientation?Math.abs(screen.orientation.angle)===90:Math.abs(window.orientation||0)===90;
- return !isTyping()&&(de.clientHeight-innerHeight>150||(land&&innerWidth<innerHeight*1.05&&screen.width>innerWidth*1.3))};
-let rotW=innerWidth;const rotated=()=>{kickVP();[0,100,250,500,800,1200].forEach(t=>setTimeout(()=>{if(t>=250&&stuckVP())kickVP();setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},t))};
-setTimeout(()=>{if(stuckVP())kickVP()},300);
+let rotW=innerWidth;const rotated=()=>[0,100,250,500,800,1200].forEach(t=>setTimeout(()=>{setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},t));
 addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);addEventListener('resize',()=>{if(Math.abs(innerWidth-rotW)>40){rotW=innerWidth;rotated()}});
 // iPad Chrome can fire its resize before the new size is in place, or not at all: also listen for the orientation media query,
 // and as a backstop check the window size twice a second, refitting whenever it changed while nobody is typing
