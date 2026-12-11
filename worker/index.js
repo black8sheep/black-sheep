@@ -1,5 +1,7 @@
 // Black Sheep live 1v1 rooms.
-// Static files are served straight from the assets; only /api/room/<CODE> and /api/scores/<DATE> reach this script.
+// Static files are served straight from the assets; /api/room/<CODE>, /api/scores/<DATE> and the page itself (/) reach this script.
+// The page gets only the prompts for the nights it may show: the full bank (bank.txt) stays on the server, so no one can read
+// tomorrow's answers in the page source.
 // Each room is one Durable Object: two players connect over WebSockets, the room keeps who joined,
 // when the night starts and every answer, and sends the whole state to both players on each change.
 
@@ -127,6 +129,55 @@ export class Day {
 // a score can only go into tonight's (or a neighbouring night's, across time zones) histogram
 const nearToday = d => Math.abs(new Date(d + 'T12:00:00Z') - Date.now()) < 2 * 24 * 3600 * 1000;
 
+import BANK_TXT from '../bank.txt';
+
+// ---- the question bank: the same parsing and nightly pick as the game (index.html parseBank / pickDay) ----
+function parseBank(txt) {
+  const out = []; let cur = null;
+  for (const raw of txt.split('\n')) {
+    const line = raw.trim(); if (!line || line[0] === '#') continue;
+    const m = line.match(/^(Q|CASE|PEARL|DATE)\s*:\s*(.*)$/i);
+    if (m) { const k = m[1].toUpperCase(); if (k === 'Q') { cur = { q: m[2], pearl: '', date: '', a: [] }; out.push(cur); } else if (cur && k !== 'CASE') cur[{ PEARL: 'pearl', DATE: 'date' }[k]] = m[2]; continue; }
+    if (line[0] === '-' && cur) { const [n, p] = line.slice(1).split('|').map(x => (x || '').trim()); if (n && parseFloat(p) >= 0) cur.a.push(line); }
+  }
+  return out.filter(p => p.q && p.a.length > 1);
+}
+const BANK = parseBank(BANK_TXT);
+const dayNum = d => Math.max(1, Math.round((new Date(d + 'T12:00') - new Date('2026-11-27T12:00')) / 864e5) + 1);
+const strHash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return x >>> 0; };
+function pickDay(day) {
+  const pinned = BANK.filter(p => p.date === day), pool = BANK.filter(p => !p.date || p.date < day).sort((x, y) => strHash(x.q) - strHash(y.q));
+  const out = pinned.slice(0, 7), start = pool.length ? ((dayNum(day) - 1) * 7) % pool.length : 0;
+  for (let i = 0; out.length < 7 && i < pool.length; i++) { const p = pool[(start + i) % pool.length]; if (!out.includes(p)) out.push(p); }
+  return out;
+}
+const isoDay = t => new Date(t).toISOString().slice(0, 10);
+const DAY_RE = /^\d{4}-\d\d-\d\d$/;
+// the nights this page may show: today anywhere on Earth (UTC-12 to UTC+14 spans yesterday to tomorrow in UTC), plus an
+// earlier night the link asks for (an archive night, a duel challenge or a live room). Never a night that has not begun anywhere
+function nightsFor(url) {
+  const now = Date.now(), last = isoDay(now + 864e5), set = new Set([isoDay(now - 864e5), isoDay(now), last]);
+  const q = url.searchParams; let d = q.get('d') || '';
+  const vs = q.get('vs');
+  if (vs && !q.get('room')) { try { d = JSON.parse(decodeURIComponent(escape(atob(vs.replace(/-/g, '+').replace(/_/g, '/'))))).d || ''; } catch (e) {} }
+  if (DAY_RE.test(d) && d >= '2026-11-27' && d <= last) set.add(d);
+  return [...set].sort();
+}
+// each night's 7 prompts, written in the bank format with that night's date, in the order the game shows them
+const nightBank = nights => nights.map(n => pickDay(n).map(p => `Q: ${p.q}\nPEARL: ${p.pearl}\nDATE: ${n}\n${p.a.join('\n')}`).join('\n\n')).join('\n\n');
+const BANK_TAG = '<script type="text/plain" id="bank">';
+
+async function page(req, env) {
+  const url = new URL(req.url), res = await env.ASSETS.fetch(new Request(new URL('/', url), req));
+  if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const html = await res.text(), a = html.indexOf(BANK_TAG);
+  if (a < 0) return new Response(html, res);
+  const b = html.indexOf('</script>', a);
+  const out = html.slice(0, a + BANK_TAG.length) + '\n' + nightBank(nightsFor(url)) + '\n' + html.slice(b);
+  const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
+  return new Response(out, { status: 200, headers: h });
+}
+
 export default {
   async fetch(req, env) {
     const m = new URL(req.url).pathname.match(CODE);
@@ -136,6 +187,8 @@ export default {
       if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
       return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
     }
+    const path = new URL(req.url).pathname;
+    if ((path === '/' || path === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
     return env.ASSETS.fetch(req);
   }
 };

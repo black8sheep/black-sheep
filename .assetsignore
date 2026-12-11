@@ -7,3 +7,4 @@ wrangler.jsonc
 worker
 node_modules
 .wrangler
+bank.txt
