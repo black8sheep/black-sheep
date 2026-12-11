@@ -4335,6 +4335,10 @@ addEventListener('resize',()=>requestAnimationFrame(fitIntro));document.fonts?.r
 // turning the device: phones report the new size late and in pieces, so re-measure and refit for a full second
 let rotW=innerWidth;const rotated=()=>[0,100,250,500,800,1200].forEach(t=>setTimeout(()=>{setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},t));
 addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);addEventListener('resize',()=>{if(Math.abs(innerWidth-rotW)>40){rotW=innerWidth;rotated()}});
+// iPad Chrome can fire its resize before the new size is in place, or not at all: also listen for the orientation media query,
+// and as a backstop check the window size twice a second, refitting whenever it changed while nobody is typing
+matchMedia('(orientation: portrait)').addEventListener?.('change',rotated);
+let seenWH=innerWidth+'x'+innerHeight;setInterval(()=>{const wh=innerWidth+'x'+innerHeight;if(wh===seenWH||isTyping())return;seenWH=wh;rotW=innerWidth;rotated()},500);
 let tick=null,left=25;
 const total=()=>S.res.reduce((t,r)=>t+r.p,0);
 const cur=()=>stageOfScore(total());
