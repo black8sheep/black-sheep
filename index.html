@@ -92,7 +92,7 @@
 .vsbox-h{margin:0 0 4px;font:600 18px/1.2 "Pixelify Sans",system-ui,sans-serif;color:#f6b8d4}
 .vsbox-s{margin:0 0 10px;font-size:14px;color:#c2cde0}
 .vsform{display:flex;gap:8px;flex-wrap:wrap}.vsform input{flex:1 1 140px;min-width:0;min-height:46px;font-size:16px}
-.vsbtn{flex:1 1 180px;min-height:46px;background:#f28fbd!important;color:#1b1430!important;box-shadow:0 4px 0 #b4618a!important}
+.vsbtn{flex:1 1 180px;min-height:46px;background:#f28fbd;color:#1b1430;box-shadow:0 4px 0 #b4618a}
 .vsbtn:hover{background:#f7a9cc!important}
 .vsmsg{margin:8px 0 0;font-size:13px;color:var(--mint);min-height:1em}
 .vsin{margin:10px 0 4px;padding:12px 14px;background:rgba(242,143,189,.1);box-shadow:inset 0 0 0 2px rgba(242,143,189,.55)}
@@ -109,7 +109,7 @@
  .vs-row summary{align-items:stretch}.vs-no{align-self:center}}
 .px.main.intro .vsin{order:-1}
 
-.introlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px}.introlinks .howlink{margin:6px 0 0!important}
+.introlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px}.introlinks .howlink{margin:6px 0 0}
 .vslink{color:#f6a3c8!important}
 .vsstart .vsbox{margin:8px 0 4px;text-align:left}
 
@@ -157,7 +157,7 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 /* big screens: the panels grow with the screen too, a bit more gently than the pixel world behind them */
 .ov-top,.ov-bot,.topc,.homet,.flash,.cd,.toast,.more,.howbox,html:not(.ending) #card.ov-card>.px{zoom:var(--uz)}
 
-@media(max-width:620px){.howbox .legend{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){.howbox .legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* morning list: the prompt reads as the heading, your answer sits under it as a coloured chip, the details are labelled */
 .rv{padding:12px 0}
@@ -184,13 +184,13 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 @media(max-width:620px){.ovp.q-box.q-head{margin-bottom:8px}.q-head .qrow{padding:6px var(--px) 7px!important}}
 
 /* instructions read in a plain, very legible face; headings, buttons and the game itself stay pixel */
-.howbox p:not(.h3),.howbox .legend,.vsbox-s,.vsin-s,.lb-msg,.vsmsg,.vsform input{font-family:'Atkinson Hyperlegible',system-ui,sans-serif!important;letter-spacing:.01em}
+.howbox p:not(.h3),.howbox .legend,.vsbox-s,.vsin-s,.lb-msg,.vsmsg,.vsform input{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;letter-spacing:.01em}
 .howbox p:not(.h3){font-size:17px;line-height:1.5;color:#d6deeb}.howbox p b{font-weight:700}
-.vsbox-s,.vsin-s{font-size:15px!important;line-height:1.45;color:#d6deeb!important}.lb-msg{font-size:16px!important}
+.vsbox-s,.vsin-s{font-size:15px;line-height:1.45;color:#d6deeb}.lb-msg{font-size:16px!important}
 .howbox .legend b{font-family:'Pixelify Sans',system-ui,sans-serif}
 
 /* morning layout: results on the left; the 1v1 challenge (top) and the coffee (bottom) share the right; every answer gets the full width below */
-.endwrap.endgrid{align-items:stretch!important}
+.endwrap.endgrid{align-items:stretch}
 .end-r{display:grid;grid-template-rows:1fr 1fr;gap:18px;min-width:0}.end-r.solo{grid-template-rows:1fr}
 .end-r .vsbox{margin:4px;padding:22px 22px 18px;display:flex;flex-direction:column;justify-content:center;background:var(--panel);box-shadow:0 -4px 0 #f28fbd,0 4px 0 #f28fbd,-4px 0 0 #f28fbd,4px 0 0 #f28fbd,0 10px 0 var(--shadow)}
 .end-r .vsbox-h{font-size:22px}.end-r .vsbox-s{font-size:16px!important;margin-bottom:14px}
@@ -213,7 +213,7 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .end-all .pearl{font-size:18px;line-height:1.55;padding:12px 16px}
 .end-all .list li{font-size:18px;padding:8px 0}.end-all .list li b{font-size:16px}
 .end-r .vsbox{padding:30px 30px 26px}
-.end-r .vsbox-h{font-size:30px!important;margin-bottom:8px}
+.end-r .vsbox-h{font-size:30px;margin-bottom:8px}
 .end-r .vsbox-s{font-size:19px!important;line-height:1.5;margin-bottom:20px}
 .end-r .vsform input,.end-r .vsbtn{min-height:56px;font-size:18px}
 .end-r .vsmsg{font-size:16px}
@@ -240,8 +240,8 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .vs-p.lb.them{box-shadow:0 -3px 0 #5a4fa6,0 3px 0 #5a4fa6,-3px 0 0 #5a4fa6,3px 0 0 #5a4fa6,inset 0 0 0 2px rgba(236,240,255,.55),0 8px 0 rgba(5,10,20,.45)!important}
 .vs-p.lb.rdy{box-shadow:0 -3px 0 #2f8a68,0 3px 0 #2f8a68,-3px 0 0 #2f8a68,3px 0 0 #2f8a68,inset 0 0 0 2px rgba(159,227,191,.95),0 8px 0 rgba(5,10,20,.45)!important}
 .lb-head .vs-mid{width:30px;text-align:center}
-.archlink{order:0;align-self:center;display:block;width:auto;margin:16px auto 6px!important;min-height:38px!important;padding:0 22px!important;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif!important;letter-spacing:.04em;background:#c3b5f4!important;color:#1b1430!important;box-shadow:0 0 0 4px #7f6cc0,0 4px 0 4px var(--shadow)!important;text-decoration:none;text-shadow:none;white-space:nowrap;cursor:pointer}
-.archlink:hover{background:#d4c9f8!important}.intro.open{position:relative}.intro.open .sndtip{position:absolute;top:max(18px,calc(env(safe-area-inset-top,0px) + 14px));left:18px;margin:0!important;order:0!important;z-index:3}.intro.open .row .play,.intro.open .row .v1btn,.intro.open .archlink{background:rgba(16,20,44,.38)!important;text-shadow:0 1px 0 rgba(10,16,28,.85)!important}.intro.open .row .play{color:#ffe2a6!important;box-shadow:0 0 0 3px #f0c674,0 4px 0 3px rgba(10,16,28,.35)!important}.intro.open .row .v1btn{color:#ffd6e8!important;box-shadow:0 0 0 3px #f28fbd,0 4px 0 3px rgba(10,16,28,.35)!important}.intro.open .archlink{color:#e6deff!important;box-shadow:0 0 0 3px #b9a8f0,0 4px 0 3px rgba(10,16,28,.35)!important}.intro.open .row .play:hover,.intro.open .row .v1btn:hover,.intro.open .archlink:hover{background:rgba(16,20,44,.55)!important}.archlink:active{transform:translateY(4px);box-shadow:0 0 0 4px #7f6cc0!important}
+.archlink{order:0;align-self:center;display:block;width:auto;margin:16px auto 6px;min-height:38px;padding:0 22px;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em;background:#c3b5f4;color:#1b1430;box-shadow:0 0 0 4px #7f6cc0,0 4px 0 4px var(--shadow);text-decoration:none;text-shadow:none;white-space:nowrap;cursor:pointer}
+.archlink:hover{background:#d4c9f8!important}.intro.open{position:relative}.intro.open .sndtip{position:absolute;top:max(18px,calc(env(safe-area-inset-top,0px) + 14px));left:18px;margin:0!important;order:0!important;z-index:3}.intro.open .row .play,.intro.open .row .v1btn,.intro.open .archlink{background:rgba(16,20,44,.38)!important;text-shadow:0 1px 0 rgba(10,16,28,.85)}.intro.open .row .play{color:#ffe2a6;box-shadow:0 0 0 3px #f0c674,0 4px 0 3px rgba(10,16,28,.35)}.intro.open .row .v1btn{color:#ffd6e8;box-shadow:0 0 0 3px #f28fbd,0 4px 0 3px rgba(10,16,28,.35)}.intro.open .archlink{color:#e6deff!important;box-shadow:0 0 0 3px #b9a8f0,0 4px 0 3px rgba(10,16,28,.35)!important}.intro.open .row .play:hover,.intro.open .row .v1btn:hover,.intro.open .archlink:hover{background:rgba(16,20,44,.55)!important}.archlink:active{transform:translateY(4px);box-shadow:0 0 0 4px #7f6cc0!important}
 .howbox.pastbox{display:flex;flex-direction:column;overflow:hidden}.pastbox>p{flex:none}.pastbox>.row{flex:none;margin-top:auto}.pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .pastlist a{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.05);color:#f4f7fb;text-decoration:none;font:500 16px/1.2 "Pixelify Sans",system-ui,sans-serif}
 .pastlist a:hover,.pastlist a:focus-visible{background:rgba(240,198,116,.16)}
@@ -436,17 +436,17 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  .toast{padding:6px 9px}.toast b{font-size:14px}.toast span{font-size:12px;line-height:1.3}
 }
 /* short phones (iPhone SE and similar): tighter type so the button stays in view */
-@media(max-width:620px) and (max-height:700px){.q{font-size:17px!important;margin:2px 0 4px}.rbadge{padding:6px 12px;margin:4px 0 8px}.rbadge b{font-size:21px}.rbadge span{font-size:18px}.px.main .row #nx{min-height:48px}.px{padding:10px 12px}.qn{margin:0}}
+@media(max-width:620px) and (max-height:700px){.q{font-size:17px;margin:2px 0 4px}.rbadge{padding:6px 12px;margin:4px 0 8px}.rbadge b{font-size:21px}.rbadge span{font-size:18px}.px.main .row #nx{min-height:48px}.px{padding:10px 12px}.qn{margin:0}}
 /* ===== full-screen game: the scene fills the window on every device; the prompt floats at the top, the answer sits on the ground ===== */
 /* --appH is the height the browser actually shows (set from innerHeight in script). iPad and iPhone Safari size vh, and
    sometimes 100%, to the screen with the address and tab bars hidden, which pushed the start page under the bars */
 html,body{height:100%;height:var(--appH,100%);overflow:hidden;overscroll-behavior:none}
-.band{position:fixed;top:0;left:0;right:0;bottom:auto;padding:0!important;height:var(--appH,100dvh)!important}
+.band{position:fixed;top:0;left:0;right:0;bottom:auto;padding:0;height:var(--appH,100dvh)}
 html.ending .band{height:auto!important}
 .game{height:100%;max-width:none;display:block}
-header,.note{display:none!important}
-.scene{position:absolute!important;inset:0;height:auto!important;margin:0!important;box-shadow:none!important}
-.tag{left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));padding:7px 10px 8px;min-width:150px;max-width:min(46%,260px)!important}
+header,.note{display:none}
+.scene{position:absolute;inset:0;height:auto;margin:0;box-shadow:none}
+.tag{left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));padding:7px 10px 8px;min-width:150px;max-width:min(46%,260px)}
 .tag b{font-size:14px}.tag span{display:block;font-size:13px}
 .tag .pb{height:5px;background:var(--track);margin:6px 0 3px}.tag .pb i{display:block;height:100%;background:var(--gold);transition:width .8s}
 .tag small{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
@@ -461,7 +461,7 @@ header,.note{display:none!important}
 @keyframes nudge{50%{transform:translate(-50%,5px)}}
 /* morning: the night stays on screen; the results sit below it and you scroll down to them */
 /* results: plain page scrolling, the way every browser does it by default; nothing on html or body may trap the wheel */
-html.ending,html.ending body{height:auto!important;overflow:visible!important;overscroll-behavior:auto!important}
+html.ending,html.ending body{height:auto;overflow:visible;overscroll-behavior:auto}
 html.ending .band{overflow-x:clip}
 html.ending{scrollbar-width:none}html.ending::-webkit-scrollbar{display:none} /* no scrollbar popping in, so the scene never jumps sideways */
 html.ending .band{position:relative}
@@ -480,7 +480,7 @@ body.rem .qrow .stg b{color:#f6d697}
 .topc .mus{position:absolute;right:calc(100% + 8px);top:0;white-space:nowrap}
 .moons{display:flex;gap:5px;font-size:15px;line-height:1.2;filter:drop-shadow(0 1px 1px rgba(5,10,20,.7))}
 .moons span{opacity:.32;transition:opacity .4s}.moons span.done{opacity:.95}.moons span.now{opacity:.95;transform:translateY(-1px);filter:drop-shadow(0 0 3px rgba(240,198,116,.9))}
-.topc .mus{pointer-events:auto;background:rgba(10,16,28,.28)!important;box-shadow:none!important;min-height:0!important;padding:2px 8px!important;margin:0!important;font-size:13px!important;line-height:1.2;letter-spacing:.06em;color:#eef2f8!important;text-shadow:0 1px 0 #0a101c,0 0 6px rgba(10,16,28,.8)}
+.topc .mus{pointer-events:auto;background:rgba(10,16,28,.28);box-shadow:none;min-height:0;padding:2px 8px;margin:0;font-size:13px;line-height:1.2;letter-spacing:.06em;color:#eef2f8;text-shadow:0 1px 0 #0a101c,0 0 6px rgba(10,16,28,.8)}
 .homet{position:absolute;z-index:5;left:max(12px,env(safe-area-inset-left,0px));top:max(5px,env(safe-area-inset-top,0px));font:600 17px/1.2 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.06em;color:var(--gold);text-decoration:none;text-shadow:0 2px 0 #0a101c,0 0 8px rgba(10,16,28,.7);white-space:nowrap;padding:2px 2px}
 .homet:hover,.homet:focus-visible{color:#f8dc9c;outline:none}
 html.home .homet,html.home .topc{display:none}
@@ -490,7 +490,7 @@ html.kbd .homet{opacity:0;pointer-events:none}
 @media(max-width:360px){.homet{font-size:12px;letter-spacing:.02em}.moons{gap:3px;font-size:13px}}
 .topc .mus[aria-pressed="false"]{color:#aab6c9!important}
 .topc .mus:hover,.topc .mus:focus-visible{color:#fff!important;background:rgba(10,16,28,.45)!important}.topc .mus:active{transform:none}
-.gauge{display:none!important;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));top:max(58px,calc(env(safe-area-inset-top,0px) + 52px));height:min(42%,300px);width:46px;pointer-events:none}
+.gauge{display:none;position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right,0px));top:max(58px,calc(env(safe-area-inset-top,0px) + 52px));height:min(42%,300px);width:46px;pointer-events:none}
 .gauge .gt{position:absolute;right:0;top:0;bottom:0;width:10px;background:rgba(13,21,38,.82);box-shadow:0 -2px 0 var(--edge),0 2px 0 var(--edge),-2px 0 0 var(--edge),2px 0 0 var(--edge)}
 .gauge .gt i{position:absolute;left:0;right:0;top:0;height:0;background:var(--gold);transition:height .8s}
 body.rem .gauge .gt i{background:linear-gradient(var(--gold),var(--pink))}
@@ -498,25 +498,25 @@ body.rem .gauge .gt i{background:linear-gradient(var(--gold),var(--pink))}
 .gauge .gl span::after{content:'';position:absolute;right:-10px;top:50%;width:6px;height:2px;background:var(--mute)}
 .gauge .gl span.on{color:var(--gold);font-size:12px}.gauge .gl span.on::after{background:var(--gold)}
 .ov-top{width:min(720px,calc(100% - 40px))!important}
-.sbtns{top:max(10px,env(safe-area-inset-top,0px))!important;right:max(10px,env(safe-area-inset-right,0px));width:auto!important;gap:8px}
-.sbtns .snd{min-height:32px!important;font-size:13px!important;padding:0 10px!important}
+.sbtns{top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));width:auto;gap:8px}
+.sbtns .snd{min-height:32px;font-size:13px;padding:0 10px}
 .ovp{background:rgba(13,21,38,.88);box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge),0 7px 0 rgba(5,10,20,.5);padding:14px 18px}
 body.rem .ovp.q-box{box-shadow:0 -3px 0 var(--gold),0 3px 0 var(--gold),-3px 0 0 var(--gold),3px 0 0 var(--gold),0 7px 0 rgba(5,10,20,.5)}
 .ov-top{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:calc(max(6px,env(safe-area-inset-top,0px)) + 44px);width:min(720px,calc(100% - 420px))}
 /* keyboard open: the question moves to the top of the visible area and the stage panel folds away, so the question stays in view while typing */
-html.kbd .ov-top{top:auto!important;bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + var(--kb,0px) + var(--botH,64px) + 24px)!important}
+html.kbd .ov-top{top:auto;bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + var(--kb,0px) + var(--botH,64px) + 24px)}
 html.kbd .ov-top .ovp.q-box{background:rgba(13,21,38,.92)}
 html.kbd .ovp.q-box.q-head{display:none}
 html.kbd .topc{opacity:0;pointer-events:none}
 :root{--uz:1;--bar:calc(78px * var(--uz) + env(safe-area-inset-bottom,0px))}
 html.ending{--bar:0px}
-.scene{bottom:0!important} /* the scene runs to the bottom edge; the ground is drawn on down behind the answer box */
+.scene{bottom:0} /* the scene runs to the bottom edge; the ground is drawn on down behind the answer box */
 /* the answer lives on a strip of earth under the scene, so the whole landscape stays visible above it */
 .strip{position:absolute;left:0;right:0;bottom:0;height:var(--bar);visibility:hidden;pointer-events:none} /* only measured: how much ground to add under the landscape */
 html.ending .strip{display:none}
 .ov-bot{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + var(--kb,0px));width:min(600px,calc(100% - 16px));transition:bottom .15s}
 .ov-bot .ovp{background:none;box-shadow:none;padding:0}
-.ov-bot .timer{position:absolute;left:0;right:0;top:-9px;margin:0!important;gap:2px}.ov-bot .timer i{height:4px!important}
+.ov-bot .timer{position:absolute;left:0;right:0;top:-9px;margin:0;gap:2px}.ov-bot .timer i{height:4px}
 .ov-bot form{position:relative}.ov-bot #ans{min-height:52px}.ov-bot form button{min-height:52px}
 .ov-bot .ac{position:absolute;left:0;right:0;bottom:calc(100% + 14px);margin:0;padding:6px 10px;background:rgba(13,21,38,.92)}
 .ov-bot #nx{min-height:52px!important}
@@ -532,8 +532,8 @@ button,.ov-bot #ans,.coffee-big i,.coffee{border-radius:10px}.sbtns .snd{border-
 .ov-bot .answ .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;min-height:0;padding:0;margin:0;border-radius:0;background:none;color:var(--ink);box-shadow:none;font:600 18px/1 system-ui,sans-serif;letter-spacing:0;display:flex;align-items:center;justify-content:center;opacity:.75;cursor:pointer}
 .ov-bot .answ .clr:hover,.ov-bot .answ .clr:focus-visible{opacity:1;background:none}.ov-bot .answ .clr[hidden]{display:none}
 .ov-bot #nx{width:100%;min-height:54px;font-size:19px;margin:4px 0}
-.toast{bottom:auto!important} /* stage change notes sit in the upper right corner */
-#card.ov-card{position:absolute;inset:0;z-index:6;max-height:none!important;gap:0;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+.toast{bottom:auto} /* stage change notes sit in the upper right corner */
+#card.ov-card{position:absolute;inset:0;z-index:6;max-height:none;gap:0;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
 #card.ov-card:empty{display:none}
 .ov-card .intro{margin:auto;width:min(560px,100%);text-align:center;background:rgba(13,21,38,.9)}
 .ov-card .intro .mtitle{display:block;font-size:clamp(34px,6vw,56px);margin:2px 0 6px}
@@ -570,7 +570,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 .ov-card .intro.open{display:flex;flex-direction:column;justify-content:space-between;width:min(calc(640px * var(--uz)),100%);min-height:100%;margin:0 auto;padding:clamp(44px,calc(var(--appH,100dvh) * .09),96px) 18px max(14px,env(safe-area-inset-bottom,0px));background:none;box-shadow:none}
 .intro.open .sky,.intro.open .grass{display:flex;flex-direction:column;align-items:center}
 .intro.open .sky>*,.intro.open .grass>*{max-width:100%}
-.intro.open .mtitle{font-size:clamp(40px,min(12.5vw,calc(var(--appH,100dvh) * .105)),88px)!important;margin:0 0 2px;text-shadow:0 4px 0 rgba(10,16,28,.55)}
+.intro.open .mtitle{font-size:clamp(40px,min(12.5vw,calc(var(--appH,100dvh) * .105)),88px);margin:0 0 2px;text-shadow:0 4px 0 rgba(10,16,28,.55)}
 /* the tagline sits right under the title, in the title's gold */
 .intro.open .q{color:var(--gold);margin:0 0 8px}
 .intro.open .qn,.intro.open .q,.intro.open .sndtip,.intro.open .daily,.intro.open .howlink{text-shadow:0 2px 0 rgba(10,16,28,.9),0 0 10px rgba(10,16,28,.6)}
@@ -582,7 +582,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 .intro.open .coffee{font-size:clamp(12px,1.15vw,16px)}
 @media(min-width:621px) and (max-height:700px){.intro.open .sndtip{margin:10px 0 0!important}.intro.open .q{margin:4px 0 8px}}.intro.open .howlink{font-size:clamp(14px,1.25vw,17px)!important}
 .intro.open .howlink{color:#f4f7fb!important;text-decoration-color:rgba(244,247,251,.5)}
-.intro.open .daily{background:none;box-shadow:none;padding:2px 8px;margin:4px 0 2px!important;color:#f4f7fb;font-size:clamp(13px,1.3vw,16px)!important}
+.intro.open .daily{background:none;box-shadow:none;padding:2px 8px;margin:4px 0 2px;color:#f4f7fb;font-size:clamp(13px,1.3vw,16px)}
 .intro.open .coffee{background:none;box-shadow:none;margin:2px 0 0;padding:4px 8px;color:var(--gold);text-shadow:0 2px 0 rgba(10,16,28,.9);text-decoration:underline;text-decoration-color:rgba(240,198,116,.45);text-underline-offset:4px}
 .intro.open .coffee:hover{text-decoration-color:var(--gold)}
 .livepop{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,10,20,.72)}
@@ -595,10 +595,10 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
  .ov-card .intro.open{padding-top:max(112px,calc(env(safe-area-inset-top,0px) + 104px))}
  .intro.open .sndtip{order:-1!important;margin:10px 0 2px!important}
  .intro.open .q{order:-2;margin:0 0 4px}
- .intro.open .introlinks{flex-wrap:nowrap;gap:0 18px}.intro.open .howlink{font-size:14px!important;min-height:34px!important;margin:0!important;white-space:nowrap}
+ .intro.open .introlinks{flex-wrap:nowrap;gap:0 18px}.intro.open .howlink{font-size:14px;min-height:34px!important;margin:0!important;white-space:nowrap}
  .intro.open .daily{font-size:12px!important;line-height:1.35}.intro.open .coffee{font-size:12px}
 }
-@media(max-width:620px) and (max-height:600px){.ov-card .intro.open{padding-top:max(104px,calc(env(safe-area-inset-top,0px) + 98px))}.intro.open .mtitle{font-size:40px!important;margin:0 0 4px}.intro.open .qn{font-size:13px!important}.intro.open .q{font-size:16px!important;margin:0 0 2px}.intro.open .sndtip{margin:8px 0 0!important}}
+@media(max-width:620px) and (max-height:600px){.ov-card .intro.open{padding-top:max(104px,calc(env(safe-area-inset-top,0px) + 98px))}.intro.open .mtitle{font-size:40px!important;margin:0 0 4px}.intro.open .qn{font-size:13px}.intro.open .q{font-size:16px!important;margin:0 0 2px}.intro.open .sndtip{margin:8px 0 0!important}}
 
 /* ---------- the sibling game: Constellation's logo (Ophiuchus, real star positions) tucked into the top-right corner ---------- */
 .cnl{color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -629,7 +629,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 .cnl.res b{font-size:22px;text-shadow:none}
 .cnl.res:hover .cnfig,.cnl.res:focus-visible .cnfig{transform:rotate(-6deg) translateY(-3px)}
 @media(prefers-reduced-motion:reduce){.cnl.corner,.cnl .cnfig{transition:none}.cnl.corner:hover,.cnl.corner:focus-visible{transform:rotate(22deg)}.cnl.corner:hover .cnfig,.cnl.res:hover .cnfig,.cnl.corner:focus-visible .cnfig,.cnl.res:focus-visible .cnfig{transform:none}.cntw i{animation:none;opacity:.6}}
-.howlink{background:none!important;box-shadow:none!important;color:var(--mint)!important;text-decoration:underline;text-underline-offset:4px;font-size:16px!important;min-height:36px!important;margin:6px auto 0!important;display:block}
+.howlink{background:none;box-shadow:none;color:var(--mint);text-decoration:underline;text-underline-offset:4px;font-size:16px;min-height:36px;margin:6px auto 0;display:block}
 .howto{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,10,20,.72)}
 .howto[hidden]{display:none}
 .termsbox{width:min(620px,100%);text-align:left}
@@ -652,7 +652,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
  .ovp{padding:10px 12px}.ov-top .q{font-size:22px;line-height:1.3}.q-box .hmini{display:none} /* phones: no hypnogram, the question gets the room */.ov-top .vig{font-size:14px}.ov-top .qn{font-size:13px}.ov-top .pearl{font-size:13px;padding:8px 10px}
  .ov-top .vsub{font-size:14px}.ov-top .rbadge{margin:4px 0 6px;padding:6px 12px}.ov-top .rbadge b{font-size:21px}.ov-top .rbadge span{font-size:18px}
  .ov-bot{width:calc(100% - 16px)}
- .toast{display:none!important} /* the reveal box already says the new stage and fleece */
+ .toast{display:none} /* the reveal box already says the new stage and fleece */
 }
 @media(max-width:620px) and (max-height:700px){
  .ov-top .ovp{padding:8px 10px}.ov-top .q{font-size:20px!important;margin:2px 0 4px}.ov-top .vig{font-size:13px;line-height:1.35}.ov-top .timer{margin-top:6px}
