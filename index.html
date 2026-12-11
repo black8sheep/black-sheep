@@ -1076,7 +1076,6 @@ const wakeVis=()=>{$('wake').style.display='none'};
 // shrink innerHeight and slide the page), so measure how far the answer box's container runs below the visible bottom (--kb)
 // and lift the box by that much. While typing, the question rides directly above the answer box (--botH is the box's height)
 // with the stage panel folded away (html.kbd): question and answer sit together just above the keyboard, the scene stays clear
-const COARSE=matchMedia('(pointer:coarse)').matches;
 function isTyping(){const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(button|submit|checkbox|radio)$/.test(a.type)))}
 if(window.visualViewport){const vv=visualViewport,de=document.documentElement,kb=()=>{
  let b=0;const bp=BOT.offsetParent;
