@@ -939,20 +939,16 @@ addEventListener('resize',()=>requestAnimationFrame(fitIntro));document.fonts?.r
 // iPad Chrome can keep the page laid out at the old orientation's size after a turn (even after a reload): the layout
 // width stays at the portrait width while the window is landscape. Nudging the viewport tag makes it lay the page out again
 const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'';
-// the width the page should have right now, from the screen and its rotation (iPad screen sizes are always given portrait)
-const angNow=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),sMin=()=>Math.min(screen.width,screen.height),sMax=()=>Math.max(screen.width,screen.height);
-// stuck: the page is exactly as wide as the screen held the other way (split view never matches that exactly)
-const stuckVP=()=>{if(isTyping())return false;const land=Math.abs(angNow())===90,want=land?sMax():sMin(),other=land?sMin():sMax();
- return Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-want)>50};
-let kickT=0,kickN=0,kickA=null;const kickVP=()=>{if(angNow()!==kickA){kickA=angNow();kickN=0}if(!VPM||isTyping()||kickN>=3||performance.now()-kickT<1500)return;kickN++;kickT=performance.now();const land=Math.abs(angNow())===90;
- VPM.content=VPC.replace('width=device-width','width='+(land?sMax():sMin()));setTimeout(()=>{VPM.content=VPC;setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},350)};
-let rotW=innerWidth;const rotated=()=>[0,100,250,500,800,1200].forEach(t=>setTimeout(()=>{if(stuckVP())kickVP();setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},t));
+const kickVP=()=>{if(!VPM||isTyping())return;VPM.content=VPC.replace('initial-scale=1','initial-scale=1.0001');requestAnimationFrame(()=>requestAnimationFrame(()=>{VPM.content=VPC;setAppH();fitIntro()}))};
+const stuckVP=()=>{const de=document.documentElement,land=screen.orientation?Math.abs(screen.orientation.angle)===90:Math.abs(window.orientation||0)===90;
+ return !isTyping()&&(de.clientHeight-innerHeight>150||(land&&innerWidth<innerHeight*1.05&&screen.width>innerWidth*1.3))};
+let rotW=innerWidth;const rotated=()=>{kickVP();[0,100,250,500,800,1200].forEach(t=>setTimeout(()=>{if(t>=250&&stuckVP())kickVP();setAppH();fitIntro();window.dispatchEvent(new Event('bs-rotate'))},t))};
 setTimeout(()=>{if(stuckVP())kickVP()},300);
 addEventListener('orientationchange',rotated);screen.orientation?.addEventListener?.('change',rotated);addEventListener('resize',()=>{if(Math.abs(innerWidth-rotW)>40){rotW=innerWidth;rotated()}});
 // iPad Chrome can fire its resize before the new size is in place, or not at all: also listen for the orientation media query,
 // and as a backstop check the window size twice a second, refitting whenever it changed while nobody is typing
 matchMedia('(orientation: portrait)').addEventListener?.('change',rotated);
-let seenWH=innerWidth+'x'+innerHeight;setInterval(()=>{if(stuckVP())kickVP();const wh=innerWidth+'x'+innerHeight;if(wh===seenWH||isTyping())return;seenWH=wh;rotW=innerWidth;rotated()},500);
+let seenWH=innerWidth+'x'+innerHeight;setInterval(()=>{const wh=innerWidth+'x'+innerHeight;if(wh===seenWH||isTyping())return;seenWH=wh;rotW=innerWidth;rotated()},500);
 let tick=null,left=25;
 const total=()=>S.res.reduce((t,r)=>t+r.p,0);
 const cur=()=>stageOfScore(total());
