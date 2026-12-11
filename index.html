@@ -357,6 +357,11 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .flock-cap{margin:6px 0 0;font-size:12px;color:var(--mute)}
 .bubble{background:var(--deep);padding:12px 14px;white-space:pre-wrap;font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;box-shadow:inset 0 0 0 2px #2c3d5c;margin:16px 4px 0;user-select:all}
 .bubble-cap{margin:16px 4px 0;font-size:15px;color:var(--mute)}
+.stump{margin:22px 4px 4px;padding:18px 18px 16px;background:var(--panel);box-shadow:0 -4px 0 #b9a8f0,0 4px 0 #b9a8f0,-4px 0 0 #b9a8f0,4px 0 0 #b9a8f0,0 10px 0 var(--shadow)}
+.stump .st-t{margin:0;font:600 15px "Pixelify Sans",system-ui,sans-serif;letter-spacing:.08em;color:#c3b5f4}
+.stump .st-q{margin:8px 0 6px;font:600 22px/1.25 "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}
+.stump .st-s{margin:0;color:var(--mute);font-size:15px}
+.stump .row{margin-top:14px}.stump a.ghost{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 18px;min-height:48px;font:600 16px "Pixelify Sans",system-ui,sans-serif;background:var(--panel);color:var(--ink);box-shadow:0 0 0 4px var(--edge),0 4px 0 4px var(--shadow);border-radius:10px}
 .copybtn{flex:1 1 200px}
 .note{font-size:15px;color:var(--mute);margin:0}
 /* phone: a full-screen game. The scene takes most of the screen, the controls sit inside it, and only the prompt panel scrolls */
@@ -741,6 +746,8 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
 
 <script type="text/plain" id="bank">
 # Filled in by the server (worker/index.js) with the prompts for the nights this page may show. The full bank is bank.txt.
+</script>
+<script type="application/json" id="stumper">
 </script>
 <script type="text/plain" id="dreams">
 # REM dreams: a med student's wildest fantasies of an ideal hospital and school that never come true, floating past in REM. One set per week: the game shows the newest WEEK
@@ -1195,6 +1202,13 @@ function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=54,T
 const gget=k=>{try{return localStorage.getItem('bs-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('bs-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
 const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||'direct';gset('ref',v)}return v})();
+// the stumper of the week: a recent night's prompt with no obvious answer, picked by the server (worker/index.js) and shared from the results
+const STUMP=(()=>{try{const x=JSON.parse(document.getElementById('stumper')?.textContent||'null');return x&&x.q&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.d<TODAY?x:null}catch(e){return null}})();
+const stumpBox=()=>STUMP&&!LIVE&&NIGHT!==STUMP.d?`<div class="stump"><p class="st-t">STUMPER OF THE WEEK</p><p class="st-q">${esc(STUMP.q)}</p><p class="st-s">From Night #${dayNum(STUMP.d)}. Even the most common answer is rare. Send it to the friend who knows everything.</p><div class="row"><button class="copybtn" id="stS">SEND TO A FRIEND</button><a class="ghost" href="/?d=${STUMP.d}">PLAY THAT NIGHT</a></div><p class="vsub" id="stM" style="margin:10px 4px 0"></p></div>`:'';
+function stumpShare(){const b=$('stS'),m=$('stM'),text=`Black Sheep stumper of the week 🐑\n${STUMP.q}\nBet you can't name a rare answer.`,url=`${SITE}/?d=${STUMP.d}&ref=stumper`,all=`${text}\n${url}`;sfx('blip');
+ if(navigator.share&&COARSE){navigator.share({title:'Black Sheep stumper',text,url}).catch(()=>{});return}
+ copyText(all).then(ok=>{if(ok){m.textContent='Copied. Paste it into your group chat.';b.textContent='COPIED!';setTimeout(()=>b.textContent='SEND TO A FRIEND',2000);return}
+  m.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;m.appendChild(box);selectAll(box)})}
 const dayBefore=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-1);return `${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`};
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
@@ -1336,7 +1350,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  <p class="bubble-cap">What your friends will see</p>
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">WAKE UP</button></div>
- <p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
+ <p id="cpm" class="vsub" style="margin:10px 4px 0"></p>${stumpBox()}</div>
  <div class="end-r${side?'':' solo'}">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><b>Buy the sheep a coffee</b><span>Black Sheep is free. Tips keep new prompts coming every week.</span><i>BUY A COFFEE</i></a>${CNL('res')}</div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(P[i].q)}</span>
   <span class="rv-you${r.k<0?' miss':''}"><i>${MOONS[lvl(r)]}</i><span>You said <b>${yours(r,i)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span></summary>
@@ -1348,6 +1362,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  $('cp').onclick=()=>copyText(txt).then(ok=>{const b=$('cp');
   if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent='COPY RESULT',2000)}
   else{selectAll($('bub'));$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}});
+ if($('stS'))$('stS').onclick=stumpShare;
  $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
 
 

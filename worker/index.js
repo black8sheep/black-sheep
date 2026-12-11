@@ -166,14 +166,28 @@ function nightsFor(url) {
 // each night's 7 prompts, written in the bank format with that night's date, in the order the game shows them
 const nightBank = nights => nights.map(n => pickDay(n).map(p => `Q: ${p.q}\nPEARL: ${p.pearl}\nDATE: ${n}\n${p.a.join('\n')}`).join('\n\n')).join('\n\n');
 const BANK_TAG = '<script type="text/plain" id="bank">';
+// the stumper of the week: of the nights 2 to 8 days back (so it is a past night in every time zone), the prompt whose most
+// common answer is the least common, so no answer is obvious. The page offers it in the results as a link to that archive night
+function stumper(now = Date.now()) {
+  let best = null;
+  for (let k = 2; k <= 8; k++) {
+    const d = isoDay(now - k * 864e5); if (d < '2026-11-27') break;
+    for (const p of pickDay(d)) {
+      const top = Math.max(...p.a.map(l => parseFloat(l.slice(1).split('|')[1]) || 0));
+      if (!best || top < best.top) best = { q: p.q, d, top };
+    }
+  }
+  return best ? { q: best.q, d: best.d } : null;
+}
+const STUMP_TAG = '<script type="application/json" id="stumper">';
+const fillTag = (html, tag, body) => { const a = html.indexOf(tag); if (a < 0) return html; const b = html.indexOf('</script>', a); return html.slice(0, a + tag.length) + '\n' + body + '\n' + html.slice(b); };
 
 async function page(req, env) {
   const url = new URL(req.url), res = await env.ASSETS.fetch(new Request(new URL('/', url), req));
   if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
-  const html = await res.text(), a = html.indexOf(BANK_TAG);
-  if (a < 0) return new Response(html, res);
-  const b = html.indexOf('</script>', a);
-  const out = html.slice(0, a + BANK_TAG.length) + '\n' + nightBank(nightsFor(url)) + '\n' + html.slice(b);
+  const html = await res.text();
+  if (html.indexOf(BANK_TAG) < 0) return new Response(html, res);
+  const out = fillTag(fillTag(html, BANK_TAG, nightBank(nightsFor(url))), STUMP_TAG, JSON.stringify(stumper()).replace(/</g, '\\u003c'));
   const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
   return new Response(out, { status: 200, headers: h });
 }
