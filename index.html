@@ -4457,8 +4457,9 @@ $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem
 function musHush(){if(!AC)return;try{if(MG){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(0,AC.currentTime,.015)}MUS.q.length=0;MUS.next=AC.currentTime+9}catch(e){}setTimeout(()=>{if(document.hidden&&AC)AC.suspend()},120)}
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)musHush();else{AC.resume();MUS.next=0;if(MG&&!MUS.off&&MUS.st>=0)MG.gain.setTargetAtTime(MST[MUS.st].vol,AC.currentTime,.4)}});
 addEventListener('pagehide',musHush);
-const MQ=matchMedia('(max-width:620px)');
-const TOUCH=matchMedia('(pointer:coarse)').matches||MQ.matches;
+// the device, checked once for the whole game
+const MQ=matchMedia('(max-width:620px)'),COARSE=matchMedia('(pointer:coarse)').matches,TOUCH=COARSE||MQ.matches;
+const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/i.test(navigator.userAgent);
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
 MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(again){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');document.documentElement.style.removeProperty('--sceneH');$('more')?.remove();S=fresh();$('toast').hidden=true;wakeScene();meta();if(again){S.phase='ask';ask()}else intro();scrollTo({top:0,behavior:'smooth'})}
@@ -4479,7 +4480,6 @@ addEventListener('pointerover',e=>{const l=e.target.closest?.('.cnl');if(l&&e.po
 addEventListener('click',e=>{if(e.target.closest?.('.cnl'))cnChime()});
 // Wake Up only appears on the end screen, so a night can't be abandoned halfway
 const wakeVis=()=>{$('wake').style.display='none'};
-const COARSE=matchMedia('(pointer:coarse)').matches;
 function isTyping(){const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(button|submit|checkbox|radio)$/.test(a.type)))}
 const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
 /* ---------- screen size: the one place that measures the window and lays the page out ----------
@@ -4493,7 +4493,7 @@ const VIEW=(()=>{const de=document.documentElement,vv=window.visualViewport;
  // device turns, and "device-width" keeps the old value. In those browsers, once the page is seen stuck, the viewport tag
  // is given the true width for the way the screen is held (iPad screen sizes are always reported portrait) on every turn.
  const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'';
- const IOS3P=!!VPM&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)&&(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+ const IOS3P=!!VPM&&IOS&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
  const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height);
  const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0),wantW=()=>Math.abs(angle())===90?SMAX:SMIN;
  let pinned=false;
@@ -4783,11 +4783,9 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  card.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
   bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],S.res[i].k)}`}));
  drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
- $('cp').onclick=async()=>{const b=$('cp');let ok=false;
-  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
-  if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
+ $('cp').onclick=()=>copyText(txt).then(ok=>{const b=$('cp');
   if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent='COPY RESULT',2000)}
-  else{const r=document.createRange();r.selectNodeContents($('bub'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}};
+  else{selectAll($('bub'));$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}});
  $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
 
 
@@ -4864,26 +4862,23 @@ function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const
   if(kind==='reply')return vsShare(`Your turn! I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Play it and see who slept deeper 🐑`,vsLink([meP()]),go,$('vsMsg'));
   if(kind==='new')vsShare(`I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Can you sleep deeper? 🐑`,vsLink([meP()]),go,$('vsMsg'));
   else vsShare(`I took your Black Sheep duel (Night #${DAYN}). See who slept deeper 🐑`,vsLink([VS.p[0],meP()]),go,$('vsMsg'))}}
-// live duel link: copy it first, then open the share sheet where the browser has one.
-// The share call starts in the same tap, before any await, so Safari keeps the gesture.
-function liveShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t},all=`${text}\n${url}`;
- let ok=false;try{const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
- try{navigator.clipboard&&navigator.clipboard.writeText(url).then(()=>{ok=true},()=>{})}catch(e){}
- const copied=()=>{const o=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000)};
- if(navigator.share){copied();say('Link copied. Pick where to send it.');
-  navigator.share({title:'Black Sheep duel',text,url}).then(()=>say('Sent. Waiting for your friend to join.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your friend.');else vsShare(text,url,btn,msg)});return}
- setTimeout(()=>{if(ok){copied();say('Link copied. Paste it to your friend.')}else vsShare(text,url,btn,msg)},150)}
-// phones get the share sheet; everywhere else the message and link go on the clipboard
-const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/i.test(navigator.userAgent);
-async function vsShare(text,url,btn,msg){sfx('blip');const say=t=>{if(msg)msg.textContent=t};
- // phones: copy the link too, then open Messages with the text filled in, ready to send
- if(PHONE){const all=`${text}\n${url}`;try{await navigator.clipboard.writeText(all)}catch(e){}
-  location.href=(IOS?'sms:&body=':'sms:?body=')+encodeURIComponent(all);say('Opening Messages… The link is copied too.');return}
- if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Black Sheep duel',text,url});say('Sent. Their result comes back as a link.');return}catch(e){if(e&&e.name==='AbortError')return}}
- const all=`${text}\n${url}`;let ok=false;try{await navigator.clipboard.writeText(all);ok=true}catch(e){}
- if(!ok){try{const ta=document.createElement('textarea');ta.value=all;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}
- if(ok){const o=btn.textContent;btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000);say('Paste it to your friend.')}
- else{say('');if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}}}
+// copy text to the clipboard. The old textarea way runs at once, inside the tap (Safari needs that); the modern way backs it up
+function copyText(t){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+ const api=navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);return ok?(api.catch(()=>{}),Promise.resolve(true)):api}
+const selectAll=el=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};
+// sharing a duel link, one way for every button. how='sheet' (live rooms): copy the link and open the share sheet.
+// how='sms' (challenge links): on phones open Messages with the text filled in; touch screens get the share sheet;
+// everywhere else the message and link go on the clipboard. The share call starts in the same tap, before any wait,
+// so Safari keeps the gesture
+function shareLink(text,url,btn,msg,how){sfx('blip');const say=t=>{if(msg)msg.textContent=t},all=`${text}\n${url}`,sheet=how==='sheet';
+ const copied=copyText(sheet?url:all),flash=()=>{const o=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000)};
+ const fallback=()=>copied.then(ok=>{if(ok){flash();say(sheet?'Link copied. Paste it to your friend.':'Paste it to your friend.');return}
+  say('');if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);selectAll(box)}});
+ if(!sheet&&PHONE){location.href=(IOS?'sms:&body=':'sms:?body=')+encodeURIComponent(all);say('Opening Messages… The link is copied too.');return}
+ if(navigator.share&&(sheet||COARSE)){if(sheet){flash();say('Link copied. Pick where to send it.')}
+  navigator.share({title:'Black Sheep duel',text,url}).then(()=>say(sheet?'Sent. Waiting for your friend to join.':'Sent. Their result comes back as a link.'),e=>{if(e&&e.name==='AbortError'){if(sheet)say('Link copied. Paste it to your friend.')}else fallback()});return}
+ fallback()}
+const vsShare=(text,url,btn,msg)=>shareLink(text,url,btn,msg,'sms');
 
 const CONF=['#f0c674','#f28fbd','#7fc0f0','#9fe3bf','#a99cf5','#ff8a6b','#fff3c4'],confetti=()=>`<span class="conf" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37+11)%100}%;background:${CONF[i%CONF.length]};animation-delay:${-((i*0.53)%3).toFixed(2)}s;animation-duration:${(2.4+(i*0.37)%1.6).toFixed(2)}s;--dx:${(i%2?1:-1)*(4+i%5*3)}px"></i>`).join('')}</span>`;
 const vsPl=(X,t,win,flip,note)=>{const st=stageOfScore(t);return `<div class="vs-p${win>0?' win':win<0?' lose':''}" style="--sc:${HYC[st]}">${win>0?confetti():''}<span class="vs-sh" data-skin="${vsSkin(X.res)}" data-f="${flip?1:0}" data-c="${win>0?1:win<0?0:''}"></span>
@@ -4935,7 +4930,7 @@ function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend w
  if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
  const inp=$('vsName');let nt=0;inp?.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
  $('lvGo').onclick=()=>{sfx('blip');liveSend({t:'ready',on:!meR})};
- $('lvShare').onclick=()=>liveShare('⚔️ Black Sheep duel',liveURL(),$('lvShare'),$('vsMsg'));
+ $('lvShare').onclick=()=>shareLink('⚔️ Black Sheep duel',liveURL(),$('lvShare'),$('vsMsg'),'sheet');
  $('lvSolo').onclick=()=>location.href=location.pathname}
 function liveCountdown(at){if(LV.cd)return;card.innerHTML='';S.phase='count';liveOppBar();
  const el=document.createElement('div');el.className='cd';scene.appendChild(el);let lastN=0;
