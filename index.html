@@ -223,6 +223,33 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 
 .end-r .vsform{flex-direction:column}.end-r .vsform>*{flex:none;width:100%}
 
+/* right column, like Constellation: one pink-framed box; the duel on top (centered, name and button side by side),
+   then two pixel tiles side by side (coffee, Constellation) that fill the rest of the height */
+.end-r{display:flex;flex-direction:column;gap:0}
+.endbox{flex:1;margin:4px;padding:28px 26px;display:flex;flex-direction:column;gap:22px;background:var(--panel);box-shadow:0 -4px 0 #f28fbd,0 4px 0 #f28fbd,-4px 0 0 #f28fbd,4px 0 0 #f28fbd,0 10px 0 var(--shadow)}
+.end-r .endbox .vsbox{margin:0;padding:0;background:none;box-shadow:none;text-align:center;flex:none}
+.end-r .endbox .vsbox-s{max-width:36ch;margin-left:auto;margin-right:auto}
+.end-r .endbox .vsform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.end-r .endbox .vsform input{text-align:center}
+.end-r .endbox .vsmsg:empty{display:none}
+.bsfoot{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:4px}
+.bsfoot>a{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 14px;text-align:center;text-decoration:none;min-width:0;transition:transform .15s ease}
+.bsfoot>a:hover,.bsfoot>a:focus-visible{transform:translateY(-3px)}
+.end-r .bsfoot .coffee-big{flex:none;flex-wrap:nowrap;flex-direction:column;justify-content:center;gap:12px;padding:22px 14px;text-align:center;background:linear-gradient(180deg,#3b2a16,#21170b);box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold),0 10px 0 var(--shadow)}
+.end-r .bsfoot .coffee-big .cup{font-size:56px}
+.end-r .bsfoot .coffee-big .cf-t{flex:none;align-items:center;gap:6px}
+.end-r .bsfoot .coffee-big b{font-size:20px;line-height:1.15}
+.end-r .bsfoot .coffee-big span{font-size:15px;color:#d8c39a}
+.end-r .bsfoot .coffee-big i{width:auto;margin:0;padding:10px 28px;font-size:16px}
+.bsfoot .cnl.res{background:radial-gradient(2px 2px at 18% 22%,#fff9,transparent),radial-gradient(2px 2px at 80% 28%,#fff8,transparent),radial-gradient(2px 2px at 64% 84%,#fff7,transparent),linear-gradient(180deg,#1d2458,#0b1030);box-shadow:0 -4px 0 #9aa3f0,0 4px 0 #9aa3f0,-4px 0 0 #9aa3f0,4px 0 0 #9aa3f0,0 10px 0 var(--shadow)}
+.bsfoot .cnl.res .cnfig{width:104px;height:104px}
+.bsfoot .cnl.res .cnw{align-items:center;text-align:center;gap:4px}
+.bsfoot .cnl.res small{font-size:15px;color:#c9d0f2}
+.bsfoot .cnl.res b{font-size:28px}
+@media(max-width:520px){.endbox{padding:20px 16px;gap:18px}.end-r .endbox .vsform{grid-template-columns:1fr}.bsfoot{gap:14px}.end-r .bsfoot .coffee-big .cup{font-size:42px}.end-r .bsfoot .coffee-big b{font-size:16px}.bsfoot .cnl.res .cnfig{width:72px;height:72px}.bsfoot .cnl.res b{font-size:22px}.bsfoot .cnl.res small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bsfoot>a{transition:none}.bsfoot>a:hover{transform:none}}
+
+
 /* the pixel font's H has a notch that reads like a W in the big title: draw a plain, square H in its place */
 .pxH{display:inline-block;width:.435em;height:.642em;margin:0 .121em 0 .091em;vertical-align:-.008em;overflow:visible} /* drawn on the font's own 8x11 pixel grid, with the same drop shadow as the letters (under the crossbar too) */
 
@@ -1338,7 +1365,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">COPY RESULT</button><button class="ghost" id="rs">WAKE UP</button></div>
  <p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
- <div class="end-r${side?'':' solo'}">${side}<a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b><span>Black Sheep is free. Tips keep new prompts coming every week.</span></div><i>BUY A COFFEE</i></a>${CNL('res')}</div></div>
+ <div class="end-r${side?'':' solo'}"><div class="endbox">${side}<div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b><span>Keeps new prompts coming</span></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${S.res.map((r,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(P[i].q)}</span>
   <span class="rv-you${r.k<0?' miss':''}"><i>${MOONS[lvl(r)]}</i><span>You said <b>${yours(r,i)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span></summary>
   <div class="rv-body" data-i="${i}"></div></details>`).join('')}</div>`;
