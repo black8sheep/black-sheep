@@ -1078,18 +1078,6 @@ const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
 const VIEW=(()=>{const de=document.documentElement,vv=window.visualViewport;
  const set=(k,v)=>{if(de.style.getPropertyValue(k)!==v)de.style.setProperty(k,v)};
  const angle=()=>screen.orientation?screen.orientation.angle:(window.orientation||0);
- // Chrome, Edge and Firefox on iPhone and iPad (WebKit bug 238152, not Safari) keep the page at the old width when the
- // device turns, and "device-width" keeps the old value. In those browsers, once the page is seen stuck, the viewport tag
- // is given the true width for the way the screen is held (iPad screen sizes are always reported portrait) on every turn.
- // Each new width is first set with the zoom held at 1 for half a second, so the browser drops the zoom it kept from the
- // old width; then zooming is allowed again
- const VPM=document.querySelector('meta[name=viewport]'),VPC=VPM?VPM.content:'',IOS3P=!!VPM&&IOS&&/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
- const SMIN=Math.min(screen.width,screen.height),SMAX=Math.max(screen.width,screen.height),wantW=()=>Math.abs(angle())===90?SMAX:SMIN;
- let pinned=false,vpW=0,vpT=0;
- const fixWidth=()=>{if(!IOS3P||isTyping())return;const want=wantW(),other=want===SMAX?SMIN:SMAX;
-  const stuck=pinned||Math.abs(de.clientHeight-innerHeight)>100||(Math.abs(innerWidth-other)<=2&&Math.abs(innerWidth-want)>50);
-  if(!stuck||want===vpW)return;pinned=true;vpW=want;const c=VPC.replace('width=device-width','width='+want);
-  VPM.content=c+',minimum-scale=1,maximum-scale=1';clearTimeout(vpT);vpT=setTimeout(()=>{VPM.content=c;settle()},500);settle()};
  // the window height. While typing it is held (the keyboard covers the lower scene rather than shrinking it)
  let appW=innerWidth;const height=()=>{if(isTyping()&&innerWidth===appW)return;appW=innerWidth;set('--appH',Math.round(innerHeight)+'px')};
  // the on-screen keyboard. Browsers report it differently (Chrome shrinks only the visual viewport; iPhone and iPad Safari
@@ -1108,7 +1096,7 @@ const VIEW=(()=>{const de=document.documentElement,vv=window.visualViewport;
   if(up)sawKb=true;else if(sawKb&&typing){sawKb=false;typing=false;document.activeElement.blur()}
   const open=typing&&(b>80||COARSE);set('--kb',(b>80?b:0)+'px');set('--botH',BOT.offsetHeight+'px');de.classList.toggle('kbd',open)};
  const after=[];
- function measure(){fixWidth();height();keyboard();fitIntro()}
+ function measure(){height();keyboard();fitIntro()}
  let raf=0,timers=[],poll=0;const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;measure()})};
  function settle(){queue();timers.forEach(clearTimeout);timers=[80,200,400,700,1200].map(t=>setTimeout(queue,t))}
  // a turn of the device, a window resize, Safari's bars or the keyboard moving
