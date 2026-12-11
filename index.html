@@ -240,6 +240,8 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .vs-p.lb.them{box-shadow:0 -3px 0 #5a4fa6,0 3px 0 #5a4fa6,-3px 0 0 #5a4fa6,3px 0 0 #5a4fa6,inset 0 0 0 2px rgba(236,240,255,.55),0 8px 0 rgba(5,10,20,.45)!important}
 .vs-p.lb.rdy{box-shadow:0 -3px 0 #2f8a68,0 3px 0 #2f8a68,-3px 0 0 #2f8a68,3px 0 0 #2f8a68,inset 0 0 0 2px rgba(159,227,191,.95),0 8px 0 rgba(5,10,20,.45)!important}
 .lb-head .vs-mid{width:30px;text-align:center}
+.archlink{order:3;align-self:center;background:none!important;box-shadow:none!important;border:0;padding:4px 6px!important;margin:6px auto 0!important;min-height:0!important;font:700 17px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif!important;letter-spacing:.01em;color:var(--gold)!important;text-decoration:underline;text-decoration-color:rgba(240,198,116,.6);text-underline-offset:4px;text-shadow:0 2px 0 rgba(10,16,28,.9),0 0 10px rgba(10,16,28,.6);white-space:nowrap;cursor:pointer}
+.archlink:hover,.archlink:focus-visible{color:#fff!important}
 .pastlist{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
 .pastlist a{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.05);color:#f4f7fb;text-decoration:none;font:500 16px/1.2 "Pixelify Sans",system-ui,sans-serif}
 .pastlist a:hover,.pastlist a:focus-visible{background:rgba(240,198,116,.16)}
@@ -593,7 +595,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
  .ov-card .intro.open{padding-top:max(112px,calc(env(safe-area-inset-top,0px) + 104px))}
  .intro.open .sndtip{order:-1!important;margin:10px 0 2px!important}
  .intro.open .q{order:-2;margin:0 0 4px}
- .intro.open .introlinks{flex-wrap:wrap;justify-content:center;gap:0 16px;max-width:100%}.intro.open .howlink{font-size:13px!important;min-height:34px!important;margin:0!important;padding:0 2px!important;white-space:nowrap}
+ .intro.open .introlinks{flex-wrap:nowrap;gap:0 18px}.intro.open .howlink{font-size:14px!important;min-height:34px!important;margin:0!important;white-space:nowrap}
  .intro.open .daily{font-size:12px!important;line-height:1.35}.intro.open .coffee{font-size:12px}
 }
 @media(max-width:620px) and (max-height:600px){.ov-card .intro.open{padding-top:max(104px,calc(env(safe-area-inset-top,0px) + 98px))}.intro.open .mtitle{font-size:40px!important;margin:0 0 4px}.intro.open .qn{font-size:13px!important}.intro.open .q{font-size:16px!important;margin:0 0 2px}.intro.open .sndtip{margin:8px 0 0!important}}
@@ -699,8 +701,8 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
   <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
  <div id="past" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="pastH"><div class="howbox pastbox">
-   <p class="h3" id="pastH">PAST NIGHTS</p>
-   <p>Replay any night you missed. Past nights don't count toward your streak.</p>
+   <p class="h3" id="pastH">COUNTING SHEEP</p>
+   <p>Can't sleep? Replay any night you missed. These don't count toward your streak.</p>
    <div class="pastlist" id="pastList"></div>
    <div class="row"><button id="pastX">CLOSE</button></div></div></div>
   <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
@@ -4558,9 +4560,9 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  card.innerHTML=`<div class="px main intro open"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
- <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}${VS?' · duel':ARCH?' · past night':''}</p>${vsIntro()}
- <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
- <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button>${VS?'':'<button class="howlink" id="pastL">Past nights</button>'}<button class="howlink" id="termsL">Terms &amp; privacy</button></div>
+ <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS?' · duel':''}</p>${vsIntro()}
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS&&/^mine/.test(VS.mode)?'':SNDTIP}${VS?'':`<button class="archlink" id="pastL">${ARCH?'☾ Back to tonight':'☾ Count more sheep'}</button>`}</div>
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
  $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();
@@ -4640,7 +4642,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}New prompts in <b id="cbT">${untilNext()}</b></p>`+
   (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">ADD TO HOME SCREEN</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
-  (VS||LIVE?'':'<p class="cb-p"><button class="howlink" id="cbP">Play a past night</button></p>');
+  (VS||LIVE?'':'<p class="cb-p"><button class="howlink" id="cbP">☾ Count more sheep</button></p>');
  const pb=$('cbP');if(pb)pb.onclick=pastOpen;const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 async function flock(tot,share){const c=$('flC');if(!c)return;
