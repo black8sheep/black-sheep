@@ -2704,7 +2704,7 @@ CASE: 19M, fever, headache and neck stiffness for 12 hours; LP shows neutrophili
 PEARL: Empiric therapy for community-acquired bacterial meningitis in adults is vancomycin plus ceftriaxone, adding ampicillin for Listeria if over 50 or immunocompromised; give dexamethasone before or with the first antibiotic dose.
 DATE: 2026-12-13
 - Streptococcus pneumoniae | 32 | strep pneumoniae, s pneumoniae, pneumococcus, pneumococcal, streptococcus pneumonia, strep pneumo, s pneumo, diplococcus pneumoniae
-- Neisseria meningitidis | 28 | n meningitidis, meningococcus, meningococcal, neisseria meningitis, neisseria, meningococci
+- Neisseria meningitidis | 28 | n meningitidis, meningococcus, meningococcal, neisseria meningitis, neisseria, meningococci, neisseria meningitides
 - Listeria monocytogenes | 13 | listeria, l monocytogenes, listeriosis, listeria monocytogenes, listeria monocytogenis
 - Haemophilus influenzae type b | 8 | h influenzae, haemophilus influenzae, hemophilus influenzae, h flu, hib, haemophilus, hemophilus, haemophilus influenza
 - Group B Streptococcus (Streptococcus agalactiae) | 7 | group b strep, gbs, streptococcus agalactiae, s agalactiae, group b streptococcal, strep agalactiae
@@ -2763,12 +2763,12 @@ PEARL: Abort cluster attacks with 100% high-flow oxygen (12 to 15 L/min by non-r
 DATE: 2026-12-13
 - High-flow oxygen | 30 | oxygen, 100 percent oxygen, high flow oxygen, o2, oxygen therapy, non rebreather, nonrebreather
 - Sumatriptan (subcutaneous or nasal) | 22 | sumatriptan, imitrex, triptan, triptans, subcutaneous sumatriptan, sc sumatriptan
-- Verapamil | 18 | verapamil, calan, calcium channel blocker, ccb
-- Prednisone (steroid bridge) | 8 | prednisone, steroids, corticosteroids, prednisolone, dexamethasone, glucocorticoids, steroid taper
+- Verapamil | 18 | verapamil, calan, calcium channel blocker, ccb, isoptin
+- Prednisone (steroid bridge) | 8 | prednisone, steroids, corticosteroids, prednisolone, dexamethasone, glucocorticoids, steroid taper, methylprednisolone
 - Lithium | 5 | lithium, lithium carbonate, lithobid
 - Zolmitriptan nasal spray | 3 | zolmitriptan, zomig
 - Greater occipital nerve block | 3 | occipital nerve block, gon block, nerve block, suboccipital steroid injection
-- Galcanezumab | 3 | galcanezumab, emgality, cgrp antibody, anti cgrp, cgrp monoclonal antibody
+- Galcanezumab | 3 | galcanezumab, emgality, cgrp antibody, anti cgrp, cgrp monoclonal antibody, anti cgrp antibody
 - Topiramate | 2 | topiramate, topamax
 - Intranasal lidocaine | 1.5 | lidocaine, intranasal lidocaine
 - Dihydroergotamine | 1.5 | dihydroergotamine, dhe, ergotamine, ergots
@@ -2787,7 +2787,7 @@ DATE: 2026-12-13
 - Lorazepam | 20 | lorazepam, ativan
 - Diazepam | 14 | diazepam, valium
 - Thiamine | 12 | thiamine, vitamin b1, b1, banana bag, thiamin
-- Benzodiazepines (as a class) | 10 | benzodiazepine, benzos, benzo, bzd
+- Benzodiazepines (as a class) | 10 | benzodiazepine, benzos, benzo, bzd, benzodiazepines, midazolam, versed, clonazepam, klonopin
 - Phenobarbital | 6 | phenobarbital, barbiturate, barbiturates, luminal
 - Oxazepam | 3 | oxazepam, serax
 - Gabapentin | 3 | gabapentin, neurontin
@@ -2849,8 +2849,8 @@ DATE: 2026-12-14
 - Alcohol withdrawal | 15 | alcohol withdrawal, etoh withdrawal, rum fits, ethanol withdrawal, delirium tremens
 - Benzodiazepine withdrawal | 6 | benzodiazepine withdrawal, benzo withdrawal, xanax withdrawal
 - Hypocalcemia | 6 | hypocalcemia, low calcium, hypoparathyroidism
-- Cocaine or amphetamines (stimulants) | 5 | cocaine, amphetamine, methamphetamine, stimulants, meth, mdma, ecstasy
-- Isoniazid | 4 | isoniazid, inh
+- Cocaine or amphetamines (stimulants) | 5 | cocaine, amphetamine, methamphetamine, stimulants, meth, mdma, ecstasy, crack cocaine, crystal meth, stimulant
+- Isoniazid | 4 | isoniazid, inh, isoniazide
 - Bupropion | 4 | bupropion, wellbutrin, zyban
 - Tramadol | 3 | tramadol, ultram
 - Hypomagnesemia | 3 | hypomagnesemia, low magnesium
@@ -2913,13 +2913,13 @@ DATE: 2026-12-14
 - Lithium | 14 | lithium, lithobid, lithium carbonate
 - Olanzapine-fluoxetine combination | 6 | olanzapine fluoxetine, symbyax, olanzapine
 - Cariprazine | 5 | cariprazine, vraylar
-- ECT | 5 | ect, electroconvulsive therapy, electroshock
+- ECT | 5 | ect, electroconvulsive therapy, electroshock, electroconvulsive
 - Lumateperone | 3 | lumateperone, caplyta
 - Valproate | 2 | valproate, divalproex, depakote, valproic acid
 - Psychotherapy (CBT, IPSRT, family-focused) | 2 | psychotherapy, cbt, ipsrt, interpersonal and social rhythm therapy, family focused therapy, talk therapy
 - Ketamine or esketamine | 1 | ketamine, esketamine, spravato
 - Bright light therapy | 1 | light therapy, bright light therapy, phototherapy
-- Antidepressant added to a mood stabilizer | 1 | adjunctive antidepressant, antidepressant, bupropion, sertraline, ssri plus mood stabilizer
+- Antidepressant added to a mood stabilizer | 1 | adjunctive antidepressant, antidepressant, bupropion, sertraline, ssri plus mood stabilizer, ssri, ssris, fluoxetine, escitalopram
 - Transcranial magnetic stimulation | 0.8 | tms, rtms, transcranial magnetic stimulation
 - Pramipexole | 0.4 | pramipexole, mirapex, pramipexol, pramiprexole | gunner
 
@@ -2953,7 +2953,7 @@ DATE: 2026-12-14
 - Heart failure | 6 | heart failure, chf, cardiac failure, fluid overload, cardiomyopathy
 - Arrhythmia | 5 | arrhythmia, arrhythmias, dysrhythmia, qt prolongation, cardiac arrest, sudden death
 - Edema | 4 | edema, peripheral edema, refeeding edema, swelling, oedema
-- Thiamine deficiency (Wernicke encephalopathy) | 4 | thiamine deficiency, wernicke, wernicke encephalopathy, b1 deficiency
+- Thiamine deficiency (Wernicke encephalopathy) | 4 | thiamine deficiency, wernicke, wernicke encephalopathy, b1 deficiency, low thiamine, wernickes
 - Hyperglycemia | 2 | hyperglycemia, high glucose, high blood sugar
 - Rhabdomyolysis | 2 | rhabdomyolysis, rhabdo, elevated ck
 - Respiratory failure | 2 | respiratory failure, diaphragm weakness, hypoventilation
@@ -2986,9 +2986,9 @@ PEARL: Pyridostigmine treats symptoms but not the disease; thymectomy benefits A
 DATE: 2026-12-15
 - Pyridostigmine | 30 | pyridostigmine, mestinon, acetylcholinesterase inhibitor, cholinesterase inhibitor, ache inhibitor, anticholinesterase
 - Thymectomy | 14 | thymectomy, thymus removal
-- IVIG | 12 | ivig, intravenous immunoglobulin, immunoglobulin, igg infusion
+- IVIG | 12 | ivig, intravenous immunoglobulin, immunoglobulin, igg infusion, intravenous immune globulin, immune globulin
 - Plasma exchange | 10 | plasmapheresis, plasma exchange, plex, plasma exchange therapy
-- Prednisone (corticosteroids) | 10 | prednisone, steroids, corticosteroids, glucocorticoids, prednisolone
+- Prednisone (corticosteroids) | 10 | prednisone, steroids, corticosteroids, glucocorticoids, prednisolone, methylprednisolone
 - Azathioprine | 5 | azathioprine, imuran
 - Mycophenolate | 4 | mycophenolate, cellcept, mycophenolate mofetil, mmf
 - Rituximab | 3 | rituximab, rituxan, anti cd20
@@ -3047,7 +3047,7 @@ Q: Name an adverse effect of carbamazepine.
 CASE: 29M started on an antiseizure medication for trigeminal neuralgia 3 weeks ago.
 PEARL: Screen patients of Asian ancestry for HLA-B*15:02 before starting carbamazepine (SJS/TEN risk); it also causes hyponatremia (SIADH), agranulocytosis and aplastic anemia, and as a strong CYP3A4 inducer it lowers levels of oral contraceptives, many other drugs and itself.
 DATE: 2026-12-15
-- Stevens-Johnson syndrome or TEN | 26 | sjs, stevens johnson, stevens johnson syndrome, ten, toxic epidermal necrolysis, rash, hla b1502
+- Stevens-Johnson syndrome or TEN | 26 | sjs, stevens johnson, stevens johnson syndrome, ten, toxic epidermal necrolysis, rash, hla b1502, steven johnson, steven johnson syndrome
 - Hyponatremia (SIADH) | 18 | hyponatremia, siadh, low sodium
 - Agranulocytosis | 12 | agranulocytosis, neutropenia, leukopenia, low wbc
 - Aplastic anemia | 10 | aplastic anemia, pancytopenia, bone marrow suppression, myelosuppression
@@ -3073,7 +3073,7 @@ DATE: 2026-12-15
 - Buspirone | 10 | buspirone, buspar
 - Venlafaxine | 9 | venlafaxine, effexor
 - Duloxetine | 8 | duloxetine, cymbalta
-- Benzodiazepines | 6 | benzodiazepines, benzos, lorazepam, clonazepam, alprazolam, diazepam, xanax, ativan, klonopin
+- Benzodiazepines | 6 | benzodiazepines, benzos, lorazepam, clonazepam, alprazolam, diazepam, xanax, ativan, klonopin, benzodiazepine, benzo
 - SNRIs (as a class) | 5 | snri, snris, serotonin norepinephrine reuptake inhibitor
 - Paroxetine | 4 | paroxetine, paxil
 - Pregabalin | 4 | pregabalin, lyrica
@@ -3155,7 +3155,7 @@ DATE: 2026-12-16
 - Creutzfeldt-Jakob disease | 10 | cjd, creutzfeldt jakob, prion, prion disease
 - Hiccups | 8 | hiccups, hiccough, singultus
 - Juvenile myoclonic epilepsy | 8 | juvenile myoclonic epilepsy, jme, myoclonic epilepsy, janz
-- Opioids | 4 | opioids, morphine, hydromorphone, opiates, opioid toxicity
+- Opioids | 4 | opioids, morphine, hydromorphone, opiates, opioid toxicity, opioid, opiate
 - Serotonin syndrome | 4 | serotonin syndrome, serotonin toxicity
 - Gabapentin or pregabalin | 3 | gabapentin, pregabalin, gabapentinoid
 - Lithium toxicity | 3 | lithium, lithium toxicity
@@ -3209,9 +3209,9 @@ CASE: 24M with schizophrenia gained 12 kg in 4 months on a second-generation ant
 PEARL: Metformin is the best-studied add-on for antipsychotic weight gain; other options are switching to a lower-risk agent (aripiprazole, ziprasidone, lurasidone), lifestyle intervention, GLP-1 receptor agonists, topiramate and olanzapine-samidorphan.
 DATE: 2026-12-16
 - Metformin | 34 | metformin, glucophage
-- Switch to a weight-neutral antipsychotic | 22 | switch antipsychotic, switching, aripiprazole, ziprasidone, lurasidone, switch to aripiprazole, change medication
+- Switch to a weight-neutral antipsychotic | 22 | switch antipsychotic, switching, aripiprazole, ziprasidone, lurasidone, switch to aripiprazole, change medication, switching antipsychotics
 - Diet and exercise (lifestyle) | 16 | diet, exercise, lifestyle modification, lifestyle, nutrition counseling, diet and exercise
-- GLP-1 receptor agonists | 10 | glp 1 agonist, glp1, semaglutide, liraglutide, exenatide, ozempic, wegovy, tirzepatide
+- GLP-1 receptor agonists | 10 | glp 1 agonist, glp1, semaglutide, liraglutide, exenatide, ozempic, wegovy, tirzepatide, glp 1 receptor agonist, dulaglutide, mounjaro, saxenda
 - Topiramate | 5 | topiramate, topamax
 - Olanzapine-samidorphan | 3 | samidorphan, olanzapine samidorphan, lybalvi
 - Dose reduction | 3 | dose reduction, lower dose, reduce dose
@@ -3234,10 +3234,10 @@ DATE: 2026-12-16
 - Interpersonal psychotherapy | 8 | ipt, interpersonal therapy, interpersonal psychotherapy
 - ECT | 5 | ect, electroconvulsive therapy
 - Psychotherapy or counseling (unspecified) | 4 | psychotherapy, counseling, talk therapy, support group
-- SNRIs | 3 | snri, venlafaxine, duloxetine
+- SNRIs | 3 | snri, venlafaxine, duloxetine, snris, effexor, cymbalta, desvenlafaxine
 - Bupropion | 2 | bupropion, wellbutrin
 - Mirtazapine | 2 | mirtazapine, remeron
-- Tricyclic antidepressants | 1 | nortriptyline, tricyclic, tca
+- Tricyclic antidepressants | 1 | nortriptyline, tricyclic, tca, tricyclic antidepressant, tcas, pamelor
 - Esketamine or ketamine | 1 | esketamine, ketamine, spravato
 - Transcranial magnetic stimulation | 1 | tms, rtms, transcranial magnetic stimulation
 - Bright light therapy | 0.8 | light therapy, bright light
@@ -3272,7 +3272,7 @@ DATE: 2026-12-17
 - CT angiography of head and neck | 12 | cta, ct angiography, cta head and neck, ct angiogram
 - Carotid duplex ultrasound | 10 | carotid ultrasound, carotid duplex, carotid doppler, duplex ultrasound
 - ECG | 8 | ecg, ekg, electrocardiogram
-- Echocardiogram (TTE or TEE) | 8 | echo, echocardiogram, tte, tee, transthoracic echo, transesophageal echo, bubble study
+- Echocardiogram (TTE or TEE) | 8 | echo, echocardiogram, tte, tee, transthoracic echo, transesophageal echo, bubble study, echocardiography, transthoracic echocardiogram, transesophageal echocardiogram
 - Cardiac rhythm monitoring (telemetry, Holter, loop recorder) | 6 | telemetry, holter, holter monitor, cardiac monitoring, event monitor, zio patch, implantable loop recorder, loop recorder
 - Lipid panel | 4 | lipid panel, lipids, cholesterol, ldl
 - Hemoglobin A1c | 3 | a1c, hba1c, hemoglobin a1c, glycated hemoglobin
@@ -3291,7 +3291,7 @@ CASE: 61M with new proximal muscle aches and weakness 2 months after a medicatio
 PEARL: Statin myopathy ranges from myalgia to rhabdomyolysis, and a rare anti-HMGCR immune-mediated necrotizing myopathy persists after the statin is stopped and needs immunotherapy; glucocorticoid myopathy typically has a normal CK.
 DATE: 2026-12-17
 - Statins | 38 | statins, statin, atorvastatin, simvastatin, rosuvastatin, lipitor, hmg coa reductase inhibitor, pravastatin, lovastatin
-- Glucocorticoids | 20 | steroids, corticosteroids, glucocorticoids, prednisone, dexamethasone, steroid myopathy
+- Glucocorticoids | 20 | steroids, corticosteroids, glucocorticoids, prednisone, dexamethasone, steroid myopathy, methylprednisolone, glucocorticoid
 - Alcohol | 9 | alcohol, ethanol, alcoholic myopathy
 - Colchicine | 7 | colchicine
 - Zidovudine | 5 | zidovudine, azt, nrti
@@ -3353,16 +3353,16 @@ Q: Name a psychiatric medication, substance or behavior that can cause hyponatre
 CASE: 66F with depression started on a new medication 2 weeks ago, now confused with a serum sodium of 121.
 PEARL: SSRIs, SNRIs, carbamazepine and oxcarbazepine cause SIADH, with older age, female sex, thiazides and low body weight as risk factors; check sodium in the first weeks of treatment in older adults, and consider primary polydipsia in chronic psychotic illness.
 DATE: 2026-12-17
-- SSRIs | 30 | ssri, ssris, sertraline, citalopram, escitalopram, fluoxetine, paroxetine, selective serotonin reuptake inhibitor
+- SSRIs | 30 | ssri, ssris, sertraline, citalopram, escitalopram, fluoxetine, paroxetine, selective serotonin reuptake inhibitor, prozac, zoloft, lexapro, celexa, paxil
 - Primary (psychogenic) polydipsia | 24 | psychogenic polydipsia, primary polydipsia, polydipsia, water intoxication, excessive water drinking, drinking too much water
 - Carbamazepine | 10 | carbamazepine, tegretol
 - Oxcarbazepine | 8 | oxcarbazepine, trileptal
-- SNRIs | 6 | snri, venlafaxine, duloxetine, effexor, cymbalta
+- SNRIs | 6 | snri, venlafaxine, duloxetine, effexor, cymbalta, snris, serotonin norepinephrine reuptake inhibitor
 - MDMA (ecstasy) | 6 | mdma, ecstasy, molly
 - Beer potomania | 5 | beer potomania, potomania, beer drinking
-- Tricyclic antidepressants | 3 | tricyclic, tca, amitriptyline, nortriptyline
+- Tricyclic antidepressants | 3 | tricyclic, tca, amitriptyline, nortriptyline, tricyclic antidepressant, tcas
 - Mirtazapine | 2 | mirtazapine, remeron
-- Antipsychotics (such as haloperidol or risperidone) | 2 | antipsychotic, haloperidol, risperidone, olanzapine
+- Antipsychotics (such as haloperidol or risperidone) | 2 | antipsychotic, haloperidol, risperidone, olanzapine, antipsychotics, neuroleptic, haldol, risperdal
 - Tea and toast diet (low solute intake) | 2 | tea and toast, low solute intake, poor solute intake
 - Clozapine | 1 | clozapine, clozaril
 - Desmopressin | 1 | desmopressin, ddavp
@@ -3408,3 +3408,307 @@ DATE: 2026-12-17
 - Rumination-focused strategies | 1 | rumination, attention to experience, rumination cued activity
 - Social skills training | 1 | social skills, social skills training, assertiveness
 - Pleasant Events Schedule (Lewinsohn) | 0.4 | pleasant events schedule, lewinsohn, pleasant events, pes | gunner
+
+Q: Name a visual field defect, by its name or pattern.
+CASE: 52F, keeps bumping into door frames; confrontation testing is abnormal.
+PEARL: Bitemporal hemianopia localizes to the optic chiasm (pituitary adenoma, craniopharyngioma); a contralateral homonymous hemianopia with macular sparing suggests a posterior cerebral artery occipital stroke. Temporal (Meyer loop) lesions cause "pie in the sky" and parietal lesions "pie on the floor" quadrantanopia.
+DATE: 2026-12-18
+- Bitemporal hemianopia | 30 | bitemporal hemianopsia, bitemporal, bitemporal field loss, heteronymous hemianopia, bitemporal heteronymous hemianopia, chiasmal field defect, bitemporal hemianopea
+- Homonymous hemianopia | 25 | homonymous hemianopsia, homonymous, hemianopia, hemianopsia, contralateral homonymous hemianopia, hemianopic field cut, field cut, homonymous hemianopea
+- Superior quadrantanopia (pie in the sky) | 12 | pie in the sky, superior quadrantanopia, superior quadrantanopsia, upper quadrantanopia, contralateral superior quadrantanopia, meyer loop, meyers loop, homonymous superior quadrantanopia
+- Inferior quadrantanopia (pie on the floor) | 8 | pie on the floor, inferior quadrantanopia, inferior quadrantanopsia, lower quadrantanopia, homonymous inferior quadrantanopia, pie in the floor
+- Central scotoma | 6 | central scotoma, central vision loss, central field loss, scotoma
+- Monocular vision loss | 4 | monocular blindness, monocular vision loss, ipsilateral blindness, one eye blind, amaurosis fugax, anopia, unilateral blindness
+- Homonymous hemianopia with macular sparing | 4 | macular sparing, macular sparing hemianopia, macula sparing
+- Tunnel vision (concentric constriction) | 3 | tunnel vision, concentric constriction, constricted fields, peripheral field constriction, concentric field loss, tubular field, gun barrel vision
+- Enlarged blind spot | 2.5 | enlarged blind spot, blind spot enlargement, enlarged physiologic blind spot
+- Altitudinal defect | 2 | altitudinal, altitudinal field defect, altitudinal hemianopia, inferior altitudinal, superior altitudinal
+- Binasal hemianopia | 1.5 | binasal hemianopsia, binasal, binasal field defect
+- Arcuate scotoma | 1.5 | arcuate, nerve fiber bundle defect, bjerrum scotoma, arcuate defect
+- Cecocentral scotoma | 1.5 | cecocentral, centrocecal scotoma, caecocentral, centrocecal
+- Cortical blindness (bilateral homonymous hemianopia) | 1 | cortical blindness, bilateral homonymous hemianopia, double homonymous hemianopia, double hemianopia
+- Junctional scotoma (of Traquair) | 0.4 | junctional scotoma, traquair, traquair scotoma, junctional, junctional scotoma of traquair, junctional scotoma of traquiar | gunner
+- Homonymous sectoranopia | 0.4 | sectoranopia, sectoranopsia, sectoranopia lateral geniculate, wedge shaped field defect, lateral geniculate nucleus lesion, sectoranopia horizontal | gunner
+
+Q: Name a condition, medication or substance that can cause or worsen restless legs syndrome.
+CASE: 61F, evening urge to move the legs that is relieved by walking; sleep is poor.
+PEARL: Check ferritin and transferrin saturation in every patient with restless legs syndrome and give iron if ferritin is 75 ng/mL or lower; alpha-2-delta ligands (gabapentin, pregabalin) are now preferred over dopamine agonists, which cause augmentation.
+DATE: 2026-12-18
+- Iron deficiency | 33 | iron deficiency, low ferritin, iron deficiency anemia, low iron, ferritin, anemia, iron
+- Chronic kidney disease or dialysis | 13 | ckd, chronic kidney disease, end stage renal disease, esrd, renal failure, uremia, dialysis, kidney failure, hemodialysis
+- Pregnancy | 10 | pregnancy, pregnant, third trimester, gestation
+- Antidepressants (SSRIs, SNRIs, mirtazapine, TCAs) | 8 | antidepressant, ssri, ssris, snri, mirtazapine, remeron, fluoxetine, sertraline, citalopram, escitalopram, paroxetine, venlafaxine, duloxetine, tca, tricyclic, amitriptyline
+- Peripheral neuropathy | 6 | neuropathy, peripheral neuropathy, diabetic neuropathy, polyneuropathy
+- Sedating antihistamines (diphenhydramine) | 5 | antihistamine, diphenhydramine, benadryl, sedating antihistamine, h1 blocker, hydroxyzine, doxylamine, first generation antihistamine
+- Dopamine antagonists (antipsychotics, metoclopramide) | 5 | antipsychotic, antipsychotics, dopamine antagonist, dopamine blocker, metoclopramide, reglan, haloperidol, olanzapine, quetiapine, prochlorperazine, neuroleptic
+- Caffeine | 4 | caffeine, coffee, energy drinks
+- Diabetes mellitus | 3 | diabetes, diabetes mellitus, dm
+- Alcohol | 3 | alcohol, etoh, alcohol use, drinking
+- Sleep deprivation | 2 | sleep deprivation, lack of sleep, sleep loss
+- Multiple sclerosis | 2 | ms, multiple sclerosis
+- Parkinson disease | 2 | parkinson, parkinsons, parkinson disease, pd
+- Augmentation from dopaminergic treatment | 1.5 | augmentation, dopaminergic augmentation, pramipexole augmentation, ropinirole augmentation, levodopa augmentation
+- Hypothyroidism | 1 | hypothyroidism, hypothyroid, low thyroid
+- Spinal cord lesion | 1 | spinal cord injury, myelopathy, spinal cord lesion
+- Rheumatoid arthritis | 1 | rheumatoid arthritis, ra
+- Celiac disease | 0.8 | celiac, coeliac, celiac disease, gluten enteropathy
+- Spinocerebellar ataxia type 3 (Machado-Joseph disease) | 0.4 | sca3, machado joseph, machado joseph disease, spinocerebellar ataxia, spinocerebellar ataxia type 3, mjd, sca 3, machado-joseph | gunner
+
+Q: Name a cause of foot drop (weak ankle dorsiflexion).
+CASE: 44M, catches the toes on stairs and has a high-stepping gait on one side after a recent hospitalization.
+PEARL: Common fibular (peroneal) neuropathy at the fibular head weakens dorsiflexion and eversion but spares inversion; an L5 radiculopathy also weakens inversion (tibialis posterior) and hip abduction.
+DATE: 2026-12-18
+- Common fibular (peroneal) nerve palsy | 35 | peroneal, peroneal nerve, common peroneal, peroneal neuropathy, peroneal palsy, fibular nerve, common fibular, fibular neuropathy, deep peroneal, fibular head compression, fibular head, perineal nerve
+- L5 radiculopathy | 18 | l5, l5 radiculopathy, radiculopathy, herniated disc, disc herniation, sciatica, lumbar radiculopathy, l4 l5 herniation, slipped disc
+- Stroke | 8 | stroke, cva, aca stroke, anterior cerebral artery stroke, cerebral infarct
+- Sciatic neuropathy | 6 | sciatic nerve, sciatic nerve injury, sciatic neuropathy, im injection, buttock injection, hip arthroplasty
+- Diabetic neuropathy | 5 | diabetes, diabetic, diabetic neuropathy, diabetic amyotrophy
+- Charcot-Marie-Tooth disease | 5 | cmt, charcot marie tooth, hereditary motor sensory neuropathy, hmsn
+- Amyotrophic lateral sclerosis | 4 | als, amyotrophic lateral sclerosis, motor neuron disease, lou gehrig
+- Habitual leg crossing or prolonged squatting | 3 | leg crossing, crossing legs, crossed legs, habitual leg crossing, prolonged squatting, kneeling, squatting
+- Tight cast or external compression at the knee | 3 | cast, tight cast, compression stockings, intraoperative positioning, knee brace, external compression
+- Anterior compartment syndrome | 2 | compartment syndrome, anterior compartment syndrome
+- Fibular head fracture or knee dislocation | 2 | fibular fracture, fibula fracture, knee dislocation, fibular head fracture, knee trauma
+- Lumbosacral plexopathy | 1.5 | lumbosacral plexopathy, plexopathy, lumbosacral plexus
+- Multiple sclerosis | 1.5 | ms, multiple sclerosis
+- Mononeuritis multiplex (vasculitis) | 1.5 | mononeuritis multiplex, vasculitis, vasculitic neuropathy, polyarteritis nodosa
+- Parasagittal meningioma | 1 | parasagittal meningioma, falx meningioma, meningioma
+- Hereditary neuropathy with liability to pressure palsies | 1 | hnpp, pmp22 deletion, tomaculous neuropathy, liability to pressure palsies
+- Myotonic dystrophy or distal myopathy | 1 | myotonic dystrophy, distal myopathy, dm1, steinert
+- Strawberry pickers' palsy | 0.4 | strawberry pickers palsy, strawberry picker, strawberry pickers, strawberry, strawberry pickers peroneal palsy | gunner
+- Slimmer's paralysis | 0.4 | slimmers paralysis, slimmer paralysis, slimmers palsy, rapid weight loss, dramatic weight loss, slimmers | gunner
+
+Q: Name a prerequisite, exam finding or ancillary test used in determining brain death (death by neurologic criteria).
+CASE: 29M, devastating intracranial hemorrhage, off all sedation for 72 hours; the family asks what comes next.
+PEARL: Brain death requires a known irreversible cause, exclusion of confounders (hypothermia, hypotension, drugs, metabolic derangement), coma, absent brainstem reflexes and a positive apnea test (no breaths with PaCO2 at least 60 mm Hg and 20 above baseline); ancillary tests are needed only when the exam or apnea test cannot be completed.
+DATE: 2026-12-18
+- Apnea test | 28 | apnea test, apnoea test, apnea, no spontaneous respirations, paco2 above 60, apnea testing, no respiratory effort
+- Absent pupillary light reflex | 12 | pupillary reflex, fixed pupils, fixed and dilated pupils, nonreactive pupils, pupils fixed, absent pupillary response, light reflex, pupils
+- Absent corneal reflex | 10 | corneal reflex, corneal, absent corneals, no corneal reflex, blink reflex
+- Absent oculocephalic reflex (doll's eyes) | 8 | dolls eyes, doll eyes, oculocephalic, oculocephalic reflex, dolls eye maneuver, dolls eye
+- Absent oculovestibular reflex (cold caloric test) | 8 | cold calorics, caloric testing, oculovestibular, cold water calorics, caloric reflex, cold caloric, ice water calorics
+- Absent gag and cough reflexes | 6 | gag reflex, cough reflex, gag, cough, tracheal suction, pharyngeal reflex, absent gag
+- Coma with no motor response to central pain | 6 | coma, unresponsive, no motor response, gcs 3, no response to pain, unresponsiveness
+- Exclusion of sedating drugs or intoxication | 5 | drug screen, no sedatives, toxicology, exclude sedation, intoxication, drug levels, neuromuscular blockade, paralytics
+- Normothermia | 4 | normothermia, core temperature, exclude hypothermia, temperature above 36, hypothermia
+- Known irreversible cause on neuroimaging | 3 | known cause, ct head, neuroimaging, irreversible cause, catastrophic brain injury, head ct
+- EEG (electrocerebral silence) | 3 | eeg, electroencephalogram, electrocerebral silence, flat eeg, isoelectric eeg
+- Nuclear medicine cerebral perfusion scan | 2 | nuclear scan, cerebral blood flow study, cerebral perfusion scan, spect, technetium scan, hmpao, radionuclide scan, nuclear medicine flow study
+- Four-vessel cerebral angiography | 1.5 | cerebral angiography, angiogram, four vessel angiogram, catheter angiography, conventional angiography
+- Normal blood pressure (exclusion of hypotension) | 1.5 | normotension, blood pressure, sbp above 100, map above 60, exclude hypotension
+- Correction of severe metabolic or electrolyte derangement | 1.5 | electrolytes, metabolic derangement, sodium, glucose, exclude metabolic, endocrine derangement
+- Transcranial Doppler | 1 | tcd, transcranial doppler, oscillating flow, reverberating flow
+- Absent facial motor response (no grimace) | 0.7 | facial movement, grimace, jaw jerk, absent facial grimace, no facial motor response
+- Somatosensory or brainstem evoked potentials | 0.6 | ssep, sseps, evoked potentials, baep, brainstem auditory evoked potentials
+- Atropine test | 0.4 | atropine, atropine test, no heart rate rise with atropine, atropin test | gunner
+
+Q: Name a problem area, phase, technique or adaptation of interpersonal psychotherapy (IPT).
+CASE: 38F, depressed since a job loss and a move to a new city; the therapist plans 16 weekly sessions tying mood to relationships.
+PEARL: IPT is a time-limited (12 to 16 week), first-line treatment for depression, including perinatal and adolescent depression, that links mood to one of four problem areas: grief, role disputes, role transitions or interpersonal deficits.
+DATE: 2026-12-18
+- Grief (complicated bereavement) | 22 | grief, bereavement, complicated grief, mourning, death of a loved one
+- Role disputes | 20 | role dispute, interpersonal disputes, interpersonal conflict, role conflict, disputes
+- Role transitions | 18 | role transition, life transition, transitions, life change, life changes
+- Interpersonal deficits | 12 | interpersonal deficit, interpersonal sensitivity, social isolation, loneliness, social skills deficit, deficits
+- Interpersonal inventory | 5 | interpersonal inventory, inventory, relationship inventory, review of relationships
+- Communication analysis | 4 | communication analysis, analyzing communication, communication
+- Role-playing | 4 | role play, role playing, roleplay, rehearsal
+- Assigning the sick role | 3 | sick role, assigning the sick role, medical model
+- Initial, middle and termination phases | 3 | initial phase, middle phase, termination phase, termination, phases, ending phase
+- Encouragement of affect | 2 | encouragement of affect, affect expression, exploring feelings, emotional expression
+- Decision analysis | 2 | decision analysis, problem solving, exploring options
+- Clarification | 1.5 | clarification, clarifying
+- Interpersonal formulation | 1.5 | formulation, interpersonal formulation, case formulation
+- Time-limited weekly format (12 to 16 sessions) | 1.5 | time limited, 12 to 16 weeks, brief therapy, short term, 16 sessions
+- Interpersonal psychotherapy for adolescents (IPT-A) | 1 | ipt a, ipta, adolescent ipt, ipt for adolescents
+- Use of the therapeutic relationship | 0.8 | therapeutic relationship, use of therapeutic relationship
+- Interpersonal and social rhythm therapy (IPSRT) | 0.4 | ipsrt, social rhythm therapy, social rhythm, interpersonal social rhythm therapy, social rhythm metric, social rythm therapy | gunner
+
+Q: Name a medication used to treat irritability or aggression in a child with autism spectrum disorder.
+CASE: 9M, daily tantrums with self-injury and hitting despite intensive behavioral therapy.
+PEARL: Risperidone and aripiprazole are the only FDA-approved drugs for irritability associated with autism spectrum disorder; monitor weight, glucose, lipids and prolactin (highest with risperidone).
+DATE: 2026-12-18
+- Risperidone | 45 | risperidone, risperdal, risperdone, resperidone, risperidon
+- Aripiprazole | 30 | aripiprazole, abilify, aripiprazol, ariprazole, aripiprazone
+- Second-generation (atypical) antipsychotic | 7 | atypical antipsychotic, antipsychotic, antipsychotics, sga, second generation antipsychotic, atypicals, neuroleptic
+- Guanfacine | 4 | guanfacine, intuniv, tenex, guanfacine er, alpha 2 agonist
+- Clonidine | 3 | clonidine, kapvay, catapres
+- Olanzapine | 1.5 | olanzapine, zyprexa
+- Haloperidol | 1.5 | haloperidol, haldol
+- Valproate | 1.5 | valproate, valproic acid, depakote, divalproex
+- Ziprasidone | 1 | ziprasidone, geodon
+- Quetiapine | 1 | quetiapine, seroquel
+- Lithium | 1 | lithium, lithobid
+- Propranolol | 1 | propranolol, inderal, beta blocker
+- Paliperidone | 0.8 | paliperidone, invega
+- N-acetylcysteine | 0.5 | nac, n acetylcysteine, acetylcysteine, n acetyl cysteine, mucomyst, acetylcystine | gunner
+
+Q: Name a test, measurement or exam recommended for monitoring a patient taking a second-generation (atypical) antipsychotic.
+CASE: 26M, starting long-term treatment for schizophrenia; the clinician schedules baseline and follow-up checks.
+PEARL: Per the ADA/APA consensus, check weight (BMI) at baseline, 4, 8 and 12 weeks and then quarterly, plus blood pressure, fasting glucose and lipids at baseline and 12 weeks; olanzapine and clozapine carry the highest metabolic risk.
+DATE: 2026-12-18
+- Weight or BMI | 28 | weight, bmi, body mass index, weigh, body weight, weight gain
+- Fasting glucose or HbA1c | 22 | glucose, fasting glucose, blood sugar, hba1c, a1c, hemoglobin a1c, fasting blood glucose, diabetes screening
+- Lipid panel | 18 | lipids, lipid panel, cholesterol, triglycerides, fasting lipids, ldl
+- Waist circumference | 6 | waist circumference, waist, abdominal circumference, central obesity
+- Blood pressure | 6 | blood pressure, bp, hypertension
+- ECG (QTc) | 5 | ecg, ekg, qtc, qt interval, electrocardiogram
+- Prolactin | 4 | prolactin, prolactin level, hyperprolactinemia
+- AIMS (tardive dyskinesia screening) | 4 | aims, abnormal involuntary movement scale, tardive dyskinesia screening, td screening, tardive dyskinesia, eps exam, extrapyramidal symptoms
+- CBC or absolute neutrophil count | 3 | cbc, anc, absolute neutrophil count, white count, wbc, neutrophils, complete blood count
+- Personal and family history of diabetes or heart disease | 1.5 | family history, personal history, cardiovascular history
+- Liver function tests | 1 | lfts, liver function tests, liver enzymes, transaminases
+- Pregnancy test | 1 | pregnancy test, hcg, beta hcg
+- Sexual function inquiry | 1 | sexual dysfunction, sexual side effects, sexual function, libido
+- Eye exam for cataracts | 0.4 | eye exam, slit lamp, slit lamp exam, cataract, cataracts, lens exam, ophthalmologic exam, ophthalmology exam | gunner
+
+Q: Name a medication used for acute (abortive) treatment of a migraine attack.
+CASE: 31F, 3 hours of throbbing unilateral headache with photophobia and nausea, like prior attacks.
+PEARL: Use an NSAID or acetaminophen for mild attacks and a triptan for moderate to severe ones; triptans are contraindicated in coronary or cerebrovascular disease and uncontrolled hypertension, where gepants or lasmiditan are options. In the ED, IV metoclopramide or prochlorperazine plus ketorolac works well, and dexamethasone reduces recurrence.
+DATE: 2026-12-19
+- Triptans | 45 | triptan, triptans, sumatriptan, imitrex, rizatriptan, maxalt, zolmitriptan, eletriptan, naratriptan, almotriptan, frovatriptan, sumatriptin
+- NSAIDs (ibuprofen, naproxen, ketorolac, aspirin) | 17 | nsaid, nsaids, ibuprofen, naproxen, ketorolac, toradol, aspirin, diclofenac, motrin, advil
+- Acetaminophen | 6 | acetaminophen, tylenol, paracetamol, apap
+- Metoclopramide | 6 | metoclopramide, reglan
+- Prochlorperazine | 5 | prochlorperazine, compazine
+- Ergots (dihydroergotamine, ergotamine) | 5 | dhe, dihydroergotamine, ergot, ergots, migranal, ergotamine, cafergot
+- Gepants (ubrogepant, rimegepant, zavegepant) | 4 | gepant, gepants, ubrogepant, ubrelvy, rimegepant, nurtec, zavegepant, zavzpret, cgrp antagonist, cgrp receptor antagonist
+- Lasmiditan | 2 | lasmiditan, reyvow, ditan, 5ht1f agonist
+- Dexamethasone | 2 | dexamethasone, decadron, steroids, corticosteroid
+- Caffeine-containing combination analgesic | 2 | caffeine, excedrin, acetaminophen aspirin caffeine
+- IV magnesium | 1.5 | magnesium, magnesium sulfate, iv magnesium
+- IV valproate | 1.5 | valproate, valproic acid, depacon, iv valproate
+- Chlorpromazine | 1 | chlorpromazine, thorazine
+- Droperidol | 1 | droperidol, inapsine
+- Greater occipital nerve block | 1 | nerve block, occipital nerve block, greater occipital nerve block, gon block, bupivacaine
+- Intranasal lidocaine | 0.5 | lidocaine, intranasal lidocaine, nasal lidocaine, xylocaine, lignocaine | gunner
+- Isometheptene | 0.4 | isometheptene, midrin, isometheptene mucate, isomethepten, isometheptine | gunner
+
+Q: Name a cause of low cerebrospinal fluid glucose (hypoglycorrhachia).
+CASE: 47M, fever, headache and confusion; lumbar puncture shows CSF glucose well under half the serum value.
+PEARL: A CSF:serum glucose ratio under 0.4 favors bacterial meningitis; low glucose with a lymphocytic pleocytosis points to tuberculous, fungal (cryptococcal) or carcinomatous meningitis rather than a typical viral cause.
+DATE: 2026-12-19
+- Bacterial meningitis | 45 | bacterial meningitis, bacterial, pneumococcus, meningococcus, strep pneumoniae, neisseria meningitidis, listeria, h influenzae, pyogenic meningitis
+- Tuberculous meningitis | 15 | tb meningitis, tuberculous meningitis, tuberculosis, tb, mycobacterium tuberculosis
+- Fungal meningitis (cryptococcal) | 12 | fungal, fungal meningitis, cryptococcus, cryptococcal meningitis, crypto, coccidioidomycosis, histoplasmosis, candida
+- Carcinomatous (neoplastic) meningitis | 7 | carcinomatous meningitis, leptomeningeal carcinomatosis, leptomeningeal metastases, neoplastic meningitis, lymphomatous meningitis, malignancy, leptomeningeal disease
+- Subarachnoid hemorrhage | 4 | sah, subarachnoid hemorrhage, subarachnoid haemorrhage
+- Systemic hypoglycemia | 4 | hypoglycemia, low blood sugar, low serum glucose, insulin overdose
+- Neurosarcoidosis | 3 | sarcoidosis, neurosarcoidosis, sarcoid
+- Neurosyphilis | 2 | syphilis, neurosyphilis, treponema
+- Mumps meningitis | 1.5 | mumps, mumps meningoencephalitis
+- Primary amebic meningoencephalitis (Naegleria) | 1.5 | naegleria, naegleria fowleri, amebic meningoencephalitis, amoebic meningoencephalitis, brain eating amoeba, acanthamoeba
+- Herpes simplex encephalitis | 1 | hsv, herpes, herpes simplex encephalitis, hsv encephalitis
+- Neurocysticercosis | 1 | cysticercosis, neurocysticercosis, taenia solium
+- Chemical meningitis | 1 | chemical meningitis, ruptured dermoid, intrathecal drugs
+- Lymphocytic choriomeningitis virus | 0.5 | lcmv, lymphocytic choriomeningitis, lymphocytic choriomeningitis virus, arenavirus, lymphocytic chorio meningitis | gunner
+- GLUT1 deficiency syndrome (De Vivo disease) | 0.4 | glut1, glut 1 deficiency, glut1 deficiency, de vivo disease, devivo, slc2a1, glucose transporter 1 deficiency | gunner
+
+Q: Name an adverse effect of levodopa or a dopamine agonist used to treat Parkinson disease.
+CASE: 66M, Parkinson disease for 8 years on rising dopaminergic doses; a spouse reports new problems at home.
+PEARL: Dopamine agonists (pramipexole, ropinirole) carry the highest risk of impulse control disorders, sleep attacks, hallucinations and leg edema; long-term levodopa causes motor fluctuations (wearing off) and peak-dose dyskinesias.
+DATE: 2026-12-19
+- Dyskinesias | 25 | dyskinesia, dyskinesias, peak dose dyskinesia, levodopa induced dyskinesia, choreiform movements, chorea, involuntary movements
+- Impulse control disorder (gambling, hypersexuality, shopping) | 18 | impulse control disorder, gambling, compulsive gambling, gambling disorder, hypersexuality, compulsive shopping, binge eating, impulsivity, impulse control, pathological gambling
+- Hallucinations or psychosis | 12 | hallucinations, psychosis, visual hallucinations, psychotic, delusions, paranoia
+- Nausea and vomiting | 10 | nausea, vomiting, emesis, gi upset
+- Orthostatic hypotension | 9 | orthostatic hypotension, hypotension, orthostasis, dizziness on standing, postural hypotension
+- Wearing off and on-off fluctuations | 7 | wearing off, on off, on off phenomenon, motor fluctuations, end of dose wearing off, off episodes
+- Sudden sleep attacks or somnolence | 5 | sleep attacks, somnolence, sleepiness, daytime sleepiness, falling asleep, drowsiness
+- Peripheral (leg) edema | 3 | edema, leg edema, ankle edema, peripheral edema, swelling
+- Confusion or delirium | 2 | confusion, delirium
+- Punding | 2 | punding, repetitive purposeless behavior, hobbyism
+- Dopamine dysregulation syndrome | 1.5 | dopamine dysregulation, dopamine dysregulation syndrome, hedonistic homeostatic dysregulation
+- Fibrotic valvulopathy (ergot agonists) | 1 | valvular heart disease, valvulopathy, cardiac valve fibrosis, retroperitoneal fibrosis, fibrosis, pergolide, cabergoline
+- Dopamine agonist withdrawal syndrome | 1 | dopamine agonist withdrawal, agonist withdrawal, daws
+- Dark urine or sweat discoloration | 0.8 | dark urine, urine discoloration, red urine, brown urine, sweat discoloration
+- Erythromelalgia | 0.5 | erythromelalgia, erythromelalgia like eruption, erythermalgia, erythromelagia | gunner
+- Pisa syndrome | 0.4 | pisa, pisa syndrome, lateral trunk flexion, pleurothotonus | gunner
+
+Q: Name a school, concept or technique of family therapy.
+CASE: 15F, months of school refusal; the parents argue constantly and pull a younger sibling into every fight; the whole family is referred.
+PEARL: Family-based treatment (the Maudsley approach), in which parents take charge of refeeding, is first-line for adolescent anorexia nervosa; structural family therapy (Minuchin) works on boundaries, hierarchy and enmeshment.
+DATE: 2026-12-19
+- Family-based treatment (Maudsley approach) | 18 | fbt, family based treatment, maudsley, maudsley approach, maudsley method, family based therapy
+- Structural family therapy (Minuchin) | 15 | structural, structural family therapy, minuchin, salvador minuchin
+- Triangulation | 10 | triangulation, triangle, triangles, triangulating
+- Enmeshment | 9 | enmeshment, enmeshed, enmeshed family, fused family
+- Boundaries | 6 | boundaries, boundary setting, boundary, rigid boundaries, diffuse boundaries
+- Genogram | 6 | genogram, family tree, genograms
+- Bowen family systems therapy (differentiation of self) | 6 | bowen, bowenian, family systems theory, differentiation of self, differentiation, family systems
+- Identified patient (scapegoat) | 5 | identified patient, scapegoat, scapegoating
+- Strategic family therapy (paradoxical intervention) | 4 | strategic, strategic family therapy, haley, paradoxical intervention, paradox, prescribing the symptom, paradoxical injunction
+- Reframing | 3 | reframing, reframe, positive reframing, relabeling
+- Multisystemic therapy | 3 | mst, multisystemic therapy, multisystemic
+- Double bind | 2 | double bind, bateson, double bind theory
+- Narrative therapy | 2 | narrative therapy, externalizing the problem, narrative, externalization
+- Joining | 2 | joining, accommodation, mimesis
+- Functional family therapy | 1.5 | functional family therapy, fft
+- Family psychoeducation to lower expressed emotion | 1.5 | expressed emotion, high expressed emotion, family psychoeducation, psychoeducation, family focused therapy
+- Solution-focused brief therapy | 1 | solution focused, solution focused therapy, miracle question, sfbt
+- Milan systemic family therapy | 0.8 | milan, milan school, milan systemic, systemic family therapy, hypothesizing circularity neutrality
+- Circular questioning | 0.4 | circular questions, circular questioning, circular question, circularity, circular questionning | gunner
+
+Q: Name a sign or symptom of acute stimulant (cocaine or amphetamine) intoxication.
+CASE: 23M, brought in from a party by friends; urine drug screen pending.
+PEARL: Treat stimulant-induced agitation, tachycardia and hypertension with benzodiazepines first; dilated pupils help separate stimulant intoxication from opioid intoxication (pinpoint pupils).
+DATE: 2026-12-19
+- Tachycardia | 20 | tachycardia, fast heart rate, palpitations, racing heart, increased heart rate
+- Mydriasis (dilated pupils) | 16 | mydriasis, dilated pupils, big pupils, pupillary dilation, dilated
+- Hypertension | 12 | hypertension, high blood pressure, elevated blood pressure, hypertensive
+- Psychomotor agitation | 10 | agitation, agitated, psychomotor agitation, restlessness, combative
+- Euphoria | 8 | euphoria, elation, euphoric, feeling high
+- Paranoia or psychosis | 7 | paranoia, paranoid, psychosis, hallucinations, delusions
+- Diaphoresis | 5 | diaphoresis, sweating, sweaty
+- Hyperthermia | 4 | hyperthermia, fever, elevated temperature
+- Chest pain | 3 | chest pain, angina, myocardial ischemia, mi
+- Insomnia or decreased need for sleep | 3 | insomnia, decreased sleep, no sleep
+- Seizures | 2 | seizure, seizures, convulsions
+- Decreased appetite | 2 | anorexia, decreased appetite, appetite suppression
+- Bruxism or jaw clenching | 1.5 | bruxism, jaw clenching, teeth grinding, trismus
+- Tactile hallucinations (formication, cocaine bugs) | 1.5 | formication, cocaine bugs, crank bugs, bugs crawling, tactile hallucinations
+- Stereotyped repetitive behavior (punding) | 1 | punding, stereotypy, stereotyped behavior, repetitive behavior
+- Pressured speech or grandiosity | 1 | grandiosity, pressured speech, talkative, talkativeness
+- Crack dancing (cocaine-induced choreoathetosis) | 0.5 | crack dancing, choreoathetosis, chorea, choreoathetoid movements, boca torcida, crack dance | gunner
+
+Q: Name a clinical feature that suggests bipolar disorder rather than unipolar major depression in a patient presenting with a depressive episode.
+CASE: 22F, third depressive episode, asks whether an antidepressant alone is safe.
+PEARL: Before starting an antidepressant, screen every depressed patient for past mania or hypomania and a family history of bipolar disorder, because antidepressant monotherapy can trigger mania and rapid cycling in bipolar disorder.
+DATE: 2026-12-19
+- Family history of bipolar disorder | 30 | family history, family history of bipolar, first degree relative with bipolar, family history of mania, genetic loading
+- Antidepressant-induced mania or hypomania | 15 | antidepressant induced mania, manic switch, antidepressant switch, hypomania on antidepressants, antidepressant induced hypomania, switching
+- Early age of onset | 12 | early onset, young onset, onset before 25, adolescent onset, age of onset
+- Psychotic features | 8 | psychosis, psychotic features, psychotic depression, hallucinations, delusions
+- Atypical features (hypersomnia, hyperphagia, leaden paralysis) | 8 | atypical features, atypical depression, hypersomnia, hyperphagia, leaden paralysis, oversleeping, increased appetite
+- Postpartum onset | 5 | postpartum, postpartum onset, postpartum depression, peripartum onset, postpartum psychosis
+- Many prior depressive episodes | 4 | recurrent, recurrent episodes, multiple episodes, frequent episodes, many episodes, recurrence
+- Mixed features | 4 | mixed features, mixed episode, mixed state, racing thoughts
+- Poor response to antidepressants | 3 | treatment resistant, antidepressant failure, poor response to antidepressants, nonresponse, treatment resistance
+- Abrupt onset and offset of episodes | 2 | abrupt onset, sudden onset, abrupt offset, short episodes, brief episodes
+- Seasonal pattern | 2 | seasonal, seasonal pattern, winter depression, seasonal affective
+- Psychomotor retardation | 2 | psychomotor retardation, psychomotor slowing, slowed
+- Comorbid substance use | 1.5 | substance use, substance use disorder, comorbid substance use, alcohol use
+- Cyclothymic temperament | 1 | cyclothymic, cyclothymic temperament, mood lability, cyclothymia, emotional lability
+- Irritable temperament | 0.4 | irritable temperament, irritable affective temperament, temps a irritable, irritable temperment | gunner
+
+Q: Name a risk factor for violence toward others in a patient with a psychiatric illness.
+CASE: 34M, newly admitted to an inpatient unit; the team estimates risk before setting the observation level.
+PEARL: The strongest predictor of future violence is a history of past violence; substance use, male sex, young age, nonadherence, and command hallucinations or persecutory delusions add risk.
+DATE: 2026-12-19
+- History of violence | 32 | prior violence, past violence, history of violence, previous violence, history of assault, violent history, past aggression
+- Substance use | 18 | substance use, drug use, alcohol, intoxication, substance use disorder, alcohol use disorder, drugs
+- Male sex | 7 | male, male sex, being male, male gender
+- Young age | 6 | young, young age, youth, adolescence, age under 30
+- Persecutory delusions (paranoia) | 6 | paranoia, paranoid, persecutory delusions, paranoid delusions, delusions, threat control override
+- Command hallucinations | 5 | command hallucinations, command auditory hallucinations, voices telling to harm, hallucinations
+- Antisocial personality disorder or psychopathy | 5 | antisocial personality disorder, aspd, antisocial, psychopathy, sociopathy, conduct disorder
+- Treatment nonadherence | 4 | nonadherence, noncompliance, stopped medications, medication nonadherence, off meds
+- Access to weapons | 3 | weapons, firearms, guns, gun access, access to firearms
+- Childhood abuse or exposure to violence | 3 | childhood abuse, abuse history, victim of abuse, childhood trauma, exposure to violence
+- Impulsivity or poor anger control | 2 | impulsivity, impulsive, anger, poor impulse control, irritability
+- Recent stressor or loss | 1.5 | stressor, recent loss, life stress, job loss
+- Low socioeconomic status or unemployment | 1.5 | unemployment, low socioeconomic status, poverty, homelessness, low ses
+- Traumatic brain injury (frontal lobe) | 1.5 | tbi, head injury, traumatic brain injury, frontal lobe injury, frontal lobe damage
+- Specific threats or an identified target | 1.5 | threats, specific threat, homicidal ideation, identified victim, stated intent
+- Mania | 1 | mania, manic, bipolar
+- Delusional jealousy (Othello syndrome) | 0.4 | othello syndrome, othello, morbid jealousy, delusional jealousy, pathological jealousy, jealousy | gunner
