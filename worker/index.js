@@ -217,8 +217,6 @@ export default {
       if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
       return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
     }
-    const g = new URL(req.url).pathname.match(GROUP);
-    if (g) return env.GROUPS.get(env.GROUPS.idFromName(g[1])).fetch(req);
     const path = new URL(req.url).pathname;
     if ((path === '/' || path === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
     return env.ASSETS.fetch(req);

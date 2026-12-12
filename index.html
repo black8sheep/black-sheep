@@ -292,15 +292,6 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .pastlist a:hover,.pastlist a:focus-visible{background:rgba(240,198,116,.16)}
 .pastlist a.now{box-shadow:inset 0 0 0 2px var(--gold)}
 .pastlist .pn{color:var(--gold);min-width:4.2em}.pastlist .pd{flex:1;color:#c2cde0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:15px}.pastlist .pp{color:var(--mint);font-size:14px}
-.grp{margin:16px 0 0;padding:12px 12px 10px;background:rgba(10,16,30,.45);box-shadow:inset 0 0 0 2px rgba(242,143,189,.4);text-align:left}
-.grp-h{margin:0 0 6px;font:600 17px/1.2 "Pixelify Sans",system-ui,sans-serif;color:#f6b8d4}
-.grp-s,.grp-p{margin:0 0 8px;font-size:14px;color:#c9d2e3}
-.grp-l{list-style:none;margin:0 0 8px;padding:0}
-.grp-l li{display:grid;grid-template-columns:20px minmax(0,1fr) auto 40px;gap:8px;align-items:baseline;padding:5px 4px;font-size:15px;border-bottom:1px dashed rgba(170,180,200,.22)}
-.grp-l li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.grp-l li.you{background:rgba(240,198,116,.12)}.grp-l .gr{color:#aab4c8}.grp-l .gp{text-align:right}
-.grp-l li.grp-e{display:block;color:#aab4c8;font-size:14px;border:0;padding:4px 0}
-.grp .howlink{margin:6px auto 0!important;font-size:14px!important}
 .cb-p{margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap;gap:0 20px}.cb-p .howlink{margin:6px 0 0!important}
 .cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
 </style>
@@ -763,7 +754,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
    <div class="row"><button id="pastX">CLOSE</button></div></div></div>
   <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
   <p class="h3" id="termsH">TERMS &amp; PRIVACY</p>
-  <p class="tdate">Last updated December 12, 2026</p>
+  <p class="tdate">Last updated December 10, 2026</p>
   <p class="tlab">Not medical advice</p>
   <p>Black Sheep is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient, or about your own health. In an emergency, call your local emergency number.</p>
   <p class="tlab">No guarantees</p>
@@ -780,8 +771,8 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p>Links to other sites, such as Constellation and Buy Me a Coffee, are there for convenience, and those sites' own terms apply. Tips are voluntary and unlock nothing.</p>
   <p class="tlab">Privacy</p>
   <p>No accounts, no ads, no tracking cookies and no third-party analytics.</p>
-  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, the code of a friend group you joined, and the tag of the link you first arrived from (such as a newsletter), if any.</p>
-  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. Scores are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them. In a friend group, the name you choose and your nightly score are shown to anyone with the group link and kept for about 3 weeks.</p>
+  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, and the tag of the link you first arrived from (such as a newsletter), if any.</p>
+  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. Scores are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
   <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
   <p class="tlab">Changes and law</p>
@@ -1203,7 +1194,7 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS?' · duel':''}</p>${vsIntro()}
  <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
  <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
- ${GROUP_NEW?'<p class="daily">👥 You joined a friend group. Finish tonight\'s 7 prompts to see the group board.</p>':''}<p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
+ <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
  $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
@@ -1268,10 +1259,6 @@ function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=54,T
  x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('bs-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('bs-'+k,v)}catch(e){}};
-// friend groups: one link (?g=CODE) a rotation group shares; everyone in it sees one another's nights on the results page
-const GRP_RE=/^[A-HJ-NP-Z2-9]{6}$/;
-const GROUP_NEW=(()=>{const g=(new URLSearchParams(location.search).get('g')||'').toUpperCase();if(GRP_RE.test(g)&&gget('group')!==g){gset('group',g);return true}return false})();
-let GROUP=(()=>{const g=gget('group')||'';return GRP_RE.test(g)?g:''})();
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
 const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||'direct';gset('ref',v)}return v})();
 // your own devices: open the site once with ?me=1 and this browser's plays stop counting toward the nightly numbers (?me=0 undoes it)
@@ -1412,7 +1399,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
   <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>+${r.p}</small></div>`).join('')}</div>
   <p class="tiles-cap">The fuller the moon, the rarer the answer.${S.res.some(r=>r.g)?' 🌞 = gunner.':''}</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
-  <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><canvas id="flC" width="1040" height="440" aria-hidden="true"></canvas><p class="flock-cap" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>${NIGHT===TODAY&&!VS&&!LIVE?'<div class="grp" id="grp"></div>':''}
+  <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><canvas id="flC" width="1040" height="440" aria-hidden="true"></canvas><p class="flock-cap" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>
  </div>
  <p class="bubble-cap">What your friends will see</p>
  <div class="bubble" id="bub">${esc(txt)}</div>
@@ -1425,7 +1412,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  card.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
   bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],S.res[i].k)}`}));
- drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();try{grpBox(tot,!!GROUP)}catch(e){}vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
+ drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
  const cpDone=ok=>{const b=$('cp');
   if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent=SHARE_OK?'SHARE RESULT':'COPY RESULT',2000)}
   else{selectAll($('bub'));$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}};
@@ -1433,29 +1420,6 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
   navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you tomorrow night.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copied.then(cpDone)})};
  $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
 
-
-
-/* ---------- friend groups: the board on the results page ---------- */
-const grpURL=()=>`${SITE}/?g=${GROUP}&ref=group`;
-const grpName=()=>{const i=$('grpName');if(i){MYNAME=cleanName(i.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}}};
-const nameBox=()=>MYNAME?'':`<input id="grpName" maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">`;
-function grpBox(tot,post){const el=$('grp');if(!el)return;
- if(!GROUP){el.innerHTML=`<p class="grp-h">👥 Play with your rotation</p><p class="grp-s">Start a group and send the link. Each night, everyone in it sees one another's scores here.</p><div class="vsform">${nameBox()}<button class="vsbtn" id="grpGo">START A GROUP</button></div><p class="vsmsg" id="grpMsg" aria-live="polite"></p>`;
-  $('grpGo').onclick=()=>{grpName();const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);GROUP=[...b].map(x=>A[x%A.length]).join('');gset('group',GROUP);
-   grpBox(tot,true);grpInvite()};return} // the share sheet opens in the same tap
- el.innerHTML=`<p class="grp-h">👥 Your group tonight</p><ol class="grp-l" id="grpL"><li class="grp-e">Loading…</li></ol><p class="grp-p" id="grpP"></p><div class="vsform">${nameBox()}<button class="vsbtn" id="grpInv">INVITE TO GROUP</button></div><p class="vsmsg" id="grpMsg" aria-live="polite"></p><button class="howlink" id="grpX">Leave group</button>`;
- $('grpInv').onclick=()=>{grpName();grpInvite()};
- $('grpX').onclick=()=>{gset('group','');GROUP='';grpBox(tot,false)};
- const inp=$('grpName');let nt=0;if(inp)inp.addEventListener('input',()=>{clearTimeout(nt);nt=setTimeout(()=>{grpName();grpSync(tot,true)},700)});
- grpSync(tot,post)}
-function grpInvite(){shareLink(`${MYNAME?MYNAME+' invited you to a':'Join my'} Black Sheep group 🐑 Seven psych and neuro prompts a night. See who sleeps deepest.`,grpURL(),$('grpInv'),$('grpMsg'),'sheet')}
-async function grpSync(tot,post){let d=null;
- try{const u=`/api/group/${GROUP}?id=${ME}&d=${NIGHT}`;const r=post?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,n:MYNAME,s:tot,d:NIGHT})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
- const L=$('grpL');if(!L)return;
- if(!d||!Array.isArray(d.m)){L.innerHTML='<li class="grp-e">The group board could not load just now.</li>';return}
- L.innerHTML=d.m.map((r,i)=>{const st=stageOfScore(r.s);return`<li class="${r.you?'you':''}"><span class="gr">${i+1}</span><b>${esc(r.n)}${r.you?' (you)':''}</b><span class="gs" style="color:${HYC[st]}">${STAGES[st].n}</span><span class="gp">${r.s}</span></li>`}).join('')
-  +(d.m.length<2?'<li class="grp-e">Send the link to your rotation and they show up here after they play.</li>':'');
- const pv=d.prev&&d.prev[0],P2=$('grpP');if(P2)P2.textContent=pv?`Last night's deepest sleeper: ${pv.n}, ${pv.s} pts`:''}
 
 /* ---------- 1v1 ---------- */
 const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.k,r.p])});
