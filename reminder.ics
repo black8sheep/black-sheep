@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//blacksheep//Black Sheep//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nightly-reminder@sleepblacksheep.org
+DTSTAMP:20261212T000000Z
+DTSTART:20261213T200000
+DTEND:20261213T200500
+RRULE:FREQ=DAILY
+SUMMARY:Black Sheep 🐑 tonight's prompts
+DESCRIPTION:Seven new psychiatry and neurology prompts. Play at https://sleepblacksheep.org/?ref=cal
+URL:https://sleepblacksheep.org/?ref=cal
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Black Sheep: tonight's prompts are up
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
