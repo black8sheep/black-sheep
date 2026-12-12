@@ -126,6 +126,36 @@ export class Day {
   async alarm() { await this.ctx.storage.deleteAll(); }
 }
 
+
+// Friend groups: one Durable Object per group code. Each night keeps the name and total of everyone in the group who
+// finished, so the group sees one another's nights. No ids go out; a reader's own row comes back flagged "you".
+const GROUP = /^\/api\/group\/([A-HJ-NP-Z2-9]{6})$/;
+const KEEP_GROUP_NIGHTS = 21;
+export class Group {
+  constructor(ctx, env) { this.ctx = ctx; this.env = env; }
+  async fetch(req) {
+    const url = new URL(req.url);
+    if (req.method === 'POST') {
+      let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad body' }, 400); }
+      const id = pid(b && b.id), n = clean(b && b.n), s = Math.round(Number(b && b.s)), d = String((b && b.d) || '');
+      if (!id || !DAY_RE.test(d) || !nearToday(d) || !Number.isFinite(s) || s < 0 || s > MAXPTS) return json({ error: 'bad entry' }, 400);
+      const key = 'n:' + d, night = (await this.ctx.storage.get(key)) || {};
+      if (!night[id] && Object.keys(night).length >= 60) return json({ error: 'group full' }, 400);
+      night[id] = [n || 'A sheep', night[id] ? night[id][1] : s, night[id] ? night[id][2] : Date.now()]; // first score of the night stands; the name can change
+      await this.ctx.storage.put(key, night);
+      // drop nights older than three weeks
+      const old = isoDay(Date.now() - KEEP_GROUP_NIGHTS * 864e5), keys = await this.ctx.storage.list({ prefix: 'n:', end: 'n:' + old });
+      if (keys.size) await this.ctx.storage.delete([...keys.keys()]);
+    } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
+    const me = pid(url.searchParams.get('id')), d = url.searchParams.get('d') || isoDay(Date.now());
+    if (!DAY_RE.test(d)) return json({ error: 'bad night' }, 400);
+    const prev = isoDay(new Date(d + 'T12:00:00Z') - 864e5);
+    const rows = async k => Object.entries((await this.ctx.storage.get('n:' + k)) || {})
+      .map(([i, [n, s, at]]) => ({ n, s, at, you: i === me })).sort((a, b) => b.s - a.s || a.at - b.at).map(({ at, ...r }) => r);
+    return json({ d, m: await rows(d), prev: (await rows(prev)).slice(0, 1) });
+  }
+}
+
 // a score can only go into tonight's (or a neighbouring night's, across time zones) histogram
 const nearToday = d => Math.abs(new Date(d + 'T12:00:00Z') - Date.now()) < 2 * 24 * 3600 * 1000;
 
@@ -187,6 +217,8 @@ export default {
       if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
       return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
     }
+    const g = new URL(req.url).pathname.match(GROUP);
+    if (g) return env.GROUPS.get(env.GROUPS.idFromName(g[1])).fetch(req);
     const path = new URL(req.url).pathname;
     if ((path === '/' || path === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
     return env.ASSETS.fetch(req);
