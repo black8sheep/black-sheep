@@ -230,7 +230,8 @@ async function page(req, env) {
   const html = await res.text(), a = html.indexOf(BANK_TAG);
   if (a < 0) return new Response(html, res);
   const b = html.indexOf('</script>', a);
-  const out = html.slice(0, a + BANK_TAG.length) + '\n' + nightBank(nightsFor(url)) + '\n' + html.slice(b);
+  const gcid = String(env.GOOGLE_CLIENT_ID || '').replace(/[^\w.-]/g, '');
+  const out = (html.slice(0, a + BANK_TAG.length) + '\n' + nightBank(nightsFor(url)) + '\n' + html.slice(b)).replace('<meta name="gcid" content="">', `<meta name="gcid" content="${gcid}">`);
   const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
   return new Response(out, { status: 200, headers: h });
 }

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="gcid" content="">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>Black Sheep: daily psychiatry and neurology trivia game</title>
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
@@ -292,6 +293,10 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .pastlist a:hover,.pastlist a:focus-visible{background:rgba(240,198,116,.16)}
 .pastlist a.now{box-shadow:inset 0 0 0 2px var(--gold)}
 .pastlist .pn{color:var(--gold);min-width:4.2em}.pastlist .pd{flex:1;color:#c2cde0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:15px}.pastlist .pp{color:var(--mint);font-size:14px}
+.archrow{order:0;align-self:center;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 14px;margin:16px auto 6px}.archrow .archlink{margin:0!important}
+.archlink.acctlink{background:#a8e0d7!important;color:#0f2a26!important;box-shadow:0 0 0 4px #5f9e96,0 4px 0 4px var(--shadow)!important}.archlink.acctlink:hover{background:#c1ebe4!important}
+.intro.open .archlink.acctlink{background:rgba(16,20,44,.38)!important;color:#d6f5ee!important;box-shadow:0 0 0 3px #86c5be,0 4px 0 3px rgba(10,16,28,.35)!important}.intro.open .archlink.acctlink:hover{background:rgba(16,20,44,.55)!important}
+@media(max-width:400px){.archrow{gap:10px}.archrow .archlink{padding:0 14px!important;font-size:14px!important}}
 .statbox{display:flex;flex-direction:column;overflow:hidden}.statbox>.row{flex:none;margin-top:12px}.statbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .statbody p{font:400 15px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:#c2cde0;margin:0 0 10px}
 .st-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}.st-top div{background:rgba(255,255,255,.05);padding:10px 6px;text-align:center}
@@ -489,7 +494,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
  .tag,.hud,.sbtns .snd{background:rgba(13,21,38,.93)}
  .mtitle{display:block}
  #card .px.main.intro .sndtip{margin:6px 0 12px}
- .intro .q{font-size:20px;margin:2px 0}.px.main.intro .row{order:-1;margin:8px 0 6px}.px.main.intro .archlink{order:-1}.px.main.intro .mtitle,.px.main.intro .qn{order:-2}.intro .legend{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.intro .legend span{padding:5px 4px;font-size:13px;text-align:center;white-space:nowrap}
+ .intro .q{font-size:20px;margin:2px 0}.px.main.intro .row{order:-1;margin:8px 0 6px}.px.main.intro .archlink,.px.main.intro .archrow{order:-1}.px.main.intro .mtitle,.px.main.intro .qn{order:-2}.intro .legend{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.intro .legend span{padding:5px 4px;font-size:13px;text-align:center;white-space:nowrap}
  .px.main .row #nx{flex:1;min-height:56px;font-size:18px;margin:4px}
  .toast{padding:6px 9px}.toast b{font-size:14px}.toast span{font-size:12px;line-height:1.3}
 }
@@ -1210,11 +1215,11 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS?' · duel':''}</p>${vsIntro()}
- <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
- <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="statsL">Your stats</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<div class="archrow"><button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button><button class="archlink acctlink" id="acctL"></button></div>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;$('statsL').onclick=statsOpen;if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
@@ -1302,7 +1307,8 @@ const NEURO_T=new Set(['Stroke','Seizures','Movement disorders','Neuromuscular',
 const gdel=k=>{try{localStorage.removeItem('bs-'+k)}catch(e){}};
 const readHist=()=>{try{return JSON.parse(gget('hist')||'{}')||{}}catch(e){return {}}};
 const TOK=()=>gget('tok')||'';
-let ACFG=null,ACCT=(()=>{try{return JSON.parse(gget('acct')||'null')}catch(e){return null}})();
+const GCID=(document.querySelector('meta[name=gcid]')||{}).content||'';
+let ACFG={google:GCID},ACCT=(()=>{try{return JSON.parse(gget('acct')||'null')}catch(e){return null}})();
 async function acctApi(path,opt={}){const h={'content-type':'application/json'},t=TOK();if(t)h.authorization='Bearer '+t;
  const r=await fetch(path,{...opt,headers:h});if(r.status===401&&t){gdel('tok');gdel('acct');ACCT=null}return r}
 // send nights to the account and take back every night it has: a night's first play stands, on whichever device it was
@@ -1330,9 +1336,15 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>prompts</span></div><div><b>${pctOf(tot)}%</b><span>accepted answers</span></div></div>${trend}${sect('Neurology')}${sect('Psychiatry')}${chart}`}
 function acctHtml(){
  if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in.</p><div class="row"><button class="ghost" id="stOut">SIGN OUT</button><button class="ghost" id="stDel">DELETE ACCOUNT</button></div><p class="st-msg" id="stMsg"></p></div>`;
- if(ACFG&&ACFG.google)return `<div class="st-acct"><p>Your stats are saved in this browser only. Sign in to keep them on every device and browser. Optional, and free.</p><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div>`;
+ if(ACFG&&ACFG.google)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div>`;
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
-function statsRender(){$('statBody').innerHTML=statsHtml()+acctHtml();
+const signedIn=()=>!!(ACCT&&TOK());
+// the home button beside Count more sheep: Sign in, then Your stats once signed in (Your stats straight away while sign-in is off)
+function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()||!GCID?'YOUR STATS':'SIGN IN';b.onclick=statsOpen}
+let LOCALVIEW=false;
+function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent=pitch?'SIGN IN':'YOUR STATS';
+ $('statBody').innerHTML=pitch?`<p>Sign in to track your accuracy by topic and your points night by night, on any device or browser. Free and optional.</p><div class="st-acct"><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div><p style="text-align:center;margin-top:12px"><button class="howlink" id="stLocal">Or see stats from this browser only</button></p>`:statsHtml()+acctHtml();
+ const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
  if(o)o.onclick=async()=>{sfx('blip');try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='TAP AGAIN TO DELETE';msg('This deletes your account and the stats saved with it. Stats in this browser stay.');return}
@@ -1349,10 +1361,9 @@ async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…
  try{const r=await fetch('/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
   const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender()}
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
-async function statsOpen(){statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
- if(!ACFG){try{const r=await fetch('/api/auth/config');ACFG=r.ok?await r.json():{}}catch(e){ACFG={}}}
- if(TOK())await acctSync();if(!$('stats').hidden)statsRender()}
-function statsClose(){$('stats').hidden=true;const l=$('statsL');if(l)l.focus({preventScroll:true})}
+async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
+ if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
+function statsClose(){$('stats').hidden=true;acctBtn();const l=$('acctL');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden)statsClose()});
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return;
