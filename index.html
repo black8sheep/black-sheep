@@ -292,6 +292,19 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .pastlist a:hover,.pastlist a:focus-visible{background:rgba(240,198,116,.16)}
 .pastlist a.now{box-shadow:inset 0 0 0 2px var(--gold)}
 .pastlist .pn{color:var(--gold);min-width:4.2em}.pastlist .pd{flex:1;color:#c2cde0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:15px}.pastlist .pp{color:var(--mint);font-size:14px}
+.statbox{display:flex;flex-direction:column;overflow:hidden}.statbox>.row{flex:none;margin-top:12px}.statbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.statbody p{font:400 15px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:#c2cde0;margin:0 0 10px}
+.st-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}.st-top div{background:rgba(255,255,255,.05);padding:10px 6px;text-align:center}
+.st-top b{display:block;font:600 24px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold)}.st-top span{display:block;margin-top:5px;font:400 12px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
+.st-sub{margin:-4px 0 12px!important;font-size:14px!important;text-align:center}.st-sub b{color:var(--mint)!important}.st-sub b.dn{color:var(--red)!important}
+.st-lab{display:flex;justify-content:space-between;margin:14px 0 6px;font:500 13px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.st-lab span{color:var(--mute);letter-spacing:.04em}
+.st-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 5.6em;align-items:center;gap:8px;padding:5px 0;font:400 14px/1.25 "Atkinson Hyperlegible",system-ui,sans-serif;color:#e3e9f3}
+.st-row .st-n{overflow-wrap:anywhere}.st-bar{height:10px;background:var(--track)}.st-bar i{display:block;height:100%;background:var(--mint)}.st-row.low .st-bar i{background:var(--red)}
+.st-v{text-align:right;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}.st-v small{display:block;margin-top:3px;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
+.st-ch{display:flex;align-items:flex-end;gap:3px;height:64px;padding:0 0 2px;border-bottom:2px solid var(--track)}.st-ch i{flex:1;min-width:0;background:var(--gold);opacity:.85}.st-ch i.e{background:var(--track);height:3px!important;opacity:1}
+.st-chx{display:flex;justify-content:space-between;margin-top:4px;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
+.st-acct{margin-top:16px;padding:12px;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge)}.st-acct p{margin:0 0 10px!important;font-size:14px!important}.st-acct .row{margin:0;gap:10px;flex-wrap:wrap}
+.st-acct button{min-height:36px!important;font-size:14px!important;flex:1}#gbtn{display:flex;justify-content:center;min-height:44px}.st-msg{min-height:1em;color:var(--mint)!important;font-size:13px!important;margin:8px 0 0!important}
 .cb-p{margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap;gap:0 20px}.cb-p .howlink{margin:6px 0 0!important}
 .cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
 </style>
@@ -747,6 +760,10 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p>Rare answers change its fleece. The rarest unlock a secret look.</p>
   <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
+ <div id="stats" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="statsH"><div class="howbox statbox">
+   <p class="h3" id="statsH">YOUR STATS</p>
+   <div class="statbody" id="statBody"></div>
+   <div class="row"><button id="statsX">CLOSE</button></div></div></div>
  <div id="past" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="pastH"><div class="howbox pastbox">
    <p class="h3" id="pastH">COUNTING SHEEP</p>
    <p>Can't sleep? Replay any night you missed. These don't count toward your streak.</p>
@@ -754,7 +771,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
    <div class="row"><button id="pastX">CLOSE</button></div></div></div>
   <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
   <p class="h3" id="termsH">TERMS &amp; PRIVACY</p>
-  <p class="tdate">Last updated December 10, 2026</p>
+  <p class="tdate">Last updated December 13, 2026</p>
   <p class="tlab">Not medical advice</p>
   <p>Black Sheep is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient, or about your own health. In an emergency, call your local emergency number.</p>
   <p class="tlab">No guarantees</p>
@@ -770,9 +787,10 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p class="tlab">Links and tips</p>
   <p>Links to other sites, such as Constellation and Buy Me a Coffee, are there for convenience, and those sites' own terms apply. Tips are voluntary and unlock nothing.</p>
   <p class="tlab">Privacy</p>
-  <p>No accounts, no ads, no tracking cookies and no third-party analytics.</p>
-  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, and the tag of the link you first arrived from (such as a newsletter), if any.</p>
+  <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics.</p>
+  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
   <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. Scores are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
+  <p><b>If you sign in with Google</b> (optional, from Your stats): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync, only to show your stats on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Your stats, which removes it and its stats from the server.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
   <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
   <p class="tlab">Changes and law</p>
@@ -915,8 +933,8 @@ const stageOfScore=s=>{let i=0;while(i<4&&s>=T[i+1])i++;return i};
    bank.txt, is never sent to players). Seven prompts a night ---------- */
 function parseBank(txt){const out=[];let cur=null;
  for(const raw of txt.split('\n')){const line=raw.trim();if(!line||line[0]==='#')continue;
-  const m=line.match(/^(Q|CASE|PEARL|DATE)\s*:\s*(.*)$/i);
-  if(m){const k=m[1].toUpperCase();if(k==='Q'){cur={q:m[2],v:'',pearl:'',date:'',a:[]};out.push(cur)}else if(cur)cur[{CASE:'v',PEARL:'pearl',DATE:'date'}[k]]=m[2];continue}
+  const m=line.match(/^(Q|CASE|PEARL|DATE|TOPIC)\s*:\s*(.*)$/i);
+  if(m){const k=m[1].toUpperCase();if(k==='Q'){cur={q:m[2],v:'',pearl:'',date:'',topic:'',a:[]};out.push(cur)}else if(cur)cur[{CASE:'v',PEARL:'pearl',DATE:'date',TOPIC:'topic'}[k]]=m[2];continue}
   if(line[0]==='-'&&cur){const [n,p,al,fl]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n&&pct>=0)cur.a.push([n,pct,(al||'').split(',').map(s=>s.trim()).filter(Boolean),/^gunner$/i.test(fl||'')])}}
  return out.filter(p=>p.q&&p.a.length>1)}
 const pad2=n=>String(n).padStart(2,'0'),TODAY=(d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`)(new Date());
@@ -1193,10 +1211,10 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <p class="q">Don't follow the flock.</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS?' · duel':''}</p>${vsIntro()}
  <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
- <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="statsL">Your stats</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;$('statsL').onclick=statsOpen;if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
@@ -1278,6 +1296,64 @@ function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
   (VS||LIVE?'':'<p class="cb-p"><button class="howlink" id="cbP">☾ Count more sheep</button><button class="howlink" id="cbR">📅 Daily reminder</button></p>');
  const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');location.href='/reminder.ics'};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
+// ---------- your stats: accuracy by topic over time. Kept on this device; signing in with Google keeps them on every device ----------
+// bs-hist: { night: { p: total, r: [[topic, 1 if answered with an accepted answer else 0, 1], ...] } }, the first play of each night
+const NEURO_T=new Set(['Stroke','Seizures','Movement disorders','Neuromuscular','Headache','Neurocritical care','MS, infection & tumors','Localization','Dementia & delirium']);
+const gdel=k=>{try{localStorage.removeItem('bs-'+k)}catch(e){}};
+const readHist=()=>{try{return JSON.parse(gget('hist')||'{}')||{}}catch(e){return {}}};
+const TOK=()=>gget('tok')||'';
+let ACFG=null,ACCT=(()=>{try{return JSON.parse(gget('acct')||'null')}catch(e){return null}})();
+async function acctApi(path,opt={}){const h={'content-type':'application/json'},t=TOK();if(t)h.authorization='Bearer '+t;
+ const r=await fetch(path,{...opt,headers:h});if(r.status===401&&t){gdel('tok');gdel('acct');ACCT=null}return r}
+// send nights to the account and take back every night it has: a night's first play stands, on whichever device it was
+async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'bs',n:nights||readHist()})});
+ if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k])h[k]=v;gset('hist',JSON.stringify(h));
+ if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
+function recordHist(tot){const h=readHist();if(h[NIGHT]||S.res.length!==P.length)return;
+ h[NIGHT]={p:tot,r:S.res.map((r,i)=>[P[i].topic||'Other',r.k<0?0:1,1])};gset('hist',JSON.stringify(h));acctSync({[NIGHT]:h[NIGHT]})}
+const pctOf=([g,o])=>o?Math.round(100*g/o):0;
+function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Array.isArray(h[d].r)).sort(),items=[];
+ nights.forEach(d=>h[d].r.forEach(x=>items.push({d,t:x[0],g:+x[1]||0,o:+x[2]||1})));
+ if(!items.length)return `<p>Finish a night and your accuracy by topic shows up here, one prompt at a time.</p>`;
+ const add=(m,k,x)=>{const v=m.get(k)||[0,0];v[0]+=x.g;v[1]+=x.o;m.set(k,v)},tot=[0,0],top=new Map(),area=new Map();
+ items.forEach(x=>{tot[0]+=x.g;tot[1]+=x.o;add(top,x.t,x);add(area,NEURO_T.has(x.t)?'Neurology':'Psychiatry',x)});
+ // over time: the last 7 nights played against every night before them
+ const cut=nights.length>7?nights[nights.length-7]:null,sum=f=>items.filter(f).reduce((a,x)=>[a[0]+x.g,a[1]+x.o],[0,0]);
+ let trend='';if(cut){const a=pctOf(sum(x=>x.d>=cut)),b=pctOf(sum(x=>x.d<cut)),dd=a-b;trend=`<p class="st-sub">Last 7 nights: <b class="${dd<0?'dn':''}">${a}%</b> (${dd>0?'+':''}${dd} vs. your earlier nights)</p>`}
+ const row=(n,v)=>{const p=pctOf(v);return `<div class="st-row${p<60&&v[1]>=3?' low':''}"><span class="st-n">${esc(n)}</span><span class="st-bar"><i style="width:${p}%"></i></span><span class="st-v">${p}%<small>${v[0]}/${v[1]}</small></span></div>`};
+ const sect=a=>{const ts=[...top].filter(([t])=>(NEURO_T.has(t)?'Neurology':'Psychiatry')===a).sort((x,y)=>pctOf(x[1])-pctOf(y[1])||y[1][1]-x[1][1]);
+  return ts.length?`<p class="st-lab">${a} ${pctOf(area.get(a))}%<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}`:''};
+ // points, night by night, for the last 14 nights (nights before stats existed come from the archive's saved totals)
+ const pl=readPlayed(),days=[];let d=TODAY;while(days.length<14){days.unshift(d);d=dayBefore(d)}
+ const pt=x=>h[x]?h[x].p:pl[x],mx=Math.max(1,...days.map(x=>+pt(x)||0));
+ const chart=`<p class="st-lab">Points by night<span>last 14 nights</span></p><div class="st-ch" aria-label="Points for each of the last 14 nights">${days.map(x=>pt(x)==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*pt(x)/mx))}%" title="${x}: ${pt(x)} pts"></i>`).join('')}</div><div class="st-chx"><span>${new Date(days[0]+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>Tonight</span></div>`;
+ return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>prompts</span></div><div><b>${pctOf(tot)}%</b><span>accepted answers</span></div></div>${trend}${sect('Neurology')}${sect('Psychiatry')}${chart}`}
+function acctHtml(){
+ if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in.</p><div class="row"><button class="ghost" id="stOut">SIGN OUT</button><button class="ghost" id="stDel">DELETE ACCOUNT</button></div><p class="st-msg" id="stMsg"></p></div>`;
+ if(ACFG&&ACFG.google)return `<div class="st-acct"><p>Your stats are saved in this browser only. Sign in to keep them on every device and browser. Optional, and free.</p><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div>`;
+ return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
+function statsRender(){$('statBody').innerHTML=statsHtml()+acctHtml();
+ const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
+ if(o)o.onclick=async()=>{sfx('blip');try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
+ if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='TAP AGAIN TO DELETE';msg('This deletes your account and the stats saved with it. Stats in this browser stay.');return}
+  try{const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
+ if($('gbtn'))gsiButton()}
+// Google's sign-in button loads only when a signed-out player opens their stats
+let GSI=null;
+function gsiButton(){const el=$('gbtn');if(!el)return;
+ GSI=GSI||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+ GSI.then(()=>{if(!$('gbtn'))return;google.accounts.id.initialize({client_id:ACFG.google,callback:gsiDone,ux_mode:'popup',auto_select:false,itp_support:true});
+  google.accounts.id.renderButton($('gbtn'),{theme:'filled_black',size:'large',text:'continue_with',shape:'rectangular',width:Math.min(300,$('gbtn').clientWidth||300)})})
+ .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
+async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
+ try{const r=await fetch('/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
+  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();statsRender()}
+ catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
+async function statsOpen(){statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
+ if(!ACFG){try{const r=await fetch('/api/auth/config');ACFG=r.ok?await r.json():{}}catch(e){ACFG={}}}
+ if(TOK())await acctSync();if(!$('stats').hidden)statsRender()}
+function statsClose(){$('stats').hidden=true;const l=$('statsL');if(l)l.focus({preventScroll:true})}
+$('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden)statsClose()});
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return;
   t.innerHTML=`Slept deeper than <b>${Math.min(99,p)}%</b> of the flock`;
@@ -1412,7 +1488,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  card.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
   bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],S.res[i].k)}`}));
- drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
+ drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}recordHist(tot);comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
  const cpDone=ok=>{const b=$('cp');
   if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent=SHARE_OK?'SHARE RESULT':'COPY RESULT',2000)}
   else{selectAll($('bub'));$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}};

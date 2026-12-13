@@ -160,18 +160,45 @@ export class Group {
 const nearToday = d => Math.abs(new Date(d + 'T12:00:00Z') - Date.now()) < 2 * 24 * 3600 * 1000;
 
 import BANK_TXT from '../bank.txt';
+import { Accounts, accountRoute } from './account.js';
+export { Accounts };
 
 // ---- the question bank: the same parsing and nightly pick as the game (index.html parseBank / pickDay) ----
 function parseBank(txt) {
   const out = []; let cur = null;
   for (const raw of txt.split('\n')) {
     const line = raw.trim(); if (!line || line[0] === '#') continue;
-    const m = line.match(/^(Q|CASE|PEARL|DATE)\s*:\s*(.*)$/i);
-    if (m) { const k = m[1].toUpperCase(); if (k === 'Q') { cur = { q: m[2], pearl: '', date: '', a: [] }; out.push(cur); } else if (cur && k !== 'CASE') cur[{ PEARL: 'pearl', DATE: 'date' }[k]] = m[2]; continue; }
+    const m = line.match(/^(Q|CASE|PEARL|DATE|TOPIC)\s*:\s*(.*)$/i);
+    if (m) { const k = m[1].toUpperCase(); if (k === 'Q') { cur = { q: m[2], pearl: '', date: '', topic: '', a: [] }; out.push(cur); } else if (cur && k !== 'CASE') cur[{ PEARL: 'pearl', DATE: 'date', TOPIC: 'topic' }[k]] = m[2]; continue; }
     if (line[0] === '-' && cur) { const [n, p] = line.slice(1).split('|').map(x => (x || '').trim()); if (n && parseFloat(p) >= 0) cur.a.push(line); }
   }
-  return out.filter(p => p.q && p.a.length > 1);
+  return out.filter(p => p.q && p.a.length > 1).map(p => (p.topic = TOPICS.has(p.topic) ? p.topic : guessTopic(p.q), p));
 }
+// each prompt's topic, for players' accuracy-by-topic stats. The bank gives it on a TOPIC line; a prompt without a valid one
+// gets the closest topic from words in its question, so a new prompt never breaks the stats
+const TOPIC_WORDS = [
+  ['Psychotherapy', /psychotherap|talk therapy|behavioral therapy|cbt\b|dbt|motivational interview|defense mechanism|cognitive distortion|conditioning|yalom|parent training|exposure|habit reversal/i],
+  ['Ethics & safety', /confidential|consent|capacity|boundar|suicide|violence|duty to|ethic|legal|involuntary/i],
+  ['Sleep', /sleep|insomnia|narcolep|parasomnia|restless legs|circadian/i],
+  ['Substance use', /alcohol|opioid|cocaine|cannabis|stimulant intox|withdrawal|intoxication|substance|smoking|nicotine|inhalant|hallucinogen|drug screen/i],
+  ['Child & development', /child|adolescen|adhd|autism|enuresis|tourette|intellectual|pediatric|infant/i],
+  ['Personality, eating & somatic', /personality|anorexia|bulimia|eating|binge|somatic|dissociat|factitious|cultural|\bpica\b|refeeding/i],
+  ['Psych meds & ECT', /antipsychotic|antidepressant|ssri|snri|lithium|clozapine|valproate|carbamazepine|lamotrigine|benzodiazepine|maoi|ect\b|electroconvulsive|neuromodulation|serotonin syndrome|neuroleptic|psychiatric medication|side effect|adverse effect|toxicity/i],
+  ['Psychosis', /psychos|psychotic|schizo|delusion|hallucinat|catatoni/i],
+  ['Mood disorders', /depress|mania|manic|bipolar|mood/i],
+  ['Anxiety, OCD & trauma', /anxiety|panic|phobia|obsessive|ocd|ptsd|trauma|hoarding/i],
+  ['Dementia & delirium', /dementia|delirium|cognitive impairment|alzheimer|neurocognitive/i],
+  ['Stroke', /stroke|tia\b|thromboly|cerebral artery|carotid|aneurysm|hemorrhage|infarct/i],
+  ['Seizures', /seizure|epilep|status epilepticus|antiseizure/i],
+  ['Headache', /headache|migraine|intracranial hypertension|pseudotumor/i],
+  ['Movement disorders', /parkinson|tremor|chorea|dystonia|tic\b|tics\b|myoclonus|ataxia|movement/i],
+  ['Neuromuscular', /neuropathy|myasthenia|guillain|als\b|amyotrophic|myopathy|muscular|nerve palsy|foot drop|radiculopathy|flaccid/i],
+  ['Neurocritical care', /intracranial pressure|herniation|brain death|coma|skull fracture|head injury|traumatic brain/i],
+  ['MS, infection & tumors', /multiple sclerosis|demyelinat|meningitis|encephalitis|tumor|neurocutaneous|paraneoplastic|hiv|infection|csf/i],
+  ['Localization', /pupil|visual field|horner|vertigo|myelopathy|spinal cord|cranial nerve|nystagmus|gaze|lesion/i],
+];
+const TOPICS = new Set(TOPIC_WORDS.map(t => t[0]));
+const guessTopic = q => (TOPIC_WORDS.find(([, re]) => re.test(q)) || ['Other'])[0];
 const BANK = parseBank(BANK_TXT);
 const dayNum = d => Math.max(1, Math.round((new Date(d + 'T12:00') - new Date('2026-11-27T12:00')) / 864e5) + 1);
 const strHash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return x >>> 0; };
@@ -194,7 +221,7 @@ function nightsFor(url) {
   return [...set].sort();
 }
 // each night's 7 prompts, written in the bank format with that night's date, in the order the game shows them
-const nightBank = nights => nights.map(n => pickDay(n).map(p => `Q: ${p.q}\nPEARL: ${p.pearl}\nDATE: ${n}\n${p.a.join('\n')}`).join('\n\n')).join('\n\n');
+const nightBank = nights => nights.map(n => pickDay(n).map(p => `Q: ${p.q}\nTOPIC: ${p.topic}\nPEARL: ${p.pearl}\nDATE: ${n}\n${p.a.join('\n')}`).join('\n\n')).join('\n\n');
 const BANK_TAG = '<script type="text/plain" id="bank">';
 
 async function page(req, env) {
@@ -210,6 +237,8 @@ async function page(req, env) {
 
 export default {
   async fetch(req, env) {
+    const acct = await accountRoute(req, env);
+    if (acct) return acct;
     const m = new URL(req.url).pathname.match(CODE);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
     const sc = new URL(req.url).pathname.match(SCORES);

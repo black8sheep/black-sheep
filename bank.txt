@@ -3,6 +3,11 @@
 #   CASE:  one-line vignette (not shown in the game; the Q line alone must carry all the context a player needs,
 #          e.g. "Name an ego defense mechanism." not "Name a defense mechanism."). Never name or hint at an answer
 #   PEARL: teaching point shown after answering
+#   TOPIC: the prompt's topic, used for each player's accuracy-by-topic stats. One of exactly these:
+#          neurology: Stroke | Seizures | Movement disorders | Neuromuscular | Headache | Neurocritical care |
+#                     MS, infection & tumors | Localization | Dementia & delirium
+#          psychiatry: Psychosis | Mood disorders | Anxiety, OCD & trauma | Substance use | Psych meds & ECT |
+#                     Psychotherapy | Child & development | Personality, eating & somatic | Ethics & safety | Sleep
 #   DATE:  optional, YYYY-MM-DD. Pins the prompt to that day and hides it until then.
 #   - Answer | % of players who give it | other accepted spellings, comma separated | gunner
 #     Add "| gunner" to only the 1-2 rarest answers per prompt: obscure but technically correct, the kind
@@ -11,6 +16,7 @@
 # the same 7 for everyone on the same date. Lines starting with # are ignored.
 
 Q: Name a medical cause of new-onset psychosis.
+TOPIC: Psychosis
 CASE: 24F, 2 weeks of paranoia and disorganized speech. No psychiatric history.
 PEARL: A young adult with new psychosis plus seizures, dyskinesias or autonomic instability: think anti-NMDAR encephalitis and screen for a tumor, classically an ovarian teratoma.
 - Substance or drug-induced | 30 | substance, drug induced, drugs, cannabis, marijuana, meth, methamphetamine, amphetamine, cocaine, pcp, phencyclidine, lsd, k2, spice, synthetic cannabinoid
@@ -39,6 +45,7 @@ PEARL: A young adult with new psychosis plus seizures, dyskinesias or autonomic 
 - Bromism | 0.3 | bromide toxicity, bromide intoxication, bromide poisoning | gunner
 
 Q: Name a psychiatric or medical cause of catatonia.
+TOPIC: Psychosis
 CASE: Mute, posturing, waxy flexibility on exam.
 PEARL: Catatonia is most often due to a mood disorder. Lorazepam challenge first; ECT if it fails or if malignant catatonia.
 - Schizophrenia | 35.7 | schizophrenia, schizoaffective, psychosis, psychotic disorder
@@ -58,6 +65,7 @@ PEARL: Catatonia is most often due to a mood disorder. Lorazepam challenge first
 - Prader-Willi syndrome | 0.5 | prader willi, pws
 
 Q: Name a medication or substance that can precipitate mania.
+TOPIC: Mood disorders
 CASE: 38M started on something new 10 days ago. Now sleeping 2 hours a night.
 PEARL: Steroid-induced mania is dose related, typically at or above 40 mg/day of prednisone. Antidepressant monotherapy in bipolar I is the classic Step 2 trap.
 - Antidepressants (SSRIs, SNRIs, TCAs) | 42 | antidepressant, antidepressants, ssri, ssris, snri, tca, tricyclic, sertraline, fluoxetine, escitalopram, citalopram, paroxetine, venlafaxine, duloxetine, bupropion
@@ -78,6 +86,7 @@ PEARL: Steroid-induced mania is dose related, typically at or above 40 mg/day of
 - Antibiomania (clarithromycin) | 0.2 | antibiomania, clarithromycin, biaxin | gunner
 
 Q: Name a lab or clinical parameter you monitor in a patient on long-term lithium.
+TOPIC: Psych meds & ECT
 CASE: Started on lithium for bipolar I, now at maintenance.
 PEARL: Lithium monitoring: level, renal function, TSH, and calcium. Thiazides, NSAIDs and ACE inhibitors raise lithium levels.
 - Lithium level | 24 | lithium level, serum lithium, level, trough, li level, drug level
@@ -94,6 +103,7 @@ PEARL: Lithium monitoring: level, renal function, TSH, and calcium. Thiazides, N
 - Fetal echocardiogram for Ebstein anomaly (pregnancy) | 0.3 | fetal echo, fetal echocardiogram, fetal echocardiography, ebstein, ebstein anomaly, ebsteins anomaly, ebstein's anomaly | gunner
 
 Q: Name an indication for ECT.
+TOPIC: Psych meds & ECT
 CASE: Inpatient unit, treatment team meeting.
 PEARL: No absolute contraindications to ECT. Highest risk: recent MI, recent stroke, raised intracranial pressure.
 - Treatment-resistant depression | 42 | treatment resistant depression, trd, depression, mdd, major depression, refractory depression
@@ -112,6 +122,7 @@ PEARL: No absolute contraindications to ECT. Highest risk: recent MI, recent str
 - Stauder lethal catatonia | 0.3 | stauder, stauders lethal catatonia, stauder's lethal catatonia, lethal catatonia | gunner
 
 Q: Name a side effect of clozapine.
+TOPIC: Psych meds & ECT
 CASE: Treatment-resistant schizophrenia, starting clozapine next week.
 PEARL: Clozapine: check the ANC at baseline and during treatment. Myocarditis usually appears in the first two months. Constipation can progress to fatal ileus, so screen for it every visit.
 - Agranulocytosis / neutropenia | 34 | agranulocytosis, neutropenia, low anc, low wbc, leukopenia, severe neutropenia
@@ -135,6 +146,7 @@ PEARL: Clozapine: check the ANC at baseline and during treatment. Myocarditis us
 - Stuttering | 0.2 | stammering, clozapine-induced stuttering, stutter | gunner
 
 Q: Name a medication used to treat alcohol use disorder.
+TOPIC: Substance use
 CASE: 45M wants to stop drinking. Completed detox last week.
 PEARL: Naltrexone is contraindicated with opioid use and acute hepatitis or liver failure. Acamprosate is renally cleared, so it is a good pick in liver disease. Disulfiram works only with supervised adherence.
 - Naltrexone | 40 | naltrexone, revia, vivitrol, oral naltrexone, extended release naltrexone
@@ -152,6 +164,7 @@ PEARL: Naltrexone is contraindicated with opioid use and acute hepatitis or live
 - Kudzu extract | 0.3 | kudzu, pueraria, pueraria lobata, npi-031 | gunner
 
 Q: Name a negative symptom of schizophrenia.
+TOPIC: Psychosis
 CASE: 27M with schizophrenia, hallucinations controlled, but sits alone in their room all day and barely speaks.
 PEARL: Negative symptoms (the five A's: affective flattening, alogia, avolition, anhedonia, asociality) respond poorly to antipsychotics and predict worse function. Rule out secondary causes first: depression, drug-induced parkinsonism and sedation.
 DATE: 2026-11-28
@@ -169,6 +182,7 @@ DATE: 2026-11-28
 - Anergia | 1 | anergia, lack of energy
 
 Q: Name a sign or symptom of opioid withdrawal.
+TOPIC: Substance use
 CASE: 31M on hospital day 2 for cellulitis, last used heroin the morning of admission. The nurse calls you to the bedside.
 PEARL: Opioid withdrawal is miserable but rarely life-threatening: mydriasis, rhinorrhea, lacrimation, piloerection, yawning, diarrhea. Score it with the COWS and start buprenorphine only once withdrawal is objectively present, to avoid precipitated withdrawal.
 DATE: 2026-11-28
@@ -191,6 +205,7 @@ DATE: 2026-11-28
 - Dysphoric mood | 0.5 | dysphoria, dysphoric mood | gunner
 
 Q: Name a symptom of generalized anxiety disorder.
+TOPIC: Anxiety, OCD & trauma
 CASE: 42F reports feeling this way most days for over a year and can't turn it off. The PCP's workup was normal.
 PEARL: GAD needs excessive, hard-to-control worry more days than not for at least 6 months plus 3 of 6 symptoms (only 1 in children): restlessness, fatigue, poor concentration, irritability, muscle tension, sleep disturbance. First line is an SSRI or SNRI and/or CBT.
 DATE: 2026-11-28
@@ -209,6 +224,7 @@ DATE: 2026-11-28
 - Headache | 1 | headache, headaches
 
 Q: Name an ego defense mechanism.
+TOPIC: Psychotherapy
 CASE: 50M with a new MI jokes with staff and insists on running a marathon next month.
 PEARL: Mature defenses (sublimation, altruism, humor, suppression, anticipation) are adaptive. Splitting and projective identification are classic in borderline personality disorder; denial is common right after a serious diagnosis.
 DATE: 2026-11-28
@@ -236,6 +252,7 @@ DATE: 2026-11-28
 - Help-rejecting complaining | 0.3 | help-rejecting complainer | gunner
 
 Q: Name a risk factor for delirium in a hospitalized older adult.
+TOPIC: Dementia & delirium
 CASE: 84F admitted to the surgical floor. The night nurse pages: the patient was fine this morning and now isn't.
 PEARL: The strongest predisposing factor is pre-existing dementia. Prevention is non-drug (reorientation, sleep, early mobility, glasses and hearing aids, avoiding restraints and deliriogenic drugs); antipsychotics do not prevent delirium.
 DATE: 2026-11-28
@@ -261,6 +278,7 @@ DATE: 2026-11-28
 - Hypoalbuminemia | 0.3 | hypoalbuminaemia, low serum albumin | gunner
 
 Q: Name a psychiatric medication that can prolong the QTc.
+TOPIC: Psych meds & ECT
 CASE: 66F on several psychiatric medications. ECG shows a QTc of 510 ms.
 PEARL: IV haloperidol, thioridazine, ziprasidone and pimozide are the classic antipsychotic QT offenders; aripiprazole and lurasidone carry the least risk. Citalopram's FDA maximum is 40 mg/day, and 20 mg/day over age 60.
 DATE: 2026-11-28
@@ -287,6 +305,7 @@ DATE: 2026-11-28
 - Sertindole | 0.3 | serdolect | gunner
 
 Q: Name a medical complication of anorexia nervosa.
+TOPIC: Personality, eating & somatic
 CASE: 17F, BMI 14.8, HR 38 lying down, admitted for medical stabilization.
 PEARL: Refeeding syndrome (hypophosphatemia, usually in the first week) is the most feared complication of nutritional rehabilitation, so check phosphate, potassium and magnesium daily early on. Bradycardia, orthostasis and low bone density are the classic findings of starvation itself.
 DATE: 2026-11-28
@@ -312,6 +331,7 @@ DATE: 2026-11-28
 - Gelatinous marrow transformation | 0.3 | gelatinous bone marrow transformation, serous fat atrophy, gelatinous marrow, gelatinous transformation | gunner
 
 Q: Name a clinical feature of serotonin syndrome.
+TOPIC: Psych meds & ECT
 CASE: 29F on sertraline started tramadol for back pain. Now agitated, febrile and shaking.
 PEARL: The Hunter criteria hinge on clonus (spontaneous, inducible or ocular) and hyperreflexia, with tremor, agitation, diaphoresis or hyperthermia. Onset is within 24 hours, unlike the days-long onset and lead-pipe rigidity of NMS; treat by stopping the drug, benzodiazepines and cyproheptadine.
 DATE: 2026-11-29
@@ -335,6 +355,7 @@ DATE: 2026-11-29
 - Ocular clonus | 0.3 | opsoclonus | gunner
 
 Q: Name a symptom of a manic episode.
+TOPIC: Mood disorders
 CASE: 23M brought in by roommates. Hasn't slept in 4 days and maxed out three credit cards.
 PEARL: Mania needs 1 week of elevated or irritable mood with increased energy (any duration if hospitalized) plus 3 DIGFAST symptoms, or 4 if the mood is only irritable. Psychotic features make it mania by definition, never hypomania.
 DATE: 2026-11-29
@@ -355,6 +376,7 @@ DATE: 2026-11-29
 - Hypergraphia | 0.3 | excessive writing, compulsive writing | gunner
 
 Q: Name a medication used to treat OCD.
+TOPIC: Anxiety, OCD & trauma
 CASE: 19M spends 3 hours a day checking locks and handwashing. Wants medication.
 PEARL: OCD usually needs higher SSRI doses and a longer trial (8 to 12 weeks) than depression. Clomipramine works but has more side effects; for partial response add exposure and response prevention or augment with risperidone or aripiprazole.
 DATE: 2026-11-29
@@ -376,6 +398,7 @@ DATE: 2026-11-29
 - Ondansetron | 0.3 | zofran | gunner
 
 Q: Name a DSM-5-TR symptom of ADHD.
+TOPIC: Child & development
 CASE: 8M, teacher and parents both return rating scales. Problems started before age 6 and show up in every setting.
 PEARL: ADHD needs 6 symptoms (5 if 17 or older) of inattention and/or hyperactivity-impulsivity, several present before age 12 and in 2 or more settings. Collect rating scales from both parents and teachers (e.g., Vanderbilt).
 DATE: 2026-11-29
@@ -399,6 +422,7 @@ DATE: 2026-11-29
 - Difficulty playing quietly | 0.9 | difficulty playing quietly, cant play quietly, loud play | gunner
 
 Q: Name a potentially reversible cause of cognitive impairment (a dementia mimic).
+TOPIC: Dementia & delirium
 CASE: 74M, 6 months of memory decline. Family asks whether anything can be fixed.
 PEARL: The standard workup is B12, TSH, BMP with calcium, CBC, glucose and brain imaging, plus RPR or HIV testing when risk factors exist. Incontinence, magnetic gait and dementia ("wet, wobbly, wacky") suggest normal pressure hydrocephalus, which may improve with a shunt.
 DATE: 2026-11-29
@@ -424,6 +448,7 @@ DATE: 2026-11-29
 - Whipple disease | 0.3 | cns whipple disease, cerebral whipple disease, tropheryma whipplei, whipples disease, whipple's disease | gunner
 
 Q: Name a sign or symptom of alcohol withdrawal.
+TOPIC: Substance use
 CASE: 52M, post-op day 2, last drink 3 days ago. Tremulous and sweaty.
 PEARL: Withdrawal seizures peak at 12 to 48 hours; delirium tremens starts at 48 to 96 hours and can be fatal. Treat with symptom-triggered benzodiazepines guided by the CIWA-Ar, and give thiamine before glucose.
 DATE: 2026-11-29
@@ -445,6 +470,7 @@ DATE: 2026-11-29
 - Craving | 1 | craving, cravings
 
 Q: Name a situation in which a physician may break patient confidentiality.
+TOPIC: Ethics & safety
 CASE: 35M in clinic says they plan to "get even" with an ex-partner this weekend.
 PEARL: Under Tarasoff, when a patient poses a serious threat of violence to an identifiable person, the clinician must take reasonable steps to protect them (warn the person, notify police, or hospitalize). Suspected child abuse must be reported in every state; proof is not required.
 DATE: 2026-11-29
@@ -464,6 +490,7 @@ DATE: 2026-11-29
 - Workers' compensation claims | 0.5 | workers compensation, workers comp | gunner
 
 Q: Name a risk factor for suicide.
+TOPIC: Ethics & safety
 CASE: 68M sees the PCP for "trouble sleeping." You decide to do a full risk assessment.
 PEARL: A prior attempt is the strongest single predictor of suicide. Female patients attempt more often but male patients die by suicide more often, largely because of firearms; restricting access to lethal means saves lives.
 DATE: 2026-11-30
@@ -489,6 +516,7 @@ DATE: 2026-11-30
 - Low serum cholesterol | 0.3 | low cholesterol, hypocholesterolemia | gunner
 
 Q: Name a medication that can cause hyperprolactinemia.
+TOPIC: Psych meds & ECT
 CASE: 26F on a new medication has galactorrhea and has missed 3 periods. Pregnancy test negative.
 PEARL: D2 blockade in the tuberoinfundibular pathway raises prolactin. Risperidone and paliperidone are the worst antipsychotics for it; aripiprazole lowers prolactin and can be added or switched to.
 DATE: 2026-11-30
@@ -514,6 +542,7 @@ DATE: 2026-11-30
 - Cimetidine | 0.7 | cimetidine, tagamet
 
 Q: Name a cause of excessive daytime sleepiness (hypersomnolence).
+TOPIC: Sleep
 CASE: 22M falls asleep in lectures and once while driving. Sleeps 8 hours a night.
 PEARL: Narcolepsy type 1 is sleepiness plus cataplexy or low CSF hypocretin. Diagnose with overnight polysomnography followed by an MSLT (mean sleep latency 8 minutes or less with 2 or more SOREMPs), after ruling out OSA and insufficient sleep.
 DATE: 2026-11-30
@@ -536,6 +565,7 @@ DATE: 2026-11-30
 - Myotonic dystrophy | 0.5 | myotonic dystrophy | gunner
 
 Q: Name a clinical feature of borderline personality disorder.
+TOPIC: Personality, eating & somatic
 CASE: 24F with multiple ED visits after breakups. Idealizes, then devalues, each new therapist.
 PEARL: Dialectical behavior therapy is the best-studied treatment for BPD. No medication is FDA approved for it, and benzodiazepines are best avoided.
 DATE: 2026-11-30
@@ -555,6 +585,7 @@ DATE: 2026-11-30
 - Auditory verbal hallucinations | 0.3 | avh, voices, hearing voices, pseudohallucinations | gunner
 
 Q: Name a clinical feature of autism spectrum disorder.
+TOPIC: Child & development
 CASE: 3M brought in by parents, who are worried after a well-child visit. Hearing test is normal.
 PEARL: ASD needs persistent social-communication deficits plus 2 of 4 restricted or repetitive behaviors, present from early development. Screen with the M-CHAT at 18 and 24 months; get a hearing test and genetic testing (chromosomal microarray, fragile X).
 DATE: 2026-11-30
@@ -579,6 +610,7 @@ DATE: 2026-11-30
 - Hyperlexia | 0.3 | early reading, precocious reading | gunner
 
 Q: Name a DSM-5-TR specifier for major depressive disorder.
+TOPIC: Mood disorders
 CASE: 33F with major depression. The resident is writing out the full diagnosis and asks what else to add.
 PEARL: "With peripartum onset" covers onset during pregnancy or within 4 weeks after delivery. Atypical features (mood reactivity, hyperphagia, hypersomnia, leaden paralysis, rejection sensitivity) historically respond to MAOIs.
 DATE: 2026-11-30
@@ -597,6 +629,7 @@ DATE: 2026-11-30
 - Mood-congruent or mood-incongruent psychotic features | 0.5 | mood congruent, mood incongruent, mood congruent psychotic features, mood incongruent psychotic features | gunner
 
 Q: Name a medical condition that commonly causes or presents with depression.
+TOPIC: Mood disorders
 CASE: 61M with new low mood, fatigue and weight loss. Never depressed before.
 PEARL: New depression in an older adult deserves a medical workup (TSH, CBC, BMP, B12, and imaging if there are neurologic signs). Pancreatic cancer classically presents with depression before other symptoms.
 DATE: 2026-11-30
@@ -622,6 +655,7 @@ DATE: 2026-11-30
 - Folate deficiency | 0.5 | folate, folate deficiency
 
 Q: Name a movement disorder caused by antipsychotics.
+TOPIC: Movement disorders
 CASE: 30M started on haloperidol 3 days ago, now with the neck twisted to one side.
 PEARL: Typical timeline: acute dystonia within hours to days, akathisia within days to weeks, parkinsonism within weeks, tardive dyskinesia after months to years. Treat acute dystonia with IM benztropine or diphenhydramine and akathisia with propranolol.
 DATE: 2026-12-01
@@ -639,6 +673,7 @@ DATE: 2026-12-01
 - Tardive tics (tourettism) | 0.4 | tardive tourettism, tardive tics
 
 Q: Name a substance or withdrawal state that causes dilated pupils.
+TOPIC: Substance use
 CASE: 19M brought to the ED from a music festival. Pupils 7 mm, tachycardic, agitated.
 PEARL: Pinpoint pupils point to opioids (or clonidine, organophosphates); big pupils point to sympathomimetics, hallucinogens, anticholinergics or opioid withdrawal. Anticholinergic toxicity is hot and dry; sympathomimetic toxicity is hot and sweaty.
 DATE: 2026-12-01
@@ -660,6 +695,7 @@ DATE: 2026-12-01
 - Angel's trumpet (Brugmansia) | 0.3 | brugmansia, angels trumpet, angel's trumpet, angel trumpet | gunner
 
 Q: Name a symptom of a panic attack.
+TOPIC: Anxiety, OCD & trauma
 CASE: 26F in the grocery store, symptoms peaking within 10 minutes. ED workup is negative.
 PEARL: A panic attack peaks within minutes with 4 or more of 13 symptoms. Panic disorder needs recurrent unexpected attacks plus a month of worry or behavior change; first line is an SSRI and/or CBT, after ruling out hyperthyroidism, arrhythmia and stimulants.
 DATE: 2026-12-01
@@ -680,6 +716,7 @@ DATE: 2026-12-01
 - Neck soreness (culture-specific) | 0.3 | neck soreness, neck pain | gunner
 
 Q: Name a component of cognitive behavioral therapy for insomnia (CBT-I).
+TOPIC: Sleep
 CASE: 47F with 2 years of trouble staying asleep. Wants to get off zolpidem.
 PEARL: CBT-I is first line for chronic insomnia, ahead of any hypnotic. Sleep restriction (time in bed limited to actual sleep time) and stimulus control (bed only for sleep and sex, get up if awake about 20 minutes) are its most effective parts.
 DATE: 2026-12-01
@@ -698,6 +735,7 @@ DATE: 2026-12-01
 - Scheduled worry time | 0.5 | worry time, scheduled worry time, constructive worry
 
 Q: Name a clinical, supportive or biomarker feature of dementia with Lewy bodies.
+TOPIC: Dementia & delirium
 CASE: 72M with a year of fluctuating confusion who sees small children in the living room.
 PEARL: DLB core features are fluctuating cognition, recurrent well-formed visual hallucinations, REM sleep behavior disorder and parkinsonism. Severe antipsychotic sensitivity means avoiding typical antipsychotics; cholinesterase inhibitors help.
 DATE: 2026-12-01
@@ -720,6 +758,7 @@ DATE: 2026-12-01
 - Cingulate island sign | 0.3 | cis, cingulate island | gunner
 
 Q: Name a risk factor for postpartum depression.
+TOPIC: Mood disorders
 CASE: 31F, 3 weeks postpartum, tearful and not sleeping even when the baby sleeps.
 PEARL: The strongest risk factor is a history of depression, especially in a prior pregnancy. Screen with the EPDS; zuranolone (oral, 14 days) and brexanolone (IV) are FDA approved specifically for postpartum depression.
 DATE: 2026-12-01
@@ -744,6 +783,7 @@ DATE: 2026-12-01
 - Gestational diabetes | 0.3 | gdm, gestational diabetes mellitus | gunner
 
 Q: Name a finding that should raise concern for child physical abuse.
+TOPIC: Child & development
 CASE: 5moM brought in for "fussiness." Bruise on the ear; parents say the baby rolled off the couch.
 PEARL: "Those who don't cruise rarely bruise": any bruise in a non-mobile infant is concerning, as is bruising of the torso, ears or neck in a child under 4 (TEN-4). Report reasonable suspicion to child protective services; proof is not required.
 DATE: 2026-12-01
@@ -768,6 +808,7 @@ DATE: 2026-12-01
 - Classic metaphyseal lesion | 0.3 | cml, corner fracture, bucket-handle fracture, bucket handle fracture, metaphyseal corner fracture | gunner
 
 Q: Name a clinical or lab feature of neuroleptic malignant syndrome.
+TOPIC: Psych meds & ECT
 CASE: 40M on haloperidol for a week. Temp 40.1 C, rigid, confused, BP swinging.
 PEARL: NMS develops over days with lead-pipe rigidity, hyperthermia, autonomic instability and altered mental status, with a markedly elevated CK. Stop the antipsychotic, cool and hydrate; dantrolene or bromocriptine for severe cases.
 DATE: 2026-12-02
@@ -788,6 +829,7 @@ DATE: 2026-12-02
 - Sialorrhea / dysphagia | 0.5 | sialorrhea, drooling, dysphagia
 
 Q: Name a second-generation (atypical) antipsychotic.
+TOPIC: Psych meds & ECT
 CASE: 21M with first-episode psychosis. Choosing a medication together.
 PEARL: Olanzapine and clozapine carry the most weight gain and metabolic risk; aripiprazole, lurasidone and ziprasidone the least. Check weight, glucose or A1c and lipids at baseline and during treatment.
 DATE: 2026-12-02
@@ -811,6 +853,7 @@ DATE: 2026-12-02
 - Zotepine | 0.2 | nipolept | gunner
 
 Q: Name a treatment for PTSD (medication, psychotherapy or procedure).
+TOPIC: Anxiety, OCD & trauma
 CASE: 29M veteran with nightmares, hypervigilance and avoidance for 2 years after deployment.
 PEARL: Trauma-focused psychotherapy (prolonged exposure, cognitive processing therapy, EMDR) is first line. Sertraline and paroxetine are the FDA-approved drugs; prazosin may help trauma nightmares, and benzodiazepines should be avoided.
 DATE: 2026-12-02
@@ -829,6 +872,7 @@ DATE: 2026-12-02
 - Narrative exposure therapy | 0.5 | narrative exposure therapy, net | gunner
 
 Q: Name a DSM-5-TR personality disorder.
+TOPIC: Personality, eating & somatic
 CASE: Didactics on the three personality disorder clusters.
 PEARL: Cluster A is odd (paranoid, schizoid, schizotypal), B is dramatic (antisocial, borderline, histrionic, narcissistic), C is anxious (avoidant, dependent, obsessive-compulsive). Antisocial PD requires age 18 or older with evidence of conduct disorder before 15.
 DATE: 2026-12-02
@@ -847,6 +891,7 @@ DATE: 2026-12-02
 - Unspecified personality disorder | 0.5 | unspecified personality disorder, unspecified
 
 Q: Name a sign or symptom of cannabis intoxication.
+TOPIC: Substance use
 CASE: 17M brought in by parents after a party. Urine drug screen pending.
 PEARL: The DSM-5-TR physical signs are conjunctival injection, increased appetite, dry mouth and tachycardia. Cyclic vomiting relieved by hot showers in a heavy daily user is cannabinoid hyperemesis syndrome; the cure is stopping cannabis.
 DATE: 2026-12-02
@@ -868,6 +913,7 @@ DATE: 2026-12-02
 - Depersonalization / derealization | 0.5 | depersonalization, derealization
 
 Q: Name a treatment for tics in Tourette syndrome.
+TOPIC: Movement disorders
 CASE: 11M with motor and vocal tics for 2 years, now teased at school.
 PEARL: Tourette needs multiple motor tics and at least one vocal tic for over a year, starting before 18. Behavioral therapy (CBIT) is first line; alpha-2 agonists are common first medications, especially with comorbid ADHD, and aripiprazole, haloperidol and pimozide are FDA approved.
 DATE: 2026-12-02
@@ -888,6 +934,7 @@ DATE: 2026-12-02
 - Ecopipam | 0.3 |  | gunner
 
 Q: Name a neurologic or neuropsychiatric complication of chronic heavy alcohol use.
+TOPIC: Substance use
 CASE: 58M with decades of heavy drinking, wide-based gait, confabulates when asked about the past week.
 PEARL: Wernicke encephalopathy (confusion, ophthalmoplegia, ataxia; often not all three) is an emergency: give IV thiamine before glucose. Untreated it can progress to Korsakoff syndrome, with anterograde amnesia and confabulation that is often permanent.
 DATE: 2026-12-02
@@ -910,6 +957,7 @@ DATE: 2026-12-02
 - Alcoholic myopathy | 0.5 | myopathy, alcoholic myopathy
 
 Q: Name a DSM-5-TR symptom of a major depressive episode.
+TOPIC: Mood disorders
 CASE: 45M brought in by a spouse, who says the patient has "not been themselves" for the past 3 weeks.
 PEARL: A major depressive episode needs 5 of 9 symptoms for 2 weeks, including depressed mood or anhedonia (SIG E CAPS). Screen with the PHQ-9 and always ask directly about suicidal thoughts.
 DATE: 2026-12-03
@@ -927,6 +975,7 @@ DATE: 2026-12-03
 - Psychomotor agitation | 1.5 | psychomotor agitation, agitation
 
 Q: Name a drug or food that interacts dangerously with an MAOI.
+TOPIC: Psych meds & ECT
 CASE: 55F on phenelzine for refractory depression, scheduled for knee surgery next month.
 PEARL: MAOIs plus serotonergic drugs (SSRIs, meperidine, tramadol, dextromethorphan, methylene blue, linezolid) risk serotonin syndrome; plus tyramine or sympathomimetics they risk hypertensive crisis. Wait 2 weeks after stopping an MAOI, and 5 weeks after stopping fluoxetine, before switching.
 DATE: 2026-12-03
@@ -953,6 +1002,7 @@ DATE: 2026-12-03
 - Fava beans | 0.2 | broad beans, fava, fava bean, broad bean | gunner
 
 Q: Name a physical finding or complication of bulimia nervosa.
+TOPIC: Personality, eating & somatic
 CASE: 20F with a normal BMI who admits to bingeing and purging several times a week.
 PEARL: Self-induced vomiting causes hypokalemic, hypochloremic metabolic alkalosis and a raised serum amylase from parotid enlargement. Fluoxetine is FDA approved for bulimia; bupropion is contraindicated because of seizure risk.
 DATE: 2026-12-03
@@ -976,6 +1026,7 @@ DATE: 2026-12-03
 - Perimylolysis | 0.3 |  | gunner
 
 Q: Name a finding that favors functional (psychogenic nonepileptic) seizures over epileptic seizures.
+TOPIC: Seizures
 CASE: 27F with "seizures" despite 3 antiseizure medications, admitted to the epilepsy monitoring unit.
 PEARL: Video-EEG capturing a typical event is the gold standard for diagnosing PNES (functional seizures). Eye closure, side-to-side head movement and asynchronous waxing and waning movements favor PNES, but no single sign is diagnostic.
 DATE: 2026-12-03
@@ -998,6 +1049,7 @@ DATE: 2026-12-03
 - Failure of multiple antiseizure medications | 0.5 | refractory to medications, failed antiseizure medications, treatment resistant
 
 Q: Name a side effect of stimulant medication for ADHD.
+TOPIC: Psych meds & ECT
 CASE: 9M started methylphenidate 6 weeks ago. Parents have questions at follow-up.
 PEARL: Appetite suppression and insomnia are the most common stimulant side effects; track height, weight, BP and heart rate at each visit. Ask about personal and family cardiac history (sudden death, syncope, arrhythmia) before starting.
 DATE: 2026-12-03
@@ -1021,6 +1073,7 @@ DATE: 2026-12-03
 - Chemical leukoderma (patch) | 0.4 | leukoderma, chemical leukoderma, skin depigmentation | gunner
 
 Q: Name an adverse effect of ECT.
+TOPIC: Psych meds & ECT
 CASE: 70F after a 4th ECT session for psychotic depression. An adult child asks what to watch for.
 PEARL: The most common ECT adverse effects are headache, muscle aches, nausea and memory problems. Retrograde amnesia for the weeks around the course is the most bothersome; right unilateral placement and ultrabrief pulse width reduce cognitive effects.
 DATE: 2026-12-03
@@ -1041,6 +1094,7 @@ DATE: 2026-12-03
 - Takotsubo cardiomyopathy | 0.3 | takotsubo, stress cardiomyopathy | gunner
 
 Q: Name a type of delusion by its theme or content.
+TOPIC: Psychosis
 CASE: 63M brought in by a spouse. The patient is completely certain about something that cannot be true.
 PEARL: Capgras delusion (a familiar person replaced by an impostor) is seen in DLB, Alzheimer disease and schizophrenia. Delusional disorder needs 1 or more delusions for at least 1 month without other prominent psychotic symptoms, and functioning is otherwise relatively preserved.
 DATE: 2026-12-03
@@ -1064,6 +1118,7 @@ DATE: 2026-12-03
 - Intermetamorphosis | 0.2 | intermetamorphosis | gunner
 
 Q: Name a risk factor for schizophrenia.
+TOPIC: Psychosis
 CASE: 19M with first-episode psychosis. The parents ask, "why our child?"
 PEARL: Family history is the strongest risk factor: roughly 10% risk with an affected first-degree relative and about 40 to 50% with an affected identical twin. Others include heavy adolescent cannabis use, urban upbringing, advanced paternal age, migration, winter-spring birth and obstetric complications.
 DATE: 2026-12-04
@@ -1087,6 +1142,7 @@ DATE: 2026-12-04
 - Toxoplasma gondii seropositivity | 0.3 | toxoplasma, t gondii, t. gondii, toxo | gunner
 
 Q: Name a side effect of SSRIs.
+TOPIC: Psych meds & ECT
 CASE: 28F started sertraline 2 weeks ago for depression. Calls with concerns.
 PEARL: Sexual dysfunction is common and often persistent; GI upset and jitteriness are usually early and transient. SSRIs carry a boxed warning for suicidal thoughts under age 25 and can cause SIADH, especially in older adults.
 DATE: 2026-12-04
@@ -1112,6 +1168,7 @@ DATE: 2026-12-04
 - Persistent pulmonary hypertension of the newborn | 0.3 | pphn, persistent pulmonary hypertension | gunner
 
 Q: Name a medication used for opioid use disorder, withdrawal or overdose.
+TOPIC: Substance use
 CASE: 34M with heroin use disorder in the ED after an overdose was reversed. Wants help quitting.
 PEARL: Buprenorphine and methadone cut overdose deaths, and since 2023 any clinician with a DEA schedule III registration can prescribe buprenorphine (the X-waiver is gone). Naltrexone requires 7 to 10 opioid-free days first; lofexidine is FDA approved for withdrawal symptoms.
 DATE: 2026-12-04
@@ -1131,6 +1188,7 @@ DATE: 2026-12-04
 - Tizanidine | 0.3 | tizanidine, zanaflex | gunner
 
 Q: Name a parasomnia (NREM or REM).
+TOPIC: Sleep
 CASE: 7M found walking in the kitchen at 1 a.m., eyes open, no memory of it in the morning.
 PEARL: NREM parasomnias (sleepwalking, sleep terrors, confusional arousals) arise from N3 sleep in the first third of the night, with amnesia for the event. REM sleep behavior disorder in an older adult strongly predicts a synucleinopathy such as Parkinson disease or DLB.
 - Sleepwalking (somnambulism) | 28 | sleepwalking, somnambulism, sleep walking
@@ -1148,6 +1206,7 @@ PEARL: NREM parasomnias (sleepwalking, sleep terrors, confusional arousals) aris
 - Catathrenia (sleep groaning) | 0.5 | catathrenia, sleep groaning | gunner
 
 Q: Name a feature of behavioral-variant frontotemporal dementia.
+TOPIC: Dementia & delirium
 CASE: 56M, previously reserved, now makes crude comments to strangers and eats only sweets.
 PEARL: bvFTD often starts in the 50s with disinhibition, apathy, loss of empathy, compulsive behaviors and hyperorality, while memory and visuospatial skills are relatively spared early. Imaging shows frontal and anterior temporal atrophy.
 DATE: 2026-12-04
@@ -1170,6 +1229,7 @@ DATE: 2026-12-04
 - Hypersexuality | 0.5 | hypersexuality
 
 Q: Name a medical condition or substance that can cause anxiety symptoms.
+TOPIC: Anxiety, OCD & trauma
 CASE: 38F with new episodes of palpitations, sweating and dread. No psychiatric history.
 PEARL: Before diagnosing an anxiety disorder, check TSH, glucose and the medication and substance list (caffeine, stimulants, decongestants, albuterol, steroids, thyroid hormone). Episodic headache, sweating and tachycardia with hypertension suggest pheochromocytoma.
 - Hyperthyroidism | 30 | hyperthyroidism, graves, thyrotoxicosis, thyroid
@@ -1195,6 +1255,7 @@ PEARL: Before diagnosing an anxiety disorder, check TSH, glucose and the medicat
 - Insulinoma | 0.1 |  | gunner
 
 Q: Name a medication used for acute agitation in the emergency setting.
+TOPIC: Psych meds & ECT
 CASE: 30M, combative in the ED after verbal de-escalation has failed.
 PEARL: The classic IM combination is haloperidol plus lorazepam, often with diphenhydramine to prevent dystonia. Avoid giving IM olanzapine together with parenteral benzodiazepines, and use benzodiazepines alone for alcohol withdrawal or stimulant intoxication.
 - Haloperidol | 30 | haloperidol, haldol, b52, b 52
@@ -1215,6 +1276,7 @@ PEARL: The classic IM combination is haloperidol plus lorazepam, often with diph
 - Hydroxyzine | 0.5 | hydroxyzine, vistaril
 
 Q: Name a sign or symptom of lithium toxicity.
+TOPIC: Psych meds & ECT
 CASE: 67F on lithium for bipolar I, started lisinopril 2 weeks ago. The family says something is "not right."
 PEARL: Fine tremor is a side effect at therapeutic levels; coarse tremor, ataxia and confusion suggest toxicity. Activated charcoal does not bind lithium; give IV fluids and use hemodialysis for severe neurologic findings or renal failure.
 DATE: 2026-12-05
@@ -1238,6 +1300,7 @@ DATE: 2026-12-05
 - SILENT (syndrome of irreversible lithium-effectuated neurotoxicity) | 0.5 | silent, irreversible lithium neurotoxicity, syndrome of irreversible lithium effectuated neurotoxicity | gunner
 
 Q: Name a medical complication of cocaine use.
+TOPIC: Substance use
 CASE: 31M, chest pain 1 hour after snorting cocaine. BP 186/110, HR 124, pupils dilated, diaphoretic.
 PEARL: Treat cocaine-associated chest pain with benzodiazepines, aspirin and nitrates. Classic board teaching is to avoid beta-blockers acutely because of unopposed alpha-adrenergic vasoconstriction.
 - Myocardial infarction | 32 | mi, heart attack, myocardial infarction, acs, acute coronary syndrome, coronary vasospasm, vasospasm, myocardial ischemia
@@ -1260,6 +1323,7 @@ PEARL: Treat cocaine-associated chest pain with benzodiazepines, aspirin and nit
 - Cocaine-induced midline destructive lesion | 0.4 | cimdl, midline destructive lesion, cocaine induced midline destructive lesion | gunner
 
 Q: Name a situation in which a minor can consent to medical care without a parent.
+TOPIC: Ethics & safety
 CASE: 16F comes to clinic alone and does not want the parents told about the visit.
 PEARL: Most states let minors consent to contraception, STI care, prenatal care and substance use treatment, and parental consent is not needed in an emergency. Abortion rules vary widely by state, and many parental-involvement laws offer a judicial bypass.
 DATE: 2026-12-05
@@ -1282,6 +1346,7 @@ DATE: 2026-12-05
 - STI prevention (HPV or hepatitis B vaccine, HIV PrEP; state-dependent) | 0.4 | hpv vaccine, prep, hepatitis b vaccine, gardasil, hiv prep | gunner
 
 Q: Name a treatment for narcolepsy.
+TOPIC: Sleep
 CASE: 19M falls asleep in lectures, and the knees buckle with every laugh.
 PEARL: Narcolepsy type 1 means cataplexy or low CSF hypocretin (orexin). MSLT shows mean sleep latency of 8 minutes or less with 2 or more sleep-onset REM periods; sodium oxybate treats both sleepiness and cataplexy.
 - Modafinil | 36 | modafinil, provigil
@@ -1299,6 +1364,7 @@ PEARL: Narcolepsy type 1 means cataplexy or low CSF hypocretin (orexin). MSLT sh
 - Once-nightly extended-release sodium oxybate | 0.6 | lumryz, once nightly oxybate, extended release sodium oxybate, ft218 | gunner
 
 Q: Name a non-psychiatric medication that can cause depressive symptoms.
+TOPIC: Mood disorders
 CASE: 45F started a new medication 6 weeks ago. Now anhedonic with low energy and poor sleep.
 PEARL: Review the med list before diagnosing MDD: DSM-5-TR calls this substance/medication-induced depressive disorder. Interferon-alpha is the classic high-risk drug, causing depression in roughly a quarter to a third or more of patients.
 - Corticosteroids | 24 | steroids, corticosteroids, prednisone, dexamethasone
@@ -1322,6 +1388,7 @@ PEARL: Review the med list before diagnosing MDD: DSM-5-TR calls this substance/
 - Apremilast | 0.5 | apremilast, otezla | gunner
 
 Q: Name a DSM-5-TR obsessive-compulsive or related disorder.
+TOPIC: Anxiety, OCD & trauma
 CASE: 27F spends 3 hours a day checking mirrors for a "crooked nose" that no one else notices.
 PEARL: Body dysmorphic disorder is an OCRD, not a somatic symptom disorder; if the patient is completely convinced, specify absent insight/delusional beliefs rather than diagnosing a psychotic disorder. First-line treatment is CBT with exposure and response prevention and/or an SSRI.
 DATE: 2026-12-05
@@ -1340,6 +1407,7 @@ DATE: 2026-12-05
 - Olfactory reference disorder (other specified) | 0.4 | olfactory reference, olfactory reference syndrome, jikoshu kyofu, ors, olfactory reference disorder jikoshu-kyofu | gunner
 
 Q: Name a DSM-5-TR schizophrenia spectrum or other psychotic disorder.
+TOPIC: Psychosis
 CASE: 22M, 3 months of hallucinations and disorganized speech. No mood episodes, no substance use.
 PEARL: Duration sorts them: brief psychotic disorder lasts 1 day to under 1 month, schizophreniform 1 to under 6 months, schizophrenia 6 months or more including prodrome and residual phases. Schizoaffective disorder needs 2 or more weeks of psychosis without a mood episode.
 DATE: 2026-12-05
@@ -1360,6 +1428,7 @@ DATE: 2026-12-05
 - Delusional symptoms in partner of someone with delusional disorder (folie à deux) | 0.3 | folie a deux, shared psychotic disorder, induced delusional disorder, shared delusional disorder | gunner
 
 Q: Name a cause of ischemic stroke in a young adult (under 50).
+TOPIC: Stroke
 CASE: 34M with sudden left arm and face weakness. No hypertension, diabetes or smoking.
 PEARL: In young stroke, look for cervical artery dissection (neck pain, Horner, recent trauma), a PFO with paradoxical embolus, and hypercoagulable states. Get vessel imaging and a bubble echo.
 DATE: 2026-12-04
@@ -1384,6 +1453,7 @@ DATE: 2026-12-04
 - Sneddon syndrome | 0.3 | sneddon, sneddons, sneddon's, livedo reticularis with stroke | gunner
 
 Q: Name a red flag in the history or exam of a patient with headache.
+TOPIC: Headache
 CASE: 45F in the ED with a headache rated 8/10.
 PEARL: SNOOP: Systemic symptoms, Neurologic signs, Onset sudden, Older age (over 50), Pattern change or Positional or Papilledema. A thunderclap headache gets a noncontrast CT, then LP or CTA if the CT is negative.
 DATE: 2026-12-04
@@ -1407,6 +1477,7 @@ DATE: 2026-12-04
 - Onset with exertion or sexual activity | 0.3 | exertional, exertion, coital, coital headache, sexual activity, orgasmic headache, during sex | gunner
 
 Q: Name an antiseizure medication.
+TOPIC: Seizures
 CASE: 22M after a second unprovoked generalized tonic-clonic seizure.
 PEARL: Valproate works best for generalized epilepsy but is avoided in anyone who could become pregnant; lamotrigine or levetiracetam is used instead. Ethosuximide is first line for childhood absence epilepsy.
 DATE: 2026-12-04
@@ -1433,6 +1504,7 @@ DATE: 2026-12-04
 - Stiripentol | 0.3 | stiripentol, diacomit | gunner
 
 Q: Name a cause of peripheral neuropathy.
+TOPIC: Neuromuscular
 CASE: 60M with burning feet and absent ankle reflexes.
 PEARL: Diabetes is the most common cause. The high-yield screen for distal symmetric polyneuropathy is A1c or glucose tolerance test, B12 with methylmalonic acid, and serum protein electrophoresis with immunofixation.
 DATE: 2026-12-05
@@ -1458,6 +1530,7 @@ DATE: 2026-12-05
 - Nitrous oxide abuse | 0.4 | nitrous oxide, whippets, whippits, n2o, laughing gas, nitrous | gunner
 
 Q: Name a sign or symptom of multiple sclerosis.
+TOPIC: MS, infection & tumors
 CASE: 28F with two prior episodes of neurologic symptoms, each lasting days, separated by a year.
 PEARL: Classic clues are optic neuritis, internuclear ophthalmoplegia, Lhermitte sign and Uhthoff phenomenon. McDonald criteria need dissemination in space and time; CSF oligoclonal bands can stand in for time.
 DATE: 2026-12-05
@@ -1482,6 +1555,7 @@ DATE: 2026-12-05
 - Paroxysmal tonic spasms | 0.3 | paroxysmal tonic spasms, tonic spasms, painful tonic spasms | gunner
 
 Q: Name a motor or non-motor feature of Parkinson disease.
+TOPIC: Movement disorders
 CASE: 68M whose spouse says the patient has slowed down over the past year.
 PEARL: Diagnosis needs bradykinesia plus rest tremor or rigidity. Early falls, poor levodopa response or early autonomic failure point to a Parkinson-plus syndrome.
 DATE: 2026-12-05
@@ -1506,6 +1580,7 @@ DATE: 2026-12-05
 - Myerson sign | 0.3 | myerson sign, myersons sign, glabellar tap, glabellar reflex | gunner
 
 Q: Name a contraindication to IV thrombolysis (alteplase or tenecteplase) for acute ischemic stroke.
+TOPIC: Stroke
 CASE: 71M with sudden right-sided weakness and trouble speaking, last known well 2 hours ago.
 PEARL: Before IV thrombolysis, noncontrast CT must exclude hemorrhage, BP must be under 185/110 and glucose must be checked. The window is 4.5 hours from last known well; tenecteplase is now an accepted alternative to alteplase.
 DATE: 2026-12-06
@@ -1530,6 +1605,7 @@ DATE: 2026-12-06
 - Anti-amyloid antibody therapy (lecanemab, donanemab) | 0.4 | lecanemab, leqembi, donanemab, kisunla, aducanumab, aduhelm, anti amyloid, anti amyloid antibody, anti amyloid monoclonal antibody, amyloid related imaging abnormalities, aria | gunner
 
 Q: Name a medication used to prevent migraine (preventive, not acute, therapy).
+TOPIC: Headache
 CASE: 32F with 10 headache days a month despite using a triptan for attacks.
 PEARL: First-line migraine preventives include propranolol or metoprolol, topiramate, amitriptyline and venlafaxine; CGRP monoclonal antibodies and gepants are newer options. Avoid valproate (and ideally topiramate) in people who could become pregnant.
 DATE: 2026-12-06
@@ -1556,6 +1632,7 @@ DATE: 2026-12-06
 - Butterbur (Petasites) | 0.3 | butterbur, petasites, petasites hybridus, petadolex | gunner
 
 Q: Name a disease-modifying therapy for multiple sclerosis.
+TOPIC: MS, infection & tumors
 CASE: 29F with relapsing-remitting disease diagnosed after an episode of painful vision loss and new enhancing lesions.
 PEARL: Natalizumab carries a PML risk tied to JC virus antibody status; anti-CD20 agents (ocrelizumab, ofatumumab) are highly effective. High-dose steroids speed recovery from a relapse but do not modify the disease course.
 DATE: 2026-12-06
@@ -1578,6 +1655,7 @@ DATE: 2026-12-06
 - Daclizumab | 0.3 | daclizumab, zinbryta, daclizumab hyp, dacluzimab | gunner
 
 Q: Name a cause of chorea.
+TOPIC: Movement disorders
 CASE: 45M with irregular, flowing involuntary movements and new irritability; a parent had similar problems.
 PEARL: Huntington disease is an autosomal dominant CAG repeat expansion with anticipation (especially paternal transmission). Sydenham chorea follows group A strep infection and is a major Jones criterion, so look for carditis.
 DATE: 2026-12-06
@@ -1600,6 +1678,7 @@ DATE: 2026-12-06
 - McLeod syndrome | 0.3 | mcleod, mcleod syndrome, mc leod, mcleods, mcloed, xk gene, kell | gunner
 
 Q: Name a benzodiazepine (generic or brand name).
+TOPIC: Psych meds & ECT
 CASE: 52F asks for "something for nerves" after a sibling's pill helped.
 PEARL: Lorazepam, oxazepam and temazepam (LOT) skip hepatic oxidation and are preferred in liver disease and older adults. Flumazenil reverses benzodiazepines but can precipitate seizures in dependent patients.
 - Lorazepam | 30 | lorazepam, ativan
@@ -1620,6 +1699,7 @@ PEARL: Lorazepam, oxazepam and temazepam (LOT) skip hepatic oxidation and are pr
 - Ethyl loflazepate | 0.2 | ethyl loflazepate, loflazepate, victan, meilax | gunner
 
 Q: Name a cultural concept of distress (formerly called a culture-bound syndrome).
+TOPIC: Personality, eating & somatic
 CASE: 30M who recently immigrated is brought in by family for an episode they describe using a word from their home language.
 PEARL: DSM-5-TR replaced "culture-bound syndromes" with cultural concepts of distress and recommends the Cultural Formulation Interview. Koro is fear that the genitals are retracting; ataque de nervios features shouting, crying and a sense of losing control.
 DATE: 2026-12-06
@@ -1643,6 +1723,7 @@ DATE: 2026-12-06
 - Pibloktoq (Arctic hysteria) | 0.3 | pibloktoq, piblokto, arctic hysteria, pibloqtoq, piblokrok | gunner
 
 Q: Name a treatment for nocturnal enuresis (bedwetting) in a child.
+TOPIC: Child & development
 CASE: 8M still wets the bed most nights; daytime continence and urinalysis are normal.
 PEARL: Enuresis is diagnosed at age 5 or older. The alarm gives the most durable response; desmopressin works fast (useful for sleepovers) but carries hyponatremia risk, so evening fluids must be limited.
 DATE: 2026-12-06
@@ -1663,6 +1744,7 @@ DATE: 2026-12-06
 - Reboxetine | 0.3 | reboxetine, edronax, reboxitine | gunner
 
 Q: Name a medication used to treat status epilepticus (first-, second- or third-line).
+TOPIC: Seizures
 CASE: 40M seizing continuously for 7 minutes on arrival to the ED.
 PEARL: Give a benzodiazepine at 5 minutes (IV lorazepam, IM midazolam or rectal/IV diazepam). ESETT showed fosphenytoin, levetiracetam and valproate are equally effective second-line; refractory status needs anesthetic infusions with continuous EEG.
 DATE: 2026-12-07
@@ -1685,6 +1767,7 @@ DATE: 2026-12-07
 - Ganaxolone | 0.3 | ganaxolone, ztalmy, neurosteroid, ganaxalone | gunner
 
 Q: Name a medication that can worsen or unmask myasthenia gravis.
+TOPIC: Neuromuscular
 CASE: 63F with known myasthenia now has worse ptosis and trouble swallowing after starting a new prescription.
 PEARL: Aminoglycosides, fluoroquinolones, macrolides, magnesium and beta-blockers impair neuromuscular transmission; immune checkpoint inhibitors and penicillamine can trigger new MG. In myasthenic crisis, follow FVC and NIF, not oxygen saturation.
 DATE: 2026-12-07
@@ -1707,6 +1790,7 @@ DATE: 2026-12-07
 - Telithromycin | 0.3 | telithromycin, ketek, ketolide | gunner
 
 Q: Name a cause of a unilateral dilated pupil (mydriasis in one eye).
+TOPIC: Localization
 CASE: 26F notices in the mirror that one pupil is much larger than the other.
 PEARL: A dilated pupil with ptosis and a down-and-out eye is an oculomotor palsy; with headache, think posterior communicating artery aneurysm. Dilute pilocarpine constricts an Adie pupil, and 1% pilocarpine fails to constrict a pharmacologically blocked pupil.
 DATE: 2026-12-07
@@ -1728,6 +1812,7 @@ DATE: 2026-12-07
 - Benign episodic unilateral mydriasis | 0.3 | benign episodic unilateral mydriasis, beum, benign episodic mydriasis, episodic mydriasis | gunner
 
 Q: Name a medication used to treat acute mania.
+TOPIC: Psych meds & ECT
 CASE: 27M with 6 days of no sleep, grandiosity and pressured speech, without psychotic features.
 PEARL: First-line for acute mania is lithium, valproate or a second-generation antipsychotic, alone or combined; stop antidepressants. Lithium is preferred long term because it lowers suicide risk; avoid valproate in pregnancy.
 DATE: 2026-12-07
@@ -1751,6 +1836,7 @@ DATE: 2026-12-07
 - Tamoxifen | 0.3 | tamoxifen, nolvadex, protein kinase c inhibitor, pkc inhibitor | gunner
 
 Q: Name a sign or symptom of anticholinergic toxicity.
+TOPIC: Psych meds & ECT
 CASE: 19F brought in after swallowing a large number of an over-the-counter allergy pill.
 PEARL: "Hot as a hare, dry as a bone, red as a beet, blind as a bat, mad as a hatter, full as a flask." Dry axillae distinguish it from sympathomimetic toxicity; physostigmine reverses the central effects.
 DATE: 2026-12-07
@@ -1773,6 +1859,7 @@ DATE: 2026-12-07
 - Carphologia (plucking at bedclothes or the air) | 0.3 | carphologia, carphology, floccillation, plucking, picking at the air, picking at bedclothes, picking at sheets | gunner
 
 Q: Name a substance or object eaten in pica (by its common or medical name).
+TOPIC: Personality, eating & somatic
 CASE: 22F, pregnant, admits to cravings that feel embarrassing.
 PEARL: Pica is persistent eating of nonnutritive, nonfood substances for at least 1 month, inappropriate to developmental level. Check for iron deficiency (classically with ice craving) and lead poisoning (paint chips).
 - Dirt or soil (geophagia) | 26 | dirt, soil, geophagia, geophagy, earth, mud
@@ -1794,6 +1881,7 @@ PEARL: Pica is persistent eating of nonnutritive, nonfood substances for at leas
 - Laundry starch or cornstarch (amylophagia) | 0.4 | starch, laundry starch, cornstarch, corn starch, amylophagia, amylophagy | gunner
 
 Q: Name a dissociative disorder or dissociative symptom.
+TOPIC: Personality, eating & somatic
 CASE: 31F with a history of severe childhood trauma describes unusual experiences during stress.
 PEARL: Dissociative identity disorder is strongly linked to severe childhood trauma and is treated with long-term psychotherapy. In depersonalization/derealization disorder, reality testing stays intact.
 DATE: 2026-12-07
@@ -1813,6 +1901,7 @@ DATE: 2026-12-07
 - Ganser syndrome | 0.3 | ganser, gansers, ganser syndrome, approximate answers, vorbeireden, syndrome of approximate answers | gunner
 
 Q: Name a clinical finding of lateral medullary (Wallenberg) syndrome.
+TOPIC: Stroke
 CASE: 58M with sudden symptoms after a chiropractic neck adjustment; MRI shows a PICA-territory infarct.
 PEARL: Lateral medullary syndrome (PICA or vertebral artery): ipsilateral facial and contralateral body pain and temperature loss, ipsilateral Horner, dysphagia and hoarseness (nucleus ambiguus), vertigo and ataxia. Facial weakness or hemiparesis points elsewhere.
 DATE: 2026-12-08
@@ -1833,6 +1922,7 @@ DATE: 2026-12-08
 - Central hypoventilation (Ondine's curse) | 0.3 | ondine, ondines curse, ondine curse, central hypoventilation, central sleep apnea, apnea during sleep | gunner
 
 Q: Name an infectious or autoimmune cause of encephalitis.
+TOPIC: MS, infection & tumors
 CASE: 35M with fever, headache, confusion and a new seizure; CSF shows a lymphocytic pleocytosis.
 PEARL: HSV-1 is the most common sporadic cause (temporal lobes), so start IV acyclovir immediately. Anti-NMDA receptor encephalitis is the most common autoimmune cause; screen young female patients for an ovarian teratoma.
 DATE: 2026-12-08
@@ -1859,6 +1949,7 @@ DATE: 2026-12-08
 - Baylisascaris procyonis (raccoon roundworm) | 0.2 | baylisascaris, baylisascaris procyonis, raccoon roundworm, raccoon ascarid, baylisascariasis | gunner
 
 Q: Name a treatment for essential tremor (medication or procedure).
+TOPIC: Movement disorders
 CASE: 66M with a bilateral action tremor of the hands for years; a parent had the same.
 PEARL: First-line treatment is propranolol or primidone. For refractory tremor, options are deep brain stimulation of the thalamic ventral intermediate (VIM) nucleus or MR-guided focused ultrasound thalamotomy. Avoid propranolol in asthma.
 DATE: 2026-12-08
@@ -1881,6 +1972,7 @@ DATE: 2026-12-08
 - 1-Octanol | 0.2 | octanol, 1 octanol, octanoic acid | gunner
 
 Q: Name a primary brain tumor (a tumor that arises in the central nervous system).
+TOPIC: MS, infection & tumors
 CASE: 47F with new morning headaches and a first seizure; MRI shows an intracranial lesion.
 PEARL: The most common primary brain tumor overall is meningioma; the most common malignant primary in adults is glioblastoma. In children, pilocytic astrocytoma and medulloblastoma lead. In adults, brain metastases outnumber primary tumors.
 DATE: 2026-12-08
@@ -1904,6 +1996,7 @@ DATE: 2026-12-08
 - Lhermitte-Duclos disease (dysplastic cerebellar gangliocytoma) | 0.2 | lhermitte duclos, lhermitte duclos disease, dysplastic cerebellar gangliocytoma, dysplastic gangliocytoma, gangliocytoma, ldd | gunner
 
 Q: Name a prescription medication used to treat insomnia.
+TOPIC: Sleep
 CASE: 44F with trouble falling and staying asleep for 6 months despite good bedtime habits.
 PEARL: CBT-I is first-line for chronic insomnia. Avoid benzodiazepines and Z-drugs in older adults (Beers Criteria: falls, delirium); Z-drugs carry a boxed warning for complex sleep behaviors such as sleepwalking and sleep-driving.
 DATE: 2026-12-08
@@ -1929,6 +2022,7 @@ DATE: 2026-12-08
 - Chloral hydrate | 0.3 | chloral hydrate, chloral, noctec, mickey finn | gunner
 
 Q: Name an ECG finding or clinical feature of tricyclic antidepressant overdose.
+TOPIC: Psych meds & ECT
 CASE: 34F found at home with an empty bottle of the pill prescribed for chronic nerve pain.
 PEARL: QRS over 100 ms predicts seizures and over 160 ms predicts ventricular arrhythmias. Treat with IV sodium bicarbonate; a terminal R wave in aVR over 3 mm is a classic clue.
 DATE: 2026-12-08
@@ -1950,6 +2044,7 @@ DATE: 2026-12-08
 - Brugada pattern | 0.3 | brugada, brugada pattern, brugada sign, coved st elevation, type 1 brugada | gunner
 
 Q: Name a medication that can cause a false-positive urine drug screen for amphetamines.
+TOPIC: Substance use
 CASE: 29M in a methadone program has an unexpected positive screen and denies any illicit use.
 PEARL: Immunoassay drug screens are presumptive; confirm unexpected results with GC-MS or LC-MS/MS before acting on them. Selegiline is metabolized to L-methamphetamine and L-amphetamine, so confirmatory testing may need chiral analysis.
 - Pseudoephedrine | 28 | pseudoephedrine, sudafed, decongestant, decongestants, ephedrine
@@ -1969,6 +2064,7 @@ PEARL: Immunoassay drug screens are presumptive; confirm unexpected results with
 - Ranitidine | 0.3 | ranitidine, zantac | gunner
 
 Q: Name a cause of thunderclap headache.
+TOPIC: Headache
 CASE: 44F with a headache that reached maximal intensity within one minute while lifting weights.
 PEARL: Thunderclap headache is subarachnoid hemorrhage until proven otherwise: noncontrast CT within 6 hours is highly sensitive, otherwise LP for xanthochromia. RCVS causes recurrent thunderclaps over days, triggered by exertion, sex, the postpartum state or serotonergic drugs.
 DATE: 2026-12-09
@@ -1990,6 +2086,7 @@ DATE: 2026-12-09
 - Bath-related thunderclap headache | 0.3 | bath related headache, bath related thunderclap headache, bathing headache, hot bath headache, shower headache | gunner
 
 Q: Name an infection or other trigger associated with Guillain-Barre syndrome.
+TOPIC: Neuromuscular
 CASE: 24M with ascending leg weakness and absent reflexes three weeks after an illness.
 PEARL: Campylobacter jejuni is the classic trigger and is linked to axonal variants and a worse prognosis. Treat with IVIG or plasma exchange, not steroids, and monitor FVC and NIF for respiratory failure.
 DATE: 2026-12-09
@@ -2013,6 +2110,7 @@ DATE: 2026-12-09
 - Scrub typhus (Orientia tsutsugamushi) | 0.2 | scrub typhus, orientia, orientia tsutsugamushi, tsutsugamushi | gunner
 
 Q: Name a neurocutaneous syndrome (phakomatosis).
+TOPIC: MS, infection & tumors
 CASE: 9M with seizures and skin findings noticed at a school physical.
 PEARL: NF1: cafe-au-lait macules, neurofibromas, Lisch nodules, optic glioma. TSC: ash-leaf spots, cortical tubers, cardiac rhabdomyoma. Sturge-Weber: V1 port-wine stain, leptomeningeal angioma, seizures; it is caused by a somatic GNAQ mutation, while most others are autosomal dominant.
 DATE: 2026-12-09
@@ -2033,6 +2131,7 @@ DATE: 2026-12-09
 - Schimmelpenning syndrome (linear sebaceous nevus) | 0.3 | schimmelpenning, linear sebaceous nevus, linear nevus sebaceous syndrome, nevus sebaceous, feuerstein mims | gunner
 
 Q: Name a side effect of valproate (valproic acid).
+TOPIC: Psych meds & ECT
 CASE: 25F with bipolar disorder started on a mood stabilizer three months ago.
 PEARL: Valproate causes neural tube defects (avoid in people who can become pregnant), hepatotoxicity (highest risk under age 2), pancreatitis and thrombocytopenia. Check ammonia in a confused patient on valproate even if liver tests are normal.
 DATE: 2026-12-09
@@ -2055,6 +2154,7 @@ DATE: 2026-12-09
 - Fanconi syndrome | 0.3 | fanconi, fanconi syndrome, proximal tubulopathy, renal tubular dysfunction, proximal rta | gunner
 
 Q: Name a first-generation (typical) antipsychotic.
+TOPIC: Psych meds & ECT
 CASE: 50M with schizophrenia stable for 20 years on an older antipsychotic.
 PEARL: High-potency typicals (haloperidol, fluphenazine) cause more EPS; low-potency typicals (chlorpromazine, thioridazine) cause more anticholinergic, sedating and orthostatic effects. Thioridazine causes retinal pigmentation; chlorpromazine causes corneal and lens deposits.
 DATE: 2026-12-09
@@ -2076,6 +2176,7 @@ DATE: 2026-12-09
 - Penfluridol | 0.3 | penfluridol, semap, penfluridole | gunner
 
 Q: Name a genetic or acquired cause of intellectual developmental disorder (intellectual disability).
+TOPIC: Child & development
 CASE: 6M with global developmental delay referred for evaluation before starting school.
 PEARL: Down syndrome is the most common genetic cause, fragile X the most common inherited cause and fetal alcohol syndrome the most common preventable cause. First-tier genetic testing is chromosomal microarray plus fragile X testing, with exome sequencing increasingly first-line.
 DATE: 2026-12-09
@@ -2100,6 +2201,7 @@ DATE: 2026-12-09
 - Kleefstra syndrome | 0.2 | kleefstra, kleefstra syndrome, ehmt1, 9q34 deletion | gunner
 
 Q: Name a specific named psychotherapy (talk therapy) used in psychiatry.
+TOPIC: Psychotherapy
 CASE: 26F asks which kind of therapy might help.
 PEARL: DBT is the best-studied therapy for borderline personality disorder; exposure and response prevention for OCD; CBT-I for insomnia; family-based treatment for adolescent anorexia; IPT for depression.
 DATE: 2026-12-09
@@ -2125,6 +2227,7 @@ DATE: 2026-12-09
 - Morita therapy | 0.2 | morita, morita therapy, shoma morita | gunner
 
 Q: Name a type of epileptic seizure (by semiology or ILAE classification).
+TOPIC: Seizures
 CASE: 15F referred after an event witnessed by a teacher in class.
 PEARL: Absence seizures (3-Hz spike-and-wave, provoked by hyperventilation) are treated with ethosuximide; juvenile myoclonic epilepsy responds to valproate, levetiracetam or lamotrigine. Carbamazepine and phenytoin can worsen absence and myoclonic seizures.
 DATE: 2026-12-10
@@ -2146,6 +2249,7 @@ DATE: 2026-12-10
 - Dacrystic | 0.2 | dacrystic, crying seizure, quiritarian, dacrystic seizure, dacrystic seizures | gunner
 
 Q: Name a central nervous system demyelinating disease other than multiple sclerosis.
+TOPIC: MS, infection & tumors
 CASE: 19F with bilateral vision loss and a spinal cord lesion spanning four vertebral segments; workup does not fit MS.
 PEARL: NMOSD (aquaporin-4 IgG) causes severe optic neuritis, longitudinally extensive transverse myelitis and area postrema syndrome (intractable hiccups or vomiting); some MS drugs (interferon, natalizumab, fingolimod) can worsen it. MOGAD and ADEM often follow an infection in children.
 DATE: 2026-12-10
@@ -2164,6 +2268,7 @@ DATE: 2026-12-10
 - Marchiafava-Bignami disease | 0.3 | marchiafava bignami, marchiafava, marchiafava bignami disease, mbd, corpus callosum demyelination | gunner
 
 Q: Name a cause of Horner syndrome.
+TOPIC: Localization
 CASE: 45M with new right eyelid droop and a small right pupil, noticed by a spouse.
 PEARL: Painful Horner syndrome with neck pain or headache is carotid dissection until proven otherwise (CTA or MRA). Horner with shoulder or arm pain in a smoker suggests a Pancoast tumor; in a young child, consider neuroblastoma.
 DATE: 2026-12-10
@@ -2185,6 +2290,7 @@ DATE: 2026-12-10
 - Raeder paratrigeminal syndrome | 0.3 | raeder, raeders, raeder syndrome, paratrigeminal syndrome, raeder paratrigeminal | gunner
 
 Q: Name a treatment or measure to lower raised intracranial pressure.
+TOPIC: Neurocritical care
 CASE: 22M after a motorcycle crash, GCS 6, with one fixed pupil, bradycardia and hypertension.
 PEARL: Cushing triad (hypertension, bradycardia, irregular respirations) signals impending herniation. First steps: elevate the head of the bed to 30 degrees, osmotherapy (mannitol or hypertonic saline) and sedation, with brief hyperventilation only as a bridge. Steroids help vasogenic edema from tumors but are harmful in TBI.
 DATE: 2026-12-10
@@ -2207,6 +2313,7 @@ DATE: 2026-12-10
 - THAM (tromethamine) | 0.2 | tham, tromethamine, tris buffer, trometamol | gunner
 
 Q: Name a medication that can raise serum lithium levels.
+TOPIC: Psych meds & ECT
 CASE: 61F stable on lithium for 15 years now has a coarse tremor and confusion after a recent clinic visit.
 PEARL: NSAIDs, ACE inhibitors, ARBs and thiazides raise lithium levels by reducing renal clearance, as do dehydration and low-sodium diets. Theophylline, caffeine and acetazolamide lower lithium levels.
 - NSAIDs | 34 | nsaids, nsaid, ibuprofen, advil, motrin, naproxen, aleve, indomethacin, diclofenac, ketorolac, meloxicam
@@ -2222,6 +2329,7 @@ PEARL: NSAIDs, ACE inhibitors, ARBs and thiazides raise lithium levels by reduci
 - Topiramate | 0.3 | topiramate, topamax | gunner
 
 Q: Name a DSM-5-TR somatic symptom or related disorder.
+TOPIC: Personality, eating & somatic
 CASE: 37F with years of physical complaints and multiple negative workups.
 PEARL: Somatic symptom disorder requires distressing symptoms plus excessive thoughts, feelings or behaviors about them; illness anxiety disorder has minimal symptoms with high health anxiety. Factitious disorder is intentional falsification without external reward; malingering has an external incentive and is not a mental disorder.
 DATE: 2026-12-10
@@ -2238,6 +2346,7 @@ DATE: 2026-12-10
 - Pseudocyesis | 0.3 | pseudocyesis, false pregnancy, phantom pregnancy, pseudopregnancy | gunner
 
 Q: Name a medication or product used for smoking cessation.
+TOPIC: Substance use
 CASE: 54M with a 40 pack-year history who wants to quit after a heart attack.
 PEARL: Varenicline is the most effective single agent, and combination NRT (patch plus a short-acting form) is about as effective. EAGLES found no significant rise in neuropsychiatric events with varenicline or bupropion; bupropion is contraindicated with seizure or eating disorders.
 DATE: 2026-12-10
@@ -2255,6 +2364,7 @@ DATE: 2026-12-10
 - Lobeline | 0.2 | lobeline, lobelia, indian tobacco | gunner
 
 Q: Name a secondary prevention measure after an ischemic stroke or TIA.
+TOPIC: Stroke
 CASE: 66M with a left MCA ischemic stroke, now recovering on the stroke unit.
 PEARL: Use short-term DAPT (aspirin plus clopidogrel for 21 days) after a minor stroke or high-risk TIA, then a single antiplatelet. Other measures: high-intensity statin to LDL under 70, anticoagulation for atrial fibrillation, and carotid endarterectomy for symptomatic 70-99% stenosis.
 DATE: 2026-12-11
@@ -2277,6 +2387,7 @@ DATE: 2026-12-11
 - Pioglitazone | 0.2 | pioglitazone, actos, thiazolidinedione, tzd | gunner
 
 Q: Name a cause of parkinsonism other than idiopathic Parkinson disease.
+TOPIC: Movement disorders
 CASE: 70M with slowness and rigidity that responds poorly to levodopa.
 PEARL: Drug-induced parkinsonism (antipsychotics, metoclopramide) is often symmetric and resolves weeks to months after stopping the drug. Parkinson-plus clues: early falls and vertical gaze palsy (PSP), early autonomic failure (MSA), asymmetric apraxia and alien limb (CBD), early hallucinations and fluctuations (DLB).
 DATE: 2026-12-11
@@ -2299,6 +2410,7 @@ DATE: 2026-12-11
 - Manganese from ephedrone (methcathinone) | 0.2 | ephedrone, methcathinone, manganese, manganism | gunner
 
 Q: Name a cause of acute flaccid paralysis.
+TOPIC: Neuromuscular
 CASE: 6M with rapidly progressive weakness of the arms and legs over two days.
 PEARL: Ascending weakness with areflexia and albuminocytologic dissociation suggests GBS. Descending paralysis with cranial nerve palsies and dilated pupils suggests botulism. Always search for a tick: tick paralysis resolves within hours of removal.
 DATE: 2026-12-11
@@ -2320,6 +2432,7 @@ DATE: 2026-12-11
 - Tetrodotoxin (pufferfish poisoning) | 0.2 | tetrodotoxin, pufferfish, puffer fish, fugu, ttx | gunner
 
 Q: Name a hallucinogen or dissociative drug.
+TOPIC: Substance use
 CASE: 20M brought in from a music festival seeing vivid colors and feeling detached from the body.
 PEARL: Hallucinogen intoxication is managed with a calm environment and benzodiazepines. PCP causes violence, vertical or rotatory nystagmus and rhabdomyolysis. Hallucinogen persisting perception disorder means recurring visual disturbances after use has stopped.
 - LSD | 34 | lsd, acid, lysergic acid diethylamide
@@ -2340,6 +2453,7 @@ PEARL: Hallucinogen intoxication is managed with a calm environment and benzodia
 - Amanita muscaria (fly agaric) | 0.2 | amanita muscaria, fly agaric, muscimol, ibotenic acid, amanita | gunner
 
 Q: Name a medication added to an antidepressant to augment it in treatment-resistant depression.
+TOPIC: Psych meds & ECT
 CASE: 48F with major depression that has only partly responded to two adequate antidepressant trials.
 PEARL: Well-supported augmentation options include aripiprazole, brexpiprazole and extended-release quetiapine (FDA-approved adjuncts), lithium (also anti-suicidal) and liothyronine (T3). Esketamine nasal spray is approved with an oral antidepressant and needs 2 hours of REMS monitoring.
 DATE: 2026-12-11
@@ -2362,6 +2476,7 @@ DATE: 2026-12-11
 - Pindolol | 0.3 | pindolol, visken | gunner
 
 Q: Name a medication that commonly causes or worsens delirium in a hospitalized older adult.
+TOPIC: Dementia & delirium
 CASE: 84F, day 2 after hip surgery, now inattentive and pulling at lines at night.
 PEARL: The Beers Criteria advise avoiding anticholinergics, benzodiazepines, Z-drugs and meperidine in older adults at risk of delirium. Delirium prevention is mostly nonpharmacologic: sleep, mobility, glasses and hearing aids, and reorientation.
 DATE: 2026-12-11
@@ -2385,6 +2500,7 @@ DATE: 2026-12-11
 - Cefepime | 0.3 | cefepime, maxipime, cephalosporin | gunner
 
 Q: Name a medication used to treat ADHD.
+TOPIC: Psych meds & ECT
 CASE: 9M with inattention and hyperactivity at home and at school for 2 years.
 PEARL: Stimulants (methylphenidate, amphetamines) are first-line from age 6; behavioral parent training is first-line under 6. Atomoxetine and viloxazine (nonstimulants) carry suicidality warnings; guanfacine and clonidine can help with comorbid tics and sleep problems.
 DATE: 2026-12-11
@@ -2406,6 +2522,7 @@ DATE: 2026-12-11
 - Alpha-2 adrenergic agonists (class) | 1 | alpha 2 agonist, alpha 2 agonists, alpha agonist, alpha 2 adrenergic agonist
 
 Q: Name a cause of vertigo (peripheral or central).
+TOPIC: Localization
 CASE: 52F with a spinning sensation and nausea that began this morning.
 PEARL: BPPV causes brief positional vertigo: Dix-Hallpike diagnoses it and the Epley maneuver treats it. In acute continuous vertigo, a HINTS exam suggesting a central cause (normal head impulse, direction-changing nystagmus or skew deviation) points to stroke and beats early MRI.
 DATE: 2026-12-12
@@ -2427,6 +2544,7 @@ DATE: 2026-12-12
 - Cogan syndrome | 0.3 | cogan, cogans, cogan syndrome | gunner
 
 Q: Name a cause of myelopathy (spinal cord dysfunction).
+TOPIC: Localization
 CASE: 61M with progressive hand clumsiness, gait imbalance and brisk reflexes in all four limbs.
 PEARL: Cervical spondylotic myelopathy is the most common myelopathy in older adults. Acute cord compression from metastases or an epidural abscess is an emergency: MRI the whole spine, give steroids for malignant compression, and arrange urgent surgery or radiation. Nitrous oxide misuse causes subacute combined degeneration by inactivating B12.
 DATE: 2026-12-12
@@ -2452,6 +2570,7 @@ DATE: 2026-12-12
 - Foix-Alajouanine syndrome (spinal dural AV fistula) | 0.3 | foix alajouanine, dural arteriovenous fistula, davf, spinal dural av fistula, spinal davf | gunner
 
 Q: Name a medication used to treat Alzheimer disease.
+TOPIC: Dementia & delirium
 CASE: 76F with 2 years of progressive short-term memory loss, now getting lost while driving.
 PEARL: Cholinesterase inhibitors (donepezil, rivastigmine, galantamine) are used across mild to severe disease, and memantine (an NMDA antagonist) for moderate to severe. Anti-amyloid antibodies (lecanemab, donanemab) are for early disease with confirmed amyloid and need MRI monitoring for ARIA; APOE4 homozygotes have the highest ARIA risk.
 DATE: 2026-12-12
@@ -2471,6 +2590,7 @@ DATE: 2026-12-12
 - Huperzine A | 0.2 | huperzine, huperzine a | gunner
 
 Q: Name a form of focal or task-specific dystonia.
+TOPIC: Movement disorders
 CASE: 38M violinist whose fingers curl involuntarily only during performances.
 PEARL: Cervical dystonia (spasmodic torticollis) is the most common focal dystonia, and botulinum toxin injection is first-line for focal dystonias. A sensory trick (geste antagoniste) that briefly relieves the posture is characteristic.
 DATE: 2026-12-12
@@ -2490,6 +2610,7 @@ DATE: 2026-12-12
 - The yips (golfer's dystonia) | 0.3 | yips, the yips, golfers cramp, golfers dystonia, golf yips | gunner
 
 Q: Name a brain stimulation (neuromodulation) treatment used in psychiatry.
+TOPIC: Psych meds & ECT
 CASE: 55F with severe depression that has not responded to four medication trials.
 PEARL: ECT has the highest remission rates for treatment-resistant and psychotic depression. rTMS is outpatient and needs no anesthesia; its main risk is a rare seizure, and accelerated theta-burst (SAINT) is FDA-cleared. VNS is approved for chronic treatment-resistant depression; DBS has a humanitarian exemption for refractory OCD.
 DATE: 2026-12-12
@@ -2506,6 +2627,7 @@ DATE: 2026-12-12
 - Cranial electrotherapy stimulation | 0.3 | cranial electrotherapy stimulation, ces, alpha stim, cranial electrical stimulation | gunner
 
 Q: Name a medical, neurologic, psychiatric or drug cause of visual hallucinations.
+TOPIC: Psychosis
 CASE: 79M with macular degeneration who sees small people in the room but knows they are not real.
 PEARL: Visual hallucinations point toward an organic cause (delirium, DLB, drugs) more than primary psychosis. Charles Bonnet syndrome occurs with vision loss and preserved insight; peduncular hallucinosis follows midbrain or thalamic lesions.
 DATE: 2026-12-12
@@ -2527,6 +2649,7 @@ DATE: 2026-12-12
 - Peduncular hallucinosis | 0.3 | peduncular hallucinosis, lhermitte peduncular hallucinosis, midbrain stroke, thalamic stroke | gunner
 
 Q: Name a medication or drug that can cause priapism.
+TOPIC: Psych meds & ECT
 CASE: 33M who recently started a new medication for sleep has a painful erection lasting 5 hours.
 PEARL: Trazodone is the classic psychiatric cause (alpha-1 blockade). Ischemic priapism lasting over 4 hours is a urologic emergency treated with corporal aspiration and intracavernosal phenylephrine.
 - Trazodone | 42 | trazodone, desyrel
@@ -2544,6 +2667,7 @@ PEARL: Trazodone is the classic psychiatric cause (alpha-1 blockade). Ischemic p
 - Total parenteral nutrition (lipid emulsion) | 0.3 | tpn, total parenteral nutrition, lipid emulsion, intralipid, fat emulsion, parenteral nutrition | gunner
 
 Q: Name a cognitive distortion (thinking error) targeted in cognitive behavioral therapy.
+TOPIC: Psychotherapy
 CASE: 24F with depression says one bad exam grade proves nothing will ever work out.
 PEARL: CBT links thoughts, feelings and behaviors. The patient learns to spot automatic thoughts, label the distortion, test it against evidence and replace it with a balanced thought, often with a thought record as homework.
 DATE: 2026-12-06
@@ -2566,6 +2690,7 @@ DATE: 2026-12-06
 - Thought-action fusion | 0.3 | thought action fusion, taf, thought-action fusion, thought action fussion | gunner
 
 Q: Name a skill, skills module or core strategy taught in dialectical behavior therapy (DBT).
+TOPIC: Psychotherapy
 CASE: 23F with borderline personality disorder and repeated self-injury starts weekly skills group.
 PEARL: DBT is the best-studied therapy for borderline personality disorder and reduces suicidal and self-injurious behavior. It combines individual therapy, skills group, phone coaching and a therapist consultation team around four modules.
 DATE: 2026-12-07
@@ -2590,6 +2715,7 @@ DATE: 2026-12-07
 - Walking the middle path | 0.3 | walking the middle path, middle path, middle path module, walking the middle | gunner
 
 Q: Name a core skill, principle or technique of motivational interviewing.
+TOPIC: Psychotherapy
 CASE: 47M with alcohol use disorder says drinking is a problem for the family but not for the patient.
 PEARL: Motivational interviewing is a collaborative style that strengthens the patient's own reasons for change. Use OARS (open questions, affirmations, reflections, summaries), avoid the righting reflex, and listen for change talk.
 DATE: 2026-12-08
@@ -2612,6 +2738,7 @@ DATE: 2026-12-08
 - Commitment language (DARN-CAT) | 0.3 | darn cat, darn-cat, darn, commitment language, desire ability reasons need | gunner
 
 Q: Name a technique or format used in exposure-based behavioral therapy for anxiety, phobias or OCD.
+TOPIC: Psychotherapy
 CASE: 29F avoids elevators and bridges and wants treatment without daily medication.
 PEARL: Exposure is first line for specific phobia and, as exposure and response prevention, for OCD. The patient faces feared cues step by step, without escape or safety behaviors, until fear declines and new safety learning takes hold.
 DATE: 2026-12-10
@@ -2633,6 +2760,7 @@ DATE: 2026-12-10
 - D-cycloserine augmentation | 0.3 | d-cycloserine, d cycloserine, dcs, cycloserine, seromycin | gunner
 
 Q: Name a concept or technique of psychodynamic (psychoanalytic) psychotherapy.
+TOPIC: Psychotherapy
 CASE: 36F in weekly long-term therapy begins treating the therapist the way a critical parent once did.
 PEARL: Psychodynamic therapy works through the relationship: unconscious conflicts show up as transference and resistance, the therapist offers clarification, confrontation and interpretation, and insight is gained by working through them over time.
 DATE: 2026-12-11
@@ -2656,6 +2784,7 @@ DATE: 2026-12-11
 - Evenly suspended attention | 0.3 | evenly suspended attention, evenly hovering attention, free floating attention, free-floating attention | gunner
 
 Q: Name a technique taught to caregivers in behavioral parent training (parent management training) for a child with disruptive behavior.
+TOPIC: Psychotherapy
 CASE: 6M with oppositional behavior at home; the caregivers ask what they can do differently.
 PEARL: Behavioral parent training is first line for preschool ADHD and for oppositional defiant disorder. Caregivers learn to give specific praise, ignore minor misbehavior, issue clear commands and apply consistent consequences such as time-out.
 DATE: 2026-12-12
@@ -2676,6 +2805,7 @@ DATE: 2026-12-12
 - PRIDE skills | 0.3 | pride, pride skills, praise reflect imitate describe enjoy | gunner
 
 Q: Name a learning-theory (classical or operant conditioning) concept used in behavioral therapy.
+TOPIC: Psychotherapy
 CASE: 32M asks why the therapist rewards small steps toward going back to the grocery store.
 PEARL: In operant conditioning, reinforcement (positive or negative) raises a behavior and punishment lowers it; variable-ratio reinforcement is the most resistant to extinction. Classical conditioning pairs stimuli, the basis of phobias and of exposure treatment.
 - Positive reinforcement | 20 | positive reinforcement, positive reinforcer
@@ -2700,6 +2830,7 @@ PEARL: In operant conditioning, reinforcement (positive or negative) raises a be
 - Garcia effect (conditioned taste aversion) | 0.3 | garcia effect, conditioned taste aversion, taste aversion, garcia | gunner
 
 Q: Name a bacterium that can cause bacterial meningitis.
+TOPIC: MS, infection & tumors
 CASE: 19M, fever, headache and neck stiffness for 12 hours; LP shows neutrophilic pleocytosis and low CSF glucose.
 PEARL: Empiric therapy for community-acquired bacterial meningitis in adults is vancomycin plus ceftriaxone, adding ampicillin for Listeria if over 50 or immunocompromised; give dexamethasone before or with the first antibiotic dose.
 DATE: 2026-12-13
@@ -2719,6 +2850,7 @@ DATE: 2026-12-13
 - Streptococcus suis | 0.3 | s suis, strep suis, streptococcus suis, pig streptococcus, streptococus suis | gunner
 
 Q: Name a clinical finding of a middle cerebral artery (MCA) territory stroke.
+TOPIC: Stroke
 CASE: 67M with atrial fibrillation off anticoagulation, sudden deficits noticed on waking.
 PEARL: MCA strokes cause contralateral face and arm weakness and sensory loss more than leg; dominant hemisphere lesions cause aphasia, nondominant lesions cause hemineglect, and the eyes deviate toward the lesion.
 DATE: 2026-12-13
@@ -2738,6 +2870,7 @@ DATE: 2026-12-13
 - Foreign accent syndrome | 0.3 | foreign accent, foreign accent syndrome, new accent, accent change, pseudo foreign accent | gunner
 
 Q: Name a sign or symptom of amyotrophic lateral sclerosis (ALS).
+TOPIC: Neuromuscular
 CASE: 58M, 6 months of progressive difficulty buttoning shirts and turning keys.
 PEARL: ALS combines upper and lower motor neuron signs in the same region with sparing of sensation, eye movements and bladder function; riluzole and edaravone are approved, tofersen for SOD1 disease, and C9orf72 is the most common familial cause.
 DATE: 2026-12-13
@@ -2758,6 +2891,7 @@ DATE: 2026-12-13
 - Split-hand sign | 0.4 | split hand, split hand sign, split hand syndrome, splithand, split hand index | gunner
 
 Q: Name an acute or preventive treatment for cluster headache.
+TOPIC: Headache
 CASE: 34M, nightly attacks of severe unilateral orbital pain with tearing and rhinorrhea for 3 weeks.
 PEARL: Abort cluster attacks with 100% high-flow oxygen (12 to 15 L/min by non-rebreather) or subcutaneous sumatriptan; verapamil is the first-line preventive (check an ECG), with a short steroid course or occipital nerve block as a bridge.
 DATE: 2026-12-13
@@ -2780,6 +2914,7 @@ DATE: 2026-12-13
 - Intranasal civamide | 0.3 | civamide, zucapsaicin, civamid, intranasal civamide | gunner
 
 Q: Name a medication used to treat alcohol withdrawal or prevent its complications.
+TOPIC: Substance use
 CASE: 52M, hospital day 2 after a fall, tremulous and sweating, CIWA-Ar score of 18.
 PEARL: Benzodiazepines are first line for alcohol withdrawal, dosed by symptom-triggered CIWA-Ar protocols; prefer lorazepam or oxazepam in severe liver disease, and give thiamine before glucose to prevent Wernicke encephalopathy.
 DATE: 2026-12-13
@@ -2803,6 +2938,7 @@ DATE: 2026-12-13
 - Sodium oxybate (gamma-hydroxybutyrate) | 0.3 | sodium oxybate, ghb, gamma hydroxybutyrate, alcover, xyrem, oxybate | gunner
 
 Q: Name a type of motor or vocal (phonic) tic, simple or complex.
+TOPIC: Movement disorders
 CASE: 9M, teacher reports repeated sounds and movements in class for over a year.
 PEARL: Tourette disorder requires multiple motor tics and at least one vocal tic for more than 1 year with onset before age 18; only a minority have coprolalia, and comprehensive behavioral intervention for tics (CBIT) is first-line treatment.
 DATE: 2026-12-13
@@ -2824,6 +2960,7 @@ DATE: 2026-12-13
 - Coprographia | 0.3 | coprographia, obscene writing, writing obscenities, coprography, coprografia | gunner
 
 Q: Name a therapeutic factor (curative factor) of group psychotherapy described by Yalom.
+TOPIC: Psychotherapy
 CASE: 41F joins a weekly outpatient process group for social anxiety.
 PEARL: Yalom's therapeutic factors include instillation of hope, universality, imparting information, altruism, corrective recapitulation of the primary family group, socializing techniques, imitative behavior, interpersonal learning, cohesiveness, catharsis and existential factors; members often rank interpersonal learning, catharsis and cohesiveness highest.
 DATE: 2026-12-13
@@ -2841,6 +2978,7 @@ DATE: 2026-12-13
 - Corrective recapitulation of the primary family group | 0.5 | corrective recapitulation, family reenactment, family re enactment, recapitulation of primary family group, primary family group, corrective recapitulation of primary family | gunner
 
 Q: Name a metabolic, toxic or drug cause of a provoked (acute symptomatic) seizure.
+TOPIC: Seizures
 CASE: 45F, first generalized tonic-clonic seizure in the ED; no prior history and a normal head CT.
 PEARL: Check glucose and sodium after any first seizure; isoniazid seizures are refractory to benzodiazepines and need IV pyridoxine, and a seizure provoked by a reversible cause usually does not need long-term antiseizure medication.
 DATE: 2026-12-14
@@ -2867,6 +3005,7 @@ DATE: 2026-12-14
 - Ginkgo seed (ginkgo nut) poisoning | 0.3 | ginkgo nut, ginkgo seed, ginkgo nuts, ginkgotoxin, gingko nut, ginko nut | gunner
 
 Q: Name a type of brain herniation or a clinical or imaging sign of herniation.
+TOPIC: Neurocritical care
 CASE: 60M with a large traumatic intracranial bleed becomes less responsive over 2 hours.
 PEARL: Uncal herniation compresses CN III (ipsilateral blown pupil) and can push the opposite cerebral peduncle against the tentorium (Kernohan notch), giving false-localizing weakness on the same side as the lesion; never do a lumbar puncture before imaging when herniation is possible.
 DATE: 2026-12-14
@@ -2885,6 +3024,7 @@ DATE: 2026-12-14
 - Paradoxical herniation (sinking skin flap) | 0.4 | paradoxical herniation, sinking skin flap, syndrome of the trephined, sunken flap, trephined syndrome, paradoxic herniation | gunner
 
 Q: Name a cause of bilateral facial nerve palsy (facial diplegia).
+TOPIC: Neuromuscular
 CASE: 28M, 4 days of inability to close either eye or smile; taste is diminished.
 PEARL: Bilateral facial palsy is rarely Bell palsy; think Guillain-Barre syndrome, Lyme disease, sarcoidosis, HIV and leukemic or lymphomatous meningeal infiltration, and check Lyme serology, HIV, an ACE level and CSF.
 DATE: 2026-12-14
@@ -2904,6 +3044,7 @@ DATE: 2026-12-14
 - Heerfordt syndrome (uveoparotid fever) | 0.4 | heerfordt, heerfordts syndrome, uveoparotid fever, uveoparotitis, heerfort, herfordt | gunner
 
 Q: Name a medication or treatment for a depressive episode in bipolar disorder.
+TOPIC: Mood disorders
 CASE: 31F with bipolar I disorder, 4 weeks of low mood, hypersomnia and anhedonia, on no current medications.
 PEARL: FDA-approved options for bipolar I depression are quetiapine, lurasidone, cariprazine, lumateperone and olanzapine-fluoxetine; antidepressant monotherapy is avoided because it can trigger mania or rapid cycling.
 DATE: 2026-12-14
@@ -2924,6 +3065,7 @@ DATE: 2026-12-14
 - Pramipexole | 0.4 | pramipexole, mirapex, pramipexol, pramiprexole | gunner
 
 Q: Name a drug, habit change or medical condition that raises serum clozapine levels.
+TOPIC: Psych meds & ECT
 CASE: 38M with schizophrenia stable on clozapine is admitted with new sedation and myoclonus 3 weeks after a change in daily routine.
 PEARL: Clozapine is metabolized mainly by CYP1A2; quitting smoking (nicotine replacement does not prevent this) can raise levels by 50% or more, as can fluvoxamine, ciprofloxacin and acute infection or inflammation, so recheck levels and lower the dose.
 DATE: 2026-12-14
@@ -2944,6 +3086,7 @@ DATE: 2026-12-14
 - COVID-19 vaccination | 0.4 | covid vaccine, covid vaccination, sars cov 2 vaccine, vaccination, covid 19 vaccine, vaccine | gunner
 
 Q: Name a lab abnormality or medical complication that can develop during refeeding of a malnourished patient (refeeding syndrome).
+TOPIC: Personality, eating & somatic
 CASE: 17F with anorexia nervosa admitted for inpatient nutritional rehabilitation; morning labs on day 3.
 PEARL: Hypophosphatemia is the hallmark of refeeding syndrome; advance calories cautiously in high-risk patients, check phosphate, potassium and magnesium daily for the first week, and give thiamine before feeding.
 DATE: 2026-12-14
@@ -2964,6 +3107,7 @@ DATE: 2026-12-14
 - Acute gastric dilatation | 0.5 | gastric dilatation, gastric dilation, acute gastric dilatation, gastric distension, acute gastric dilation | gunner
 
 Q: Name a component or technique of habit reversal training or comprehensive behavioral intervention for tics (CBIT).
+TOPIC: Psychotherapy
 CASE: 13F, 2 years of hair pulling, starting a course of behavior therapy.
 PEARL: Habit reversal training, the core of CBIT, teaches awareness of the habit or urge and a physically incompatible competing response, plus social support; CBIT adds function-based interventions and relaxation and is first line for tics, trichotillomania (hair-pulling disorder) and excoriation (skin-picking) disorder.
 DATE: 2026-12-14
@@ -2981,6 +3125,7 @@ DATE: 2026-12-14
 - Awareness enhancement device | 0.4 | awareness enhancement device, wearable alarm, wrist alarm, habitaware, hair pulling alarm, awareness device | gunner
 
 Q: Name a treatment for myasthenia gravis (symptomatic, immunosuppressive, surgical or rescue).
+TOPIC: Neuromuscular
 CASE: 33F, fluctuating ptosis and double vision worse by evening, acetylcholine receptor antibody positive.
 PEARL: Pyridostigmine treats symptoms but not the disease; thymectomy benefits AChR-positive generalized disease (MGTX trial), and myasthenic crisis is treated with IVIG or plasma exchange while tracking vital capacity and negative inspiratory force.
 DATE: 2026-12-15
@@ -3001,6 +3146,7 @@ DATE: 2026-12-15
 - Albuterol (salbutamol) for MuSK-positive disease | 0.4 | albuterol, salbutamol, ventolin, beta agonist, beta 2 agonist | gunner
 
 Q: Name a medication or medical condition associated with idiopathic intracranial hypertension (pseudotumor cerebri).
+TOPIC: Headache
 CASE: 26F, daily headaches, pulsatile tinnitus and transient visual obscurations; MRI and MR venogram are normal.
 PEARL: The classic patient is a female patient of childbearing age with obesity or recent weight gain; treat with weight loss and acetazolamide, and urgently consider optic nerve sheath fenestration or CSF shunting if vision is threatened.
 DATE: 2026-12-15
@@ -3023,6 +3169,7 @@ DATE: 2026-12-15
 - Addison disease (primary adrenal insufficiency) | 0.4 | addison, addisons, adrenal insufficiency, primary adrenal insufficiency, adison, addisons disease | gunner
 
 Q: Name a cause of rapidly progressive dementia (cognitive decline over weeks to months).
+TOPIC: Dementia & delirium
 CASE: 64M, 3 months of memory loss, gait unsteadiness and startle-provoked jerks.
 PEARL: Prion disease is the classic cause, but rule out treatable mimics first: autoimmune encephalitis, CNS lymphoma, vasculitis, infections, Wernicke encephalopathy and toxic-metabolic causes; cortical ribboning on DWI and a positive CSF RT-QuIC support CJD.
 DATE: 2026-12-15
@@ -3044,6 +3191,7 @@ DATE: 2026-12-15
 - Bismuth toxicity | 0.3 | bismuth, bismuth toxicity, bismuth subsalicylate, pepto bismol, bismuth encephalopathy | gunner
 
 Q: Name an adverse effect of carbamazepine.
+TOPIC: Psych meds & ECT
 CASE: 29M started on an antiseizure medication for trigeminal neuralgia 3 weeks ago.
 PEARL: Screen patients of Asian ancestry for HLA-B*15:02 before starting carbamazepine (SJS/TEN risk); it also causes hyponatremia (SIADH), agranulocytosis and aplastic anemia, and as a strong CYP3A4 inducer it lowers levels of oral contraceptives, many other drugs and itself.
 DATE: 2026-12-15
@@ -3064,6 +3212,7 @@ DATE: 2026-12-15
 - Altered auditory pitch perception | 0.3 | pitch perception, pitch shift, altered pitch, hearing pitch change, semitone shift, pitch perception deficit | gunner
 
 Q: Name a medication used to treat generalized anxiety disorder.
+TOPIC: Anxiety, OCD & trauma
 CASE: 36F, 8 months of uncontrollable worry, muscle tension and poor sleep; no substance use.
 PEARL: SSRIs (escitalopram, sertraline, paroxetine) and SNRIs (venlafaxine, duloxetine) are first line for generalized anxiety disorder along with CBT; buspirone and pregabalin are alternatives, and benzodiazepines are best kept short term.
 DATE: 2026-12-15
@@ -3087,6 +3236,7 @@ DATE: 2026-12-15
 - Silexan (oral lavender oil) | 0.3 | silexan, lavender oil, lavender, lasea, lavender capsules | gunner
 
 Q: Name a medical or neurologic complication of inhalant (solvent, aerosol or nitrite) use.
+TOPIC: Substance use
 CASE: 15M brought in by family after being found with an empty aerosol can and a plastic bag.
 PEARL: Inhalants can cause sudden sniffing death from catecholamine-triggered arrhythmia; toluene causes leukoencephalopathy and distal renal tubular acidosis, n-hexane a peripheral neuropathy, nitrites methemoglobinemia, and nitrous oxide a B12-deficiency myelopathy.
 DATE: 2026-12-15
@@ -3109,6 +3259,7 @@ DATE: 2026-12-15
 - Lead encephalopathy (leaded gasoline sniffing) | 0.3 | lead encephalopathy, lead poisoning, plumbism, leaded gasoline, petrol sniffing, tetraethyl lead | gunner
 
 Q: Name a core process or technique of acceptance and commitment therapy (ACT).
+TOPIC: Psychotherapy
 CASE: 44M with chronic pain and depression has tried several medications and is referred to a psychologist.
 PEARL: ACT aims for psychological flexibility through six core processes (acceptance, cognitive defusion, present-moment awareness, self-as-context, values and committed action); unlike classic CBT, it changes the relationship with thoughts rather than disputing their content.
 DATE: 2026-12-15
@@ -3125,6 +3276,7 @@ DATE: 2026-12-15
 - Titchener word repetition (milk, milk, milk) | 0.4 | milk milk milk, titchener, word repetition, titchener repetition, rapid word repetition, titchner | gunner
 
 Q: Name an opportunistic infection or other focal brain lesion seen in patients with advanced HIV (AIDS).
+TOPIC: MS, infection & tumors
 CASE: 39M, CD4 count 42, not on antiretroviral therapy, new headache and right arm weakness.
 PEARL: Ring-enhancing lesions in AIDS are toxoplasmosis until proven otherwise (start pyrimethamine, sulfadiazine and leucovorin and reimage in 2 weeks); a solitary lesion with EBV DNA in CSF or no response suggests primary CNS lymphoma.
 DATE: 2026-12-16
@@ -3145,6 +3297,7 @@ DATE: 2026-12-16
 - Chagas disease reactivation (Trypanosoma cruzi) | 0.3 | chagas, chagas disease, trypanosoma cruzi, t cruzi, chagoma, chagas reactivation | gunner
 
 Q: Name a cause of myoclonus (physiologic, metabolic, drug-induced or neurologic).
+TOPIC: Movement disorders
 CASE: 70M admitted for pneumonia develops sudden brief shock-like jerks of the arms on hospital day 3.
 PEARL: Asterixis (negative myoclonus) points to a toxic-metabolic cause such as hepatic or renal failure; post-hypoxic action myoclonus after cardiac arrest (Lance-Adams syndrome) emerges once consciousness returns, and CJD causes rapidly progressive dementia with startle myoclonus.
 DATE: 2026-12-16
@@ -3168,6 +3321,7 @@ DATE: 2026-12-16
 - Lafora disease | 0.4 | lafora, lafora body disease, laforin, epm2a | gunner
 
 Q: Name a sign of a basilar skull fracture.
+TOPIC: Neurocritical care
 CASE: 23M, struck on the head in a motorcycle crash, GCS 14 in the trauma bay.
 PEARL: Basilar skull fracture signs include periorbital ecchymosis (raccoon eyes), mastoid ecchymosis (Battle sign), hemotympanum and CSF rhinorrhea or otorrhea; avoid nasogastric tubes and nasotracheal intubation, which can pass into the cranial vault.
 DATE: 2026-12-16
@@ -3186,6 +3340,7 @@ DATE: 2026-12-16
 - Collet-Sicard syndrome (CN IX to XII palsies) | 0.3 | collet sicard, colet sicard, lower cranial nerve palsies, collet sicard syndrome, cn 9 10 11 12 palsy | gunner
 
 Q: Name a side effect of trazodone.
+TOPIC: Psych meds & ECT
 CASE: 72F started on an antidepressant at bedtime for insomnia; family calls the next week.
 PEARL: Low-dose trazodone is widely used off-label for insomnia; its alpha-1 blockade causes orthostatic hypotension and falls in older adults and the rare but urgent priapism (counsel male patients to seek care for an erection lasting over 4 hours).
 DATE: 2026-12-16
@@ -3205,6 +3360,7 @@ DATE: 2026-12-16
 - Clitoral priapism | 0.3 | clitoral priapism, priapism of the clitoris, clitorism, clitoral engorgement | gunner
 
 Q: Name a strategy or medication to manage antipsychotic-induced weight gain.
+TOPIC: Psych meds & ECT
 CASE: 24M with schizophrenia gained 12 kg in 4 months on a second-generation antipsychotic.
 PEARL: Metformin is the best-studied add-on for antipsychotic weight gain; other options are switching to a lower-risk agent (aripiprazole, ziprasidone, lurasidone), lifestyle intervention, GLP-1 receptor agonists, topiramate and olanzapine-samidorphan.
 DATE: 2026-12-16
@@ -3224,6 +3380,7 @@ DATE: 2026-12-16
 - Zonisamide | 0.3 | zonisamide, zonegran, zonisamid | gunner
 
 Q: Name a treatment for postpartum depression (perinatal depression with postpartum onset).
+TOPIC: Mood disorders
 CASE: 29F, 6 weeks after delivery, low mood, guilt and poor sleep even when the infant sleeps; breastfeeding.
 PEARL: Zuranolone (oral, 14 days) and brexanolone (IV infusion) are the FDA-approved drugs specifically for postpartum depression; sertraline is a preferred SSRI during breastfeeding, and IPT and CBT are effective first-line psychotherapies.
 DATE: 2026-12-16
@@ -3245,6 +3402,7 @@ DATE: 2026-12-16
 - Transdermal estradiol | 0.3 | estradiol, transdermal estradiol, estrogen, oestrogen, estrogen patch, estradiol patch | gunner
 
 Q: Name a boundary crossing or boundary violation in the physician-patient or therapist-patient relationship.
+TOPIC: Ethics & safety
 CASE: 52F in weekly psychotherapy for 3 years; the therapist brings the case to supervision.
 PEARL: Boundary crossings (such as a small gift or brief self-disclosure) can be harmless when discussed and in the patient's interest, whereas boundary violations exploit the patient; sexual contact with a current patient is always unethical, and the APA also bars it with former psychiatric patients.
 DATE: 2026-12-16
@@ -3264,6 +3422,7 @@ DATE: 2026-12-16
 - Revealing or inappropriate clothing | 0.3 | clothing, attire, provocative clothing, revealing clothing, inappropriate attire, dress code | gunner
 
 Q: Name a test ordered in the diagnostic workup of an ischemic stroke or TIA.
+TOPIC: Stroke
 CASE: 46M, transient right hand weakness and word-finding difficulty lasting 40 minutes, now resolved.
 PEARL: Every TIA or ischemic stroke needs brain imaging (MRI with DWI preferred), head and neck vessel imaging, an ECG with rhythm monitoring for atrial fibrillation, an echocardiogram, and lipid, A1c and glucose testing; young patients with cryptogenic stroke may need a hypercoagulable workup and a bubble study for PFO.
 DATE: 2026-12-17
@@ -3287,6 +3446,7 @@ DATE: 2026-12-17
 - Alpha-galactosidase A testing (Fabry disease) | 0.3 | alpha galactosidase, fabry, fabry testing, gla gene, alpha gal a, fabry disease | gunner
 
 Q: Name a medication or toxin that can cause myopathy.
+TOPIC: Neuromuscular
 CASE: 61M with new proximal muscle aches and weakness 2 months after a medication change; CK is elevated.
 PEARL: Statin myopathy ranges from myalgia to rhabdomyolysis, and a rare anti-HMGCR immune-mediated necrotizing myopathy persists after the statin is stopped and needs immunotherapy; glucocorticoid myopathy typically has a normal CK.
 DATE: 2026-12-17
@@ -3309,6 +3469,7 @@ DATE: 2026-12-17
 - Emetine (ipecac syrup) | 0.3 | ipecac, emetine, syrup of ipecac, ipecac abuse, ipecac syrup | gunner
 
 Q: Name an entrapment (compression) neuropathy by its common or eponymous name.
+TOPIC: Neuromuscular
 CASE: 48F, numbness and tingling in the hand that wakes the patient at night.
 PEARL: Carpal tunnel syndrome is the most common entrapment neuropathy (median nerve at the wrist; thenar wasting, Tinel and Phalen signs); ulnar neuropathy at the elbow is second, and common fibular (peroneal) neuropathy at the fibular head causes foot drop.
 DATE: 2026-12-17
@@ -3330,6 +3491,7 @@ DATE: 2026-12-17
 - Wartenberg syndrome (cheiralgia paresthetica) | 0.3 | wartenberg, wartenbergs syndrome, cheiralgia paresthetica, superficial radial nerve, handcuff neuropathy, cheiralgia | gunner
 
 Q: Name a paraneoplastic neurologic syndrome.
+TOPIC: MS, infection & tumors
 CASE: 62M with a 60 pack-year smoking history and 15-lb weight loss develops a new neurologic syndrome over 6 weeks.
 PEARL: Paraneoplastic syndromes often precede cancer detection; small cell lung cancer is linked to anti-Hu sensory neuronopathy and Lambert-Eaton (anti-VGCC), ovarian and breast cancer to anti-Yo cerebellar degeneration, and thymoma to myasthenia gravis and Morvan syndrome.
 DATE: 2026-12-17
@@ -3350,6 +3512,7 @@ DATE: 2026-12-17
 - Morvan syndrome | 0.3 | morvan, morvans syndrome, morvan syndrome, fibrillary chorea, caspr2, morvans fibrillary chorea | gunner
 
 Q: Name a psychiatric medication, substance or behavior that can cause hyponatremia.
+TOPIC: Psych meds & ECT
 CASE: 66F with depression started on a new medication 2 weeks ago, now confused with a serum sodium of 121.
 PEARL: SSRIs, SNRIs, carbamazepine and oxcarbazepine cause SIADH, with older age, female sex, thiazides and low body weight as risk factors; check sodium in the first weeks of treatment in older adults, and consider primary polydipsia in chronic psychotic illness.
 DATE: 2026-12-17
@@ -3369,6 +3532,7 @@ DATE: 2026-12-17
 - Aripiprazole | 0.4 | aripiprazole, abilify, aripiprazol | gunner
 
 Q: Name a nonpharmacologic or medication measure used to prevent delirium in hospitalized older adults.
+TOPIC: Dementia & delirium
 CASE: 84M admitted for hip fracture surgery with mild baseline cognitive impairment.
 PEARL: Multicomponent nonpharmacologic programs such as the Hospital Elder Life Program prevent about a third of delirium cases; no medication is routinely recommended for prevention, and antipsychotics do not prevent delirium in medical inpatients.
 DATE: 2026-12-17
@@ -3391,6 +3555,7 @@ DATE: 2026-12-17
 - Ramelteon | 0.4 | ramelteon, rozerem, melatonin agonist, melatonin receptor agonist | gunner
 
 Q: Name a technique or component of behavioral activation therapy for depression.
+TOPIC: Psychotherapy
 CASE: 27M with major depressive disorder has stopped going to the gym and seeing friends; begins a brief structured therapy.
 PEARL: Behavioral activation treats depression by scheduling valued, rewarding activities to reverse the cycle of avoidance and withdrawal; it is about as effective as full CBT for depression and easier to deliver.
 DATE: 2026-12-17
@@ -3410,6 +3575,7 @@ DATE: 2026-12-17
 - Pleasant Events Schedule (Lewinsohn) | 0.4 | pleasant events schedule, lewinsohn, pleasant events, pes | gunner
 
 Q: Name a visual field defect, by its name or pattern.
+TOPIC: Localization
 CASE: 52F, keeps bumping into door frames; confrontation testing is abnormal.
 PEARL: Bitemporal hemianopia localizes to the optic chiasm (pituitary adenoma, craniopharyngioma); a contralateral homonymous hemianopia with macular sparing suggests a posterior cerebral artery occipital stroke. Temporal (Meyer loop) lesions cause "pie in the sky" and parietal lesions "pie on the floor" quadrantanopia.
 DATE: 2026-12-18
@@ -3431,6 +3597,7 @@ DATE: 2026-12-18
 - Homonymous sectoranopia | 0.4 | sectoranopia, sectoranopsia, sectoranopia lateral geniculate, wedge shaped field defect, lateral geniculate nucleus lesion, sectoranopia horizontal | gunner
 
 Q: Name a condition, medication or substance that can cause or worsen restless legs syndrome.
+TOPIC: Sleep
 CASE: 61F, evening urge to move the legs that is relieved by walking; sleep is poor.
 PEARL: Check ferritin and transferrin saturation in every patient with restless legs syndrome and give iron if ferritin is 75 ng/mL or lower; alpha-2-delta ligands (gabapentin, pregabalin) are now preferred over dopamine agonists, which cause augmentation.
 DATE: 2026-12-18
@@ -3455,6 +3622,7 @@ DATE: 2026-12-18
 - Spinocerebellar ataxia type 3 (Machado-Joseph disease) | 0.4 | sca3, machado joseph, machado joseph disease, spinocerebellar ataxia, spinocerebellar ataxia type 3, mjd, sca 3, machado-joseph | gunner
 
 Q: Name a cause of foot drop (weak ankle dorsiflexion).
+TOPIC: Neuromuscular
 CASE: 44M, catches the toes on stairs and has a high-stepping gait on one side after a recent hospitalization.
 PEARL: Common fibular (peroneal) neuropathy at the fibular head weakens dorsiflexion and eversion but spares inversion; an L5 radiculopathy also weakens inversion (tibialis posterior) and hip abduction.
 DATE: 2026-12-18
@@ -3479,6 +3647,7 @@ DATE: 2026-12-18
 - Slimmer's paralysis | 0.4 | slimmers paralysis, slimmer paralysis, slimmers palsy, rapid weight loss, dramatic weight loss, slimmers | gunner
 
 Q: Name a prerequisite, exam finding or ancillary test used in determining brain death (death by neurologic criteria).
+TOPIC: Neurocritical care
 CASE: 29M, devastating intracranial hemorrhage, off all sedation for 72 hours; the family asks what comes next.
 PEARL: Brain death requires a known irreversible cause, exclusion of confounders (hypothermia, hypotension, drugs, metabolic derangement), coma, absent brainstem reflexes and a positive apnea test (no breaths with PaCO2 at least 60 mm Hg and 20 above baseline); ancillary tests are needed only when the exam or apnea test cannot be completed.
 DATE: 2026-12-18
@@ -3503,6 +3672,7 @@ DATE: 2026-12-18
 - Atropine test | 0.4 | atropine, atropine test, no heart rate rise with atropine, atropin test | gunner
 
 Q: Name a problem area, phase, technique or adaptation of interpersonal psychotherapy (IPT).
+TOPIC: Psychotherapy
 CASE: 38F, depressed since a job loss and a move to a new city; the therapist plans 16 weekly sessions tying mood to relationships.
 PEARL: IPT is a time-limited (12 to 16 week), first-line treatment for depression, including perinatal and adolescent depression, that links mood to one of four problem areas: grief, role disputes, role transitions or interpersonal deficits.
 DATE: 2026-12-18
@@ -3525,6 +3695,7 @@ DATE: 2026-12-18
 - Interpersonal and social rhythm therapy (IPSRT) | 0.4 | ipsrt, social rhythm therapy, social rhythm, interpersonal social rhythm therapy, social rhythm metric, social rythm therapy | gunner
 
 Q: Name a medication used to treat irritability or aggression in a child with autism spectrum disorder.
+TOPIC: Child & development
 CASE: 9M, daily tantrums with self-injury and hitting despite intensive behavioral therapy.
 PEARL: Risperidone and aripiprazole are the only FDA-approved drugs for irritability associated with autism spectrum disorder; monitor weight, glucose, lipids and prolactin (highest with risperidone).
 DATE: 2026-12-18
@@ -3544,6 +3715,7 @@ DATE: 2026-12-18
 - N-acetylcysteine | 0.5 | nac, n acetylcysteine, acetylcysteine, n acetyl cysteine, mucomyst, acetylcystine | gunner
 
 Q: Name a test, measurement or exam recommended for monitoring a patient taking a second-generation (atypical) antipsychotic.
+TOPIC: Psych meds & ECT
 CASE: 26M, starting long-term treatment for schizophrenia; the clinician schedules baseline and follow-up checks.
 PEARL: Per the ADA/APA consensus, check weight (BMI) at baseline, 4, 8 and 12 weeks and then quarterly, plus blood pressure, fasting glucose and lipids at baseline and 12 weeks; olanzapine and clozapine carry the highest metabolic risk.
 DATE: 2026-12-18
@@ -3563,6 +3735,7 @@ DATE: 2026-12-18
 - Eye exam for cataracts | 0.4 | eye exam, slit lamp, slit lamp exam, cataract, cataracts, lens exam, ophthalmologic exam, ophthalmology exam | gunner
 
 Q: Name a medication used for acute (abortive) treatment of a migraine attack.
+TOPIC: Headache
 CASE: 31F, 3 hours of throbbing unilateral headache with photophobia and nausea, like prior attacks.
 PEARL: Use an NSAID or acetaminophen for mild attacks and a triptan for moderate to severe ones; triptans are contraindicated in coronary or cerebrovascular disease and uncontrolled hypertension, where gepants or lasmiditan are options. In the ED, IV metoclopramide or prochlorperazine plus ketorolac works well, and dexamethasone reduces recurrence.
 DATE: 2026-12-19
@@ -3585,6 +3758,7 @@ DATE: 2026-12-19
 - Isometheptene | 0.4 | isometheptene, midrin, isometheptene mucate, isomethepten, isometheptine | gunner
 
 Q: Name a cause of low cerebrospinal fluid glucose (hypoglycorrhachia).
+TOPIC: MS, infection & tumors
 CASE: 47M, fever, headache and confusion; lumbar puncture shows CSF glucose well under half the serum value.
 PEARL: A CSF:serum glucose ratio under 0.4 favors bacterial meningitis; low glucose with a lymphocytic pleocytosis points to tuberculous, fungal (cryptococcal) or carcinomatous meningitis rather than a typical viral cause.
 DATE: 2026-12-19
@@ -3605,6 +3779,7 @@ DATE: 2026-12-19
 - GLUT1 deficiency syndrome (De Vivo disease) | 0.4 | glut1, glut 1 deficiency, glut1 deficiency, de vivo disease, devivo, slc2a1, glucose transporter 1 deficiency | gunner
 
 Q: Name an adverse effect of levodopa or a dopamine agonist used to treat Parkinson disease.
+TOPIC: Movement disorders
 CASE: 66M, Parkinson disease for 8 years on rising dopaminergic doses; a spouse reports new problems at home.
 PEARL: Dopamine agonists (pramipexole, ropinirole) carry the highest risk of impulse control disorders, sleep attacks, hallucinations and leg edema; long-term levodopa causes motor fluctuations (wearing off) and peak-dose dyskinesias.
 DATE: 2026-12-19
@@ -3626,6 +3801,7 @@ DATE: 2026-12-19
 - Pisa syndrome | 0.4 | pisa, pisa syndrome, lateral trunk flexion, pleurothotonus | gunner
 
 Q: Name a school, concept or technique of family therapy.
+TOPIC: Psychotherapy
 CASE: 15F, months of school refusal; the parents argue constantly and pull a younger sibling into every fight; the whole family is referred.
 PEARL: Family-based treatment (the Maudsley approach), in which parents take charge of refeeding, is first-line for adolescent anorexia nervosa; structural family therapy (Minuchin) works on boundaries, hierarchy and enmeshment.
 DATE: 2026-12-19
@@ -3650,6 +3826,7 @@ DATE: 2026-12-19
 - Circular questioning | 0.4 | circular questions, circular questioning, circular question, circularity, circular questionning | gunner
 
 Q: Name a sign or symptom of acute stimulant (cocaine or amphetamine) intoxication.
+TOPIC: Substance use
 CASE: 23M, brought in from a party by friends; urine drug screen pending.
 PEARL: Treat stimulant-induced agitation, tachycardia and hypertension with benzodiazepines first; dilated pupils help separate stimulant intoxication from opioid intoxication (pinpoint pupils).
 DATE: 2026-12-19
@@ -3672,6 +3849,7 @@ DATE: 2026-12-19
 - Crack dancing (cocaine-induced choreoathetosis) | 0.5 | crack dancing, choreoathetosis, chorea, choreoathetoid movements, boca torcida, crack dance | gunner
 
 Q: Name a clinical feature that suggests bipolar disorder rather than unipolar major depression in a patient presenting with a depressive episode.
+TOPIC: Mood disorders
 CASE: 22F, third depressive episode, asks whether an antidepressant alone is safe.
 PEARL: Before starting an antidepressant, screen every depressed patient for past mania or hypomania and a family history of bipolar disorder, because antidepressant monotherapy can trigger mania and rapid cycling in bipolar disorder.
 DATE: 2026-12-19
@@ -3692,6 +3870,7 @@ DATE: 2026-12-19
 - Irritable temperament | 0.4 | irritable temperament, irritable affective temperament, temps a irritable, irritable temperment | gunner
 
 Q: Name a risk factor for violence toward others in a patient with a psychiatric illness.
+TOPIC: Ethics & safety
 CASE: 34M, newly admitted to an inpatient unit; the team estimates risk before setting the observation level.
 PEARL: The strongest predictor of future violence is a history of past violence; substance use, male sex, young age, nonadherence, and command hallucinations or persecutory delusions add risk.
 DATE: 2026-12-19
