@@ -68,7 +68,8 @@ function cleanNight(v) {
   if (!v || !Array.isArray(v.r)) return null;
   const r = v.r.slice(0, 10).map(x => [String(x && x[0] || 'Other').replace(/[\u0000-\u001f<>]/g, '').slice(0, 40), Math.max(0, Math.min(20, Math.round(+x[1] || 0))), Math.max(1, Math.min(20, Math.round(+x[2] || 1)))]).map(x => [x[0], Math.min(x[1], x[2]), x[2]]);
   const p = Math.max(0, Math.min(10000, Math.round(+v.p || 0)));
-  return r.length ? { p, r } : null;
+  // a night with no topics is one played before stats existed: its points still count
+  return { p, r };
 }
 
 export class Accounts {
@@ -114,7 +115,9 @@ export class Accounts {
       if (req.method === 'POST' && b.n && typeof b.n === 'object') {
         const add = {};
         for (const [d, v] of Object.entries(b.n).slice(0, 400)) {
-          if (!NIGHT.test(d) || have.has(pre + d)) continue;
+          // a night's first full record stands; a points-only night gives way to a full one from another browser
+          const old = have.get(pre + d);
+          if (!NIGHT.test(d) || (old && (old.r.length || !(v && Array.isArray(v.r) && v.r.length)))) continue;
           const c = cleanNight(v); if (c) { add[pre + d] = c; have.set(pre + d, c); }
         }
         const ks = Object.keys(add);
