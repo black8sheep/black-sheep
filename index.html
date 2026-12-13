@@ -742,6 +742,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* "Best with sound on" always sits in the top left corner of the screen, in portrait and landscape */
+html body .intro.open .sndtip .homesnd{pointer-events:auto;margin:0 0 0 6px!important;background:rgba(10,16,28,.28)!important;box-shadow:none!important;min-height:0!important;padding:2px 8px!important;font-size:13px!important;line-height:1.2;letter-spacing:.06em;color:#eef2f8!important;text-shadow:0 1px 0 #0a101c,0 0 6px rgba(10,16,28,.8);border-radius:8px}
 html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px))!important;left:max(16px,calc(env(safe-area-inset-left,0px) + 12px))!important;right:auto!important;margin:0!important;z-index:3}
 </style>
 </head>
@@ -1070,9 +1071,11 @@ let SFXB=null,MUSB=null;const SFXV=.42,MUSV=3.2;
 function buses(a){const lim=a.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=8;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;lim.connect(a.destination);
  SFXB=a.createGain();SFXB.gain.value=SFXV;SFXB.connect(lim);MUSB=a.createGain();MUSB.gain.value=MUSV;MUSB.connect(lim)}
 // all sound off (home screen switch): no audio context runs at all
-let QUIET=false;try{QUIET=localStorage.getItem('bs-sound')==='off'}catch(e){}
-function sndBtn(){const b=$('sndL');if(!b)return;b.textContent=QUIET?'🔇 Sound off':'🔊 Sound on';b.setAttribute('aria-pressed',String(!QUIET));b.title=QUIET?'Turn sound on':'Turn all sound off'}
-function sndToggle(){QUIET=!QUIET;try{localStorage.setItem('bs-sound',QUIET?'off':'on')}catch(e){}if(QUIET){try{AC&&AC.suspend()}catch(e){}}else sfx('blip');sndBtn()}
+let QUIET=false;try{const q=localStorage.getItem('bs-sound');QUIET=q==='off'||(q==null&&localStorage.getItem('bs-music')==='off')}catch(e){}
+function sndBtn(){const b=$('sndL');if(!b)return;b.textContent=QUIET?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!QUIET));b.title=QUIET?'Turn sound on':'Turn sound off'}
+// the same switch on the start screen and during play: music and sound effects together
+function sndToggle(){QUIET=!QUIET;MUS.off=QUIET;try{localStorage.setItem('bs-sound',QUIET?'off':'on');localStorage.setItem('bs-music',QUIET?'off':'on')}catch(e){}
+ if(QUIET){try{AC&&AC.suspend()}catch(e){}}else{const a=audio();if(a&&MG){MG.gain.cancelScheduledValues(a.currentTime);MG.gain.setTargetAtTime(MST[Math.max(0,MUS.st)].vol,a.currentTime,.15)}MUS.next=0;MUS.st=-1;sfx('blip')}sndBtn();musBtn()}
 function audio(){if(QUIET)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();buses(AC)}if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
 function note(a,f,t0,dur,type,vol){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(SFXB);o.start(t0);o.stop(t0+dur+.05)}
 function bleat(a,f,t0,dur,fall){const o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
@@ -1089,7 +1092,7 @@ function sfx(kind,n){const a=audio();if(!a)return;const t0=a.currentTime+.01;
  if(kind==='stage')[784,988,1175,1568].forEach((f,i)=>note(a,f,t0+i*.07,.6,'triangle',.06));
  if(kind==='rem')[523,659,784,1047,1319,1568,2093].forEach((f,i)=>note(a,f,t0+i*.08,.9,'sine',.07))}
 /* ---------- music: lofi chiptune that slows with each sleep stage and goes wild in REM ---------- */
-const MUS={on:false,next:0,step:0,st:-1,iv:0,off:false,mi:3,bpm:86,q:[],v:0};try{MUS.off=localStorage.getItem('bs-music')==='off'}catch(e){}let MG=null,MF=null,NZ=null,PWV=null,PWS=null;
+const MUS={on:false,next:0,step:0,st:-1,iv:0,off:false,mi:3,bpm:86,q:[],v:0};MUS.off=QUIET;let MG=null,MF=null,NZ=null,PWV=null,PWS=null;
 const mf=m=>440*Math.pow(2,(m-69)/12),PENT=[60,62,64,67,69,72,74,76];
 // the Black Sheep hook: a 4-bar call and answer over Cmaj7-Am7 | Dm7-G7, repeated so it sticks
 const HOOK=[[[0,76,3],[3,74,1],[4,76,2],[6,79,2],[8,76,3],[11,74,1],[12,72,4]],
@@ -1164,9 +1167,8 @@ try{musStart()}catch(e){}
   const go=()=>{MUS.next=0;musTick()};if(a.state==='running')go();else a.resume().then(go).catch(()=>{})};
  ['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,lift,{passive:true,capture:true}))}
 
-function musBtn(){const b=$('mus');b.textContent=MUS.off?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!MUS.off));b.title=MUS.off?'Turn music on':'Turn music off'}
-$('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem('bs-music',MUS.off?'off':'on')}catch(e){}
- if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(MUS.off?0:MST[Math.max(0,MUS.st)].vol,AC.currentTime,.15)}if(!MUS.off){MUS.next=0;MUS.st=-1}musBtn()});musBtn();
+function musBtn(){const b=$('mus');b.textContent=QUIET?'♪ OFF':'♪ ON';b.setAttribute('aria-pressed',String(!QUIET));b.title=QUIET?'Turn sound on':'Turn sound off'}
+$('mus').addEventListener('click',sndToggle);musBtn();
 // leaving or refreshing: fade the music out first so nothing gets clipped into a stray ting, then go quiet
 function musHush(){if(!AC)return;try{if(MG){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(0,AC.currentTime,.015)}MUS.q.length=0;MUS.next=AC.currentTime+9}catch(e){}setTimeout(()=>{if(document.hidden&&AC)AC.suspend()},120)}
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)musHush();else if(!QUIET){AC.resume();MUS.next=0;if(MG&&!MUS.off&&MUS.st>=0)MG.gain.setTargetAtTime(MST[MUS.st].vol,AC.currentTime,.4)}});
@@ -1219,7 +1221,7 @@ if(window.visualViewport){const vv=visualViewport,de=document.documentElement,kb
 const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
 const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span>START THE NIGHT</span><svg class="ps" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v7H3zM0 3h7v1H0zM2 2h3v3H2z" fill="currentColor"/></svg></button>`;
 // a quiet nudge under the start button: pixel headphones and a little equalizer that dances
-const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 14 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h6v1H4zM2 1h10v1H2zM1 2h3v1H1zM10 2h3v1H10zM1 3h2v1H1zM11 3h2v1H11zM0 4h2v1H0zM12 4h2v1H12zM0 5h2v1H0zM12 5h2v1H12zM0 6h3v1H0zM11 6h3v1H11zM0 7h3v1H0zM11 7h3v1H11zM0 8h3v1H0zM11 8h3v1H11zM0 9h3v1H0zM11 9h3v1H11zM0 10h3v1H0zM11 10h3v1H11zM1 11h2v1H1zM11 11h2v1H11z" fill="currentColor"/><path d="M3 6h1v1H3zM10 6h1v1H10zM3 7h1v1H3zM10 7h1v1H10zM3 8h1v1H3zM10 8h1v1H10zM3 9h1v1H3zM10 9h1v1H10zM3 10h1v1H3zM10 10h1v1H10zM3 11h1v1H3zM10 11h1v1H10z" fill="#3b4663"/></svg><span>Best with sound on</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></p>`;
+const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 14 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h6v1H4zM2 1h10v1H2zM1 2h3v1H1zM10 2h3v1H10zM1 3h2v1H1zM11 3h2v1H11zM0 4h2v1H0zM12 4h2v1H12zM0 5h2v1H0zM12 5h2v1H12zM0 6h3v1H0zM11 6h3v1H11zM0 7h3v1H0zM11 7h3v1H11zM0 8h3v1H0zM11 8h3v1H11zM0 9h3v1H0zM11 9h3v1H11zM0 10h3v1H0zM11 10h3v1H11zM1 11h2v1H1zM11 11h2v1H11z" fill="currentColor"/><path d="M3 6h1v1H3zM10 6h1v1H10zM3 7h1v1H3zM10 7h1v1H10zM3 8h1v1H3zM10 8h1v1H10zM3 9h1v1H3zM10 9h1v1H10zM3 10h1v1H3zM10 10h1v1H10zM3 11h1v1H3zM10 11h1v1H10z" fill="#3b4663"/></svg><span>Best with sound on</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><button class="snd homesnd" id="sndL" aria-pressed="true">♪ ON</button></p>`;
 // how to play: only reachable from the start screen, as a pop-up
 function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('');$('howto').hidden=false;sfx('blip');$('howX').focus({preventScroll:true})}
 const pastDays=()=>{const out=[];let d=dayBefore(TODAY);while(d>='2026-11-27'&&out.length<400){out.push(d);d=dayBefore(d)}return out};
@@ -1243,7 +1245,7 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <p class="q">Don't follow the flock.</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS?' · duel':''}</p>${vsIntro()}
  <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<div class="archrow"><button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button><button class="archlink acctlink" id="acctL"></button></div>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
- <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button><button class="howlink" id="sndL" aria-pressed="true">🔊 Sound on</button></div>
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
  $('how').onclick=howOpen;$('termsL').onclick=termsOpen;$('sndL').onclick=sndToggle;sndBtn();acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
