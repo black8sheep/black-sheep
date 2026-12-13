@@ -5,7 +5,7 @@
 // Routes:
 //   POST /api/tips/hook          Buy Me a Coffee webhook (needs the secret BMC_WEBHOOK_SECRET; checks x-signature-sha256)
 //   POST /api/tips/click         a tip-link press, sent by both games as {g, p, r, id}
-//   GET  /api/tips/<YYYY-MM-DD>  one day: tips, amounts, sources, link presses
+//   GET  /api/tips/<YYYY-MM-DD>  one day: tips, amounts, sources, link presses, and test events (not counted as tips)
 //   GET  /api/tips               every day so far, with totals
 
 const DAY_RE = /^\d{4}-\d\d-\d\d$/;
@@ -74,7 +74,7 @@ export class Tips {
 
     if (req.method !== 'GET') return json({ error: 'method' }, 405);
     const m = path.match(/^\/api\/tips\/(\d{4}-\d\d-\d\d)$/);
-    if (m && DAY_RE.test(m[1])) { const day = await this.day(m[1]); delete day.test; return json({ date: m[1], ...day }); }
+    if (m && DAY_RE.test(m[1])) { const day = await this.day(m[1]); return json({ date: m[1], ...day }); }
     if (path === '/api/tips') {
       const all = await st.list({ prefix: 'd:' }), days = {}, total = { n: 0, amount: {}, refunds: 0 };
       for (const [k, v] of all) {
