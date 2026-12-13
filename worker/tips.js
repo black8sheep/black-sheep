@@ -45,11 +45,14 @@ export class Tips {
     }
 
     if (path === '/api/tips/hook' && req.method === 'POST') {
-      const secret = this.env.BMC_WEBHOOK_SECRET;
-      if (!secret) return json({ error: 'not set up' }, 503);
+      // the last delivery's outcome (no body, no secret) is kept so a failed setup can be diagnosed from GET /api/tips
+      const note = async (status, why) => { await st.put('lastHook', { time: new Date().toISOString(), status, why }); return json({ error: why }, status); };
+      const secret = String(this.env.BMC_WEBHOOK_SECRET || '').trim();
+      if (!secret) return note(503, 'secret not set');
       const raw = new Uint8Array(await req.arrayBuffer());
-      const got = (req.headers.get('x-signature-sha256') || '').trim(), want = await hmacHex(secret, raw);
-      if (!got || !(same(got.toLowerCase(), want.hex) || same(got, want.b64))) return json({ error: 'bad signature' }, 401);
+      const got = (req.headers.get('x-signature-sha256') || req.headers.get('x-bmc-signature') || '').trim().replace(/^sha256=/i, ''), want = await hmacHex(secret, raw);
+      if (!got) return note(401, 'no signature header');
+      if (!(same(got.toLowerCase(), want.hex) || same(got, want.b64))) return note(401, 'signature mismatch');
       let ev; try { ev = JSON.parse(new TextDecoder().decode(raw)); } catch (e) { return json({ error: 'bad body' }, 400); }
       const eid = String(ev.event_id || (ev.data && ev.data.id) || ''), type = String(ev.type || '');
       if (eid && await st.get('e:' + eid)) return json({ ok: true, dup: true });
@@ -68,7 +71,7 @@ export class Tips {
         day.src[src] = (day.src[src] || 0) + 1;
         if (day.tips.length < 200) day.tips.push({ time: new Date(t).toISOString(), kind: type.split('.')[0], amount: amt, currency: cur, game: c ? c.g : null, button: c ? c.p : null, ref: c ? c.r : null });
       }
-      await st.put({ ['d:' + d]: day, ['e:' + (eid || crypto.randomUUID())]: 1 });
+      await st.put({ ['d:' + d]: day, ['e:' + (eid || crypto.randomUUID())]: 1, lastHook: { time: new Date().toISOString(), status: 200, why: (live ? 'ok ' : 'test ') + type + ' for ' + d } });
       return json({ ok: true });
     }
 
@@ -82,7 +85,7 @@ export class Tips {
         total.n += v.n; total.refunds += v.refunds;
         for (const [c, a] of Object.entries(v.amount)) total.amount[c] = money((total.amount[c] || 0) + a);
       }
-      return json({ total, days });
+      return json({ total, days, lastHook: (await st.get('lastHook')) || null });
     }
     return json({ error: 'not found' }, 404);
   }
