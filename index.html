@@ -1219,7 +1219,7 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box

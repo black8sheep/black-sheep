@@ -258,7 +258,7 @@ export default {
       return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
     }
     const path = new URL(req.url).pathname;
-    if ((path === '/' || path === '/index.html') && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
+    if ((path === '/' || path === '/index.html' || /^\/(privacy|terms)\/?$/.test(path)) && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
     return env.ASSETS.fetch(req);
   }
 };
