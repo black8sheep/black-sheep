@@ -160,7 +160,7 @@ export class Group {
 const nearToday = d => Math.abs(new Date(d + 'T12:00:00Z') - Date.now()) < 2 * 24 * 3600 * 1000;
 
 import BANK_TXT from '../bank.txt';
-import { Accounts, accountRoute } from './account.js';
+import { Accounts, accountRoute, pushCron } from './account.js';
 export { Accounts };
 
 // ---- the question bank: the same parsing and nightly pick as the game (index.html parseBank / pickDay) ----
@@ -260,5 +260,6 @@ export default {
     const path = new URL(req.url).pathname;
     if ((path === '/' || path === '/index.html' || /^\/(privacy|terms)\/?$/.test(path)) && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
     return env.ASSETS.fetch(req);
-  }
+  },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(pushCron(env)); }
 };

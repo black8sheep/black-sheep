@@ -4,6 +4,8 @@
 //   u:<google sub>               -> { e: email, n: first name, made, seen }
 //   s:<sha-256 of session token> -> { u: google sub, made }
 //   h:<sub>:<game>:<night>       -> { p: night total, r: [[topic, got, of], ...] }
+//   p:<sub>:<game>:<endpoint id> -> { e: push endpoint, hr: local hour, tz: time zone, last: local date last sent }
+//   vapid                        -> { pub: raw public key (base64url), jwk: private key } made on first use
 // Both games use it: Constellation (medconstellation.org) calls these routes across origins.
 // GOOGLE_CLIENT_ID (a wrangler var) switches sign-in on; without it /api/auth/config says so and pages show no button.
 
@@ -48,6 +50,19 @@ export async function verifyGoogle(token, clientId) {
   return { sub: String(claims.sub), email: String(claims.email || '').slice(0, 200), name: String(claims.given_name || claims.name || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 40) };
 }
 
+// ---------- daily reminder: web push with no payload, so nothing needs encrypting; each game's sw.js shows a fixed note ----------
+// the only cost is a signed VAPID header. The contact Apple and Google ask for is the games' pen-name inbox.
+const VAPID_SUB = 'mailto:blacksheepgames@proton.me';
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[\w-]+\.notify\.windows\.com$/, /^([\w-]+\.)*push\.apple\.com$/];
+const pushOk = e => { try { const u = new URL(e); return u.protocol === 'https:' && e.length < 1000 && PUSH_HOSTS.some(r => r.test(u.hostname)); } catch (x) { return false; } };
+const b64e = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const zoneOk = tz => { try { new Intl.DateTimeFormat('en', { timeZone: tz }); return true; } catch (e) { return false; } };
+// the player's local date and hour right now
+function localNow(tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { d: `${p.year}-${p.month}-${p.day}`, h: +p.hour };
+}
+
 // one night's record from a page: a total and up to 10 items of [topic, got, of]
 function cleanNight(v) {
   if (!v || !Array.isArray(v.r)) return null;
@@ -62,6 +77,8 @@ export class Accounts {
     const url = new URL(req.url), st = this.ctx.storage, path = url.pathname;
     let b = {};
     if (req.method === 'POST') { try { b = await req.json(); } catch (e) { return out(req, { error: 'bad body' }, 400); } }
+    if (path === '/api/push/key') return out(req, { k: (await this.vapid()).pub });
+    if (path === '/internal/push-run' && req.method === 'POST') return out(req, await this.pushRun());
     if (path === '/api/auth/google' && req.method === 'POST') {
       // the outer worker already checked the Google token and passes what it read
       const g = b.g;
@@ -82,7 +99,7 @@ export class Accounts {
     if (path === '/api/auth/logout' && req.method === 'POST') { await st.delete(sk); return out(req, { ok: true }); }
     if (path === '/api/me' && req.method === 'DELETE') {
       // the account, every night it saved and every session it had
-      const keys = [...(await st.list({ prefix: 'h:' + sub + ':' })).keys(), 'u:' + sub];
+      const keys = [...(await st.list({ prefix: 'h:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'p:' + sub + ':' })).keys(), 'u:' + sub];
       const sess = await st.list({ prefix: 's:' });
       for (const [k, v] of sess) if (v && v.u === sub) keys.push(k);
       for (let i = 0; i < keys.length; i += 128) await st.delete(keys.slice(i, i + 128));
@@ -107,14 +124,76 @@ export class Accounts {
       for (const [k, v] of have) n[k.slice(pre.length)] = v;
       return out(req, { n, u: { n: u.n, e: u.e } });
     }
+    if (path === '/api/me/push' && req.method === 'POST') {
+      // turn this device's reminder on (or change its hour) or off; up to 5 devices per game
+      if (!GAMES.has(b.g) || !pushOk(b.e)) return out(req, { error: 'bad reminder' }, 400);
+      const pre = 'p:' + sub + ':' + b.g + ':', k = pre + (await sha(b.e)).slice(0, 16);
+      if (!b.on) { await st.delete(k); return out(req, { ok: true, on: false }); }
+      const hr = Math.round(+b.hr), tz = String(b.tz || 'UTC').slice(0, 60);
+      if (!(hr >= 0 && hr <= 23) || !zoneOk(tz)) return out(req, { error: 'bad time' }, 400);
+      const have = await st.list({ prefix: pre });
+      if (!have.has(k) && have.size >= 5) await st.delete([...have.keys()][0]);
+      const old = have.get(k);
+      await st.put(k, { e: b.e, hr, tz, last: old && old.hr === hr ? old.last : '' });
+      return out(req, { ok: true, on: true });
+    }
     return out(req, { error: 'not found' }, 404);
+  }
+
+  async vapid() {
+    let v = await this.ctx.storage.get('vapid');
+    if (!v) {
+      const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+      v = { pub: b64e(await crypto.subtle.exportKey('raw', kp.publicKey)), jwk: await crypto.subtle.exportKey('jwk', kp.privateKey) };
+      await this.ctx.storage.put('vapid', v);
+    }
+    return v;
+  }
+
+  // every hour (cron): remind each device whose chosen hour it is, once a day, unless that player already played today
+  async pushRun() {
+    const st = this.ctx.storage, v = await this.vapid(), subs = await st.list({ prefix: 'p:' });
+    const key = await crypto.subtle.importKey('jwk', v.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    const jwts = {}, now = Math.floor(Date.now() / 1000), stats = { due: 0, sent: 0, gone: 0, failed: 0 };
+    const jwt = async aud => {
+      if (jwts[aud]) return jwts[aud];
+      const enc = o => b64e(new TextEncoder().encode(JSON.stringify(o)));
+      const body = enc({ typ: 'JWT', alg: 'ES256' }) + '.' + enc({ aud, exp: now + 12 * 3600, sub: VAPID_SUB });
+      return (jwts[aud] = body + '.' + b64e(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(body))));
+    };
+    const due = [];
+    for (const [k, p] of subs) {
+      const [, sub, game] = k.split(':'), t = localNow(p.tz);
+      if (t.h !== p.hr || p.last === t.d) continue;
+      if (await st.get('h:' + sub + ':' + game + ':' + t.d)) continue;
+      due.push([k, p, t.d]);
+    }
+    stats.due = due.length;
+    // a Worker run may make about 50 outside requests; the rest wait for their hour tomorrow
+    for (const [k, p, d] of due.slice(0, 45)) {
+      try {
+        const r = await fetch(p.e, { method: 'POST', headers: { authorization: `vapid t=${await jwt(new URL(p.e).origin)}, k=${v.pub}`, ttl: '14400', urgency: 'normal', 'content-length': '0' } });
+        if (r.status === 404 || r.status === 410) { await st.delete(k); stats.gone++; }
+        else if (r.ok) { p.last = d; await st.put(k, p); stats.sent++; }
+        else stats.failed++;
+      } catch (e) { stats.failed++; }
+    }
+    return stats;
   }
 }
 
-// routes: /api/auth/config, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync
+// the hourly cron in wrangler.jsonc calls this
+export async function pushCron(env) {
+  if (!env.ACCOUNTS) return;
+  const stub = env.ACCOUNTS.get(env.ACCOUNTS.idFromName('accounts'));
+  const r = await stub.fetch(new Request('https://accounts/internal/push-run', { method: 'POST', body: '{}' }));
+  console.log('reminders', await r.text());
+}
+
+// routes: /api/auth/config, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key
 export async function accountRoute(req, env) {
   const path = new URL(req.url).pathname;
-  if (!/^\/api\/(auth\/(config|google|logout)|me(\/sync)?)$/.test(path)) return null;
+  if (!/^\/api\/(auth\/(config|google|logout)|me(\/sync|\/push)?|push\/key)$/.test(path)) return null;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   const cid = env.GOOGLE_CLIENT_ID || '';
   if (path === '/api/auth/config') return out(req, { google: cid });
