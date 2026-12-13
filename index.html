@@ -1466,7 +1466,7 @@ function revOpen(d,from){const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,s
  (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,null,same),o=fix(e.o,null,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)} · you ${sum(m)}, ${esc(nm)} ${sum(o)}`,res:m,op:{n:nm,res:o}})});
  if(solo||!secs.length)secs.unshift({h:solo?`Your night · ${sum(solo)} pts`:'',res:solo||PP.map(()=>null)});
  $('revH').textContent=d===TODAY?"TONIGHT'S ANSWERS":`NIGHT #${dayNum(d)} ANSWERS`;
- const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a question for its pearl and every accepted answer.':(readHist()[d]||readPlayed()[d]!=null)?"Your answers weren't saved for this night. Tap a question for its pearl and every accepted answer.":"You didn't play this night. Tap a question for its pearl and every accepted answer.");
+ const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a question for its pearl and every accepted answer.':(readHist()[d]||readPlayed()[d]!=null)?"Your answers weren't saved for this night. Tap a question to see its pearl and every accepted answer.":"Tap a question to see its pearl and every accepted answer.");
  $('revBody').innerHTML=`<p class="revcap">${cap}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
  $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
