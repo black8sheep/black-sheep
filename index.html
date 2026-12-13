@@ -1369,7 +1369,7 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  while(days.length<400){days.unshift(d);if(d<=first&&days.length>=14)break;d=dayBefore(d)}
  const mx=Math.max(1,...days.map(x=>+pt(x)||0)),md=x=>new Date(x+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
  const col=(x,j)=>{const v=pt(x),lab=x===TODAY?'Tonight':j===0?md(x):'',bar=v==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*v/mx))}%"></i>`;
-  return v==null?`<span class="st-c">${bar}<s${j===0?' class="l"':''}>${lab}</s></span>`:`<button class="st-c" data-d="${x}" aria-label="${x===TODAY?'Tonight':md(x)}: ${v} points. Open that night">${bar}<s${j===0?' class="l"':''}>${lab}</s></button>`};
+  return v==null&&(x===TODAY||x<'2026-11-27')?`<span class="st-c">${bar}<s${j===0?' class="l"':''}>${lab}</s></span>`:`<button class="st-c" data-d="${x}" aria-label="${x===TODAY?'Tonight':md(x)}: ${v==null?'not played':v+' points'}. Open that night">${bar}<s${j===0?' class="l"':''}>${lab}</s></button>`};
  const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>prompts</span></div><div><b>${pctOf(tot)}%</b><span>accepted answers</span></div></div>${trend}${sect('Nervous system')}${sect('Behavioral health')}${sect('Social sciences')}${chart}`}
 function acctHtml(){
@@ -1464,7 +1464,7 @@ function revOpen(d,from){const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,s
  (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,null,same),o=fix(e.o,null,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)} · you ${sum(m)}, ${esc(nm)} ${sum(o)}`,res:m,op:{n:nm,res:o}})});
  if(solo||!secs.length)secs.unshift({h:solo?`Your night · ${sum(solo)} pts`:'',res:solo||PP.map(()=>null)});
  $('revH').textContent=d===TODAY?"TONIGHT'S ANSWERS":`NIGHT #${dayNum(d)} ANSWERS`;
- const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a question for its pearl and every accepted answer.':"Your answers weren't saved for this night, but every question and answer is here.");
+ const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a question for its pearl and every accepted answer.':(readHist()[d]||readPlayed()[d]!=null)?"Your answers weren't saved for this night. Tap a question for its pearl and every accepted answer.":"You didn't play this night. Tap a question for its pearl and every accepted answer.");
  $('revBody').innerHTML=`<p class="revcap">${cap}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
  $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
