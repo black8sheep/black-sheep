@@ -2893,7 +2893,7 @@ DATE: 2026-12-13
 - Dysphagia | 7 | dysphagia, trouble swallowing, difficulty swallowing, choking
 - Spasticity | 6 | spasticity, stiffness, increased tone, hypertonia, spastic
 - Babinski sign | 4 | babinski, extensor plantar, upgoing toe, upgoing toes, positive babinski
-- Respiratory failure | 3 | respiratory failure, dyspnea, respiratory weakness, diaphragm weakness, orthopnea, hypoventilation
+- Respiratory failure | 3 | respiratory failure, dyspnea, respiratory weakness, diaphragm weakness, orthopnea, hypoventilation, respiratory depression, respiratory insufficiency, respiratory compromise, shortness of breath, trouble breathing, breathing difficulty
 - Muscle cramps | 2 | cramps, muscle cramps, cramping
 - Pseudobulbar affect | 2 | pseudobulbar affect, emotional lability, pathological laughing, pathological crying, involuntary laughing, pba
 - Frontotemporal dementia | 1.5 | ftd, frontotemporal dementia, frontotemporal dysfunction, cognitive impairment, behavioral change
