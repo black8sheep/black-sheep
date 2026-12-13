@@ -7,5 +7,5 @@
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "DAYS", "class_name": "Day" }, { "name": "GROUPS", "class_name": "Group" }, { "name": "ACCOUNTS", "class_name": "Accounts" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Day"] }, { "tag": "v3", "new_sqlite_classes": ["Group"] }, { "tag": "v4", "new_sqlite_classes": ["Accounts"] }],
   // the Google sign-in client ID (public, not a secret). Empty = sign-in off; stats still work on the device
-  "vars": { "GOOGLE_CLIENT_ID": "" }
+  "vars": { "GOOGLE_CLIENT_ID": "241341988439-5s9v6i7nj2p0nndfkku013kng26k9vf5.apps.googleusercontent.com" }
 }
