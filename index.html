@@ -1467,7 +1467,7 @@ function revOpen(d,from){const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,s
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
 function statsClose(){$('stats').hidden=true;acctBtn();const l=$('acctL');if(l)l.focus({preventScroll:true})}
-$('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden)statsClose()});
+$('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return;
   t.innerHTML=`Slept deeper than <b>${Math.min(99,p)}%</b> of the flock`;
