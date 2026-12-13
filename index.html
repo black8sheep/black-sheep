@@ -1069,7 +1069,11 @@ let AC=null; // sound is always on; players use their device volume
 let SFXB=null,MUSB=null;const SFXV=.42,MUSV=3.2;
 function buses(a){const lim=a.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=8;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;lim.connect(a.destination);
  SFXB=a.createGain();SFXB.gain.value=SFXV;SFXB.connect(lim);MUSB=a.createGain();MUSB.gain.value=MUSV;MUSB.connect(lim)}
-function audio(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();buses(AC)}if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+// all sound off (home screen switch): no audio context runs at all
+let QUIET=false;try{QUIET=localStorage.getItem('bs-sound')==='off'}catch(e){}
+function sndBtn(){const b=$('sndL');if(!b)return;b.textContent=QUIET?'🔇 Sound off':'🔊 Sound on';b.setAttribute('aria-pressed',String(!QUIET));b.title=QUIET?'Turn sound on':'Turn all sound off'}
+function sndToggle(){QUIET=!QUIET;try{localStorage.setItem('bs-sound',QUIET?'off':'on')}catch(e){}if(QUIET){try{AC&&AC.suspend()}catch(e){}}else sfx('blip');sndBtn()}
+function audio(){if(QUIET)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();buses(AC)}if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
 function note(a,f,t0,dur,type,vol){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(SFXB);o.start(t0);o.stop(t0+dur+.05)}
 function bleat(a,f,t0,dur,fall){const o=a.createOscillator(),lf=a.createOscillator(),lg=a.createGain(),flt=a.createBiquadFilter(),g=a.createGain();
  o.type='sawtooth';o.frequency.setValueAtTime(f,t0);o.frequency.linearRampToValueAtTime(f*(fall||.92),t0+dur);
@@ -1165,7 +1169,7 @@ $('mus').addEventListener('click',()=>{MUS.off=!MUS.off;try{localStorage.setItem
  if(MG&&AC){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(MUS.off?0:MST[Math.max(0,MUS.st)].vol,AC.currentTime,.15)}if(!MUS.off){MUS.next=0;MUS.st=-1}musBtn()});musBtn();
 // leaving or refreshing: fade the music out first so nothing gets clipped into a stray ting, then go quiet
 function musHush(){if(!AC)return;try{if(MG){MG.gain.cancelScheduledValues(AC.currentTime);MG.gain.setTargetAtTime(0,AC.currentTime,.015)}MUS.q.length=0;MUS.next=AC.currentTime+9}catch(e){}setTimeout(()=>{if(document.hidden&&AC)AC.suspend()},120)}
-document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)musHush();else{AC.resume();MUS.next=0;if(MG&&!MUS.off&&MUS.st>=0)MG.gain.setTargetAtTime(MST[MUS.st].vol,AC.currentTime,.4)}});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)musHush();else if(!QUIET){AC.resume();MUS.next=0;if(MG&&!MUS.off&&MUS.st>=0)MG.gain.setTargetAtTime(MST[MUS.st].vol,AC.currentTime,.4)}});
 addEventListener('pagehide',musHush);
 // the device, checked once for the whole game
 const MQ=matchMedia('(max-width:620px)'),COARSE=matchMedia('(pointer:coarse)').matches,TOUCH=COARSE||MQ.matches,SHARE_OK=!!navigator.share&&COARSE;
@@ -1239,10 +1243,10 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <p class="q">Don't follow the flock.</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS?' · duel':''}</p>${vsIntro()}
  <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<div class="archrow"><button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button><button class="archlink acctlink" id="acctL"></button></div>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
- <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
+ <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button><button class="howlink" id="sndL" aria-pressed="true">🔊 Sound on</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;$('sndL').onclick=sndToggle;sndBtn();acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
