@@ -307,11 +307,11 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .st-row .st-n{overflow-wrap:anywhere}.st-bar{height:10px;background:var(--track)}.st-bar i{display:block;height:100%;background:var(--mint)}.st-row.low .st-bar i{background:var(--red)}
 .st-v{text-align:right;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}.st-v small{display:block;margin-top:3px;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
 .st-ch{display:flex;gap:3px;overflow-x:auto;overflow-y:hidden;padding:0 0 20px;scrollbar-width:thin;scrollbar-color:var(--track) transparent;-webkit-overflow-scrolling:touch}
-.st-c{flex:0 0 14px;height:64px;position:relative;display:flex;align-items:flex-end;padding:0!important;margin:0!important;min-height:0!important;background:none!important;box-shadow:none!important;border-bottom:2px solid var(--track);cursor:default;transform:none!important}
+.st-c{flex:1 0 14px;height:64px;position:relative;display:flex;align-items:flex-end;padding:0!important;margin:0!important;min-height:0!important;background:none!important;box-shadow:none!important;border-bottom:2px solid var(--track);cursor:default;transform:none!important}
 button.st-c{cursor:pointer}button.st-c:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .st-c i{display:block;width:100%;background:var(--gold);opacity:.85}.st-c i.e{background:var(--track);height:3px!important;opacity:1}
 button.st-c:hover i,button.st-c:focus-visible i{opacity:1;background:#fff0b0}
-.st-c s{position:absolute;top:70px;right:0;text-decoration:none;white-space:nowrap;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
+.st-c s.l{left:0;right:auto}.st-c s{position:absolute;top:70px;right:0;text-decoration:none;white-space:nowrap;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
 .rv-ys{grid-area:y;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.rv-ys .rv-you{grid-area:auto}
 .rv-you.them{background:rgba(242,143,189,.1);box-shadow:inset 3px 0 0 #f28fbd}.rv summary .rv-you.them b{color:#f6a3c8}
 .revsh{margin:14px 0 2px!important;font:500 15px/1.3 "Pixelify Sans",system-ui,sans-serif!important;color:var(--gold)!important}
@@ -1368,8 +1368,8 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  const pl=readPlayed(),pt=x=>h[x]?h[x].p:pl[x],first=[...nights,...Object.keys(pl).filter(x=>pl[x]!=null)].sort()[0]||TODAY,days=[];let d=TODAY;
  while(days.length<400){days.unshift(d);if(d<=first&&days.length>=14)break;d=dayBefore(d)}
  const mx=Math.max(1,...days.map(x=>+pt(x)||0)),md=x=>new Date(x+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
- const col=(x,j)=>{const v=pt(x),lab=x===TODAY?'Tonight':(days.length-1-j)%7===0?md(x):'',bar=v==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*v/mx))}%"></i>`;
-  return v==null?`<span class="st-c">${bar}<s>${lab}</s></span>`:`<button class="st-c" data-d="${x}" aria-label="${x===TODAY?'Tonight':md(x)}: ${v} points. Open that night">${bar}<s>${lab}</s></button>`};
+ const col=(x,j)=>{const v=pt(x),lab=x===TODAY?'Tonight':j===0?md(x):'',bar=v==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*v/mx))}%"></i>`;
+  return v==null?`<span class="st-c">${bar}<s${j===0?' class="l"':''}>${lab}</s></span>`:`<button class="st-c" data-d="${x}" aria-label="${x===TODAY?'Tonight':md(x)}: ${v} points. Open that night">${bar}<s${j===0?' class="l"':''}>${lab}</s></button>`};
  const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>prompts</span></div><div><b>${pctOf(tot)}%</b><span>accepted answers</span></div></div>${trend}${sect('Nervous system')}${sect('Behavioral health')}${sect('Social sciences')}${chart}`}
 function acctHtml(){
