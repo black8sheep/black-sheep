@@ -29,7 +29,7 @@ export class Tips {
   async day(d) { return (await this.ctx.storage.get('d:' + d)) || { n: 0, amount: {}, coffees: 0, refunds: 0, refunded: {}, src: {}, tips: [], clicks: {}, test: 0 }; }
 
   async fetch(req) {
-    const url = new URL(req.url), path = url.pathname, st = this.ctx.storage;
+    const url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/', st = this.ctx.storage;
 
     if (path === '/api/tips/click' && req.method === 'POST') {
       let b; try { b = JSON.parse(await req.text()); } catch (e) { return json({ error: 'bad body' }, 400); }
@@ -75,7 +75,7 @@ export class Tips {
       return json({ ok: true });
     }
 
-    if (req.method !== 'GET') return json({ error: 'method' }, 405);
+    if (req.method !== 'GET') { await st.put('lastHook', { time: new Date().toISOString(), status: 405, why: req.method + ' to ' + path.slice(0, 60) }); return json({ error: 'method' }, 405); }
     const m = path.match(/^\/api\/tips\/(\d{4}-\d\d-\d\d)$/);
     if (m && DAY_RE.test(m[1])) { const day = await this.day(m[1]); return json({ date: m[1], ...day }); }
     if (path === '/api/tips') {
