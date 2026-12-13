@@ -74,11 +74,28 @@ function cleanNight(v) {
 }
 // the player's own answers that night, so the review can show them on any device:
 // h = prompt-set hash, r = [[answer index or star mask, points or star count], ...], t = typed text not in the bank (Black Sheep)
+const ansNum = x => { x = Math.round(+x); return Number.isFinite(x) ? Math.max(-1, Math.min(1e6, x)) : 0; };
+const ansPairs = r => Array.isArray(r) ? r.slice(0, 10).map(x => Array.isArray(x) ? [ansNum(x[0]), ansNum(x[1])] : [0, 0]) : [];
+const ansText = (x, n) => String(x || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, n);
+// d = duels that night: k = friend or room, n = their name, m = my answers, o = theirs, s = 1 when theirs fit these prompts
 function cleanAns(a) {
-  if (!a || typeof a !== 'object' || !Array.isArray(a.r) || !a.r.length) return null;
-  const n = x => { x = Math.round(+x); return Number.isFinite(x) ? Math.max(-1, Math.min(1e6, x)) : 0; };
-  const o = { h: String(a.h || '').replace(/[^a-z0-9]/g, '').slice(0, 16), r: a.r.slice(0, 10).map(x => Array.isArray(x) ? [n(x[0]), n(x[1])] : [0, 0]) };
-  if (Array.isArray(a.t) && a.t.some(Boolean)) o.t = a.t.slice(0, 10).map(x => String(x || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 60));
+  if (!a || typeof a !== 'object') return null;
+  const o = { h: String(a.h || '').replace(/[^a-z0-9]/g, '').slice(0, 16) };
+  if (Array.isArray(a.q) && a.q.length) o.q = a.q.slice(0, 10).map(x => String(x || '').replace(/[^a-z0-9]/g, '').slice(0, 16));
+  const r = ansPairs(a.r);
+  if (r.length) { o.r = r; if (Array.isArray(a.t) && a.t.some(Boolean)) o.t = a.t.slice(0, 10).map(x => ansText(x, 60)); }
+  const d = (Array.isArray(a.d) ? a.d.slice(0, 10) : []).map(e => e && typeof e === 'object' ? { k: String(e.k || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 16), n: ansText(e.n, 20), m: ansPairs(e.m), o: ansPairs(e.o), s: e.s ? 1 : 0 } : null).filter(e => e && e.k && e.m.length && e.o.length);
+  if (d.length) o.d = d;
+  return o.r || o.d ? o : null;
+}
+// two copies of a night's answers: the first solo play stays, duels add up by key
+function mergeAns(x, y) {
+  if (!x) return y; if (!y) return x;
+  const o = { ...x };
+  if (!(o.r && o.r.length) && y.r && y.r.length) { o.r = y.r; if (y.t) o.t = y.t; else delete o.t; o.h = y.h; if (y.q) o.q = y.q; }
+  if (!o.q && y.q && y.h === o.h) o.q = y.q;
+  const d = [...(o.d || [])]; for (const e of y.d || []) if (!d.some(f => f.k === e.k)) d.push(e);
+  if (d.length) o.d = d.slice(0, 10);
   return o;
 }
 
@@ -129,9 +146,11 @@ export class Accounts {
           const old = have.get(pre + d);
           if (!NIGHT.test(d)) continue;
           // answers can catch up later on a night the account already has (played before answers were kept)
-          if (old && !old.a && v) { const a = cleanAns(v.a); if (a) { const c = { ...old, a }; add[pre + d] = c; have.set(pre + d, c); } }
-          if (old && (old.r.length || !(v && Array.isArray(v.r) && v.r.length))) continue;
-          const c = cleanNight(v); if (c) { add[pre + d] = c; have.set(pre + d, c); }
+          // answers and duels can catch up later on a night the account already has
+          if (old && v) { const a = cleanAns(v.a); if (a) { const m = mergeAns(old.a, a); if (JSON.stringify(m) !== JSON.stringify(old.a)) { const c = { ...old, a: m }; add[pre + d] = c; have.set(pre + d, c); } } }
+          const cur = have.get(pre + d);
+          if (cur && (cur.r.length || !(v && Array.isArray(v.r) && v.r.length))) continue;
+          const c = cleanNight(v); if (c) { if (cur && cur.a) c.a = mergeAns(c.a, cur.a); add[pre + d] = c; have.set(pre + d, c); }
         }
         const ks = Object.keys(add);
         for (let i = 0; i < ks.length; i += 128) await st.put(Object.fromEntries(ks.slice(i, i + 128).map(k => [k, add[k]])));

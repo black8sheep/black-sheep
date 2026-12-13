@@ -306,8 +306,15 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .st-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 5.6em;align-items:center;gap:8px;padding:5px 0;font:400 14px/1.25 "Atkinson Hyperlegible",system-ui,sans-serif;color:#e3e9f3}
 .st-row .st-n{overflow-wrap:anywhere}.st-bar{height:10px;background:var(--track)}.st-bar i{display:block;height:100%;background:var(--mint)}.st-row.low .st-bar i{background:var(--red)}
 .st-v{text-align:right;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}.st-v small{display:block;margin-top:3px;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
-.st-ch{display:flex;align-items:flex-end;gap:3px;height:64px;padding:0 0 2px;border-bottom:2px solid var(--track)}.st-ch i{flex:1;min-width:0;background:var(--gold);opacity:.85}.st-ch i.e{background:var(--track);height:3px!important;opacity:1}
-.st-chx{display:flex;justify-content:space-between;margin-top:4px;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
+.st-ch{display:flex;gap:3px;overflow-x:auto;overflow-y:hidden;padding:0 0 20px;scrollbar-width:thin;scrollbar-color:var(--track) transparent;-webkit-overflow-scrolling:touch}
+.st-c{flex:0 0 14px;height:64px;position:relative;display:flex;align-items:flex-end;padding:0!important;margin:0!important;min-height:0!important;background:none!important;box-shadow:none!important;border-bottom:2px solid var(--track);cursor:default;transform:none!important}
+button.st-c{cursor:pointer}button.st-c:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.st-c i{display:block;width:100%;background:var(--gold);opacity:.85}.st-c i.e{background:var(--track);height:3px!important;opacity:1}
+button.st-c:hover i,button.st-c:focus-visible i{opacity:1;background:#fff0b0}
+.st-c s{position:absolute;top:70px;right:0;text-decoration:none;white-space:nowrap;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
+.rv-ys{grid-area:y;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.rv-ys .rv-you{grid-area:auto}
+.rv-you.them{background:rgba(242,143,189,.1);box-shadow:inset 3px 0 0 #f28fbd}.rv summary .rv-you.them b{color:#f6a3c8}
+.revsh{margin:14px 0 2px!important;font:500 15px/1.3 "Pixelify Sans",system-ui,sans-serif!important;color:var(--gold)!important}
 .st-acct{margin-top:16px;padding:14px 12px 12px;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge);text-align:center}.st-acct p{margin:0 0 12px!important;font:400 15px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:var(--ink)}.st-acct .row{margin:0;gap:10px;flex-wrap:wrap;justify-content:center}
 .st-acct button{min-height:36px!important;font-size:14px!important;flex:1}#gbtn{display:flex;justify-content:center;min-height:44px;color-scheme:light}.st-msg{min-height:1em;color:var(--mint)!important;font-size:13px!important;margin:8px 0 0!important}
 .si{text-align:center}.si p{margin:0}.si-lead{font:400 16px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:var(--ink)!important;margin:0 0 14px!important}
@@ -786,7 +793,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
    <div class="row"><button id="revX">CLOSE</button></div></div></div>
  <div id="past" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="pastH"><div class="howbox pastbox">
    <p class="h3" id="pastH">COUNTING SHEEP</p>
-   <p>Can't sleep? Replay any night you missed. These don't count toward your streak. Nights you've played (📖) open to their questions and every answer.</p>
+   <p>Can't sleep? Replay any night you missed. These don't count toward your streak.</p>
    <div class="pastlist" id="pastList"></div>
    <div class="row"><button id="pastX">CLOSE</button></div></div></div>
   <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
@@ -984,7 +991,7 @@ function pickDay(bank,day=NIGHT){ // prompts dated that day first, then a rotati
  const out=pinned.slice(0,7),start=pool.length?((dayNum(day)-1)*7)%pool.length:0;
  for(let i=0;out.length<7&&i<pool.length;i++){const p=pool[(start+i)%pool.length];if(!out.includes(p))out.push(p)}
  return out}
-const P=pickDay(parseBank(document.getElementById('bank')?.textContent||''));
+const BANK=parseBank(document.getElementById('bank')?.textContent||''),P=pickDay(BANK);
 const PH=strHash(P.map(p=>p.q).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH; // same prompts as the challenger saw?
 
 const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -1214,9 +1221,8 @@ function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}
 const pastDays=()=>{const out=[];let d=dayBefore(TODAY);while(d>='2026-11-27'&&out.length<400){out.push(d);d=dayBefore(d)}return out};
 const readPlayed=()=>{try{return JSON.parse(gget('played')||'{}')||{}}catch(e){return {}}};
 function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
- const row=(d,href,lab)=>`<a href="${href}"${d===NIGHT?' class="now" aria-current="page"':''}><span class="pn">#${dayNum(d)}</span><span class="pd">${lab||fmt(d)}</span>${pl[d]!=null?`<span class="pp">${pl[d]} pts · 📖</span>`:''}</a>`;
- const rv=d=>pl[d]!=null?(d===TODAY?'/?rv=1':'/?d='+d+'&rv=1'):(d===TODAY?'/':'/?d='+d);
- $('pastList').innerHTML=row(TODAY,rv(TODAY),'Tonight')+pastDays().map(d=>row(d,rv(d))).join('');
+ const row=(d,href,lab)=>`<a href="${href}"${d===NIGHT?' class="now" aria-current="page"':''}><span class="pn">#${dayNum(d)}</span><span class="pd">${lab||fmt(d)}</span>${pl[d]!=null?`<span class="pp">${pl[d]} pts</span>`:''}</a>`;
+ $('pastList').innerHTML=row(TODAY,'/','Tonight')+pastDays().map(d=>row(d,'/?d='+d)).join('');
  $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
 function pastClose(){$('past').hidden=true;const l=$('pastL')||$('cbP');if(l)l.focus({preventScroll:true})}
 function termsOpen(){$('terms').hidden=false;sfx('blip');$('termsX').focus({preventScroll:true})}
@@ -1232,11 +1238,11 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS?' · duel':''}</p>${vsIntro()}
- <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<div class="archrow"><button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button><button class="archlink acctlink" id="acctL"></button></div>${nightDone()?`<p class="revrow"><button class="howlink" id="revL">📖 ${NIGHT===TODAY?"Tonight's":"This night's"} questions &amp; answers</button></p>`:''}`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<div class="archrow"><button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button><button class="archlink acctlink" id="acctL"></button></div>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
  <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;if($('revL')){$('revL').onclick=revOpen;if(!window.rvAuto&&new URLSearchParams(location.search).get('rv')){window.rvAuto=1;history.replaceState(null,'',location.pathname+location.search.replace(/[?&]rv=1/,'').replace(/^&/,'?'));revOpen()}}requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
@@ -1336,7 +1342,7 @@ async function acctApi(path,opt={}){const h={'content-type':'application/json'},
 const allNights=()=>{const h=readHist(),pl=readPlayed(),n={...h};for(const [d,p] of Object.entries(pl))if(!n[d]&&p!=null)n[d]={p:+p||0,r:[]};return n};
 async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'bs',n:withAns(nights||allNights())})});
  if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k]||(!(h[k].r||[]).length&&(v.r||[]).length))h[k]=v;gset('hist',JSON.stringify(h));
- {const a=readAns();let ch=0;for(const [k,v] of Object.entries(d.n||{}))if(v&&v.a&&!a[k]){a[k]=v.a;ch=1}if(ch)gset('ans',JSON.stringify(a))}
+ {const a=readAns();let ch=0;for(const [k,v] of Object.entries(d.n||{}))if(v&&v.a){const m=mergeAns(a[k],v.a);if(JSON.stringify(m)!==JSON.stringify(a[k])){a[k]=m;ch=1}}if(ch)writeAns(a)}
  if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
 // each night sent to the account carries the player's own answers too, so the review shows them on any device
 function withAns(n){const a=readAns(),o={};for(const [d,v] of Object.entries(n))o[d]=a[d]?{...v,a:a[d]}:v;return o}
@@ -1354,10 +1360,13 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  const row=(n,v)=>{const p=pctOf(v);return `<div class="st-row${p<60&&v[1]>=3?' low':''}"><span class="st-n">${esc(n)}</span><span class="st-bar"><i style="width:${p}%"></i></span><span class="st-v">${p}%<small>${v[0]}/${v[1]}</small></span></div>`};
  const sect=a=>{const ts=[...top].filter(([t])=>areaOf(t)===a).sort((x,y)=>pctOf(x[1])-pctOf(y[1])||y[1][1]-x[1][1]);
   return ts.length?`<p class="st-lab">${a} ${pctOf(area.get(a))}%<span>weakest first</span></p>${ts.map(([t,v])=>row(t,v)).join('')}`:''};
- // points, night by night, for the last 14 nights (nights before stats existed come from the archive's saved totals)
- const pl=readPlayed(),days=[];let d=TODAY;while(days.length<14){days.unshift(d);d=dayBefore(d)}
- const pt=x=>h[x]?h[x].p:pl[x],mx=Math.max(1,...days.map(x=>+pt(x)||0));
- const chart=`<p class="st-lab">Points by night<span>last 14 nights</span></p><div class="st-ch" aria-label="Points for each of the last 14 nights">${days.map(x=>pt(x)==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*pt(x)/mx))}%" title="${x}: ${pt(x)} pts"></i>`).join('')}</div><div class="st-chx"><span>${new Date(days[0]+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>Tonight</span></div>`;
+ // points, night by night, from the first night played to tonight; each played night is a button that opens its questions and answers
+ const pl=readPlayed(),pt=x=>h[x]?h[x].p:pl[x],first=[...nights,...Object.keys(pl).filter(x=>pl[x]!=null)].sort()[0]||TODAY,days=[];let d=TODAY;
+ while(days.length<400){days.unshift(d);if(d<=first&&days.length>=14)break;d=dayBefore(d)}
+ const mx=Math.max(1,...days.map(x=>+pt(x)||0)),md=x=>new Date(x+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ const col=(x,j)=>{const v=pt(x),lab=x===TODAY?'Tonight':(days.length-1-j)%7===0?md(x):'',bar=v==null?'<i class="e"></i>':`<i style="height:${Math.max(4,Math.round(100*v/mx))}%"></i>`;
+  return v==null?`<span class="st-c">${bar}<s>${lab}</s></span>`:`<button class="st-c" data-d="${x}" aria-label="${x===TODAY?'Tonight':md(x)}: ${v} points. Open that night">${bar}<s>${lab}</s></button>`};
+ const chart=`<p class="st-lab">Points by night<span>tap a bar to see that night</span></p><div class="st-ch" id="stCh">${days.map(col).join('')}</div>`;
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>prompts</span></div><div><b>${pctOf(tot)}%</b><span>accepted answers</span></div></div>${trend}${sect('Nervous system')}${sect('Behavioral health')}${sect('Social sciences')}${chart}`}
 function acctHtml(){
  if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in.</p>${remHtml()}<div class="row"><button class="ghost" id="stOut">SIGN OUT</button><button class="ghost" id="stDel">DELETE ACCOUNT</button></div><p class="st-msg" id="stMsg"></p></div>`;
@@ -1398,6 +1407,7 @@ let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='SLEEP LOG';
  $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which topics you miss most, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Mood disorders</span><span class="st-bar"><i style="width:88%"></i></span><span class="st-v">88%<small>22/25</small></span></div><div class="st-row"><span class="st-n">Movement disorders</span><span class="st-bar"><i style="width:64%"></i></span><span class="st-v">64%<small>9/14</small></span></div><div class="st-row low"><span class="st-n">Sleep disorders</span><span class="st-bar"><i style="width:42%"></i></span><span class="st-v">42%<small>5/12</small></span></div></div><ul class="si-perks"><li>Accuracy by NBME topic, weakest first</li><li>Your points night by night</li><li>A daily reminder, if you want one</li><li>The same stats on your phone and laptop, here and on Constellation</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="howlink" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
+ const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
  if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='TAP AGAIN TO DELETE';msg('This deletes your account and the stats saved with it. Stats in this browser stay.');return}
@@ -1419,24 +1429,43 @@ async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…
 async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
 // ---------- the night's questions and every accepted answer, kept so a player can look back after waking up ----------
-// bs-ans: { night: { h: prompt-set hash, r: [[answer index, points], ...], t: [typed text when not on the list] } }, first play of each night, last 90 nights
-const rvList=res=>res.map((r,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(P[i].q)}</span>
-  ${r?`<span class="rv-you${r.k<0?' miss':''}"><i>${MOONS[lvl(r)]}</i><span>You said <b>${yours(r,i)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span>`:''}</summary>
-  <div class="rv-body" data-i="${i}"></div></details>`).join('');
-function rvWire(root,res){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
-  bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],res[i]?res[i].k:-1)}`}))}
+// bs-ans: { night: { h: prompt-set hash, q: [hash of each prompt], r: [[answer index, points]] from the first solo play, t: [typed text when not on the list],
+//   d: [{k: friend or room, n: their name, m: my [[index, points]], o: theirs, s: 1 when their answers fit these prompts}] } }, last 90 nights
+const qh=p=>strHash(p.q).toString(36);
+const rvYou=(r,i,PP,who)=>r?`<span class="rv-you${r.k<0?' miss':''}${who?' them':''}"><i>${MOONS[lvl(r)]}</i><span>${who?esc(who)+' said':'You said'} <b>${yours(r,i,PP)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span>`:'';
+const rvList=(res,PP=P,op=null)=>PP.map((p,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(p.q)}</span>
+  ${op?`<span class="rv-ys">${rvYou(res[i],i,PP)}${rvYou(op.res[i],i,PP,op.n)}</span>`:rvYou(res[i],i,PP)}</summary><div class="rv-body" data-i="${i}"></div></details>`).join('');
+function rvWire(root,res,PP=P,op=null){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
+  bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(PP[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(PP[i],res[i]?res[i].k:-1,op&&op.res[i]?op.res[i].k:-2)}`}))}
 function readAns(){try{return JSON.parse(gget('ans')||'{}')||{}}catch(e){return {}}}
-function saveAns(){if(LIVE||S.res.length!==P.length)return;const a=readAns();if(a[NIGHT])return;
- a[NIGHT]={h:PH,r:S.res.map(r=>[r.k,r.p]),t:S.res.map(r=>r.k<0&&r.t?String(r.t).slice(0,60):'')};
- const ks=Object.keys(a).sort();while(ks.length>90)delete a[ks.shift()];gset('ans',JSON.stringify(a))}
-function nightDone(){return readAns()[NIGHT]||readPlayed()[NIGHT]!=null}
-function ansRes(){const a=readAns()[NIGHT];if(!a||!Array.isArray(a.r)||a.r.length!==P.length)return P.map(()=>null);
- return resOf({r:a.r},a.h===PH).map((r,i)=>(a.t&&a.t[i]&&r.k<0?{...r,t:a.t[i]}:r))}
-function revOpen(){const res=ansRes();$('revH').textContent=NIGHT===TODAY?"TONIGHT'S ANSWERS":`NIGHT #${DAYN} ANSWERS`;
- $('revBody').innerHTML=`<p class="revcap">Tap a question for its pearl and every accepted answer.</p>${rvList(res)}`;rvWire($('revBody'),res);
- $('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
-function revClose(){$('rev').hidden=true;const l=$('revL');if(l)l.focus({preventScroll:true})}
-$('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden)revClose()});
+function writeAns(a){const ks=Object.keys(a).sort();while(ks.length>90)delete a[ks.shift()];gset('ans',JSON.stringify(a))}
+// fold two saved copies of a night together: the first solo play stays, duels add up by key
+function mergeAns(x,y){if(!x||typeof x!=='object')return y;if(!y||typeof y!=='object')return x;const o={...x};
+ if(!(Array.isArray(o.r)&&o.r.length)&&Array.isArray(y.r)&&y.r.length){o.r=y.r;o.t=y.t;o.h=y.h;o.q=y.q}if(!o.q&&y.q&&y.h===o.h)o.q=y.q;if(!o.h)o.h=y.h;
+ const d=[...(Array.isArray(o.d)?o.d:[])];(Array.isArray(y.d)?y.d:[]).forEach(e=>{if(e&&!d.some(f=>f.k===e.k))d.push(e)});if(d.length)o.d=d.slice(0,10);return o}
+const ansBase=()=>({h:PH,q:P.map(qh)});
+function saveAns(){if(VS||LIVE||S.res.length!==P.length)return;const a=readAns(),o=a[NIGHT];if(o&&Array.isArray(o.r)&&o.r.length)return;
+ a[NIGHT]=mergeAns({...ansBase(),r:S.res.map(r=>[r.k,r.p]),t:S.res.map(r=>r.k<0&&r.t?String(r.t).slice(0,60):'')},o);writeAns(a)}
+// a duel's two sides, kept with its night so the Sleep log shows both; one entry per friend or room
+function saveDuel(k,n,m,o,same){if(!Array.isArray(m)||m.length!==P.length||!Array.isArray(o)||o.length<P.length)return;const a=readAns(),x=a[NIGHT];k=String(k).slice(0,16);
+ if(x&&Array.isArray(x.d)&&x.d.some(e=>e.k===k))return;a[NIGHT]=mergeAns(x||ansBase(),{d:[{k,n:String(n||'').slice(0,20),m,o:o.slice(0,P.length),s:same?1:0}]});writeAns(a);
+ const h=readHist()[NIGHT];if(h)acctSync({[NIGHT]:h})}
+// which prompts a past night had: the saved hashes find them in the bank even after new prompts shift the rotation
+function nightPrompts(d,a){if(a&&Array.isArray(a.q)&&a.q.length){const m=new Map(BANK.map(p=>[qh(p),p])),pp=a.q.map(x=>m.get(x));if(pp.every(Boolean))return pp}
+ return d===NIGHT?P:pickDay(BANK,d)}
+let REVFROM=null;
+function revOpen(d,from){const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(p=>p.q).join('|')).toString(36);
+ const fix=(r,t,ok)=>Array.isArray(r)&&r.length===n?resOf({r},ok,PP).map((x,i)=>(t&&t[i]&&x.k<0?{...x,t:t[i]}:x)):null,sum=res=>res.reduce((x,r)=>x+(r?r.p:0),0);
+ const secs=[],solo=a&&fix(a.r,a.t,same);
+ (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,null,same),o=fix(e.o,null,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)} · you ${sum(m)}, ${esc(nm)} ${sum(o)}`,res:m,op:{n:nm,res:o}})});
+ if(solo||!secs.length)secs.unshift({h:solo?`Your night · ${sum(solo)} pts`:'',res:solo||PP.map(()=>null)});
+ $('revH').textContent=d===TODAY?"TONIGHT'S ANSWERS":`NIGHT #${dayNum(d)} ANSWERS`;
+ const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a question for its pearl and every accepted answer.':"Your answers weren't saved for this night, but every question and answer is here.");
+ $('revBody').innerHTML=`<p class="revcap">${cap}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
+ $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;
+ REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
+function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
+$('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
 function statsClose(){$('stats').hidden=true;acctBtn();const l=$('acctL');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden)statsClose()});
 async function flock(tot,share){const c=$('flC');if(!c)return;
@@ -1519,7 +1548,7 @@ function answer(txt){
 
 // every answer for a prompt, most common first, with the player's own highlighted
 function answerList(p,k,k2=-2){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k?'you':''}${i===k2?' them':''}"><span>${esc(a[0])}${a[3]?' <em class="gtag">GUNNER</em>':''}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
-const yours=(r,i)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(P[i].a[r.k][0]);
+const yours=(r,i,PP=P)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(PP[i].a[r.k][0]);
 // a miss while the sheep is still up reads STILL AWAKE; once it's asleep, say plainly what happened
 const MISSAWAKE=()=>total()===0,MISSH=r=>MISSAWAKE()?'STILL AWAKE':r.t?'KEEP COUNTING SHEEP':'TIME RAN OUT';
 // the reveal is the sheep itself: its fleece changes, a quick word on the rarity floats up and fades, and the next prompt follows.
@@ -1571,7 +1600,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  rvWire(card,S.res);saveAns();
  $('revJump').onclick=()=>{sfx('blip');card.querySelector('.end-all').scrollIntoView({behavior:'smooth'})};
- drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}recordHist(tot);comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
+ drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+VS.p[0].i,VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
  const cpDone=ok=>{const b=$('cp');
   if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent=SHARE_OK?'SHARE RESULT':'COPY RESULT',2000)}
   else{selectAll($('bub'));$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}};
@@ -1584,7 +1613,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
 const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.k,r.p])});
 const vsLink=pl=>`${SITE}/?vs=${b64e(JSON.stringify({v:1,d:NIGHT,h:PH,p:pl}))}&ref=duel`;
 // rebuild a player's night from the link's [answer, points] pairs; when the prompts have changed since, keep their points and guess the rarity back from them
-const resOf=(pl,same)=>pl.r.map(([k,p],i)=>{const a=same&&k>=0?P[i]?.a[k]:null;
+const resOf=(pl,same,PP=P)=>pl.r.map(([k,p],i)=>{const a=same&&k>=0?PP[i]?.a[k]:null;
  if(a)return {k,p:pts(a[1]),pct:a[1],g:!!a[3]};
  if(k<0||!p)return {k:-1,p:0,pct:100};
  return {k:-2,p,pct:45*Math.pow(Math.max(0,1-(p-30)/70),2),g:false}});
@@ -1740,7 +1769,7 @@ function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;card.innerHTML=`<di
 function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  const key=op.r.length+':'+liveTot(op.r)+':'+op.on+':'+esc(op.n);if(box.dataset.k===key)return;const was=box.dataset.k;box.dataset.k=key;
  const A={n:MYNAME,res:resOf({r:S.res.map(r=>[r.k,r.p])},true),me:true},B={n:op.n,res:resOf({r:op.r},true),me:false};
- if(op.r.length>=7){box.innerHTML=vsCard(A,B);vsPaint(A,B);if(was&&+was.split(':')[0]<7){const t=A.res.reduce((x,r)=>x+r.p,0),u=B.res.reduce((x,r)=>x+r.p,0);sfx(t>=u?'rem':'stage');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
+ if(op.r.length>=7){saveDuel('l'+ROOM.c,op.n,S.res.map(r=>[r.k,r.p]),op.r,true);box.innerHTML=vsCard(A,B);vsPaint(A,B);if(was&&+was.split(':')[0]<7){const t=A.res.reduce((x,r)=>x+r.p,0),u=B.res.reduce((x,r)=>x+r.p,0);sfx(t>=u?'rem':'stage');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
  const ta=A.res.reduce((x,r)=>x+r.p,0),tb=B.res.reduce((x,r)=>x+r.p,0),nm=esc(op.n||'Your friend');
  box.innerHTML=`<div class="vs vs-wait"><div class="sc-top"><b>LIVE DUEL · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
  <div class="vs-head">${vsPl(A,ta,0,false,'done')}<span class="vs-mid">VS</span>${vsPl(B,tb,0,true,`prompt ${Math.min(7,op.r.length+1)} of 7`)}</div>
@@ -1750,7 +1779,7 @@ function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
 function matchView(){clearInterval(tick);wakeVis();clearOv();S.phase='match';
  const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a,VSSAME),me:mi>=0},B={n:b.n,res:resOf(b,VSSAME),me:false};
- S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
+ if(mi>=0&&VSSAME)saveDuel('m'+b.i,b.n,a.r,b.r,true);S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='DUEL RESULT<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  card.innerHTML=`<div class="endwrap solo"><div>${vsCard(A,B)}
  <div class="row"><button class="copybtn" id="vsHome">${mi>=0?'PLAY BLACK SHEEP':'PLAY TONIGHT'}</button></div>${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div></div>`;
