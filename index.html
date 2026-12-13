@@ -310,6 +310,15 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .st-chx{display:flex;justify-content:space-between;margin-top:4px;font:400 11px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--mute)}
 .st-acct{margin-top:16px;padding:12px;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge)}.st-acct p{margin:0 0 10px!important;font-size:14px!important}.st-acct .row{margin:0;gap:10px;flex-wrap:wrap}
 .st-acct button{min-height:36px!important;font-size:14px!important;flex:1}#gbtn{display:flex;justify-content:center;min-height:44px;color-scheme:light}.st-msg{min-height:1em;color:var(--mint)!important;font-size:13px!important;margin:8px 0 0!important}
+.si{text-align:center}.si p{margin:0}.si-lead{font:400 16px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:var(--ink)!important;margin:0 0 14px!important}
+.si-demo{position:relative;text-align:left;padding:12px 12px 6px;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge);margin:0 0 14px}
+.si-tag{position:absolute;top:-8px;right:10px;margin:0!important;padding:3px 6px;background:var(--gold);color:#1a1405!important;font:500 11px/1 "Pixelify Sans",system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase}
+.si-perks{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:grid;gap:7px}
+.si-perks li{position:relative;padding-left:20px;font:400 14px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:#dfe6f2}.si-perks li::before{content:"";position:absolute;left:3px;top:.42em;width:8px;height:8px;background:var(--mint)}
+.si-g{display:flex;justify-content:center;align-items:center;min-height:44px;color-scheme:light}
+.si-ph{display:flex;align-items:center;justify-content:center;width:260px;height:40px;border-radius:20px;background:#202124;color:#e8eaed;font:500 14px/1 system-ui,sans-serif;opacity:.6;animation:siP 1s ease-in-out infinite alternate}@keyframes siP{to{opacity:.3}}
+.si .st-msg{text-align:center}.si-fine{font:400 12.5px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:var(--mute)!important;margin:8px 0 6px!important}.si-alt{margin:0!important}
+.st-acct .si-g{margin-top:4px}
 .cb-p{margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap;gap:0 20px}.cb-p .howlink{margin:6px 0 0!important}
 .cb{text-align:center;margin:14px 0 0}.cb-l{margin:0}.cb-h{margin:8px 0 0;opacity:.75;font-size:.9em}.cb-i{margin-top:10px}
 </style>
@@ -1339,14 +1348,14 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>prompts</span></div><div><b>${pctOf(tot)}%</b><span>accepted answers</span></div></div>${trend}${sect('Nervous system')}${sect('Behavioral health')}${sect('Social sciences')}${chart}`}
 function acctHtml(){
  if(ACCT&&TOK())return `<div class="st-acct"><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in.</p><div class="row"><button class="ghost" id="stOut">SIGN OUT</button><button class="ghost" id="stDel">DELETE ACCOUNT</button></div><p class="st-msg" id="stMsg"></p></div>`;
- if(ACFG&&ACFG.google)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div>`;
+ if(ACFG&&ACFG.google)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>`;
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
 const signedIn=()=>!!(ACCT&&TOK());
 // the home button beside Count more sheep: Sign in, then Your stats once signed in (Your stats straight away while sign-in is off)
 function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()||!GCID?'YOUR STATS':'SIGN IN';b.onclick=statsOpen}
 let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent=pitch?'SIGN IN':'YOUR STATS';
- $('statBody').innerHTML=pitch?`<p>Sign in to track your accuracy by topic and your points night by night, on any device or browser. Free and optional.</p><div class="st-acct"><div id="gbtn"></div><p class="st-msg" id="stMsg"></p></div><p style="text-align:center;margin-top:12px"><button class="howlink" id="stLocal">Or see stats from this browser only</button></p>`:statsHtml()+acctHtml();
+ $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which topics you miss most, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Mood disorders</span><span class="st-bar"><i style="width:88%"></i></span><span class="st-v">88%<small>22/25</small></span></div><div class="st-row"><span class="st-n">Movement disorders</span><span class="st-bar"><i style="width:64%"></i></span><span class="st-v">64%<small>9/14</small></span></div><div class="st-row low"><span class="st-n">Sleep disorders</span><span class="st-bar"><i style="width:42%"></i></span><span class="st-v">42%<small>5/12</small></span></div></div><ul class="si-perks"><li>Accuracy by NBME topic, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Constellation</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="howlink" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
  if(o)o.onclick=async()=>{sfx('blip');try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
@@ -1357,8 +1366,8 @@ function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('st
 let GSI=null;
 function gsiButton(){const el=$('gbtn');if(!el)return;
  GSI=GSI||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
- GSI.then(()=>{if(!$('gbtn'))return;google.accounts.id.initialize({client_id:ACFG.google,callback:gsiDone,ux_mode:'popup',auto_select:false,itp_support:true});
-  google.accounts.id.renderButton($('gbtn'),{theme:'filled_black',size:'large',text:'continue_with',shape:'rectangular',width:Math.min(300,$('gbtn').clientWidth||300)})})
+ GSI.then(()=>{if(!$('gbtn'))return;if(!window.GSI_ON){google.accounts.id.initialize({client_id:ACFG.google,callback:gsiDone,ux_mode:'popup',auto_select:false,itp_support:true});window.GSI_ON=1}
+  const g=$('gbtn');google.accounts.id.renderButton(g,{theme:'filled_black',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',width:260});g.classList.add('on')})
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch('/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
