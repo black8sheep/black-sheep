@@ -775,7 +775,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
  <div id="stats" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="statsH"><div class="howbox statbox">
-   <p class="h3" id="statsH">YOUR STATS</p>
+   <p class="h3" id="statsH">SLEEP LOG</p>
    <div class="statbody" id="statBody"></div>
    <div class="row"><button id="statsX">CLOSE</button></div></div></div>
  <div id="past" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="pastH"><div class="howbox pastbox">
@@ -804,7 +804,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics.</p>
   <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
   <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. Scores are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
-  <p><b>If you sign in with Google</b> (optional, from Your stats): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync, only to show your stats on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Your stats, which removes it and its stats from the server.</p>
+  <p><b>If you sign in with Google</b> (optional, from Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync, only to show your stats on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Sleep log, which removes it and its stats from the server.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
   <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
   <p class="tlab">Changes and law</p>
@@ -1351,10 +1351,10 @@ function acctHtml(){
  if(ACFG&&ACFG.google)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>`;
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
 const signedIn=()=>!!(ACCT&&TOK());
-// the home button beside Count more sheep: Sign in, then Your stats once signed in (Your stats straight away while sign-in is off)
-function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()||!GCID?'YOUR STATS':'SIGN IN';b.onclick=statsOpen}
+// the home button beside Count more sheep: Sleep log opens the sign-in pitch when signed out, stats when signed in
+function acctBtn(){const b=$('acctL');if(!b)return;b.textContent='SLEEP LOG';b.onclick=statsOpen}
 let LOCALVIEW=false;
-function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent=pitch?'SIGN IN':'YOUR STATS';
+function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='SLEEP LOG';
  $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which topics you miss most, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Mood disorders</span><span class="st-bar"><i style="width:88%"></i></span><span class="st-v">88%<small>22/25</small></span></div><div class="st-row"><span class="st-n">Movement disorders</span><span class="st-bar"><i style="width:64%"></i></span><span class="st-v">64%<small>9/14</small></span></div><div class="st-row low"><span class="st-n">Sleep disorders</span><span class="st-bar"><i style="width:42%"></i></span><span class="st-v">42%<small>5/12</small></span></div></div><ul class="si-perks"><li>Accuracy by NBME topic, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Constellation</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="howlink" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
