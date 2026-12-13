@@ -69,7 +69,17 @@ function cleanNight(v) {
   const r = v.r.slice(0, 10).map(x => [String(x && x[0] || 'Other').replace(/[\u0000-\u001f<>]/g, '').slice(0, 40), Math.max(0, Math.min(20, Math.round(+x[1] || 0))), Math.max(1, Math.min(20, Math.round(+x[2] || 1)))]).map(x => [x[0], Math.min(x[1], x[2]), x[2]]);
   const p = Math.max(0, Math.min(10000, Math.round(+v.p || 0)));
   // a night with no topics is one played before stats existed: its points still count
-  return { p, r };
+  const a = cleanAns(v.a);
+  return a ? { p, r, a } : { p, r };
+}
+// the player's own answers that night, so the review can show them on any device:
+// h = prompt-set hash, r = [[answer index or star mask, points or star count], ...], t = typed text not in the bank (Black Sheep)
+function cleanAns(a) {
+  if (!a || typeof a !== 'object' || !Array.isArray(a.r) || !a.r.length) return null;
+  const n = x => { x = Math.round(+x); return Number.isFinite(x) ? Math.max(-1, Math.min(1e6, x)) : 0; };
+  const o = { h: String(a.h || '').replace(/[^a-z0-9]/g, '').slice(0, 16), r: a.r.slice(0, 10).map(x => Array.isArray(x) ? [n(x[0]), n(x[1])] : [0, 0]) };
+  if (Array.isArray(a.t) && a.t.some(Boolean)) o.t = a.t.slice(0, 10).map(x => String(x || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 60));
+  return o;
 }
 
 export class Accounts {
@@ -117,7 +127,10 @@ export class Accounts {
         for (const [d, v] of Object.entries(b.n).slice(0, 400)) {
           // a night's first full record stands; a points-only night gives way to a full one from another browser
           const old = have.get(pre + d);
-          if (!NIGHT.test(d) || (old && (old.r.length || !(v && Array.isArray(v.r) && v.r.length)))) continue;
+          if (!NIGHT.test(d)) continue;
+          // answers can catch up later on a night the account already has (played before answers were kept)
+          if (old && !old.a && v) { const a = cleanAns(v.a); if (a) { const c = { ...old, a }; add[pre + d] = c; have.set(pre + d, c); } }
+          if (old && (old.r.length || !(v && Array.isArray(v.r) && v.r.length))) continue;
           const c = cleanNight(v); if (c) { add[pre + d] = c; have.set(pre + d, c); }
         }
         const ks = Object.keys(add);

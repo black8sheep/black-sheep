@@ -1334,10 +1334,13 @@ async function acctApi(path,opt={}){const h={'content-type':'application/json'},
 // send nights to the account and take back every night it has: a night's first play stands, on whichever device it was
 // every night this browser knows: full records, plus points-only nights played before stats existed
 const allNights=()=>{const h=readHist(),pl=readPlayed(),n={...h};for(const [d,p] of Object.entries(pl))if(!n[d]&&p!=null)n[d]={p:+p||0,r:[]};return n};
-async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'bs',n:nights||allNights()})});
+async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'bs',n:withAns(nights||allNights())})});
  if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k]||(!(h[k].r||[]).length&&(v.r||[]).length))h[k]=v;gset('hist',JSON.stringify(h));
+ {const a=readAns();let ch=0;for(const [k,v] of Object.entries(d.n||{}))if(v&&v.a&&!a[k]){a[k]=v.a;ch=1}if(ch)gset('ans',JSON.stringify(a))}
  if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
-function recordHist(tot){const h=readHist();if(h[NIGHT]||S.res.length!==P.length)return;
+// each night sent to the account carries the player's own answers too, so the review shows them on any device
+function withAns(n){const a=readAns(),o={};for(const [d,v] of Object.entries(n))o[d]=a[d]?{...v,a:a[d]}:v;return o}
+function recordHist(tot){saveAns();const h=readHist();if(h[NIGHT]||S.res.length!==P.length)return;
  h[NIGHT]={p:tot,r:S.res.map((r,i)=>[P[i].topic||'Other',r.k<0?0:1,1])};gset('hist',JSON.stringify(h));acctSync({[NIGHT]:h[NIGHT]})}
 const pctOf=([g,o])=>o?Math.round(100*g/o):0;
 function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Array.isArray(h[d].r)).sort(),items=[];
@@ -1422,11 +1425,11 @@ const rvList=res=>res.map((r,i)=>`<details class="rv"><summary><span class="rv-n
   <div class="rv-body" data-i="${i}"></div></details>`).join('');
 function rvWire(root,res){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
   bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(P[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],res[i]?res[i].k:-1)}`}))}
-const readAns=()=>{try{return JSON.parse(gget('ans')||'{}')||{}}catch(e){return {}}};
+function readAns(){try{return JSON.parse(gget('ans')||'{}')||{}}catch(e){return {}}}
 function saveAns(){if(LIVE||S.res.length!==P.length)return;const a=readAns();if(a[NIGHT])return;
  a[NIGHT]={h:PH,r:S.res.map(r=>[r.k,r.p]),t:S.res.map(r=>r.k<0&&r.t?String(r.t).slice(0,60):'')};
  const ks=Object.keys(a).sort();while(ks.length>90)delete a[ks.shift()];gset('ans',JSON.stringify(a))}
-const nightDone=()=>readAns()[NIGHT]||readPlayed()[NIGHT]!=null;
+function nightDone(){return readAns()[NIGHT]||readPlayed()[NIGHT]!=null}
 function ansRes(){const a=readAns()[NIGHT];if(!a||!Array.isArray(a.r)||a.r.length!==P.length)return P.map(()=>null);
  return resOf({r:a.r},a.h===PH).map((r,i)=>(a.t&&a.t[i]&&r.k<0?{...r,t:a.t[i]}:r))}
 function revOpen(){const res=ansRes();$('revH').textContent=NIGHT===TODAY?"TONIGHT'S ANSWERS":`NIGHT #${DAYN} ANSWERS`;
