@@ -106,6 +106,15 @@ export class Accounts {
     let b = {};
     if (req.method === 'POST') { try { b = await req.json(); } catch (e) { return out(req, { error: 'bad body' }, 400); } }
     if (path === '/api/push/key') return out(req, { k: (await this.vapid()).pub });
+    if (path === '/api/auth/count') {
+      // how many accounts exist and the day each was made; nothing that names anyone
+      const days = {}; let n = 0;
+      for (const [, u] of await st.list({ prefix: 'u:' })) { n++; const d = new Date(u.made || 0).toISOString().slice(0, 10); days[d] = (days[d] || 0) + 1; }
+      const play = {};
+      for (const k of (await st.list({ prefix: 'h:' })).keys()) { const [, sub, game] = k.split(':'); (play[game] = play[game] || new Set()).add(sub); }
+      const games = {}; for (const g in play) games[g] = play[g].size;
+      return out(req, { n, days, games });
+    }
     if (path === '/internal/push-run' && req.method === 'POST') return out(req, await this.pushRun());
     if (path === '/api/auth/google' && req.method === 'POST') {
       // the outer worker already checked the Google token and passes what it read
@@ -225,10 +234,10 @@ export async function pushCron(env) {
   console.log('reminders', await r.text());
 }
 
-// routes: /api/auth/config, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key
+// routes: /api/auth/config, /api/auth/count, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key
 export async function accountRoute(req, env) {
   const path = new URL(req.url).pathname;
-  if (!/^\/api\/(auth\/(config|google|logout)|me(\/sync|\/push)?|push\/key)$/.test(path)) return null;
+  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/push)?|push\/key)$/.test(path)) return null;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   const cid = env.GOOGLE_CLIENT_ID || '';
   if (path === '/api/auth/config') return out(req, { google: cid });
