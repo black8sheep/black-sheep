@@ -82,14 +82,14 @@ function card(id,g,yest){
   el.querySelector('.refs').innerHTML=refs.length?'<div class="sub" style="border:0">Top sources today</div>'+refs.map(([k,v])=>'<div><span>'+esc(k)+'</span><span>'+v+'</span></div>').join(''):'';
 }
 function chart(ds){
-  const W=800,H=320,L=40,R=16,T=14,B=34,svg=document.getElementById('svg');
+  const svg=document.getElementById('svg'),W=Math.round(Math.max(340,Math.min(800,svg.clientWidth||800))),H=Math.round(W<560?W*0.62:320),L=36,R=12,T=14,B=30;svg.setAttribute('viewBox','0 0 '+W+' '+H);
   const val=(d,k)=>days[d]&&days[d][k]?days[d][k].n:null;
   const max=Math.max(5,...ds.flatMap(d=>[val(d,'bs')||0,val(d,'cn')||0]));
   const step=max<=10?2:max<=25?5:max<=60?10:max<=150?25:Math.ceil(max/5/50)*50, top=Math.ceil(max/step)*step;
   const x=i=>L+(ds.length<2?0:i*(W-L-R)/(ds.length-1)), y=v=>T+(H-T-B)*(1-v/top);
   let s='';
   for(let v=0;v<=top;v+=step)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#2a2f3a"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" fill="#8b92a3" font-size="12" text-anchor="end">'+v+'</text>';
-  const every=Math.max(1,Math.ceil(ds.length/8));
+  const every=Math.max(1,Math.ceil(ds.length/(W<560?5:8)));
   ds.forEach((d,i)=>{if((i%every===0&&i<ds.length-every+1)||i===ds.length-1)s+='<text x="'+x(i)+'" y="'+(H-12)+'" fill="#8b92a3" font-size="12" text-anchor="'+(i===ds.length-1?'end':i===0?'start':'middle')+'">'+(+d.slice(5,7))+'/'+(+d.slice(8))+(i===ds.length-1?' (partial)':'')+'</text>'});
   for(const [k,c] of [['bs','#f2c14e'],['cn','#6ea8ff']]){
     const pts=ds.map((d,i)=>[i,val(d,k)]).filter(p=>p[1]!==null), last=ds.length-1;
@@ -112,5 +112,6 @@ async function tick(){
   document.getElementById('upd').textContent='Updated '+new Date().toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',second:'2-digit'})+' ET · every minute';
 }
 tick();setInterval(tick,60e3);
+window.addEventListener('resize',()=>chart(range()));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 </script></body></html>`;
