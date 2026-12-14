@@ -100,10 +100,16 @@ const MAXPTS = 700;
 const KEEP_SCORES = 60 * 24 * 3600 * 1000;
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
+import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
+export { Seen };
+
 export class Day {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
 
   async fetch(req) {
+    const path = new URL(req.url).pathname;
+    if (!path.startsWith('/api/')) return dayInternal(this.ctx.storage, path, req); // only other Durable Objects reach these
+    const night = (path.match(SCORES) || [])[1];
     let h = await this.ctx.storage.get('h');
     if (req.method === 'POST') {
       let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad body' }, 400); }
@@ -118,11 +124,14 @@ export class Day {
         const refs = (await this.ctx.storage.get('refs')) || {};
         if (refs[r] !== undefined || Object.keys(refs).length < 50) refs[r] = (refs[r] || 0) + 1;
         await this.ctx.storage.put({ h, refs, [key]: s });
+        if (night) await countReturning(this.env, this.ctx.storage, id, night);
       }
     } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
     h = h || [];
     const refs = (await this.ctx.storage.get('refs')) || {};
-    return json({ n: h.reduce((a, c) => a + c, 0), h, refs });
+    const n = h.reduce((a, c) => a + c, 0);
+    // new vs returning players (counted since the first kept night, see worker/returning.js)
+    return json({ n, h, refs, ...(await returningFields(this.env, this.ctx.storage, n)) });
   }
 
   async alarm() { await this.ctx.storage.deleteAll(); }
