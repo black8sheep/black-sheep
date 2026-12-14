@@ -100,6 +100,7 @@ const MAXPTS = 700;
 const KEEP_SCORES = 60 * 24 * 3600 * 1000;
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
+import { tickerRoute } from './ticker.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
 export { Seen };
 
@@ -261,6 +262,8 @@ async function page(req, env) {
 
 export default {
   async fetch(req, env) {
+    const tk = await tickerRoute(req, env);
+    if (tk) return tk;
     const tip = await tipsRoute(req, env);
     if (tip) return tip;
     const acct = await accountRoute(req, env);
