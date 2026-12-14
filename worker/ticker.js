@@ -97,7 +97,7 @@ function chart(ds){
     if(done.length>1)s+='<polyline fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round" points="'+done.map(p=>x(p[0])+','+y(p[1])).join(' ')+'"/>';
     if(today&&done.length){const p=done[done.length-1];s+='<line x1="'+x(p[0])+'" y1="'+y(p[1])+'" x2="'+x(today[0])+'" y2="'+y(today[1])+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="5 5"/>'}
     done.forEach(p=>{s+='<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="3" fill="'+c+'"><title>'+ds[p[0]]+': '+p[1]+'</title></circle>'});
-    if(today)s+='<circle cx="'+x(today[0])+'" cy="'+y(today[1])+'" r="5" fill="#0f1115" stroke="'+c+'" stroke-width="2.5"><title>'+ds[last]+' (partial): '+today[1]+'</title></circle><text x="'+(x(today[0])-8)+'" y="'+(y(today[1])-9)+'" fill="'+c+'" font-size="13" font-weight="600" text-anchor="end">'+today[1]+'</text>';
+    if(today)s+='<circle cx="'+x(today[0])+'" cy="'+y(today[1])+'" r="5" fill="#0f1115" stroke="'+c+'" stroke-width="2.5"><title>'+ds[last]+' (partial): '+today[1]+'</title></circle><text x="'+(x(today[0])-8)+'" y="'+(y(today[1])-9)+'" fill="'+c+'" font-size="13" font-weight="600" text-anchor="end" stroke="#181b22" stroke-width="4" paint-order="stroke">'+today[1]+'</text>';
   }
   svg.innerHTML=s;
 }
