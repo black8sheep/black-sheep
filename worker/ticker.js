@@ -90,7 +90,7 @@ function chart(ds){
   let s='';
   for(let v=0;v<=top;v+=step)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#2a2f3a"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" fill="#8b92a3" font-size="12" text-anchor="end">'+v+'</text>';
   const every=Math.max(1,Math.ceil(ds.length/8));
-  ds.forEach((d,i)=>{if(i%every===0||i===ds.length-1)s+='<text x="'+x(i)+'" y="'+(H-12)+'" fill="#8b92a3" font-size="12" text-anchor="middle">'+(+d.slice(5,7))+'/'+(+d.slice(8))+(i===ds.length-1?' (partial)':'')+'</text>'});
+  ds.forEach((d,i)=>{if((i%every===0&&i<ds.length-every+1)||i===ds.length-1)s+='<text x="'+x(i)+'" y="'+(H-12)+'" fill="#8b92a3" font-size="12" text-anchor="'+(i===ds.length-1?'end':i===0?'start':'middle')+'">'+(+d.slice(5,7))+'/'+(+d.slice(8))+(i===ds.length-1?' (partial)':'')+'</text>'});
   for(const [k,c] of [['bs','#f2c14e'],['cn','#6ea8ff']]){
     const pts=ds.map((d,i)=>[i,val(d,k)]).filter(p=>p[1]!==null), last=ds.length-1;
     const done=pts.filter(p=>p[0]<last), today=pts.find(p=>p[0]===last);
