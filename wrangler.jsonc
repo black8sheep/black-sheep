@@ -4,8 +4,8 @@
   "compatibility_date": "2026-11-01",
   "main": "worker/index.js",
   "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },
-  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "DAYS", "class_name": "Day" }, { "name": "SEEN", "class_name": "Seen" }, { "name": "GROUPS", "class_name": "Group" }, { "name": "ACCOUNTS", "class_name": "Accounts" }, { "name": "TIPS", "class_name": "Tips" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Day"] }, { "tag": "v3", "new_sqlite_classes": ["Group"] }, { "tag": "v4", "new_sqlite_classes": ["Accounts"] }, { "tag": "v5", "new_sqlite_classes": ["Tips"] }, { "tag": "v6", "new_sqlite_classes": ["Seen"] }],
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "DAYS", "class_name": "Day" }, { "name": "SEEN", "class_name": "Seen" }, { "name": "GROUPS", "class_name": "Group" }, { "name": "ACCOUNTS", "class_name": "Accounts" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Day"] }, { "tag": "v3", "new_sqlite_classes": ["Group"] }, { "tag": "v4", "new_sqlite_classes": ["Accounts"] }, { "tag": "v5", "new_sqlite_classes": ["Tips"] }, { "tag": "v6", "new_sqlite_classes": ["Seen"] }, { "tag": "v7", "deleted_classes": ["Tips"] }],
   // every hour on the hour: send daily reminders to players whose chosen hour it is (worker/account.js)
   "triggers": { "crons": ["0 * * * *"] },
   // the Google sign-in client ID (public, not a secret). Empty = sign-in off; stats still work on the device

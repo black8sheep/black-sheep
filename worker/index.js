@@ -172,8 +172,6 @@ export class Group {
 const nearToday = d => Math.abs(new Date(d + 'T12:00:00Z') - Date.now()) < 2 * 24 * 3600 * 1000;
 
 import BANK_TXT from '../bank.txt';
-import { Tips, tipsRoute } from './tips.js';
-export { Tips };
 import { Accounts, accountRoute, pushCron } from './account.js';
 export { Accounts };
 
@@ -264,8 +262,6 @@ export default {
   async fetch(req, env) {
     const tk = await tickerRoute(req, env);
     if (tk) return tk;
-    const tip = await tipsRoute(req, env);
-    if (tip) return tip;
     const acct = await accountRoute(req, env);
     if (acct) return acct;
     const m = new URL(req.url).pathname.match(CODE);
