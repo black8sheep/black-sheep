@@ -73,12 +73,23 @@ const etDay=t=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month
 function range(){const out=[],end=etDay(new Date());let t=new Date(FIRST+'T12:00:00Z');for(let d=FIRST;d<=end;t=new Date(t.getTime()+864e5),d=t.toISOString().slice(0,10))out.push(d);return out}
 async function load(d){try{const r=await fetch(base+'/day/'+d,{cache:'no-store'});if(r.ok)days[d]=await r.json()}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SRC={direct:'Direct visit',share:'Shared result',duel:'Duel invite',room:'Live room invite',group:'Friend group',bs:'Black Sheep',cn:'Constellation',cal:'Calendar reminder',push:'Daily reminder',hn:'Hacker News',ph:'Product Hunt',sdn:'Student Doctor Network',x:'X',me:'Your own test',medrare:'Medrare list',adoryvo:'Adoryvo list',diagnosica:'Diagnosica blog',aclp:'ACLP medical students'};
+const DIR={alldle:'Alldle',dailydles:'Daily Dles',dlelist:'Dle List',playlin:'Playlin',puzzled:'Puzzled'};
+const SUB={psychuk:'PsychiatryDoctorsUK',ns:'NursingStudent',pa:'PAstudent',do:'osteopathic',sp:'SideProject',webgames:'WebGames',trivia:'trivia',medschool:'medicalschool',step2:'Step2',residency:'Residency',msuk:'medicalschooluk',img:'IMGreddit',comlex:'COMLEX',anki:'medicalschoolanki',usmle:'USMLE'};
+function srcName(k){
+  if(SRC[k])return SRC[k];
+  if(/^bsky/.test(k))return 'Bluesky';
+  let m=k.match(/^rd-([a-z0-9]+?)(-bs|-cn)?$/);if(m)return SUB[m[1]]?'Reddit r/'+SUB[m[1]]:'Reddit';
+  m=k.match(/^dir-([a-z0-9-]+)$/);if(m)return DIR[m[1]]||'Game directory';
+  return 'Other link';
+}
 function card(id,g,yest){
   const el=document.getElementById(id);
   el.querySelector('.big').textContent=g?g.n:'–';
   el.querySelector('.sub').textContent=yest?('Yesterday '+yest.n):'';
   el.querySelector('.split').innerHTML=g?'<div><b>'+g.new+'</b> new</div><div><b>'+g.ret+'</b> returning</div><div><b>'+g.back+'</b> back from yesterday</div>':'';
-  const refs=g?Object.entries(g.refs).sort((a,b)=>b[1]-a[1]).slice(0,6):[];
+  const m={};if(g)for(const [k,v] of Object.entries(g.refs)){const n=srcName(k);m[n]=(m[n]||0)+v}
+  const refs=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6);
   el.querySelector('.refs').innerHTML=refs.length?'<div class="sub" style="border:0">Top sources today</div>'+refs.map(([k,v])=>'<div><span>'+esc(k)+'</span><span>'+v+'</span></div>').join(''):'';
 }
 function chart(ds){
@@ -89,8 +100,8 @@ function chart(ds){
   const x=i=>L+(ds.length<2?0:i*(W-L-R)/(ds.length-1)), y=v=>T+(H-T-B)*(1-v/top);
   let s='';
   for(let v=0;v<=top;v+=step)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#2a2f3a"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" fill="#8b92a3" font-size="12" text-anchor="end">'+v+'</text>';
-  const every=Math.max(1,Math.ceil(ds.length/(W<560?5:8)));
-  ds.forEach((d,i)=>{if((i%every===0&&i<ds.length-every+1)||i===ds.length-1)s+='<text x="'+x(i)+'" y="'+(H-12)+'" fill="#8b92a3" font-size="12" text-anchor="'+(i===ds.length-1?'end':i===0?'start':'middle')+'">'+(+d.slice(5,7))+'/'+(+d.slice(8))+(i===ds.length-1?' (partial)':'')+'</text>'});
+  const maxL=W<560?4:7, every=Math.max(1,Math.ceil((ds.length-1)/(maxL-1)));
+  for(let i=ds.length-1;i>=0;i-=every){const d=ds[i],last=i===ds.length-1;s+='<text x="'+x(i)+'" y="'+(H-10)+'" fill="#8b92a3" font-size="12" text-anchor="'+(last?'end':i===0?'start':'middle')+'">'+(last?'Today':(+d.slice(5,7))+'/'+(+d.slice(8)))+'</text>'}
   for(const [k,c] of [['bs','#f2c14e'],['cn','#6ea8ff']]){
     const pts=ds.map((d,i)=>[i,val(d,k)]).filter(p=>p[1]!==null), last=ds.length-1;
     const done=pts.filter(p=>p[0]<last), today=pts.find(p=>p[0]===last);
