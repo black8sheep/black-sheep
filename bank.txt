@@ -3176,6 +3176,7 @@ DATE: 2026-12-15
 - Systemic lupus erythematosus | 1 | lupus, sle
 - Chronic kidney disease | 1 | renal failure, chronic kidney disease, ckd, uremia
 - Levonorgestrel implant | 0.8 | levonorgestrel, norplant
+- Danazol | 0.8 | danazol, danocrine, danazole, danazal
 - Nalidixic acid | 0.6 | nalidixic acid
 - Addison disease (primary adrenal insufficiency) | 0.4 | addison, addisons, adrenal insufficiency, primary adrenal insufficiency, adison, addisons disease | gunner
 
