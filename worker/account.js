@@ -5,6 +5,7 @@
 //   s:<sha-256 of session token> -> { u: google sub, made }
 //   h:<sub>:<game>:<night>       -> { p: night total, r: [[topic, got, of], ...] }
 //   p:<sub>:<game>:<endpoint id> -> { e: push endpoint, hr: local hour, tz: time zone, last: local date last sent }
+//   a:<game>:<endpoint id>     -> the same, for a browser that is not signed in (keyed only by its push address)
 //   vapid                        -> { pub: raw public key (base64url), jwk: private key } made on first use
 // Both games use it: Constellation (medconstellation.org) calls these routes across origins.
 // GOOGLE_CLIENT_ID (a wrangler var) switches sign-in on; without it /api/auth/config says so and pages show no button.
@@ -116,6 +117,18 @@ export class Accounts {
       return out(req, { n, days, games });
     }
     if (path === '/internal/push-run' && req.method === 'POST') return out(req, await this.pushRun());
+    if (path === '/api/push/anon' && req.method === 'POST') {
+      // a signed-out browser's reminder: on (or a new hour), off, or done (it finished tonight, so skip today's).
+      // The push address is the only key, and only the browser that holds it knows it.
+      if (!GAMES.has(b.g) || !pushOk(b.e)) return out(req, { error: 'bad reminder' }, 400);
+      const k = 'a:' + b.g + ':' + (await sha(b.e)).slice(0, 16);
+      if (!b.on) { await st.delete(k); return out(req, { ok: true, on: false }); }
+      const hr = Math.round(+b.hr), tz = String(b.tz || 'UTC').slice(0, 60);
+      if (!(hr >= 0 && hr <= 23) || !zoneOk(tz)) return out(req, { error: 'bad time' }, 400);
+      const old = await st.get(k), today = localNow(tz).d;
+      await st.put(k, { e: b.e, hr, tz, last: b.done === true ? today : old && old.hr === hr ? old.last : '' });
+      return out(req, { ok: true, on: true });
+    }
     if (path === '/api/auth/google' && req.method === 'POST') {
       // the outer worker already checked the Google token and passes what it read
       const g = b.g;
@@ -196,7 +209,7 @@ export class Accounts {
 
   // every hour (cron): remind each device whose chosen hour it is, once a day, unless that player already played today
   async pushRun() {
-    const st = this.ctx.storage, v = await this.vapid(), subs = await st.list({ prefix: 'p:' });
+    const st = this.ctx.storage, v = await this.vapid(), subs = new Map([...await st.list({ prefix: 'p:' }), ...await st.list({ prefix: 'a:' })]);
     const key = await crypto.subtle.importKey('jwk', v.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
     const jwts = {}, now = Math.floor(Date.now() / 1000), stats = { due: 0, sent: 0, gone: 0, failed: 0 };
     const jwt = async aud => {
@@ -207,9 +220,10 @@ export class Accounts {
     };
     const due = [];
     for (const [k, p] of subs) {
-      const [, sub, game] = k.split(':'), t = localNow(p.tz);
+      const [kind, sub, game] = k.split(':'), t = localNow(p.tz);
       if (t.h !== p.hr || p.last === t.d) continue;
-      if (await st.get('h:' + sub + ':' + game + ':' + t.d)) continue;
+      // signed in: skip if the account saved tonight; signed out: the browser set last when it finished
+      if (kind === 'p' && await st.get('h:' + sub + ':' + game + ':' + t.d)) continue;
       due.push([k, p, t.d]);
     }
     stats.due = due.length;
@@ -234,10 +248,10 @@ export async function pushCron(env) {
   console.log('reminders', await r.text());
 }
 
-// routes: /api/auth/config, /api/auth/count, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key
+// routes: /api/auth/config, /api/auth/count, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key, /api/push/anon
 export async function accountRoute(req, env) {
   const path = new URL(req.url).pathname;
-  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/push)?|push\/key)$/.test(path)) return null;
+  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/push)?|push\/(key|anon))$/.test(path)) return null;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   const cid = env.GOOGLE_CLIENT_ID || '';
   if (path === '/api/auth/config') return out(req, { google: cid });

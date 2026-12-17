@@ -822,7 +822,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
   <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
   <p><b>If you sign in with Google</b> (optional, from Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync, only to show your stats on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Sleep log, which removes it and its stats from the server.</p>
-  <p><b>Daily reminder</b> (optional, for signed-in players): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Turn it off, sign out or delete your account and we drop them.</p>
+  <p><b>Daily reminder</b> (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
   <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
   <p class="tlab">Changes and law</p>
@@ -1322,7 +1322,7 @@ const dayBefore=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-1);return
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
 function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}
- if(s&&s.d===TODAY)return;const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}))}
+ if(s&&s.d===TODAY)return;const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}));remDone()}
 const untilNext=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n),hh=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return hh?`${hh}h ${mm}m`:`${mm}m`};
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let INSTALL=null,CBT=null;
@@ -1330,8 +1330,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}New prompts in <b id="cbT">${untilNext()}</b></p>`+
   (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">ADD TO HOME SCREEN</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
-  (VS||LIVE?'':'<p class="cb-p"><button class="howlink" id="cbP">☾ Count more sheep</button><button class="howlink" id="cbR">📅 Daily reminder</button></p>');
- const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');location.href='/reminder.ics'};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
+  (VS||LIVE?'':'<p class="cb-p"><button class="howlink" id="cbP">☾ Count more sheep</button><button class="howlink" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
+ const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 // ---------- your stats: accuracy by topic over time. Kept on this device; signing in with Google keeps them on every device ----------
 // bs-hist: { night: { p: total, r: [[topic, 1 if answered with an accepted answer else 0, 1], ...] } }, the first play of each night
@@ -1379,18 +1379,19 @@ function statsHtml(){const h=readHist(),nights=Object.keys(h).filter(d=>h[d]&&Ar
  return `<div class="st-top"><div><b>${nights.length}</b><span>${nights.length===1?'night':'nights'}</span></div><div><b>${tot[1]}</b><span>prompts</span></div><div><b>${pctOf(tot)}%</b><span>accepted answers</span></div></div>${trend}${sect('Nervous system')}${sect('Behavioral health')}${sect('Social sciences')}${chart}`}
 function acctHtml(){
  if(ACCT&&TOK())return `<details class="st-acct st-set"><summary>SETTINGS</summary><p>Signed in${ACCT.n?' as <b>'+esc(ACCT.n)+'</b>':''}${ACCT.e?' ('+esc(ACCT.e)+')':''}. Your stats follow you to any device or browser where you sign in.</p>${remHtml()}<div class="row"><button class="ghost" id="stOut">SIGN OUT</button><button class="ghost" id="stDel">DELETE ACCOUNT</button></div><p class="st-msg" id="stMsg"></p></details>`;
- if(ACFG&&ACFG.google)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>`;
- return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>`}
+ if(ACFG&&ACFG.google)return `<div class="st-acct"><p>These are saved in this browser only. Sign in to keep them on every device and browser.</p><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p></div>${remHtml()}`;
+ return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>${remHtml()}`}
 const signedIn=()=>!!(ACCT&&TOK());
 // the home button beside Count more sheep (Sign in until signed in, then Sleep log) opens the sign-in pitch when signed out, stats when signed in
 function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()?'SLEEP LOG':'SIGN IN';b.onclick=statsOpen}
 const GAME_ID='bs',GNAME='Black Sheep',REM_API='';
-// ---------- daily reminder: one notification a day at an hour the player picks, for signed-in players. The server sends an empty push and sw.js shows the note; it skips days already played ----------
+// ---------- daily reminder: one notification a day at an hour the player picks, signed in or not (signed out, the server keys it to this browser's push address). The server sends an empty push and sw.js shows the note; it skips days already played ----------
 const PUSH_OK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,REM_HRS=[7,8,9,12,17,18,19,20,21,22];
 const remHr=()=>{const h=+gget('remh');return REM_HRS.includes(h)?h:20},hrLab=h=>new Date(2000,0,1,h).toLocaleTimeString([],{hour:'numeric'});
+const remPath=()=>TOK()?'/api/me/push':'/api/push/anon',remTz=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 const u8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 function remHtml(){let b;
- if(!PUSH_OK)b=IOS&&!STANDALONE?`<p>On iPhone, reminders work once ${GNAME} is on your home screen: tap Share, then Add to Home Screen, open it from there and sign in.</p>`:`<p>This browser can't show reminders.</p>`;
+ if(!PUSH_OK)b=IOS&&!STANDALONE?`<p>On iPhone, reminders work once ${GNAME} is on your home screen: tap Share, then Add to Home Screen, then open it from there.</p>`:`<p>This browser can't show reminders.</p>`;
  else b=`<div class="rem-r"><label class="rem-c"><input type="checkbox" id="remOn"${gget('rem')==='1'?' checked':''}> Remind me at</label><select id="remH" aria-label="Reminder time">${REM_HRS.map(h=>`<option value="${h}"${h===remHr()?' selected':''}>${hrLab(h)}</option>`).join('')}</select></div><p class="rem-f">Once a day, only if you haven't played yet.</p>`;
  return `<div class="rem">${b}<p class="st-msg" id="remMsg"></p></div>`}
 async function remSave(on){const m=t=>{const x=$('remMsg');if(x)x.textContent=t};
@@ -1399,22 +1400,26 @@ async function remSave(on){const m=t=>{const x=$('remMsg');if(x)x.textContent=t}
   if(on){if(perm&&await perm!=='granted'){m('Notifications are blocked for this site. Allow them in your browser or phone settings, then try again.');return false}
    const k=(await (await fetch(REM_API+'/api/push/key')).json()).k;
    const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k)});
-   const r=await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',on:true})});
-   if(!r.ok)throw 0;gset('rem','1');m(`Reminder on for ${hrLab(remHr())}.`)}
-  else{const sub=await reg.pushManager.getSubscription();if(sub){try{await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})})}catch(e){}await sub.unsubscribe()}gdel('rem');m('Reminder off.')}
+   const r=await acctApi(remPath(),{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:remTz(),on:true,done:recToday()})});
+   if(!r.ok)throw 0;gset('rem','1');if(TOK())gdel('rema');else gset('rema','1');m(`Reminder on for ${hrLab(remHr())}.`)}
+  else{const sub=await reg.pushManager.getSubscription();if(sub){try{await acctApi(remPath(),{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})});if(gget('rema')==='1'&&TOK())await acctApi('/api/push/anon',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})})}catch(e){}await sub.unsubscribe()}gdel('rem');gdel('rema');m('Reminder off.')}
   return true}catch(e){m("Couldn't set the reminder right now. Try again later.");return false}}
 function remWire(){const c=$('remOn'),s=$('remH');if(!c)return;
  c.onchange=async()=>{c.disabled=true;const ok=await remSave(c.checked);if(!ok)c.checked=!c.checked;c.disabled=false};
  s.onchange=async()=>{gset('remh',s.value);if(c.checked)await remSave(true)}}
 // signing out stops this device's reminder; a push address can change, so a signed-in device sends its current one on each visit
-async function remStop(){if(PUSH_OK&&gget('rem')==='1'){try{const reg=await navigator.serviceWorker.getRegistration('/');const sub=reg&&await reg.pushManager.getSubscription();if(sub){await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})});await sub.unsubscribe()}}catch(e){}}gdel('rem')}
-async function remRefresh(){if(!PUSH_OK||!TOK()||gget('rem')!=='1')return;try{const reg=await navigator.serviceWorker.getRegistration('/'),sub=reg&&await reg.pushManager.getSubscription();
+async function remStop(){if(PUSH_OK&&gget('rem')==='1'){try{const reg=await navigator.serviceWorker.getRegistration('/');const sub=reg&&await reg.pushManager.getSubscription();if(sub){await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})});await sub.unsubscribe()}}catch(e){}}gdel('rem');gdel('rema')}
+async function remRefresh(){if(!PUSH_OK||gget('rem')!=='1')return;try{const reg=await navigator.serviceWorker.getRegistration('/'),sub=reg&&await reg.pushManager.getSubscription();
  if(!sub||Notification.permission!=='granted'){gdel('rem');return}
- await acctApi('/api/me/push',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',on:true})})}catch(e){}}
+ await acctApi(remPath(),{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:remTz(),on:true,done:recToday()})});
+ if(TOK()&&gget('rema')==='1'){await acctApi('/api/push/anon',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})});gdel('rema')}else if(!TOK())gset('rema','1')}catch(e){}}
+// a signed-out browser tells the server it finished tonight, so tonight's reminder is skipped (signed in, the account's saved night does that)
+const recToday=()=>{const s=readStreak();return !!(s&&s.d===TODAY)};
+async function remDone(){if(!PUSH_OK||TOK()||gget('rem')!=='1')return;try{const reg=await navigator.serviceWorker.getRegistration('/'),sub=reg&&await reg.pushManager.getSubscription();if(sub)await acctApi('/api/push/anon',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:remTz(),on:true,done:true})})}catch(e){}}
 setTimeout(remRefresh,3000);
 let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='SLEEP LOG';
- $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which topics you miss most, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Mood disorders</span><span class="st-bar"><i style="width:88%"></i></span><span class="st-v">88%<small>22/25</small></span></div><div class="st-row"><span class="st-n">Movement disorders</span><span class="st-bar"><i style="width:64%"></i></span><span class="st-v">64%<small>9/14</small></span></div><div class="st-row low"><span class="st-n">Sleep disorders</span><span class="st-bar"><i style="width:42%"></i></span><span class="st-v">42%<small>5/12</small></span></div></div><ul class="si-perks"><li>Accuracy by NBME topic, weakest first</li><li>Your points night by night</li><li>A daily reminder, if you want one</li><li>The same stats on your phone and laptop, here and on Constellation</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="howlink" id="stLocal">Not now, show stats from this browser</button></p></div>`:statsHtml()+acctHtml();
+ $('statBody').innerHTML=pitch?`<div class="si"><p class="si-lead">See which topics you miss most, night after night, on any device.</p><div class="si-demo" aria-hidden="true"><p class="si-tag">Example</p><div class="st-row"><span class="st-n">Mood disorders</span><span class="st-bar"><i style="width:88%"></i></span><span class="st-v">88%<small>22/25</small></span></div><div class="st-row"><span class="st-n">Movement disorders</span><span class="st-bar"><i style="width:64%"></i></span><span class="st-v">64%<small>9/14</small></span></div><div class="st-row low"><span class="st-n">Sleep disorders</span><span class="st-bar"><i style="width:42%"></i></span><span class="st-v">42%<small>5/12</small></span></div></div><ul class="si-perks"><li>Accuracy by NBME topic, weakest first</li><li>Your points night by night</li><li>The same stats on your phone and laptop, here and on Constellation</li></ul><div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p><p class="si-fine">Free. Google shares only your name and email with us, and you can delete your account anytime.</p><p class="si-alt"><button class="howlink" id="stLocal">Not now, show stats from this browser</button></p>${remHtml()}</div>`:statsHtml()+acctHtml();
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
