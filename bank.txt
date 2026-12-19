@@ -3903,3 +3903,1100 @@ DATE: 2026-12-19
 - Specific threats or an identified target | 1.5 | threats, specific threat, homicidal ideation, identified victim, stated intent
 - Mania | 1 | mania, manic, bipolar
 - Delusional jealousy (Othello syndrome) | 0.4 | othello syndrome, othello, morbid jealousy, delusional jealousy, pathological jealousy, jealousy | gunner
+
+Q: Name a clinical finding of an anterior cerebral artery (ACA) territory stroke.
+TOPIC: Cerebrovascular disease
+CASE: 71F, sudden deficit on the right after an episode of atrial fibrillation; the face is spared.
+PEARL: ACA infarcts cause contralateral leg-predominant weakness and sensory loss, with abulia, urinary incontinence and frontal release signs when the medial frontal lobe or both ACAs are involved.
+DATE: 2026-12-20
+- Contralateral leg weakness | 36 | leg weakness, lower extremity weakness, leg greater than arm weakness, leg paralysis, contralateral leg paresis, foot weakness, leg predominant weakness, lower limb weakness, crural monoparesis
+- Contralateral leg sensory loss | 14 | leg numbness, leg sensory loss, lower extremity sensory loss, leg sensory deficit, lower limb numbness, leg hypoesthesia
+- Urinary incontinence | 12 | incontinence, urinary incontinence, bladder incontinence, loss of bladder control, urge incontinence
+- Abulia | 9 | abulia, apathy, lack of initiative, akinetic mutism, avolition, amotivation, aboulia
+- Personality or behavior change (frontal) | 5 | personality change, disinhibition, frontal lobe syndrome, behavior change, frontal behavior, behavioral change
+- Grasp reflex (frontal release signs) | 4 | grasp reflex, frontal release signs, primitive reflexes, palmar grasp, groping
+- Transcortical motor aphasia | 4 | transcortical motor aphasia, transcortical aphasia, reduced verbal output
+- Gait apraxia | 3 | gait apraxia, magnetic gait, gait disturbance, frontal gait
+- Alien hand syndrome | 3 | alien hand, alien limb, anarchic hand, alien hand sign
+- Proximal arm or shoulder weakness | 2 | shoulder weakness, proximal arm weakness, shoulder shrug weakness
+- Left hand ideomotor apraxia (callosal) | 1.5 | callosal apraxia, left hand apraxia, ideomotor apraxia, sympathetic apraxia
+- Left hand agraphia or tactile anomia (callosal disconnection) | 1.5 | left hand agraphia, tactile anomia, callosal disconnection, disconnection syndrome
+- Paratonia (gegenhalten) | 1.5 | paratonia, gegenhalten
+- Utilization behavior | 1 | utilization behavior, utilization behaviour, imitation behavior
+- Diagonistic apraxia | 0.5 | diagonistic apraxia, intermanual conflict, inter manual conflict, diagnostic apraxia | gunner
+
+Q: Name a trigger of migraine attacks (dietary, hormonal, environmental or pharmacologic).
+TOPIC: Headache & neurologic pain
+CASE: 26F keeps a headache diary to see what precedes each attack.
+PEARL: Common migraine triggers are stress, menstruation, sleep disruption, skipped meals, alcohol and sensory stimuli; nitric oxide donors such as nitroglycerin, CGRP and phosphodiesterase inhibitors provoke attacks experimentally, which underpins current migraine pharmacology.
+DATE: 2026-12-20
+- Stress | 24 | stress, emotional stress, anxiety, let down stress, psychological stress, weekend headache
+- Menstruation (estrogen withdrawal) | 14 | menstruation, menses, period, menstrual, estrogen withdrawal, hormonal changes, menstrual cycle, hormones
+- Sleep deprivation or change in sleep | 12 | sleep deprivation, lack of sleep, poor sleep, oversleeping, sleep changes, irregular sleep, too much sleep, sleep disturbance
+- Skipped meals (fasting) | 8 | skipping meals, fasting, hunger, missed meals, hypoglycemia, not eating
+- Alcohol (red wine) | 8 | alcohol, red wine, wine, ethanol, beer
+- Bright or flickering light | 6 | bright light, light, flickering lights, glare, sunlight, screens, photic
+- Caffeine or caffeine withdrawal | 5 | caffeine, caffeine withdrawal, coffee
+- Dehydration | 4 | dehydration, not drinking water, low fluid intake
+- Weather or barometric pressure change | 3 | weather, barometric pressure, weather change, altitude, humidity
+- Chocolate | 2 | chocolate, cocoa
+- Aged cheese (tyramine) | 2 | cheese, tyramine, aged cheese
+- Strong odors or perfume | 2 | odors, smells, perfume, strong smells, odor
+- Oral contraceptives or estrogen therapy | 2 | oral contraceptives, birth control pills, ocp, combined hormonal contraceptives, estrogen therapy, hormone replacement
+- Monosodium glutamate | 1.5 | msg, monosodium glutamate
+- Nitrates or processed meats | 1.5 | nitrates, nitrites, processed meats, hot dogs, cured meats
+- Aspartame | 1 | aspartame, artificial sweetener
+- Nitroglycerin (glyceryl trinitrate) | 0.8 | nitroglycerin, glyceryl trinitrate, gtn, nitroglycerine, nitric oxide donor
+- Cilostazol (phosphodiesterase 3 inhibitor) | 0.4 | cilostazol, pde3 inhibitor, phosphodiesterase 3 inhibitor, pletal, cilostazole | gunner
+
+Q: Name a named incomplete spinal cord syndrome or classic spinal cord lesion pattern.
+TOPIC: Spine & spinal cord disorders
+CASE: 58M after neck trauma; the team localizes the deficit tract by tract.
+PEARL: Central cord syndrome (arms worse than legs after hyperextension) is the most common incomplete cord syndrome; Brown-Sequard gives ipsilateral weakness and proprioceptive loss with contralateral pain and temperature loss, and anterior cord syndrome spares the dorsal columns.
+DATE: 2026-12-20
+- Brown-Sequard syndrome (hemisection) | 30 | brown sequard, brown sequard syndrome, hemisection, cord hemisection, hemicord, brown sequard
+- Central cord syndrome | 20 | central cord, central cord syndrome, hyperextension injury
+- Anterior cord syndrome (anterior spinal artery) | 15 | anterior cord, anterior cord syndrome, anterior spinal artery syndrome, anterior spinal artery infarct, asa syndrome
+- Syringomyelia (cape-like sensory loss) | 8 | syringomyelia, syrinx, cape distribution, shawl sensory loss, cape like sensory loss
+- Cauda equina syndrome | 7 | cauda equina, cauda equina syndrome
+- Subacute combined degeneration | 5 | subacute combined degeneration, scd, b12 myelopathy, combined degeneration, dorsal column and corticospinal
+- Posterior cord syndrome | 4 | posterior cord, posterior cord syndrome, dorsal column syndrome, posterior column syndrome
+- Conus medullaris syndrome | 4 | conus medullaris, conus syndrome, conus medullaris syndrome
+- Tabes dorsalis | 3 | tabes dorsalis, tabes, tabetic, neurosyphilis
+- Complete transverse cord lesion (transverse myelitis) | 2 | transverse myelitis, complete cord lesion, transection, complete transection, cord transection
+- Spinal shock | 1.5 | spinal shock
+- Anterior horn cell pattern | 1 | anterior horn, anterior horn cell, motor neuron pattern, combined upper and lower motor neuron
+- Foix-Alajouanine syndrome | 0.5 | foix alajouanine, foix alajouanine syndrome, subacute necrotizing myelopathy, dural av fistula, dural arteriovenous fistula, foix | gunner
+
+Q: Name a clinical, imaging or skin finding of tuberous sclerosis complex.
+TOPIC: Congenital disorders
+CASE: 8-month-old with developmental regression; genetic testing finds a TSC2 variant.
+PEARL: Tuberous sclerosis (TSC1/TSC2, mTOR overactivation) causes hypomelanotic macules, facial angiofibromas, cortical tubers, subependymal giant cell astrocytomas, cardiac rhabdomyomas and renal angiomyolipomas; mTOR inhibitors such as everolimus shrink SEGAs and angiomyolipomas.
+DATE: 2026-12-20
+- Ash-leaf spots (hypomelanotic macules) | 22 | ash leaf, ash leaf spots, hypomelanotic macules, hypopigmented macules, ash leaf macules
+- Facial angiofibromas (adenoma sebaceum) | 14 | angiofibromas, facial angiofibromas, adenoma sebaceum, facial papules
+- Seizures or infantile spasms | 14 | seizures, epilepsy, infantile spasms, west syndrome
+- Cortical tubers | 9 | cortical tubers, tubers, cortical hamartomas
+- Shagreen patch | 7 | shagreen patch, shagreen
+- Cardiac rhabdomyoma | 6 | cardiac rhabdomyoma, rhabdomyoma, rhabdomyomas
+- Renal angiomyolipoma | 6 | angiomyolipoma, renal angiomyolipoma, kidney angiomyolipoma
+- Subependymal giant cell astrocytoma | 5 | sega, subependymal giant cell astrocytoma, giant cell astrocytoma
+- Subependymal nodules | 4 | subependymal nodules, candle guttering, calcified subependymal nodules
+- Intellectual developmental disorder or autism spectrum disorder | 4 | intellectual disability, intellectual developmental disorder, autism, autism spectrum disorder, developmental delay, mental retardation
+- Ungual fibromas (Koenen tumors) | 3 | ungual fibromas, periungual fibromas, koenen tumors, koenen
+- Lymphangioleiomyomatosis | 2 | lymphangioleiomyomatosis, lymphangiomyomatosis, pulmonary lam
+- Retinal hamartoma | 1.5 | retinal hamartoma, retinal astrocytic hamartoma, phakoma, retinal astrocytoma
+- Confetti skin lesions | 1 | confetti, confetti lesions, confetti skin lesions
+- Dental enamel pits | 1 | dental pits, enamel pits, dental enamel pits, pitting of enamel
+- Intraoral or gingival fibromas | 0.8 | gingival fibromas, intraoral fibromas, oral fibromas
+- Retinal achromic patch | 0.4 | retinal achromic patch, achromic patch, retinal hypopigmentation, achromic retinal patch | gunner
+
+Q: Name a long-acting injectable (depot) antipsychotic, by generic or brand name.
+TOPIC: Psychotic disorders
+CASE: 29M with schizophrenia, third relapse after stopping oral pills; the team discusses monthly injections.
+PEARL: Long-acting injectables cut relapse and rehospitalization in schizophrenia with poor adherence; olanzapine pamoate requires 3 hours of observation after each injection because of post-injection delirium/sedation syndrome.
+DATE: 2026-12-20
+- Haloperidol decanoate | 26 | haloperidol decanoate, haldol decanoate, haldol dec, haloperidol, haldol, haloperidol depot
+- Paliperidone palmitate | 20 | paliperidone, paliperidone palmitate, invega sustenna, invega trinza, invega hafyera, sustenna, trinza, erzofri
+- Aripiprazole monohydrate | 14 | aripiprazole, abilify maintena, maintena, abilify asimtufii, asimtufii, abilify depot
+- Risperidone long-acting injection | 12 | risperidone, risperdal consta, consta, perseris, uzedy, rykindo, risperidone microspheres
+- Fluphenazine decanoate | 12 | fluphenazine, fluphenazine decanoate, prolixin, prolixin decanoate
+- Aripiprazole lauroxil | 6 | aripiprazole lauroxil, aristada, aristada initio, lauroxil
+- Olanzapine pamoate | 6 | olanzapine, olanzapine pamoate, zyprexa relprevv, relprevv
+- Flupentixol decanoate | 1 | flupentixol, flupenthixol, depixol, flupentixol decanoate
+- Zuclopenthixol decanoate | 0.6 | zuclopenthixol, clopixol, zuclopenthixol decanoate, zuclopentixol | gunner
+- Pipotiazine palmitate | 0.4 | pipotiazine, pipothiazine, piportil, pipotiazine palmitate | gunner
+
+Q: Name a protective factor against suicide.
+TOPIC: Psychosocial disorders & behaviors
+CASE: 45M with depression seen after a breakup; the clinician weighs risk against what keeps the patient safe.
+PEARL: Protective factors such as social connectedness, responsibility for children, religious involvement, engagement in care and restricted access to lethal means lower but never cancel risk; lithium and clozapine carry specific antisuicidal evidence.
+DATE: 2026-12-20
+- Social support | 30 | social support, support system, friends, social connectedness, family support, connectedness, strong relationships, supportive family
+- Children in the home (responsibility to family) | 12 | children, kids, responsibility for children, parenthood, children at home, responsibility to family, having children
+- Religious faith or involvement | 10 | religion, religious, faith, spirituality, church, religious beliefs, moral objection to suicide
+- Reasons for living (hope, future plans) | 8 | reasons for living, hope, hopefulness, future orientation, future plans, optimism, sense of purpose
+- Restricted access to lethal means | 8 | means restriction, no firearms, no guns, restricting access to lethal means, lethal means restriction, locked guns, removing firearms
+- Engagement in mental health treatment | 8 | treatment, mental health care, access to care, therapy, engaged in treatment, therapeutic alliance, outpatient follow up
+- Pregnancy | 3 | pregnancy, pregnant
+- Employment | 3 | employment, job, employed, working
+- Problem-solving and coping skills | 3 | coping skills, problem solving, resilience, coping
+- Lithium treatment | 3 | lithium, lithium carbonate, lithobid
+- Safety plan | 3 | safety plan, safety planning, crisis plan, stanley brown
+- Marriage or partnership | 2 | married, marriage, spouse, partner
+- Clozapine treatment | 1.5 | clozapine, clozaril
+- Pet ownership | 1 | pets, pet, dog
+- Trace lithium in drinking water | 0.4 | lithium in drinking water, lithium in tap water, tap water lithium, water lithium, drinking water lithium | gunner
+
+Q: Name a component, technique or concept of cognitive processing therapy (CPT) or prolonged exposure (PE) therapy for PTSD.
+TOPIC: Anxiety disorders
+CASE: 31F, combat veteran with nightmares, starts a 12-session trauma-focused therapy.
+PEARL: CPT and PE are first-line trauma-focused therapies for PTSD: CPT targets stuck points (often about safety, trust, power, esteem and intimacy) with worksheets, while PE pairs imaginal exposure to the trauma memory with in vivo exposure to avoided situations.
+DATE: 2026-12-20
+- Imaginal exposure (recounting the trauma memory) | 22 | imaginal exposure, imaginal, revisiting the memory, retelling the trauma, recounting the trauma, trauma narrative
+- In vivo exposure | 18 | in vivo exposure, in vivo, real life exposure, exposure to reminders, approaching avoided situations
+- Stuck points | 12 | stuck points, stuck point, problematic beliefs, stuck beliefs
+- Cognitive restructuring (challenging questions) | 8 | cognitive restructuring, challenging beliefs, challenging questions, socratic questioning, challenging thoughts
+- Impact statement | 7 | impact statement, impact letter
+- Psychoeducation about PTSD | 6 | psychoeducation, education about ptsd, education about trauma, common reactions to trauma
+- Breathing retraining | 5 | breathing retraining, breathing, slow breathing, calm breathing
+- ABC worksheets | 4 | abc worksheet, abc worksheets, abc sheets
+- Exposure hierarchy with SUDS ratings | 4 | hierarchy, suds, subjective units of distress, fear hierarchy, exposure hierarchy
+- Listening to session recordings as homework | 3 | listening to recordings, recordings, audio recording, session recording, homework
+- Written trauma account | 3 | written account, trauma account, writing about the trauma, written trauma account
+- Five themes: safety, trust, power and control, esteem, intimacy | 3 | five themes, trust, power and control, esteem, intimacy, safety, safety trust power esteem intimacy
+- Processing after imaginal exposure | 2 | processing, post exposure processing, processing the exposure
+- Assimilation | 1.5 | assimilation, assimilated, assimilating
+- Hot spots (worst moments of the memory) | 1 | hot spots, hotspots, hot spot
+- Overaccommodation | 0.5 | overaccommodation, over accommodation, overaccommodated, over accommodating, overaccomodation | gunner
+
+Q: Name an epilepsy syndrome recognized by the ILAE (by its name or eponym).
+TOPIC: Seizures & paroxysmal disorders
+CASE: 15F; the neurologist reviews the EEG and seizure history to classify the epilepsy before choosing a drug.
+PEARL: Syndrome diagnosis guides therapy: valproate or levetiracetam for juvenile myoclonic epilepsy, ethosuximide for childhood absence epilepsy, ACTH or vigabatrin for infantile epileptic spasms, and no sodium-channel blockers in Dravet syndrome.
+DATE: 2026-12-21
+- Juvenile myoclonic epilepsy (Janz syndrome) | 22 | juvenile myoclonic epilepsy, jme, janz syndrome, janz, juvenile myoclonic
+- Childhood absence epilepsy | 18 | childhood absence epilepsy, absence epilepsy, cae, petit mal, absence seizures
+- Infantile epileptic spasms syndrome (West syndrome) | 14 | west syndrome, infantile spasms, infantile epileptic spasms syndrome, iess, hypsarrhythmia
+- Lennox-Gastaut syndrome | 13 | lennox gastaut, lennox gastaut syndrome, lgs, lennox
+- Dravet syndrome | 8 | dravet, dravet syndrome, severe myoclonic epilepsy of infancy, smei, scn1a
+- Self-limited epilepsy with centrotemporal spikes (benign rolandic epilepsy) | 7 | rolandic epilepsy, benign rolandic epilepsy, bects, selects, centrotemporal spikes, benign childhood epilepsy with centrotemporal spikes, rolandic
+- Mesial temporal lobe epilepsy with hippocampal sclerosis | 4 | mesial temporal lobe epilepsy, temporal lobe epilepsy, hippocampal sclerosis, mesial temporal sclerosis, mtle
+- Landau-Kleffner syndrome | 3 | landau kleffner, landau kleffner syndrome, acquired epileptic aphasia
+- Juvenile absence epilepsy | 2 | juvenile absence epilepsy, jae
+- Rasmussen syndrome | 2 | rasmussen, rasmussen encephalitis, rasmussen syndrome
+- Febrile infection-related epilepsy syndrome (FIRES) | 1.5 | fires, febrile infection related epilepsy syndrome
+- Epilepsy with myoclonic-atonic seizures (Doose syndrome) | 1.5 | doose, doose syndrome, myoclonic atonic epilepsy, myoclonic astatic epilepsy
+- Panayiotopoulos syndrome | 1.5 | panayiotopoulos, panayiotopoulos syndrome, self limited epilepsy with autonomic seizures
+- Epilepsy with generalized tonic-clonic seizures alone | 1.5 | generalized tonic clonic seizures alone, gtcs alone, grand mal on awakening
+- Ohtahara syndrome | 0.6 | ohtahara, ohtahara syndrome, early infantile epileptic encephalopathy, suppression burst, early infantile developmental and epileptic encephalopathy, otahara | gunner
+- Epilepsy with eyelid myoclonia (Jeavons syndrome) | 0.5 | jeavons, jeavons syndrome, eyelid myoclonia, eyelid myoclonia with absences, jeevons | gunner
+
+Q: Name an antimicrobial or adjunctive drug used to treat bacterial meningitis (empiric or pathogen-directed).
+TOPIC: Infections, immune & inflammatory
+CASE: 67M with fever, neck stiffness and confusion; blood cultures drawn, lumbar puncture pending.
+PEARL: Adults get vancomycin plus ceftriaxone (or cefotaxime), with ampicillin added for Listeria in those over 50 or immunocompromised, and dexamethasone given before or with the first antibiotic dose (benefit shown in pneumococcal meningitis).
+DATE: 2026-12-21
+- Ceftriaxone | 30 | ceftriaxone, rocephin, third generation cephalosporin, ceftriaxon
+- Vancomycin | 26 | vancomycin, vanc, vanco, vancomycine
+- Dexamethasone | 14 | dexamethasone, steroids, corticosteroids, decadron, dexamethason
+- Ampicillin | 12 | ampicillin, ampicilin
+- Cefotaxime | 4 | cefotaxime, claforan
+- Acyclovir (until HSV is excluded) | 3 | acyclovir, aciclovir, zovirax
+- Cefepime | 2 | cefepime, maxipime, fourth generation cephalosporin
+- Meropenem | 2 | meropenem, carbapenem, merrem
+- Penicillin G | 1.5 | penicillin, penicillin g, benzylpenicillin
+- Trimethoprim-sulfamethoxazole | 1.5 | tmp smx, bactrim, trimethoprim sulfamethoxazole, cotrimoxazole, septra
+- Rifampin | 1 | rifampin, rifampicin, rifadin
+- Moxifloxacin | 1 | moxifloxacin, fluoroquinolone, avelox
+- Ceftazidime | 1 | ceftazidime, fortaz
+- Gentamicin | 1 | gentamicin, aminoglycoside
+- Nafcillin or oxacillin | 1 | nafcillin, oxacillin
+- Chloramphenicol | 0.5 | chloramphenicol, chloromycetin, chloramphenicole | gunner
+- Intrathecal or intraventricular vancomycin | 0.4 | intrathecal vancomycin, intraventricular vancomycin, intrathecal antibiotics, intraventricular antibiotics | gunner
+
+Q: Name an inherited myopathy or muscular dystrophy.
+TOPIC: Neuromuscular disorders
+CASE: 11M, slowly progressive weakness; the CK is high and a muscle biopsy is planned.
+PEARL: Duchenne (absent dystrophin, X-linked) presents by age 5 with a Gowers sign and calf pseudohypertrophy; myotonic dystrophy type 1 (CTG repeat) is the most common adult muscular dystrophy and brings cataracts, frontal balding and cardiac conduction block.
+DATE: 2026-12-21
+- Duchenne muscular dystrophy | 34 | duchenne, duchenne muscular dystrophy, dmd, dystrophinopathy, duchene
+- Becker muscular dystrophy | 14 | becker, becker muscular dystrophy, bmd
+- Myotonic dystrophy | 14 | myotonic dystrophy, steinert disease, dm1, myotonic dystrophy type 1, dm2, proximal myotonic myopathy, myotonic
+- Facioscapulohumeral muscular dystrophy | 8 | facioscapulohumeral, fshd, landouzy dejerine, facioscapulohumeral dystrophy
+- Limb-girdle muscular dystrophy | 6 | limb girdle, limb girdle muscular dystrophy, lgmd, sarcoglycanopathy, dysferlinopathy, calpainopathy
+- Pompe disease (acid maltase deficiency) | 4 | pompe, acid maltase deficiency, glycogen storage disease type 2, gaa deficiency
+- McArdle disease | 4 | mcardle, mcardle disease, myophosphorylase deficiency, glycogen storage disease type 5
+- Emery-Dreifuss muscular dystrophy | 3 | emery dreifuss, emery dreifuss muscular dystrophy, edmd
+- Oculopharyngeal muscular dystrophy | 3 | oculopharyngeal, opmd, oculopharyngeal muscular dystrophy
+- Mitochondrial myopathy (MELAS, MERRF, CPEO) | 3 | mitochondrial myopathy, melas, merrf, kearns sayre, cpeo, mitochondrial
+- Congenital myopathy (nemaline, central core, centronuclear) | 2 | nemaline, nemaline myopathy, central core, central core disease, centronuclear, myotubular myopathy, congenital myopathy
+- Myotonia congenita (Thomsen disease) | 1.5 | myotonia congenita, thomsen disease, thomsen
+- Carnitine palmitoyltransferase II deficiency | 1.5 | cpt2 deficiency, cpt ii deficiency, carnitine palmitoyltransferase deficiency, cpt2
+- Periodic paralysis (muscle channelopathy) | 1 | hypokalemic periodic paralysis, periodic paralysis, hyperkalemic periodic paralysis
+- Bethlem myopathy (collagen VI) | 0.6 | bethlem, bethlem myopathy, collagen vi myopathy, collagen 6 myopathy, ullrich | gunner
+- Welander distal myopathy | 0.4 | welander, welander distal myopathy, tia1 myopathy, distal myopathy | gunner
+
+Q: Name a technique or component of cognitive behavioral therapy for psychosis (CBTp).
+TOPIC: Psychotic disorders
+CASE: 27M with schizophrenia still hears critical comments despite clozapine and wants help.
+PEARL: CBT for psychosis is recommended alongside medication for persistent positive symptoms; it builds a shared formulation, normalizes experiences and tests beliefs with behavioral experiments rather than confronting delusions head-on.
+DATE: 2026-12-21
+- Reality testing (evidence for and against beliefs) | 22 | reality testing, evidence for and against, examining evidence, weighing evidence, testing beliefs, belief modification
+- Normalizing psychotic experiences | 14 | normalizing, normalization, normalising, normalizing rationale, destigmatizing
+- Behavioral experiments | 12 | behavioral experiments, behavioural experiments, behavioral experiment, testing predictions
+- Psychoeducation | 10 | psychoeducation, education about psychosis, education
+- Coping strategies for voices (distraction, humming, focusing) | 8 | coping strategies, distraction, humming, headphones, focusing, coping with voices
+- Collaborative case formulation | 7 | formulation, case formulation, collaborative formulation, shared formulation, conceptualization
+- Generating alternative explanations | 6 | alternative explanations, alternative explanation, generating alternatives, other explanations
+- Relapse prevention plan | 5 | relapse prevention, relapse plan, early warning signs, relapse signature
+- Activity scheduling | 3 | activity scheduling, behavioral activation, scheduling activities
+- Reducing safety behaviors | 3 | safety behaviors, safety behaviours, dropping safety behaviors
+- Thought records | 3 | thought record, thought records, thought diary
+- Engagement and therapeutic alliance | 2 | engagement, therapeutic alliance, rapport, alliance
+- Social skills training | 1.5 | social skills training, social skills
+- Coping strategy enhancement | 0.6 | coping strategy enhancement, cse, tarrier | gunner
+- AVATAR therapy | 0.5 | avatar therapy, avatar, avatar dialogue, avatar therapy for voices | gunner
+
+Q: Name a symptom of antidepressant (SSRI or SNRI) discontinuation syndrome.
+TOPIC: Adverse effects of drugs
+CASE: 38F stopped paroxetine abruptly before a trip and felt awful two days later.
+PEARL: Discontinuation syndrome (FINISH: flu-like symptoms, insomnia, nausea, imbalance, sensory disturbances such as brain zaps, hyperarousal) is worst with short half-life drugs like paroxetine and venlafaxine and rare with fluoxetine; treat by restarting and tapering slowly.
+DATE: 2026-12-21
+- Dizziness or imbalance | 22 | dizziness, dizzy, imbalance, vertigo, lightheadedness, unsteadiness, disequilibrium
+- Brain zaps (electric shock sensations) | 18 | brain zaps, zaps, electric shocks, electric shock sensations, shock like sensations, paresthesias, brain shivers
+- Flu-like symptoms | 12 | flu like, flu like symptoms, malaise, myalgia, fatigue, chills, aches
+- Nausea or vomiting | 10 | nausea, vomiting, gi upset, diarrhea
+- Insomnia | 8 | insomnia, trouble sleeping, sleep disturbance
+- Irritability or agitation | 7 | irritability, agitation, irritable, restlessness
+- Anxiety | 6 | anxiety, anxious, nervousness, hyperarousal
+- Vivid dreams or nightmares | 4 | vivid dreams, nightmares, bad dreams, abnormal dreams
+- Headache | 3 | headache, headaches
+- Low mood or crying spells | 3 | low mood, crying, tearfulness, depressed mood, dysphoria
+- Sweating | 2 | sweating, diaphoresis
+- Tremor | 1.5 | tremor, shaking
+- Visual disturbances | 1 | visual disturbance, blurred vision, visual changes
+- Depersonalization | 1 | depersonalization, derealization, feeling unreal
+- Akathisia | 0.8 | akathisia
+- Withdrawal hypomania or mania | 0.5 | mania, hypomania, manic, hypomanic, withdrawal mania, antidepressant withdrawal mania | gunner
+
+Q: Name a medical, sensory or psychosocial condition that can mimic ADHD in a child.
+TOPIC: Childhood-onset disorders
+CASE: 7M, teacher reports poor focus and fidgeting; the pediatrician rules out other causes before diagnosing.
+PEARL: Before diagnosing ADHD, screen for vision and hearing deficits, sleep-disordered breathing, absence seizures, learning disorders, anxiety, trauma and thyroid disease; symptoms must be present in 2 or more settings and begin before age 12.
+DATE: 2026-12-21
+- Obstructive sleep apnea or sleep deprivation | 20 | sleep apnea, obstructive sleep apnea, osa, sleep deprivation, poor sleep, snoring, sleep disordered breathing, insufficient sleep
+- Absence seizures | 14 | absence seizures, absence epilepsy, seizures, petit mal, staring spells, epilepsy
+- Anxiety disorder | 12 | anxiety, anxiety disorder, generalized anxiety, separation anxiety
+- Hearing impairment | 10 | hearing loss, hearing impairment, deafness, hard of hearing
+- Vision problems | 8 | vision problems, poor vision, visual impairment, myopia, needs glasses
+- Specific learning disorder | 8 | learning disorder, learning disability, dyslexia, specific learning disorder, dyscalculia
+- Hyperthyroidism | 6 | hyperthyroidism, graves, thyrotoxicosis, overactive thyroid
+- Trauma, abuse or PTSD | 6 | trauma, abuse, ptsd, neglect, child abuse, adverse childhood experiences
+- Depression | 5 | depression, depressive disorder, major depressive disorder
+- Lead poisoning | 4 | lead, lead poisoning, lead toxicity
+- Iron deficiency anemia | 2 | iron deficiency, anemia, iron deficiency anemia
+- Fetal alcohol spectrum disorder | 2 | fetal alcohol, fetal alcohol syndrome, fasd, fetal alcohol spectrum
+- Intellectual developmental disorder | 2 | intellectual disability, intellectual developmental disorder, mental retardation, low iq
+- Hypoglycemia or poorly controlled diabetes | 1.5 | hypoglycemia, low blood sugar, diabetes
+- Medication side effect (antihistamines, albuterol, steroids) | 1.5 | medication side effect, antihistamines, albuterol, steroids, phenobarbital, medications
+- Generalized resistance to thyroid hormone | 0.5 | resistance to thyroid hormone, thyroid hormone resistance, refetoff syndrome, refetoff | gunner
+
+Q: Name a landmark legal case or legal standard in psychiatry (by its case or rule name).
+TOPIC: Medical ethics & law
+CASE: Resident preparing a forensic psychiatry lecture on landmark rulings.
+PEARL: Tarasoff (1976) created the duty to protect identifiable victims; Addington v. Texas set clear and convincing evidence as the standard for civil commitment; Dusky v. United States defines competence to stand trial; M'Naghten is the classic cognitive test for the insanity defense.
+DATE: 2026-12-21
+- Tarasoff v. Regents of the University of California | 40 | tarasoff, tarasoff case, duty to warn, duty to protect, tarasoff v regents, tarrasoff
+- M'Naghten rule | 16 | mnaghten, mcnaughton, m naghten, mcnaghten, mnaghten rule, mcnaughten
+- Dusky v. United States (competence to stand trial) | 10 | dusky, dusky v united states, dusky standard, competency to stand trial
+- Durham rule (product test) | 5 | durham, durham rule, product test
+- Addington v. Texas | 4 | addington, addington v texas, clear and convincing evidence
+- O'Connor v. Donaldson | 4 | oconnor v donaldson, donaldson, o connor v donaldson
+- American Law Institute (Model Penal Code) test | 3 | ali test, model penal code, american law institute
+- Rogers v. Commonwealth (right to refuse treatment) | 2 | rogers, rogers v commonwealth, rogers v okin, right to refuse treatment
+- Wyatt v. Stickney (right to treatment) | 2 | wyatt, wyatt v stickney, right to treatment
+- Irresistible impulse test | 2 | irresistible impulse
+- Jackson v. Indiana | 1.5 | jackson v indiana, jackson
+- Washington v. Harper | 1.5 | washington v harper, harper
+- Lake v. Cameron (least restrictive alternative) | 1.5 | lake v cameron, least restrictive alternative, least restrictive
+- Sell v. United States | 1.5 | sell v united states, sell
+- Kansas v. Hendricks | 1 | kansas v hendricks, hendricks
+- Olmstead v. L.C. | 1 | olmstead, olmstead v lc
+- Estelle v. Gamble | 1 | estelle v gamble, estelle
+- Zinermon v. Burch (capacity for voluntary admission) | 0.5 | zinermon, zinermon v burch, zinnermon | gunner
+
+Q: Name a cause of nontraumatic intracerebral hemorrhage.
+TOPIC: Cerebrovascular disease
+CASE: 74M with sudden headache, vomiting and left hemiparesis; CT shows a parenchymal bleed.
+PEARL: Hypertension (deep: basal ganglia, thalamus, pons, cerebellum) and cerebral amyloid angiopathy (lobar, older adults) are the leading causes; in young or normotensive patients look for AVMs, cavernomas, sympathomimetic drugs, venous thrombosis and coagulopathy.
+DATE: 2026-12-22
+- Hypertension | 34 | hypertension, high blood pressure, hypertensive hemorrhage, htn, chronic hypertension, hypertensive vasculopathy
+- Cerebral amyloid angiopathy | 18 | amyloid angiopathy, cerebral amyloid angiopathy, caa, amyloid, congophilic angiopathy
+- Anticoagulation or coagulopathy | 12 | anticoagulation, warfarin, coagulopathy, doacs, apixaban, rivaroxaban, blood thinners, heparin, thrombocytopenia, bleeding disorder
+- Arteriovenous malformation | 10 | avm, arteriovenous malformation, vascular malformation
+- Cocaine or amphetamines | 5 | cocaine, amphetamines, methamphetamine, sympathomimetics, stimulants
+- Hemorrhagic transformation of ischemic stroke | 3 | hemorrhagic transformation, hemorrhagic conversion, hemorrhagic infarct
+- Brain tumor (hemorrhagic metastasis) | 3 | tumor, brain tumor, hemorrhagic metastasis, metastases, glioblastoma, melanoma metastasis
+- Cavernous malformation (cavernoma) | 3 | cavernoma, cavernous malformation, cavernous angioma, cavernous hemangioma
+- Cerebral venous sinus thrombosis | 2 | venous sinus thrombosis, cvst, cerebral venous thrombosis, venous thrombosis
+- Ruptured aneurysm | 2 | aneurysm, ruptured aneurysm, berry aneurysm, mycotic aneurysm
+- Thrombolytics (alteplase or tenecteplase) | 2 | thrombolysis, tpa, alteplase, tenecteplase, thrombolytics
+- Moyamoya disease | 1.5 | moyamoya, moya moya
+- Vasculitis | 1 | vasculitis, cns vasculitis, primary angiitis
+- Reversible cerebral vasoconstriction syndrome | 1 | rcvs, reversible cerebral vasoconstriction, call fleming
+- Infective endocarditis (septic emboli) | 1 | endocarditis, septic emboli, infective endocarditis
+- Liver failure | 1 | liver failure, cirrhosis, liver disease
+- Phenylpropanolamine | 0.5 | phenylpropanolamine, phenylpropanolamin, ppa | gunner
+- Hereditary cerebral hemorrhage with amyloidosis, Dutch type | 0.4 | dutch type, dutch type amyloid angiopathy, hereditary cerebral hemorrhage with amyloidosis, dutch type caa, hchwa d, hchwa | gunner
+
+Q: Name a symptom, sign or lab finding of giant cell (temporal) arteritis.
+TOPIC: Headache & neurologic pain
+CASE: 76F, three weeks of malaise; the clinician wants to start steroids the same day.
+PEARL: Suspect GCA in anyone over 50 with new headache, jaw claudication, scalp tenderness or visual symptoms; start high-dose glucocorticoids immediately without waiting for the temporal artery biopsy, because arteritic anterior ischemic optic neuropathy causes permanent blindness.
+DATE: 2026-12-22
+- New headache | 22 | headache, new headache, temporal headache
+- Jaw claudication | 18 | jaw claudication, jaw pain with chewing, jaw pain
+- Elevated ESR or CRP | 14 | esr, crp, elevated esr, elevated crp, sed rate, inflammatory markers, erythrocyte sedimentation rate, c reactive protein
+- Vision loss (anterior ischemic optic neuropathy) | 12 | vision loss, blindness, amaurosis fugax, aion, anterior ischemic optic neuropathy, visual loss, monocular vision loss, blurry vision
+- Scalp tenderness | 8 | scalp tenderness, tender scalp, pain combing hair, tender temporal artery
+- Polymyalgia rheumatica symptoms | 6 | polymyalgia rheumatica, pmr, shoulder stiffness, hip girdle stiffness, proximal stiffness
+- Abnormal temporal artery (nodular, pulseless) | 4 | thickened temporal artery, nodular temporal artery, absent temporal pulse, pulseless temporal artery, beaded temporal artery
+- Fever, weight loss or fatigue | 4 | fever, weight loss, constitutional symptoms, night sweats, fatigue
+- Diplopia | 3 | diplopia, double vision
+- Thrombocytosis | 2 | thrombocytosis, high platelets, elevated platelets
+- Normocytic anemia | 2 | anemia, normocytic anemia, anemia of chronic disease
+- Halo sign on temporal artery ultrasound | 1.5 | halo sign, ultrasound halo, halo
+- Arm claudication or unequal arm pressures (large-vessel GCA) | 1.5 | arm claudication, unequal blood pressures, aortitis, large vessel vasculitis, subclavian stenosis
+- Tongue claudication | 1 | tongue claudication, tongue pain
+- Elevated interleukin-6 | 0.6 | il 6, interleukin 6
+- Tongue or scalp necrosis | 0.4 | tongue necrosis, scalp necrosis, lingual necrosis, scalp gangrene, tongue gangrene | gunner
+
+Q: Name a medication used to treat the motor symptoms of Parkinson disease.
+TOPIC: Movement disorders
+CASE: 66M with a resting tremor and slowness that now interfere with work.
+PEARL: Levodopa-carbidopa is the most effective symptomatic therapy; dopamine agonists and MAO-B inhibitors can delay it in younger patients, while COMT inhibitors, istradefylline and apomorphine treat OFF periods once motor fluctuations appear.
+DATE: 2026-12-22
+- Carbidopa-levodopa | 40 | levodopa, carbidopa, sinemet, carbidopa levodopa, l dopa, ldopa, rytary, duopa, levadopa, vyalev, foslevodopa, crexont
+- Pramipexole | 10 | pramipexole, mirapex
+- Ropinirole | 8 | ropinirole, requip
+- Dopamine agonists (class) | 6 | dopamine agonist, dopamine agonists, da agonist
+- Selegiline | 5 | selegiline, eldepryl, zelapar
+- Rasagiline | 5 | rasagiline, azilect
+- Amantadine | 5 | amantadine, symmetrel, gocovri
+- Entacapone | 4 | entacapone, comtan, stalevo
+- MAO-B inhibitors (class) | 3 | mao b inhibitor, maob inhibitor, mao b inhibitors, monoamine oxidase b inhibitor
+- Trihexyphenidyl | 3 | trihexyphenidyl, artane
+- Benztropine | 2 | benztropine, cogentin
+- Rotigotine | 2 | rotigotine, neupro
+- Apomorphine | 2 | apomorphine, apokyn, kynmobi
+- COMT inhibitors (class) | 1.5 | comt inhibitor, comt inhibitors, catechol o methyltransferase inhibitor
+- Anticholinergics (class) | 1 | anticholinergic, anticholinergics
+- Safinamide | 1 | safinamide, xadago
+- Tolcapone | 1 | tolcapone, tasmar
+- Inhaled levodopa | 0.8 | inbrija, inhaled levodopa
+- Istradefylline | 0.5 | istradefylline, nourianz, adenosine a2a antagonist, a2a antagonist | gunner
+- Opicapone | 0.5 | opicapone, ongentys | gunner
+
+Q: Name a symptom or sign of concussion (mild traumatic brain injury).
+TOPIC: Trauma & increased ICP
+CASE: 16M took a helmet-to-helmet hit in a football game and is pulled from play.
+PEARL: Concussion is a clinical diagnosis with a normal CT in most cases; remove the athlete from play that day, allow brief relative rest, then a graded return to school before sport, with no return while symptomatic because of second impact syndrome.
+DATE: 2026-12-22
+- Headache | 26 | headache, head pain
+- Confusion or disorientation | 12 | confusion, disorientation, confused, dazed, foggy, mental fog, feeling in a fog
+- Dizziness or balance problems | 12 | dizziness, balance problems, imbalance, unsteadiness, vertigo, ataxia
+- Amnesia (retrograde or anterograde) | 10 | amnesia, memory loss, retrograde amnesia, anterograde amnesia, posttraumatic amnesia, forgetfulness
+- Nausea or vomiting | 7 | nausea, vomiting
+- Loss of consciousness | 6 | loss of consciousness, loc, knocked out, passed out, blacked out
+- Difficulty concentrating | 5 | difficulty concentrating, poor concentration, inattention, slowed thinking, cognitive slowing
+- Light or noise sensitivity | 5 | photophobia, phonophobia, light sensitivity, noise sensitivity, sensitivity to light
+- Blurred or double vision | 3 | blurred vision, double vision, diplopia, visual disturbance
+- Fatigue or drowsiness | 3 | fatigue, drowsiness, sleepiness, tiredness
+- Irritability or emotional lability | 3 | irritability, emotional lability, mood changes, emotional
+- Sleep disturbance | 2 | insomnia, sleep disturbance, sleeping more, sleep changes
+- Slurred speech | 1.5 | slurred speech, dysarthria
+- Tinnitus | 1 | tinnitus, ringing in ears
+- Impact seizure | 1 | impact seizure, posttraumatic seizure, convulsion, seizure
+- Convergence insufficiency (receded near point of convergence) | 0.6 | convergence insufficiency, near point of convergence, receded near point of convergence, convergence | gunner
+- Posttraumatic anosmia | 0.5 | anosmia, loss of smell, olfactory dysfunction, hyposmia, posttraumatic anosmia | gunner
+
+Q: Name a principle, procedure or format of contingency management for substance use disorders.
+TOPIC: Substance use disorders
+CASE: 35M with methamphetamine use disorder; no medication is FDA approved, so the clinic offers a behavioral program.
+PEARL: Contingency management, tangible rewards for objectively verified abstinence, has the strongest evidence of any treatment for stimulant use disorder; rewards work best when immediate, escalate with consecutive negative tests and reset after a positive one.
+DATE: 2026-12-22
+- Vouchers or cash rewards for abstinence | 26 | vouchers, voucher, cash, money, gift cards, monetary incentives, financial incentives, rewards, incentives
+- Urine drug testing to verify abstinence | 18 | urine drug screen, urine testing, urine drug testing, uds, drug testing, objective verification, breathalyzer
+- Positive reinforcement | 14 | positive reinforcement, reinforcement, operant conditioning, reward desired behavior
+- Prize-based draws (fishbowl method) | 8 | prize draw, prizes, fishbowl, fish bowl, prize based, lottery, prize based incentives
+- Escalating reinforcement schedule | 7 | escalating, escalating schedule, escalating rewards, increasing rewards, escalating reinforcement
+- Reset after a positive test | 6 | reset, resetting, reset contingency, reset to baseline
+- Immediate delivery of the reward | 6 | immediate reinforcement, immediate reward, immediacy
+- Clearly defined target behavior | 4 | target behavior, defined target behavior, specific goal
+- Frequent testing schedule | 3 | frequent testing, frequent monitoring, twice weekly testing
+- Privileges such as take-home methadone doses | 3 | take home doses, take homes, clinic privileges, privileges
+- Bonuses for consecutive negative samples | 2 | bonus, bonuses, consecutive negative samples
+- Shaping (rewarding successive approximations) | 1.5 | shaping, successive approximations
+- Abstinence-contingent housing | 1 | abstinence contingent housing, contingent housing
+- Therapeutic workplace (abstinence-contingent employment) | 0.5 | therapeutic workplace, abstinence contingent employment, contingent employment, employment based reinforcement, abstinence reinforced employment | gunner
+
+Q: Name a common obsession or compulsion theme in obsessive-compulsive disorder.
+TOPIC: Anxiety disorders
+CASE: 23F spends three hours a day on unwanted thoughts and the acts that relieve them and is late for every class.
+PEARL: OCD symptoms cluster into contamination and washing, harm and checking, symmetry and ordering, and taboo thoughts with mental rituals; first-line treatment is exposure and response prevention and/or an SSRI, often at higher doses than for depression.
+DATE: 2026-12-22
+- Contamination with washing or cleaning | 30 | contamination, washing, hand washing, cleaning, germs, fear of germs, handwashing, excessive washing
+- Checking (doubt about harm) | 20 | checking, checking locks, checking the stove, doubt, pathological doubt, rechecking
+- Symmetry, ordering or arranging | 12 | symmetry, ordering, arranging, just right, exactness, order, evenness
+- Harm or aggressive obsessions | 8 | harm, harming others, aggressive obsessions, fear of harming, violent thoughts, harm obsessions
+- Counting | 6 | counting, numbers
+- Religious obsessions (scrupulosity) | 6 | scrupulosity, religious, religious obsessions, blasphemy, fear of sinning
+- Sexual or taboo obsessions | 4 | sexual obsessions, taboo thoughts, unacceptable thoughts, sexual thoughts, taboo
+- Repeating actions | 3 | repeating, repetition, redoing, repeating actions
+- Reassurance seeking | 3 | reassurance seeking, asking for reassurance, reassurance
+- Mental rituals (praying, neutralizing) | 3 | mental rituals, neutralizing, praying, mental compulsions
+- Hoarding or saving | 2 | hoarding, saving, collecting
+- Fear of illness (somatic obsessions) | 1.5 | somatic obsessions, fear of illness, health obsessions
+- Moral scrupulosity | 1 | moral scrupulosity, moral obsessions, fear of lying
+- Sexual orientation obsessions | 1 | sexual orientation obsessions, hocd, orientation doubts
+- Relationship obsessions (relationship OCD) | 0.5 | relationship ocd, rocd, relationship obsessions, partner doubts, relationship doubts | gunner
+
+Q: Name a medical or neurologic condition (not a drug) that can cause secondary mania.
+TOPIC: Mood disorders
+CASE: 63M with no psychiatric history develops pressured speech and grandiosity over a week.
+PEARL: New mania after age 50 or with atypical features demands a medical workup: right-hemisphere stroke, tumors, MS, HIV, neurosyphilis, hyperthyroidism, Cushing syndrome and TBI are classic secondary causes.
+DATE: 2026-12-22
+- Hyperthyroidism | 22 | hyperthyroidism, thyrotoxicosis, graves disease, graves, overactive thyroid, thyroid storm
+- Stroke (right hemisphere) | 12 | stroke, right hemisphere stroke, cva, right frontal stroke, thalamic stroke, cerebrovascular
+- Brain tumor | 10 | brain tumor, tumor, frontal tumor, mass lesion, glioma, meningioma
+- Traumatic brain injury | 8 | tbi, traumatic brain injury, head injury, head trauma
+- Cushing syndrome | 8 | cushing, cushings, cushing syndrome, hypercortisolism
+- Multiple sclerosis | 7 | ms, multiple sclerosis
+- HIV infection | 6 | hiv, aids, hiv associated mania
+- Neurosyphilis | 5 | neurosyphilis, syphilis, general paresis
+- Epilepsy (temporal lobe) | 4 | epilepsy, seizures, temporal lobe epilepsy, postictal
+- Systemic lupus erythematosus | 3 | lupus, sle, neuropsychiatric lupus
+- Frontotemporal dementia | 3 | ftd, frontotemporal dementia, dementia
+- Huntington disease | 2 | huntington, huntingtons, huntington disease
+- Vitamin B12 deficiency | 2 | b12, b12 deficiency, cobalamin, pernicious anemia
+- Encephalitis (including anti-NMDA receptor) | 2 | encephalitis, anti nmda, nmda receptor encephalitis, herpes encephalitis
+- Wilson disease | 1.5 | wilson, wilson disease, hepatolenticular degeneration
+- Uremia | 1 | uremia, renal failure
+- Neurocysticercosis | 0.5 | neurocysticercosis, cysticercosis, taenia solium, neurocisticercosis | gunner
+- Fahr disease (primary familial brain calcification) | 0.4 | fahr, fahr disease, fahrs disease, primary familial brain calcification, basal ganglia calcification, idiopathic basal ganglia calcification | gunner
+
+Q: Name a nonepileptic condition that can mimic an epileptic seizure.
+TOPIC: Seizures & paroxysmal disorders
+CASE: 19F had a brief spell of unresponsiveness; the neurologist reviews a phone video before ordering an EEG.
+PEARL: Syncope is the most common seizure mimic, and the brief myoclonic jerks of convulsive syncope often lead to misdiagnosis; functional seizures, migraine aura, TIA, parasomnias and hypoglycemia are other common mimics.
+DATE: 2026-12-23
+- Syncope (convulsive syncope) | 32 | syncope, fainting, vasovagal, convulsive syncope, vasovagal syncope, cardiac syncope, faint
+- Functional seizures | 20 | functional seizures, psychogenic nonepileptic seizures, pnes, pseudoseizures, nonepileptic seizures, dissociative seizures, psychogenic seizures
+- Migraine with aura | 6 | migraine, migraine aura, complicated migraine, hemiplegic migraine
+- Transient ischemic attack | 6 | tia, transient ischemic attack, mini stroke
+- Hypoglycemia | 6 | hypoglycemia, low blood sugar
+- Cardiac arrhythmia | 6 | arrhythmia, long qt, heart block, stokes adams, cardiac arrhythmia, ventricular tachycardia
+- Parasomnia (sleep terrors, REM sleep behavior disorder) | 5 | parasomnia, night terrors, sleep terrors, rem sleep behavior disorder, sleepwalking, rbd
+- Panic attack | 5 | panic attack, panic, panic disorder, hyperventilation
+- Breath-holding spells | 3 | breath holding, breath holding spells, cyanotic spells
+- Transient global amnesia | 2 | transient global amnesia, tga
+- Narcolepsy with cataplexy | 2 | cataplexy, narcolepsy
+- Movement disorders (tics, paroxysmal dyskinesia) | 2 | tics, paroxysmal dyskinesia, paroxysmal kinesigenic dyskinesia, movement disorder
+- Rigors | 1.5 | rigors, shivering, chills
+- Shuddering attacks | 1 | shuddering attacks, shuddering
+- Hyperekplexia | 0.6 | hyperekplexia, startle disease, exaggerated startle, stiff baby syndrome, hyperekplaxia | gunner
+- Sandifer syndrome | 0.5 | sandifer, sandifer syndrome, reflux torticollis, sandiffer | gunner
+
+Q: Name a cause of an abducens (sixth cranial) nerve palsy.
+TOPIC: Cranial & peripheral nerve disorders
+CASE: 58M with horizontal double vision worse at distance; one eye will not turn outward.
+PEARL: An isolated sixth nerve palsy in an older adult with vascular risk factors is usually microvascular and recovers within 3 months; papilledema with sixth nerve palsy signals raised ICP (a false localizing sign) and needs urgent imaging.
+DATE: 2026-12-23
+- Microvascular ischemia (diabetes, hypertension) | 30 | diabetes, microvascular, ischemia, diabetic, hypertension, vasculopathic, microvascular ischemia, diabetic neuropathy
+- Raised intracranial pressure (false localizing sign) | 22 | increased icp, raised icp, intracranial hypertension, idiopathic intracranial hypertension, pseudotumor cerebri, iih, false localizing sign, elevated intracranial pressure, hydrocephalus
+- Tumor (clivus chordoma, meningioma, metastasis) | 10 | tumor, chordoma, clivus tumor, meningioma, brain tumor, nasopharyngeal carcinoma, metastasis
+- Head trauma | 7 | trauma, head trauma, head injury, tbi
+- Cavernous sinus thrombosis or lesion | 6 | cavernous sinus, cavernous sinus thrombosis, carotid cavernous fistula, cavernous sinus syndrome
+- Multiple sclerosis | 4 | ms, multiple sclerosis, demyelination
+- Wernicke encephalopathy | 4 | wernicke, wernicke encephalopathy, thiamine deficiency
+- Aneurysm | 3 | aneurysm, basilar aneurysm, cavernous carotid aneurysm
+- Pontine stroke | 3 | pontine stroke, brainstem stroke, pontine infarct, stroke
+- Giant cell arteritis | 2 | giant cell arteritis, temporal arteritis, gca
+- Low CSF pressure (after lumbar puncture or CSF leak) | 2 | lumbar puncture, post lp, low csf pressure, intracranial hypotension, csf leak, spontaneous intracranial hypotension
+- Infection or meningitis (including Lyme) | 2 | meningitis, lyme, infection, basilar meningitis
+- Mobius syndrome | 1.5 | mobius, moebius, mobius syndrome
+- Benign postviral sixth nerve palsy of childhood | 1 | postviral, benign sixth nerve palsy of childhood, post viral
+- Gradenigo syndrome (petrous apicitis) | 0.5 | gradenigo, gradenigo syndrome, petrous apicitis, petrositis, gradenigos | gunner
+
+Q: Name a risk factor for Alzheimer disease or major neurocognitive disorder (dementia), genetic or modifiable.
+TOPIC: Degenerative & amnestic disorders
+CASE: 59F asks about personal risk after a parent was diagnosed with a neurocognitive disorder.
+PEARL: Age and APOE e4 are the strongest risk factors, and Down syndrome brings near-universal early Alzheimer pathology; the 2024 Lancet Commission lists 14 modifiable factors, including hearing loss, high LDL, hypertension, diabetes, smoking, inactivity, depression, social isolation, untreated vision loss and air pollution.
+DATE: 2026-12-23
+- Advanced age | 28 | age, older age, aging, advanced age, elderly, increasing age
+- APOE e4 allele | 20 | apoe4, apoe, apoe e4, apolipoprotein e4, apoe epsilon 4, e4 allele
+- Family history | 8 | family history, first degree relative, genetics, positive family history
+- Down syndrome (trisomy 21) | 7 | down syndrome, trisomy 21, downs syndrome
+- Hypertension | 4 | hypertension, high blood pressure, midlife hypertension
+- Diabetes mellitus | 4 | diabetes, type 2 diabetes, insulin resistance
+- Hearing loss | 3 | hearing loss, hearing impairment, deafness
+- Low education | 3 | low education, less education, low educational attainment, low cognitive reserve
+- Smoking | 3 | smoking, tobacco, cigarettes
+- Traumatic brain injury | 3 | tbi, head injury, traumatic brain injury, head trauma, concussions
+- Physical inactivity | 2 | physical inactivity, sedentary lifestyle, lack of exercise, sedentary
+- Depression | 2 | depression, late life depression, depressive
+- Obesity | 1.5 | obesity, overweight, midlife obesity
+- Social isolation | 1.5 | social isolation, loneliness, isolation
+- Excessive alcohol use | 1.5 | alcohol, heavy drinking, alcohol use disorder
+- High LDL cholesterol | 1.5 | high ldl, hyperlipidemia, high cholesterol, ldl cholesterol, dyslipidemia
+- Female sex | 1.5 | female, female sex, female gender, being female
+- Untreated vision loss | 1 | vision loss, visual impairment, poor vision
+- Air pollution | 1 | air pollution, pm2 5, particulate matter
+- PSEN1, PSEN2 or APP mutation | 1 | psen1, presenilin, presenilin 1, psen2, app mutation, amyloid precursor protein
+- Periodontitis | 0.4 | periodontitis, periodontal disease, gum disease, porphyromonas gingivalis, p gingivalis | gunner
+
+Q: Name a principle, phase or technique of family-based treatment (Maudsley approach) for adolescent anorexia nervosa.
+TOPIC: Eating & impulse control disorders
+CASE: 14F with restrictive eating and a BMI at the 3rd percentile is medically stable for outpatient care.
+PEARL: Family-based treatment is first line for adolescents with anorexia nervosa: parents take charge of refeeding in phase 1, control returns gradually to the adolescent in phase 2, and phase 3 addresses normal adolescent development.
+DATE: 2026-12-23
+- Parents take charge of refeeding (phase 1) | 30 | parental control of eating, parents in charge, parents feed, parental refeeding, parents control meals, weight restoration, refeeding, parent led refeeding
+- Family meal session | 14 | family meal, family picnic, picnic, family lunch, therapeutic meal
+- Externalizing the illness | 12 | externalization, externalizing, separating the illness from the child, illness as separate, externalising
+- Returning control of eating to the adolescent (phase 2) | 10 | returning control, return control to adolescent, gradual return of control, phase 2
+- Agnostic stance (no blame on the family) | 7 | agnostic, no blame, not blaming parents, nonjudgmental, agnostic view, blame free
+- Weekly weighing at each session | 6 | weighing, weekly weights, weigh in, weekly weighing
+- Addressing adolescent development (phase 3) | 5 | adolescent issues, adolescent development, phase 3, identity
+- Sibling support | 4 | siblings, sibling support, involving siblings
+- Psychoeducation on medical risks | 4 | psychoeducation, education, medical risks
+- Empowering parents | 3 | empowering parents, parental empowerment, empowerment
+- Uniting the parents (parental alliance) | 1.5 | parental alliance, united front, parental consistency
+- Multi-family therapy | 1.5 | multifamily therapy, multi family therapy, multiple family group, multifamily group
+- Parent-focused treatment (separated family therapy) | 0.5 | parent focused treatment, pft, separated family therapy, parent focused | gunner
+
+Q: Name a sign or symptom of opioid intoxication or overdose.
+TOPIC: Substance use disorders
+CASE: 24M found unresponsive in a public restroom; bystanders call 911.
+PEARL: The classic triad is miosis, respiratory depression and decreased consciousness; give naloxone titrated to breathing, and remember that fentanyl analogues may need repeated doses while tramadol and meperidine can cause seizures.
+DATE: 2026-12-23
+- Respiratory depression | 28 | respiratory depression, slow breathing, apnea, hypoventilation, bradypnea, decreased respiratory rate, not breathing
+- Pinpoint pupils (miosis) | 26 | miosis, pinpoint pupils, constricted pupils, small pupils, myosis
+- Decreased consciousness or sedation | 14 | sedation, coma, drowsiness, somnolence, lethargy, decreased consciousness, cns depression, nodding off
+- Euphoria | 6 | euphoria, euphoric, feeling high
+- Bradycardia | 4 | bradycardia, slow heart rate
+- Hypotension | 4 | hypotension, low blood pressure
+- Constipation or decreased bowel sounds | 3 | constipation, decreased bowel sounds, hypoactive bowel sounds
+- Cyanosis or hypoxia | 3 | cyanosis, hypoxia, blue lips, hypoxemia
+- Hypothermia | 2 | hypothermia, low temperature
+- Slurred speech | 2 | slurred speech
+- Nausea or vomiting | 2 | nausea, vomiting
+- Pruritus or flushing | 1.5 | pruritus, itching, flushing, histamine release
+- Noncardiogenic pulmonary edema | 1.5 | pulmonary edema, noncardiogenic pulmonary edema, frothy sputum
+- Urinary retention | 1 | urinary retention
+- Seizures (tramadol or meperidine) | 1 | seizures, seizure
+- Track marks | 1 | track marks, needle marks
+- Chest wall rigidity (wooden chest syndrome) | 0.5 | wooden chest, wooden chest syndrome, chest wall rigidity, muscle rigidity, fentanyl rigidity | gunner
+
+Q: Name a risk factor for developing PTSD after a traumatic event.
+TOPIC: Anxiety disorders
+CASE: 30M survived a highway crash; the trauma team wonders who will go on to lasting symptoms.
+PEARL: Trauma severity, peritraumatic dissociation, poor social support afterward and prior trauma or psychiatric illness predict PTSD; female patients have about twice the lifetime risk, and early trauma-focused CBT (not single-session debriefing) helps those with acute stress disorder.
+DATE: 2026-12-23
+- Severity or type of trauma (interpersonal violence, injury) | 20 | trauma severity, severe trauma, interpersonal violence, assault, sexual assault, life threat, severity of trauma, injury
+- Lack of social support | 16 | lack of social support, poor social support, no social support, isolation, social isolation
+- Prior trauma or childhood adversity | 16 | prior trauma, childhood trauma, childhood abuse, previous trauma, adverse childhood experiences, aces, history of trauma
+- Female sex | 10 | female, female sex, female gender, being female
+- Preexisting psychiatric illness (depression, anxiety) | 9 | psychiatric history, prior psychiatric illness, depression, anxiety, preexisting mental illness, mental illness
+- Peritraumatic dissociation | 7 | dissociation, peritraumatic dissociation, dissociating during trauma
+- Acute stress disorder | 5 | acute stress disorder, acute stress reaction
+- Family history of psychiatric illness | 3 | family history, family psychiatric history
+- Substance use | 3 | substance use, alcohol, substance use disorder
+- Low socioeconomic status or education | 3 | low socioeconomic status, low ses, poverty, low education
+- Young age at the time of trauma | 2 | young age, younger age, youth
+- Ongoing life stress after the trauma | 2 | ongoing stress, subsequent stressors, life stress
+- Traumatic brain injury | 1.5 | tbi, traumatic brain injury, head injury
+- Elevated heart rate soon after the trauma | 1 | tachycardia, elevated heart rate, high heart rate
+- Low cortisol in the acute aftermath | 1 | low cortisol, hypocortisolism
+- Smaller hippocampal volume (pre-existing) | 0.5 | small hippocampus, smaller hippocampal volume, hippocampal volume, small hippocampal volume, hippocampal atrophy | gunner
+- FKBP5 gene variant | 0.4 | fkbp5, fkbp5 polymorphism, fkbp 5, fkbp5 gene | gunner
+
+Q: Name a medical condition or medication that raises the risk of ECT or must be addressed before it (a relative contraindication).
+TOPIC: Adverse effects of drugs
+CASE: 72M with psychotic depression is referred for ECT; the anesthesia consult reviews the chart.
+PEARL: ECT has no absolute contraindications, but a space-occupying lesion with raised ICP, recent MI or stroke, an unstable aneurysm or AVM, pheochromocytoma and high anesthetic risk raise danger; lithium (delirium) and benzodiazepines or anticonvulsants (higher seizure threshold) are often held.
+DATE: 2026-12-23
+- Increased intracranial pressure or brain mass | 30 | increased icp, raised icp, brain tumor, space occupying lesion, intracranial mass, brain mass, mass lesion, intracranial hypertension
+- Recent myocardial infarction | 18 | recent mi, myocardial infarction, heart attack, unstable angina, recent heart attack
+- Recent stroke | 10 | recent stroke, stroke, cva
+- Intracranial aneurysm or AVM | 8 | aneurysm, avm, arteriovenous malformation, cerebral aneurysm, vascular malformation
+- Pheochromocytoma | 5 | pheochromocytoma, pheo
+- Lithium (risk of delirium) | 5 | lithium, lithium carbonate
+- Benzodiazepines (raise seizure threshold) | 5 | benzodiazepines, benzos, lorazepam, clonazepam
+- Severe heart failure or arrhythmia | 4 | heart failure, chf, arrhythmia, severe cardiac disease, unstable cardiac disease
+- Anticonvulsants (raise seizure threshold) | 3 | anticonvulsants, antiepileptics, antiseizure medications, valproate, lamotrigine
+- High anesthetic risk (ASA class 4 or 5) | 3 | anesthesia risk, high anesthetic risk, asa 4, asa 5
+- Retinal detachment | 2 | retinal detachment
+- Uncontrolled hypertension | 2 | uncontrolled hypertension, severe hypertension
+- Severe pulmonary disease (COPD, asthma) | 2 | copd, asthma, pulmonary disease, lung disease
+- Unstable cervical spine or severe osteoporosis | 1.5 | osteoporosis, unstable spine, cervical spine instability, fractures
+- Theophylline (prolonged seizures) | 1 | theophylline, aminophylline
+- Pseudocholinesterase deficiency | 0.5 | pseudocholinesterase deficiency, butyrylcholinesterase deficiency, plasma cholinesterase deficiency, succinylcholine apnea, pseudocholinesterase | gunner
+
+Q: Name a risk factor for cerebral venous sinus thrombosis.
+TOPIC: Cerebrovascular disease
+CASE: 28F with a worsening headache, papilledema and a first seizure.
+PEARL: CVST affects young female patients most (oral contraceptives, pregnancy and the puerperium) and presents with headache, papilledema, seizures and venous infarcts; treat with anticoagulation even when there is hemorrhage.
+DATE: 2026-12-24
+- Oral contraceptives (estrogen) | 26 | oral contraceptives, birth control, ocp, ocps, estrogen, birth control pills, combined hormonal contraception, hormone therapy
+- Pregnancy or postpartum period | 22 | pregnancy, postpartum, puerperium, pregnant, peripartum
+- Inherited thrombophilia (factor V Leiden, prothrombin mutation) | 12 | thrombophilia, factor v leiden, prothrombin mutation, protein c deficiency, protein s deficiency, antithrombin deficiency, hypercoagulable state
+- Malignancy | 6 | cancer, malignancy, tumor
+- Infection (mastoiditis, sinusitis, meningitis) | 6 | infection, mastoiditis, otitis media, sinusitis, meningitis, otitis
+- Antiphospholipid syndrome | 5 | antiphospholipid, antiphospholipid syndrome, aps, lupus anticoagulant
+- Dehydration | 4 | dehydration, volume depletion
+- Head trauma | 3 | head injury, head trauma, trauma
+- Inflammatory bowel disease | 2 | ibd, crohn, ulcerative colitis, inflammatory bowel disease
+- Nephrotic syndrome | 2 | nephrotic syndrome
+- Behcet disease | 2 | behcet, behcets, behcet disease
+- Polycythemia vera or JAK2 myeloproliferative neoplasm | 1.5 | polycythemia, polycythemia vera, jak2, myeloproliferative
+- Obesity | 1.5 | obesity
+- Iron deficiency anemia | 1 | iron deficiency, iron deficiency anemia, anemia
+- Hyperhomocysteinemia | 1 | homocysteine, hyperhomocysteinemia
+- L-asparaginase | 1 | asparaginase, l asparaginase
+- Lumbar puncture | 1 | lumbar puncture, intracranial hypotension
+- Systemic lupus erythematosus | 1 | lupus, sle, systemic lupus erythematosus
+- Vaccine-induced immune thrombotic thrombocytopenia | 0.8 | vitt, vaccine induced thrombotic thrombocytopenia, adenoviral vector vaccine
+- Paroxysmal nocturnal hemoglobinuria | 0.4 | pnh, paroxysmal nocturnal hemoglobinuria, paroxysmal nocturnal haemoglobinuria | gunner
+
+Q: Name an MRI or cerebrospinal fluid finding that supports a diagnosis of multiple sclerosis.
+TOPIC: Infections, immune & inflammatory
+CASE: 31F with an episode of eye pain and blurred vision last year now has leg numbness; brain MRI and lumbar puncture are done.
+PEARL: Dissemination in space counts periventricular, cortical or juxtacortical, infratentorial, spinal cord and (in the 2024 McDonald criteria) optic nerve lesions; CSF-specific oligoclonal bands or a raised kappa free light chain index can substitute for dissemination in time.
+DATE: 2026-12-24
+- Periventricular white matter lesions (Dawson fingers) | 26 | periventricular lesions, dawson fingers, periventricular, white matter lesions, dawsons fingers, ovoid lesions, periventricular plaques
+- CSF oligoclonal bands | 24 | oligoclonal bands, ocb, oligoclonal, igg oligoclonal bands, cerebrospinal fluid oligoclonal bands
+- Gadolinium-enhancing lesions | 10 | gadolinium enhancement, enhancing lesions, contrast enhancing, gad enhancing, active lesions, enhancement
+- Elevated CSF IgG index | 7 | igg index, elevated igg index, elevated igg, increased igg synthesis, intrathecal igg
+- Spinal cord lesions | 6 | spinal cord lesions, cord lesions, spinal cord plaques
+- Juxtacortical or cortical lesions | 5 | juxtacortical, cortical lesions, juxtacortical lesions
+- Infratentorial lesions (brainstem, cerebellum) | 4 | infratentorial, brainstem lesions, cerebellar lesions, posterior fossa lesions
+- Corpus callosum lesions | 3 | corpus callosum, callosal lesions
+- T1 black holes | 2 | black holes, t1 hypointensities, t1 black holes
+- Mild CSF lymphocytic pleocytosis | 2 | pleocytosis, lymphocytic pleocytosis, mild pleocytosis
+- Optic nerve lesion on MRI | 1.5 | optic nerve lesion, optic nerve enhancement, optic neuritis on mri
+- Open-ring enhancement | 1.5 | open ring, open ring enhancement, incomplete ring
+- Central vein sign | 1 | central vein sign, central vein
+- Elevated myelin basic protein | 1 | myelin basic protein, mbp
+- Kappa free light chain index | 0.6 | kappa free light chains, kappa index, kflc, free light chains, kappa free light chain index | gunner
+- Paramagnetic rim lesions | 0.5 | paramagnetic rim lesions, prl, iron rim lesions, chronic active lesions, rim lesions | gunner
+
+Q: Name a clinical, CSF or nerve conduction feature of Guillain-Barre syndrome.
+TOPIC: Neuromuscular disorders
+CASE: 42M, two weeks after a diarrheal illness, cannot climb stairs.
+PEARL: GBS causes ascending symmetric weakness with areflexia that peaks within 4 weeks; CSF shows high protein with a normal cell count, and treatment is IVIG or plasma exchange (not steroids) with close monitoring of vital capacity and autonomic instability.
+DATE: 2026-12-24
+- Ascending symmetric weakness | 28 | ascending weakness, ascending paralysis, symmetric weakness, leg weakness, flaccid paralysis, weakness
+- Areflexia (absent reflexes) | 20 | areflexia, absent reflexes, hyporeflexia, decreased reflexes, loss of reflexes
+- Albuminocytologic dissociation (high CSF protein, normal cells) | 16 | albuminocytologic dissociation, high csf protein, elevated csf protein, cytoalbuminologic dissociation, high protein normal cells, elevated protein
+- Respiratory failure | 7 | respiratory failure, respiratory weakness, decreased vital capacity, low fvc, diaphragm weakness, intubation
+- Autonomic instability | 6 | autonomic instability, dysautonomia, arrhythmias, labile blood pressure, autonomic dysfunction
+- Paresthesias or distal sensory symptoms | 5 | paresthesias, tingling, numbness, sensory symptoms
+- Facial weakness (bilateral facial palsy) | 4 | facial weakness, facial palsy, bilateral facial palsy, facial diplegia
+- Back or limb pain | 3 | back pain, pain, limb pain, radicular pain
+- Demyelinating pattern on nerve conduction | 3 | demyelination, slowed conduction velocity, conduction block, prolonged distal latency, demyelinating
+- Absent or prolonged F waves | 2 | f waves, absent f waves, prolonged f waves
+- Ophthalmoplegia and ataxia (Miller Fisher variant) | 2 | miller fisher, ophthalmoplegia, ataxia, miller fisher syndrome, anti gq1b
+- Bulbar weakness | 1.5 | dysphagia, bulbar weakness, dysarthria
+- Nerve root enhancement on MRI | 1 | nerve root enhancement, cauda equina enhancement
+- SIADH or hyponatremia | 1 | siadh, hyponatremia
+- Sural sparing pattern | 0.5 | sural sparing, sural sparing pattern, normal sural sensory, preserved sural | gunner
+- Papilledema | 0.4 | papilledema, papilloedema, raised intracranial pressure | gunner
+
+Q: Name a primary cancer that commonly or classically metastasizes to the brain.
+TOPIC: Neoplasms
+CASE: 61M with new headaches and multiple ring-enhancing lesions at the gray-white junction.
+PEARL: Brain metastases are the most common intracranial tumors in adults, most often from lung, breast and melanoma; melanoma, renal cell, choriocarcinoma and thyroid metastases tend to bleed.
+DATE: 2026-12-24
+- Lung cancer | 38 | lung, lung cancer, small cell lung cancer, non small cell lung cancer, nsclc, sclc, bronchogenic carcinoma, lung adenocarcinoma
+- Breast cancer | 22 | breast, breast cancer, her2 positive breast cancer
+- Melanoma | 16 | melanoma, malignant melanoma, skin cancer
+- Renal cell carcinoma | 8 | renal cell carcinoma, rcc, kidney cancer, renal cancer
+- Colorectal cancer | 6 | colon cancer, colorectal cancer, colorectal, gi cancer, rectal cancer
+- Choriocarcinoma (germ cell tumors) | 3 | choriocarcinoma, germ cell tumor, testicular cancer, testicular germ cell tumor, gestational trophoblastic
+- Thyroid cancer | 1.5 | thyroid cancer, papillary thyroid, follicular thyroid
+- Esophageal or gastric cancer | 1.5 | esophageal cancer, gastric cancer, stomach cancer
+- Prostate cancer | 1 | prostate cancer, prostate
+- Ovarian or endometrial cancer | 1 | ovarian cancer, endometrial cancer, uterine cancer
+- Sarcoma | 1 | sarcoma, osteosarcoma, soft tissue sarcoma, ewing sarcoma
+- Hepatocellular carcinoma | 0.8 | hepatocellular carcinoma, hcc, liver cancer
+- Merkel cell carcinoma | 0.4 | merkel cell carcinoma, merkel cell, merkel, neuroendocrine skin carcinoma | gunner
+
+Q: Name a technique used in supportive psychotherapy.
+TOPIC: Psychotherapy
+CASE: 52M, overwhelmed after a cancer diagnosis, is seen weekly to shore up functioning rather than explore childhood conflicts.
+PEARL: Supportive psychotherapy aims to strengthen adaptive defenses, reduce anxiety and maintain function rather than build insight; techniques include reassurance, praise, advice, clarification, normalizing and anticipatory guidance, and it suits acutely stressed or lower-functioning patients.
+DATE: 2026-12-24
+- Reassurance | 25 | reassurance, reassuring, reassure
+- Encouragement and praise | 18 | encouragement, praise, encouraging, validation of strengths
+- Advice and guidance | 11 | advice, giving advice, guidance, advising, direct advice
+- Empathic listening and validation | 10 | empathy, empathic listening, active listening, validation, empathic validation, listening
+- Normalizing | 6 | normalizing, normalization, universalizing, normalising
+- Psychoeducation | 6 | psychoeducation, education
+- Problem solving | 5 | problem solving, problem solving skills
+- Ventilation (allowing emotional expression) | 4 | ventilation, catharsis, venting, emotional expression
+- Clarification | 3 | clarification, clarifying
+- Strengthening adaptive defenses | 3 | strengthening defenses, supporting defenses, ego strengthening, bolstering defenses
+- Anticipatory guidance | 2 | anticipatory guidance, rehearsal, anticipating problems
+- Limit setting | 2 | limit setting, setting limits, boundaries
+- Reframing | 2 | reframing, reframe, cognitive reframing
+- Environmental intervention (mobilizing resources) | 1.5 | environmental intervention, mobilizing resources, social services, case management
+- Lending ego functions (auxiliary ego) | 1 | auxiliary ego, lending ego, lending ego functions
+- Holding environment | 0.5 | holding environment, holding, containment, holding environment winnicott | gunner
+
+Q: Name a medication studied for symptoms of borderline personality disorder (mood lability, impulsivity, anger or brief psychotic symptoms).
+TOPIC: Personality disorders
+CASE: 24F in dialectical behavior therapy still has frequent crises and intense anger.
+PEARL: Psychotherapy (DBT, MBT, schema therapy) is the primary treatment for borderline personality disorder; no drug is FDA approved, so mood stabilizers or low-dose antipsychotics serve only as adjuncts for specific symptoms, and lithium and TCAs are risky in overdose.
+DATE: 2026-12-24
+- SSRIs (fluoxetine, sertraline) | 20 | ssri, ssris, fluoxetine, prozac, sertraline, zoloft, selective serotonin reuptake inhibitor
+- Lamotrigine | 14 | lamotrigine, lamictal
+- Aripiprazole | 10 | aripiprazole, abilify
+- Valproate (divalproex) | 10 | valproate, divalproex, depakote, valproic acid
+- Topiramate | 8 | topiramate, topamax
+- Olanzapine | 8 | olanzapine, zyprexa
+- Quetiapine | 7 | quetiapine, seroquel
+- Second-generation antipsychotics (class) | 6 | antipsychotics, atypical antipsychotics, second generation antipsychotics, sga
+- Mood stabilizers (class) | 5 | mood stabilizer, mood stabilizers, anticonvulsants
+- Lithium | 4 | lithium, lithobid
+- Clozapine | 2 | clozapine, clozaril
+- Haloperidol | 2 | haloperidol, haldol
+- Naltrexone | 1.5 | naltrexone, revia, opioid antagonist
+- Risperidone | 1.5 | risperidone, risperdal
+- Clonidine | 1 | clonidine
+- Omega-3 fatty acids | 0.5 | omega 3, omega 3 fatty acids, fish oil, eicosapentaenoic acid, epa | gunner
+
+Q: Name an antidepressant that is not an SSRI (generic or brand name).
+TOPIC: Mood disorders
+CASE: 47M had sexual side effects on sertraline and asks to switch to a different class.
+PEARL: Bupropion and mirtazapine cause little sexual dysfunction; mirtazapine adds weight and sleep, bupropion lowers the seizure threshold, venlafaxine raises blood pressure, and MAOIs need a tyramine-restricted diet.
+DATE: 2026-12-24
+- Bupropion | 26 | bupropion, wellbutrin, zyban, buproprion
+- Mirtazapine | 16 | mirtazapine, remeron
+- Venlafaxine | 12 | venlafaxine, effexor
+- Duloxetine | 10 | duloxetine, cymbalta
+- Tricyclic antidepressants (amitriptyline, nortriptyline) | 7 | tca, tcas, tricyclic, tricyclics, amitriptyline, nortriptyline, imipramine, clomipramine, desipramine, doxepin, elavil, pamelor
+- Trazodone | 6 | trazodone, desyrel
+- MAOIs (phenelzine, tranylcypromine, selegiline patch) | 5 | maoi, maois, phenelzine, nardil, tranylcypromine, parnate, isocarboxazid, emsam, selegiline
+- Desvenlafaxine | 3 | desvenlafaxine, pristiq
+- Vortioxetine | 3 | vortioxetine, trintellix, brintellix
+- SNRIs (class) | 3 | snri, snris, serotonin norepinephrine reuptake inhibitor
+- Vilazodone | 2 | vilazodone, viibryd
+- Esketamine | 2 | esketamine, spravato, ketamine
+- Levomilnacipran | 1 | levomilnacipran, fetzima
+- Nefazodone | 1 | nefazodone, serzone
+- Dextromethorphan-bupropion | 1 | auvelity, dextromethorphan bupropion, dextromethorphan
+- Zuranolone | 1 | zuranolone, zurzuvae
+- Brexanolone | 0.8 | brexanolone, zulresso
+- Maprotiline or amoxapine (tetracyclics) | 0.8 | maprotiline, amoxapine, tetracyclic, tetracyclics, ludiomil
+- Agomelatine | 0.5 | agomelatine, valdoxan, agomelatin | gunner
+- Gepirone | 0.4 | gepirone, exxua, gepiron | gunner
+
+Q: Name a cause of cerebellar ataxia (acquired or hereditary).
+TOPIC: Movement disorders
+CASE: 45M with a wide-based gait and dysmetria developing over months.
+PEARL: Acute ataxia suggests intoxication (alcohol, phenytoin, lithium), stroke or postinfectious cerebellitis; chronic ataxia prompts testing for alcohol use, B12, vitamin E and thiamine deficiency, hypothyroidism, gluten ataxia, paraneoplastic antibodies, MSA and hereditary ataxias such as Friedreich and the SCAs.
+DATE: 2026-12-25
+- Chronic alcohol use (alcoholic cerebellar degeneration) | 26 | alcohol, alcoholism, alcohol use disorder, alcoholic cerebellar degeneration, ethanol, alcohol intoxication
+- Cerebellar stroke | 12 | stroke, cerebellar stroke, cerebellar infarct, cerebellar hemorrhage, posterior circulation stroke
+- Friedreich ataxia | 10 | friedreich, friedreich ataxia, friedreichs ataxia, frataxin
+- Multiple sclerosis | 7 | ms, multiple sclerosis, demyelination
+- Medications (phenytoin, lithium, carbamazepine) | 7 | phenytoin, lithium, carbamazepine, drug toxicity, medication, antiepileptic toxicity
+- Wernicke encephalopathy (thiamine deficiency) | 5 | wernicke, thiamine deficiency, wernicke encephalopathy, b1 deficiency
+- Spinocerebellar ataxias | 4 | sca, spinocerebellar ataxia, spinocerebellar, sca3, machado joseph
+- Paraneoplastic cerebellar degeneration (anti-Yo) | 4 | paraneoplastic, anti yo, paraneoplastic cerebellar degeneration, anti tr, anti hu
+- Posterior fossa tumor (medulloblastoma, pilocytic astrocytoma) | 4 | tumor, medulloblastoma, pilocytic astrocytoma, posterior fossa tumor, hemangioblastoma
+- Multiple system atrophy (cerebellar type) | 3 | msa, multiple system atrophy, msa c, olivopontocerebellar atrophy
+- Acute postinfectious cerebellitis (varicella) | 3 | postinfectious, acute cerebellar ataxia, varicella, cerebellitis, chickenpox
+- Vitamin E deficiency | 2 | vitamin e, vitamin e deficiency
+- Ataxia-telangiectasia | 2 | ataxia telangiectasia, louis bar
+- Hypothyroidism | 1.5 | hypothyroidism
+- Gluten ataxia (celiac disease) | 1.5 | celiac, gluten ataxia, celiac disease, gluten
+- Creutzfeldt-Jakob disease | 1 | cjd, creutzfeldt jakob, prion
+- Anti-GAD antibody ataxia | 1 | anti gad, gad antibodies, gad65
+- Fragile X-associated tremor/ataxia syndrome | 0.8 | fxtas, fragile x tremor ataxia, fragile x premutation
+- Superficial siderosis | 0.5 | superficial siderosis, hemosiderin deposition, cns siderosis, superficial siderosis of the cns | gunner
+
+Q: Name a bedside sign of meningeal irritation (eponymous or descriptive).
+TOPIC: Infections, immune & inflammatory
+CASE: 19M college student with fever and headache in the emergency department.
+PEARL: Kernig and Brudzinski signs are specific but insensitive, so their absence never rules out meningitis; jolt accentuation of headache is more sensitive, and clinical suspicion alone should prompt lumbar puncture and empiric antibiotics.
+DATE: 2026-12-25
+- Nuchal rigidity (neck stiffness) | 34 | nuchal rigidity, neck stiffness, stiff neck, meningismus, nuchal stiffness, neck rigidity
+- Kernig sign | 24 | kernig, kernigs, kernig sign, kernigs sign
+- Brudzinski sign | 22 | brudzinski, brudzinskis, brudzinski sign, brudzinski neck sign
+- Jolt accentuation of headache | 6 | jolt accentuation, jolt test, head jolt, jolt
+- Photophobia | 4 | photophobia, light sensitivity
+- Opisthotonus | 2 | opisthotonus, opisthotonos, arching
+- Bulging fontanelle (infants) | 2 | bulging fontanelle, bulging fontanel, tense fontanelle
+- Unable to touch chin to chest | 2 | chin to chest, neck flexion, unable to touch chin to chest
+- Contralateral reflex sign (Brudzinski leg sign) | 1 | contralateral reflex, brudzinski contralateral leg sign, contralateral leg sign
+- Bikele sign | 0.6 | bikele, bikele sign
+- Amoss sign (tripod sign) | 0.5 | amoss, amoss sign, tripod sign, tripod position, amos sign | gunner
+
+Q: Name an adverse effect of phenytoin or fosphenytoin.
+TOPIC: Drug effects on the nervous system
+CASE: 33F on long-term phenytoin for focal epilepsy comes for a routine visit; a level is drawn.
+PEARL: Phenytoin follows zero-order kinetics at therapeutic levels, so small dose increases cause toxicity (nystagmus, then ataxia, then lethargy); long-term use brings gingival hyperplasia, hirsutism, coarse facies and osteomalacia, and IV phenytoin can cause hypotension, arrhythmias and purple glove syndrome.
+DATE: 2026-12-25
+- Gingival hyperplasia | 28 | gingival hyperplasia, gum hyperplasia, gingival hypertrophy, gum overgrowth, gingival overgrowth, gum hypertrophy
+- Nystagmus | 14 | nystagmus
+- Hirsutism | 10 | hirsutism, hair growth, hypertrichosis
+- Ataxia | 9 | ataxia, unsteady gait, incoordination, cerebellar toxicity
+- Stevens-Johnson syndrome or toxic epidermal necrolysis | 7 | sjs, stevens johnson, stevens johnson syndrome, toxic epidermal necrolysis, rash
+- Teratogenicity (fetal hydantoin syndrome) | 6 | fetal hydantoin syndrome, teratogenic, teratogenicity, birth defects, cleft lip
+- Megaloblastic anemia (folate deficiency) | 4 | megaloblastic anemia, folate deficiency, macrocytic anemia
+- Osteomalacia or osteoporosis | 3 | osteomalacia, osteoporosis, vitamin d deficiency, decreased bone density
+- Coarse facial features | 3 | coarse facies, coarsening of features, coarse facial features
+- DRESS syndrome | 2 | dress, drug reaction with eosinophilia
+- Purple glove syndrome | 2 | purple glove, purple glove syndrome
+- Hypotension or arrhythmia with IV infusion | 2 | hypotension, arrhythmia, bradycardia, cardiac arrhythmias
+- Diplopia | 2 | diplopia, double vision
+- Sedation or confusion | 2 | sedation, drowsiness, lethargy, confusion
+- Peripheral neuropathy | 1.5 | peripheral neuropathy, neuropathy
+- Hyperglycemia | 1 | hyperglycemia
+- Hepatotoxicity | 0.8 | hepatotoxicity, hepatitis, liver injury, elevated liver enzymes
+- Cerebellar atrophy | 1 | cerebellar atrophy, cerebellar degeneration
+- Drug-induced lupus | 1 | drug induced lupus, lupus
+- Pseudolymphoma (lymphadenopathy) | 0.6 | pseudolymphoma, lymphadenopathy, phenytoin pseudolymphoma | gunner
+- IgA deficiency | 0.5 | iga deficiency, low iga, immunoglobulin a deficiency | gunner
+
+Q: Name a concept or technique of mentalization-based treatment (MBT).
+TOPIC: Personality disorders
+CASE: 26F with borderline personality disorder starts an 18-month program rooted in developmental psychology.
+PEARL: Mentalization-based treatment (Bateman and Fonagy) is an evidence-based therapy for borderline personality disorder that helps patients understand their own and others' mental states, especially under attachment stress, from a curious not-knowing stance.
+DATE: 2026-12-25
+- Mentalizing (understanding mental states of self and others) | 30 | mentalizing, mentalization, mentalising, theory of mind, reflective functioning, understanding mental states
+- Not-knowing stance | 16 | not knowing stance, not knowing, curious stance, curiosity, inquisitive stance
+- Attachment theory | 13 | attachment, attachment theory, attachment insecurity, insecure attachment
+- Stop and rewind | 8 | stop and rewind, rewind, stop rewind pause
+- Affect focus (emotion in the room) | 6 | affect focus, focus on affect, emotions in the session, affect regulation
+- Validation and empathy | 5 | validation, empathic validation, empathy
+- Pretend mode | 4 | pretend mode, pretend
+- Combined group and individual sessions | 4 | group therapy, individual and group, combined group and individual
+- Teleological mode | 3 | teleological mode, teleological stance, teleological thinking
+- Psychoeducation (MBT introductory group) | 3 | psychoeducation, mbt i, introductory group
+- Crisis plan | 2 | crisis plan, crisis planning
+- Contrary moves (balancing polarities) | 1.5 | contrary moves, balancing polarities, dimensions of mentalizing
+- Marked mirroring | 1 | marked mirroring, mirroring
+- Alien self | 1 | alien self
+- Psychic equivalence | 0.5 | psychic equivalence, psychic equivalence mode, psychic equivalance | gunner
+- Epistemic trust | 0.5 | epistemic trust, epistemic hypervigilance, epistemic mistrust | gunner
+
+Q: Name a sign or symptom of benzodiazepine withdrawal.
+TOPIC: Substance use disorders
+CASE: 68F ran out of long-term alprazolam three days ago and is brought in sleepless and frightened.
+PEARL: Benzodiazepine withdrawal resembles alcohol withdrawal and can cause seizures and delirium; manage with a slow taper, often after switching to a long-acting agent such as clonazepam or diazepam, cutting about 10 to 25 percent every 2 weeks.
+DATE: 2026-12-25
+- Anxiety (rebound anxiety) | 22 | anxiety, rebound anxiety, nervousness, panic, panic attacks
+- Seizures | 16 | seizures, seizure, convulsions, withdrawal seizures, grand mal
+- Insomnia | 14 | insomnia, rebound insomnia, trouble sleeping, sleeplessness, poor sleep
+- Tremor | 10 | tremor, tremors, tremulousness, shakiness
+- Tachycardia and hypertension (autonomic hyperactivity) | 8 | tachycardia, hypertension, autonomic hyperactivity, autonomic instability, palpitations, high blood pressure
+- Delirium | 5 | delirium, confusion, disorientation
+- Irritability or agitation | 5 | irritability, agitation, restlessness
+- Sweating | 4 | sweating, diaphoresis
+- Perceptual hypersensitivity (light, sound, touch) | 3 | hyperacusis, photophobia, sensory hypersensitivity, perceptual disturbances, sensitivity to light
+- Hallucinations or psychosis | 3 | hallucinations, psychosis, paranoia
+- Nausea or vomiting | 2 | nausea, vomiting
+- Muscle twitching or myoclonus | 2 | muscle twitching, myoclonus, fasciculations, muscle spasms
+- Depersonalization or derealization | 1.5 | depersonalization, derealization
+- Poor concentration | 1.5 | poor concentration, difficulty concentrating
+- Headache | 1 | headache
+- Tinnitus | 0.8 | tinnitus, ringing in ears
+- Catatonia | 0.5 | catatonia, catatonic, withdrawal catatonia, waxy flexibility | gunner
+
+Q: Name a drug, supplement or substance that can cause or contribute to serotonin syndrome.
+TOPIC: Adverse effects of drugs
+CASE: 54M on an antidepressant develops clonus, hyperthermia and agitation after a new prescription in the hospital.
+PEARL: Serotonin syndrome (clonus, hyperreflexia, hyperthermia and agitation within 24 hours) follows combinations such as an SSRI or MAOI with linezolid, tramadol, meperidine, fentanyl, methylene blue, dextromethorphan or St John's wort; treat by stopping the drugs and giving benzodiazepines and cyproheptadine.
+DATE: 2026-12-25
+- SSRIs | 24 | ssri, ssris, fluoxetine, sertraline, paroxetine, citalopram, escitalopram, fluvoxamine, prozac, zoloft, lexapro, celexa, paxil
+- MAOIs | 14 | maoi, maois, phenelzine, tranylcypromine, isocarboxazid, nardil, parnate
+- Tramadol | 10 | tramadol, ultram
+- Linezolid | 8 | linezolid, zyvox
+- SNRIs | 6 | snri, snris, venlafaxine, duloxetine, desvenlafaxine, effexor, cymbalta
+- Triptans | 5 | triptans, sumatriptan, rizatriptan, triptan
+- MDMA (ecstasy) | 5 | mdma, ecstasy, molly
+- Dextromethorphan | 4 | dextromethorphan, dxm, robitussin, cough syrup
+- St John's wort | 4 | st johns wort, saint johns wort, hypericum
+- Meperidine | 3 | meperidine, demerol, pethidine
+- Fentanyl | 2 | fentanyl
+- Methylene blue | 2 | methylene blue
+- Tricyclic antidepressants | 2 | tca, tcas, tricyclics, clomipramine, amitriptyline, imipramine
+- Lithium | 2 | lithium
+- Ondansetron | 1.5 | ondansetron, zofran
+- Trazodone | 1.5 | trazodone
+- Selegiline or rasagiline (MAO-B inhibitors) | 1 | selegiline, rasagiline, mao b inhibitor, emsam
+- Methadone | 1 | methadone
+- Cyclobenzaprine | 1 | cyclobenzaprine, flexeril
+- Buspirone | 1 | buspirone, buspar
+- L-tryptophan | 0.8 | tryptophan, l tryptophan, 5 htp
+- Amphetamines or cocaine | 1 | amphetamines, amphetamine, cocaine, methamphetamine, adderall
+- Metoclopramide | 0.8 | metoclopramide, reglan
+- Mirtazapine | 0.8 | mirtazapine, remeron
+- Tapentadol | 0.8 | tapentadol, nucynta
+- Ayahuasca (harmala alkaloids with DMT) | 0.4 | ayahuasca, harmaline, harmala alkaloids, banisteriopsis caapi, syrian rue, ayahusca | gunner
+
+Q: Name a positive examination sign that supports functional neurological symptom disorder (functional weakness, sensory loss or movement disorder).
+TOPIC: Somatic symptom & related disorders
+CASE: 34F with sudden weakness of the left leg after a car accident; MRI of the brain and spine is normal.
+PEARL: Functional neurological symptom disorder is diagnosed by positive signs of internal inconsistency, such as Hoover sign or tremor entrainment, not merely by normal tests; la belle indifference does not reliably discriminate functional from structural disease.
+DATE: 2026-12-25
+- Hoover sign | 40 | hoover, hoover sign, hoovers sign, hoovers
+- Give-way (collapsing) weakness | 16 | give way weakness, collapsing weakness, giveway weakness, breakaway weakness, give way
+- Distractibility | 10 | distractibility, distraction, improves with distraction, inconsistency, variability
+- Tremor entrainment | 8 | entrainment, tremor entrainment, entrainment test
+- Midline splitting of sensation or vibration | 5 | midline splitting, splitting of vibration, sensory loss splitting the midline, nonanatomic sensory loss, nonanatomical sensory loss
+- Drift without pronation | 4 | drift without pronation, no pronator drift
+- Arm drop test (hand avoids the face) | 3 | arm drop test, face hand test, hand drop test
+- Dragging monoplegic gait | 3 | dragging gait, dragging monoplegic gait, dragging leg
+- Tubular (tunnel) visual field | 3 | tubular vision, tunnel vision, tubular visual field, spiral visual field
+- Co-contraction | 2 | co contraction, cocontraction
+- Ictal eye closure during a seizure | 2 | eye closure, ictal eye closure, eyes closed during seizure, eyelid resistance
+- Sternocleidomastoid test | 1 | sternocleidomastoid test, sternocleidomastoid weakness, head turning weakness
+- Huffing and puffing sign | 1 | huffing and puffing, huffing puffing sign
+- Chair sign | 1 | chair sign, wheeled chair test
+- Spinal injuries center test | 0.6 | spinal injuries center test, sic test, spinal injuries centre test
+- Hip abductor sign | 0.5 | abductor sign, hip abductor sign, sonoo sign, sonoo abductor sign | gunner
+
+Q: Name a cause of sudden painless vision loss in one eye.
+TOPIC: Eye & ear
+CASE: 70M noticed on waking that the right eye has gone dark; there is no eye pain.
+PEARL: Central retinal artery occlusion (cherry-red spot, pale retina) is a stroke equivalent that needs an urgent stroke workup; in anyone over 50 also check ESR and CRP for giant cell arteritis, which causes arteritic AION.
+DATE: 2026-12-26
+- Central retinal artery occlusion | 32 | crao, central retinal artery occlusion, retinal artery occlusion, cherry red spot, retinal artery embolus
+- Retinal detachment | 16 | retinal detachment, detached retina, curtain over vision
+- Central retinal vein occlusion | 14 | crvo, central retinal vein occlusion, retinal vein occlusion, blood and thunder fundus
+- Anterior ischemic optic neuropathy (including giant cell arteritis) | 14 | aion, naion, ischemic optic neuropathy, anterior ischemic optic neuropathy, giant cell arteritis, temporal arteritis, gca, arteritic aion
+- Amaurosis fugax (carotid emboli) | 8 | amaurosis fugax, transient monocular blindness, carotid stenosis, carotid emboli, carotid artery disease
+- Vitreous hemorrhage | 7 | vitreous hemorrhage, vitreous bleed, diabetic retinopathy
+- Branch retinal artery occlusion | 3 | brao, branch retinal artery occlusion
+- Wet macular degeneration | 3 | macular degeneration, wet amd, neovascular amd, choroidal neovascularization
+- Retinal migraine | 1.5 | retinal migraine, ocular migraine
+- Posterior ischemic optic neuropathy (perioperative) | 1 | posterior ischemic optic neuropathy, pion, perioperative vision loss
+- Purtscher retinopathy | 0.5 | purtscher, purtscher retinopathy, purtschers, purtscher like retinopathy | gunner
+- Susac syndrome | 0.4 | susac, susac syndrome, retinocochleocerebral vasculopathy, susacs | gunner
+
+Q: Name a finding that calls for a head CT after minor head injury (Canadian CT Head Rule, New Orleans criteria or PECARN).
+TOPIC: Trauma & increased ICP
+CASE: 70F slipped on ice and struck the head; awake and talking in the emergency department.
+PEARL: The Canadian CT Head Rule images minor head injury with GCS under 15 at 2 hours, suspected open, depressed or basilar skull fracture, vomiting twice or more, age 65 or older, retrograde amnesia of 30 minutes or more, or a dangerous mechanism; anticoagulated patients are generally scanned too.
+DATE: 2026-12-26
+- GCS below 15 (2 hours after injury) | 22 | gcs less than 15, gcs under 15, altered mental status, low gcs, glasgow coma scale under 15, gcs below 15, decreased gcs
+- Age 65 or older | 14 | age over 65, elderly, age 65, age greater than 65, older age, older adult
+- Anticoagulation or bleeding disorder | 14 | anticoagulation, anticoagulants, warfarin, blood thinners, coagulopathy, doac
+- Vomiting (2 or more episodes) | 12 | vomiting, repeated vomiting, emesis
+- Suspected open or depressed skull fracture | 8 | skull fracture, open skull fracture, depressed skull fracture, palpable skull fracture
+- Signs of basilar skull fracture | 7 | basilar skull fracture, battle sign, raccoon eyes, hemotympanum, csf rhinorrhea, csf otorrhea
+- Dangerous mechanism | 6 | dangerous mechanism, high energy mechanism, ejected from vehicle, fall from height, pedestrian struck, severe mechanism
+- Retrograde amnesia of 30 minutes or more | 4 | amnesia, retrograde amnesia, memory loss
+- Seizure after injury | 3 | seizure, posttraumatic seizure
+- Severe headache | 3 | headache, severe headache
+- Drug or alcohol intoxication | 3 | intoxication, alcohol, drug intoxication, drunk
+- Visible trauma above the clavicles | 2 | trauma above the clavicles, facial trauma, visible trauma above clavicle
+- Loss of consciousness | 1.5 | loss of consciousness, loc
+- Focal neurologic deficit | 1.5 | focal neurologic deficit, focal deficit, hemiparesis
+- Not acting normally per a parent (PECARN) | 1 | not acting normally, acting abnormally
+- Nonfrontal scalp hematoma in a child under 2 (PECARN) | 0.5 | nonfrontal scalp hematoma, non frontal scalp hematoma, scalp hematoma, occipital hematoma, parietal hematoma, temporal scalp hematoma | gunner
+
+Q: Name a condition or risk factor associated with carpal tunnel syndrome.
+TOPIC: Cranial & peripheral nerve disorders
+CASE: 52F wakes at night with numb, tingling thumb and index fingers and shakes the hands for relief.
+PEARL: Carpal tunnel syndrome is linked to pregnancy, hypothyroidism, diabetes, rheumatoid arthritis, acromegaly, obesity, dialysis-related and transthyretin amyloidosis and repetitive wrist use; bilateral carpal tunnel years before heart failure is a red flag for ATTR cardiac amyloidosis.
+DATE: 2026-12-26
+- Pregnancy | 20 | pregnancy, pregnant, fluid retention
+- Hypothyroidism | 16 | hypothyroidism, hashimoto, low thyroid, myxedema
+- Diabetes mellitus | 14 | diabetes, diabetic, diabetes mellitus
+- Rheumatoid arthritis | 10 | rheumatoid arthritis, rheumatoid, inflammatory arthritis, synovitis
+- Repetitive wrist use (typing, vibrating tools) | 10 | repetitive use, typing, overuse, repetitive motion, vibrating tools, computer use, keyboard
+- Obesity | 6 | obesity, obese, high bmi
+- Acromegaly | 6 | acromegaly, growth hormone excess
+- Amyloidosis (transthyretin or dialysis-related) | 5 | amyloidosis, amyloid, attr, transthyretin amyloidosis, beta 2 microglobulin amyloid, dialysis amyloidosis
+- Wrist fracture or trauma (Colles fracture) | 3 | wrist fracture, colles fracture, distal radius fracture, wrist trauma
+- End-stage renal disease on dialysis | 2 | dialysis, end stage renal disease, esrd, hemodialysis
+- Female sex | 2 | female, female sex
+- Gout or pseudogout | 1.5 | gout, pseudogout, tophi
+- Mass in the carpal tunnel (ganglion, lipoma) | 1 | ganglion, ganglion cyst, lipoma
+- Menopause or oral contraceptives | 1 | menopause, oral contraceptives
+- Mucopolysaccharidoses | 0.5 | mucopolysaccharidosis, mucopolysaccharidoses, hurler, hunter syndrome, lysosomal storage disease | gunner
+- Persistent median artery | 0.4 | persistent median artery, median artery, persistent median arteria | gunner
+
+Q: Name a toxic or metabolic cause of coma.
+TOPIC: Global cerebral dysfunction
+CASE: 59M found unresponsive at home; CT head is normal and labs are pending.
+PEARL: In unexplained coma with a nonfocal exam and normal CT, check glucose first, then sodium, calcium, ammonia, renal and liver function, blood gas, toxicology and thyroid tests, and give thiamine with glucose if malnutrition is possible.
+DATE: 2026-12-26
+- Hypoglycemia | 22 | hypoglycemia, low blood sugar, low glucose, insulin overdose
+- Opioid overdose | 12 | opioids, opioid overdose, heroin, fentanyl, narcotics, morphine
+- Hyponatremia | 9 | hyponatremia, low sodium
+- Hepatic encephalopathy (hyperammonemia) | 8 | hepatic encephalopathy, liver failure, hyperammonemia, ammonia, hepatic coma
+- Alcohol intoxication | 6 | alcohol, ethanol, alcohol intoxication, drunk
+- Uremia | 6 | uremia, renal failure, uremic encephalopathy, kidney failure
+- Diabetic ketoacidosis or hyperosmolar state | 6 | dka, diabetic ketoacidosis, hhs, hyperosmolar hyperglycemic state, hyperglycemia, nonketotic hyperosmolar
+- Carbon monoxide poisoning | 5 | carbon monoxide, co poisoning, carbon monoxide poisoning
+- Benzodiazepine or sedative overdose | 5 | benzodiazepines, benzos, sedatives, barbiturates, sedative overdose
+- Hypercapnia (CO2 narcosis) | 3 | hypercapnia, co2 narcosis, hypercarbia, co2 retention
+- Wernicke encephalopathy | 2 | wernicke, thiamine deficiency, wernicke encephalopathy
+- Myxedema coma | 2 | myxedema coma, hypothyroidism, myxedema
+- Hypercalcemia | 2 | hypercalcemia, high calcium
+- Hypernatremia | 2 | hypernatremia, high sodium
+- Sepsis (septic encephalopathy) | 2 | sepsis, septic encephalopathy
+- Toxic alcohols (methanol, ethylene glycol) | 1.5 | methanol, ethylene glycol, toxic alcohols, antifreeze
+- Tricyclic antidepressant overdose | 1.5 | tca overdose, tricyclic overdose, tricyclics, amitriptyline
+- Hypothermia | 1 | hypothermia
+- Adrenal crisis | 1 | adrenal crisis, addisonian crisis, adrenal insufficiency
+- Salicylate toxicity | 1 | salicylate, aspirin overdose, salicylates
+- Gamma-hydroxybutyrate (GHB) | 0.8 | ghb, gamma hydroxybutyrate, liquid ecstasy
+- Ornithine transcarbamylase deficiency | 0.4 | ornithine transcarbamylase deficiency, otc deficiency, urea cycle disorder, urea cycle defect | gunner
+
+Q: Name a practice, exercise or concept used in mindfulness-based therapies (MBSR, MBCT or mindfulness-based relapse prevention).
+TOPIC: Psychotherapy
+CASE: 44M with three prior depressive episodes, now in remission, joins an 8-week group to prevent relapse.
+PEARL: Mindfulness-based cognitive therapy, an 8-week group that combines meditation with CBT, roughly halves relapse risk in patients with 3 or more prior depressive episodes by training decentering from negative thoughts rather than disputing them.
+DATE: 2026-12-26
+- Body scan | 25 | body scan, body scan meditation
+- Mindful breathing (sitting meditation) | 23 | breathing, mindful breathing, breath awareness, sitting meditation, meditation, focus on breath
+- Three-minute breathing space | 8 | three minute breathing space, 3 minute breathing space, breathing space
+- Decentering (thoughts are not facts) | 8 | decentering, thoughts are not facts, cognitive defusion, defusion, observing thoughts, decentring
+- Nonjudgmental awareness and acceptance | 8 | acceptance, nonjudgmental awareness, non judgment, nonjudgmental, present moment awareness, being present
+- Raisin exercise (mindful eating) | 6 | raisin exercise, raisin, mindful eating, eating meditation
+- Mindful walking | 5 | mindful walking, walking meditation
+- Mindful movement or yoga | 4 | yoga, mindful movement, mindful stretching
+- Being mode versus doing mode | 3 | being mode, doing mode, being versus doing
+- Loving-kindness meditation | 3 | loving kindness, metta, loving kindness meditation, compassion meditation
+- Daily home practice with recordings | 2 | home practice, daily practice, guided recordings
+- Recognizing relapse signatures (action plan) | 2 | relapse signature, relapse prevention plan, action plan
+- STOP practice | 1.5 | stop practice, stop technique
+- SOBER breathing space | 1 | sober breathing space, sober space
+- Urge surfing | 0.5 | urge surfing, surfing the urge, riding the urge, urge surf | gunner
+
+Q: Name a medication or psychotherapy used to treat binge-eating disorder.
+TOPIC: Eating & impulse control disorders
+CASE: 36F eats large amounts rapidly 3 times a week with loss of control and no purging.
+PEARL: Cognitive behavioral therapy is first line for binge-eating disorder; lisdexamfetamine is the only FDA-approved medication, and topiramate or SSRIs are off-label options.
+DATE: 2026-12-26
+- Cognitive behavioral therapy | 30 | cbt, cognitive behavioral therapy, cognitive behaviour therapy, cbt e, enhanced cbt, guided self help cbt
+- Lisdexamfetamine | 24 | lisdexamfetamine, vyvanse, stimulant
+- SSRIs (fluoxetine, sertraline) | 10 | ssri, ssris, fluoxetine, sertraline, citalopram, escitalopram, prozac, zoloft, fluvoxamine
+- Topiramate | 9 | topiramate, topamax
+- Interpersonal psychotherapy | 6 | ipt, interpersonal therapy, interpersonal psychotherapy
+- Dialectical behavior therapy | 5 | dbt, dialectical behavior therapy, dialectical behaviour therapy
+- Behavioral weight loss therapy | 3 | behavioral weight loss, weight loss program, lifestyle modification
+- Guided self-help | 2 | guided self help, self help
+- Naltrexone-bupropion | 2 | naltrexone bupropion, contrave, bupropion, naltrexone
+- GLP-1 receptor agonists (semaglutide) | 2 | semaglutide, glp 1 agonist, glp1, liraglutide, ozempic, wegovy
+- Zonisamide | 1 | zonisamide, zonegran
+- Sibutramine | 0.8 | sibutramine, meridia
+- Orlistat | 0.8 | orlistat
+- Dasotraline | 0.5 | dasotraline, dasotralin | gunner
+
+Q: Name a medication or safety measure used to manage REM sleep behavior disorder.
+TOPIC: Sleep disorders
+CASE: 67M punches and kicks during vivid dreams; the bed partner was hurt last week.
+PEARL: REM sleep behavior disorder (dream enactment with loss of REM atonia on polysomnography) is often a prodrome of synucleinopathies such as Parkinson disease and dementia with Lewy bodies; secure the bedroom first, then use melatonin or clonazepam.
+DATE: 2026-12-26
+- Melatonin | 31 | melatonin
+- Clonazepam | 26 | clonazepam, klonopin, benzodiazepine, benzodiazepines
+- Bedroom safety measures (padding, removing sharp objects) | 16 | bedroom safety, safe sleeping environment, padding, remove sharp objects, mattress on floor, remove weapons, safety measures
+- Separate beds for the bed partner | 6 | separate beds, sleeping separately, separate bedroom
+- Stopping antidepressants that worsen it | 5 | stop antidepressants, stop ssri, discontinue offending medication, taper ssri
+- Bed alarm | 3 | bed alarm, pressure alarm, bed alarm system
+- Pramipexole | 3 | pramipexole, mirapex, dopamine agonist
+- Bed rails or a low bed | 2 | bed rails, low bed, bed barriers
+- Rivastigmine | 1.5 | rivastigmine, exelon
+- Ramelteon | 1.5 | ramelteon, rozerem, melatonin agonist
+- Cholinesterase inhibitors (class) | 1 | cholinesterase inhibitor, cholinesterase inhibitors, acetylcholinesterase inhibitor
+- Sodium oxybate | 1 | sodium oxybate, xyrem
+- Donepezil | 1 | donepezil, aricept
+- Yokukansan | 0.5 | yokukansan, yi gan san, yokukan san | gunner
