@@ -597,6 +597,7 @@ button,.ov-bot #ans,.coffee-big i,.coffee{border-radius:10px}.sbtns .snd{border-
 .ov-bot .answ .clr:hover,.ov-bot .answ .clr:focus-visible{opacity:1;background:none}.ov-bot .answ .clr[hidden]{display:none}
 .ov-bot #nx{width:100%;min-height:54px;font-size:19px;margin:4px 0}
 .toast{bottom:auto!important} /* stage change notes sit in the upper right corner */
+html.live .toast{top:calc(max(12px,env(safe-area-inset-top,0px)) + 46px)} /* a live duel: below the friend's score, never over it */
 #card.ov-card{position:absolute;inset:0;z-index:6;max-height:none!important;gap:0;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
 #card.ov-card:empty{display:none}
 .ov-card .intro{margin:auto;width:min(560px,100%);text-align:center;background:rgba(13,21,38,.9)}
@@ -997,16 +998,17 @@ const b64d=x=>decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/
 const ME=(()=>{const mk=()=>Math.random().toString(36).slice(2,10);try{let v=localStorage.getItem('bs-id');if(!v){v=mk();localStorage.setItem('bs-id',v)}return v}catch(e){return mk()}})();
 let MYNAME='';try{MYNAME=(localStorage.getItem('bs-name')||'').slice(0,16)}catch(e){}
 const cleanName=x=>String(x||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,16);
+const bzRow=(p,ks)=>{ks=[...new Set((Array.isArray(ks)?ks:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<60))];return [ks.length?ks[0]:-1,Number.isInteger(p)&&p>=0&&p<=6000&&ks.length?p:0,ks]}; // Blitz: [first answer, points, every answer]
 const VS=(()=>{try{const q=new URLSearchParams(location.search).get('vs');if(!q||new URLSearchParams(location.search).get('room'))return null;const o=JSON.parse(b64d(q));
  if(!o||!okDay(o.d)||o.d>shiftDay(TODAY,1)||!Array.isArray(o.p)||o.p.length<1||o.p.length>2)return null;
- const p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,7).map(a=>[Number.isInteger(a?.[0])&&a[0]>=-1&&a[0]<60?a[0]:-1,Number.isInteger(a?.[1])&&a[1]>=0&&a[1]<=100?a[1]:0])}));
+ const bz=o.m==='b',p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,7).map(a=>bz?bzRow(a?.[0],Array.isArray(a)?a.slice(1):[]):[Number.isInteger(a?.[0])&&a[0]>=-1&&a[0]<60?a[0]:-1,Number.isInteger(a?.[1])&&a[1]>=0&&a[1]<=100?a[1]:0])}));
  if(p.some(x=>x.r.length!==7&&!(p.length===1&&x.r.length===0)))return null;
- const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode}}catch(e){return null}})();
+ const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode,bz}}catch(e){return null}})();
 // live duel: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
-const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase(),d=q.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&okDay(d)?{c,d}:null})(),LIVE=!!ROOM; // the short link carries only the room; the night comes from the room itself
+const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase(),d=q.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&okDay(d)?{c,d,bz:q.get('m')==='b'}:null})(),LIVE=!!ROOM; // the short link carries only the room; the night comes from the room itself
 // a past night from the archive: /?d=2026-12-01 replays that night's prompts; it never counts toward the streak
 const ARCH=(()=>{const q=new URLSearchParams(location.search),d=q.get('d')||'';return !q.get('room')&&!q.get('vs')&&okDay(d)&&d>='2026-11-27'&&d<TODAY?d:null})();
-const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT);if(LIVE)document.documentElement.classList.add('live');
+const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT);if(LIVE)document.documentElement.classList.add('live');if(VS&&VS.bz)T=TB;
 function pickDay(bank,day=NIGHT){ // prompts dated that day first, then a rotation of the undated and earlier-dated ones, the same for everyone that day
  const pinned=bank.filter(p=>p.date===day),pool=bank.filter(p=>!p.date||p.date<day).sort((x,y)=>strHash(x.q)-strHash(y.q));
  const out=pinned.slice(0,7),start=pool.length?((dayNum(day)-1)*7)%pool.length:0;
@@ -1268,14 +1270,17 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
  $('how').onclick=howOpen;$('termsL').onclick=termsOpen;$('sndL').onclick=sndToggle;sndBtn();acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
-  $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
+  $('vsStart').onclick=()=>pickMode('duel');$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
  if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep duel: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
- $('play').onclick=()=>VS?classic():pickMode();$('play').focus({preventScroll:true})}
+ $('play').onclick=()=>VS?(VS.bz?blitz():classic()):pickMode();$('play').focus({preventScroll:true})}
 const classic=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};
 // Start the Night opens a small window with the two ways to play; the home page stays as it is behind it
-const pickMode=()=>{$('mode').hidden=false;sfx('blip');$('mode').querySelector('.howbox').focus({preventScroll:true})},pickClose=()=>{$('mode').hidden=true;$('play')?.focus({preventScroll:true})};
-$('mC').onclick=()=>{$('mode').hidden=true;classic()};$('mB').onclick=()=>{$('mode').hidden=true;blitz()};$('mX').onclick=pickClose;
+let PICK='solo'; // what the window is choosing for: a night of your own, or a duel
+const pickMode=(f='solo')=>{PICK=f;$('modeH').textContent=f==='duel'?'HOW WILL YOU DUEL?':'HOW WILL YOU PLAY?';$('mode').hidden=false;sfx('blip');$('mode').querySelector('.howbox').focus({preventScroll:true})},pickClose=()=>{$('mode').hidden=true;$(PICK==='duel'?'vsStart':'play')?.focus({preventScroll:true})};
+const picked=b=>{$('mode').hidden=true;PICK==='duel'?duelOpen(b):b?blitz():classic()};$('mC').onclick=()=>picked(false);$('mB').onclick=()=>picked(true);
+// the duel window, for the mode just picked
+let DUELB=false;function duelOpen(b){DUELB=b;const x=$('vsStartBox');x.querySelector('.vsbox-h').textContent=b?'⚡ Live Blitz duel':'⚔ Live duel';x.querySelector('.vsbox-s').textContent=b?'Send a friend the link. Same 7 prompts, same time. Name all you can; most points wins.':VSBOX.live[1];x.hidden=false;$('vsStart').setAttribute('aria-expanded',true);sfx('blip')}$('mX').onclick=pickClose;
 $('mode').addEventListener('click',e=>{if(e.target.id==='mode')pickClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mode').hidden)pickClose()});
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
@@ -1596,7 +1601,7 @@ function answer(txt){
  show()}
 
 // every answer for a prompt, most common first, with the player's own highlighted
-function answerList(p,k,k2=-2){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k||(k.has&&k.has(i))?'you':''}${i===k2?' them':''}"><span>${esc(a[0])}${a[3]?' <em class="gtag">GUNNER</em>':''}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
+function answerList(p,k,k2=-2){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k||(k.has&&k.has(i))?'you':''}${i===k2||(k2.has&&k2.has(i))?' them':''}"><span>${esc(a[0])}${a[3]?' <em class="gtag">GUNNER</em>':''}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
 const yours=(r,i,PP=P)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(PP[i].a[r.k][0]);
 // a miss while the sheep is still up reads STILL AWAKE; once it's asleep, say plainly what happened
 const MISSAWAKE=()=>total()===0,MISSH=r=>MISSAWAKE()?'STILL AWAKE':r.t?'KEEP COUNTING SHEEP':'TIME RAN OUT';
@@ -1666,7 +1671,8 @@ function shareWire(get){
    answers found on the prompt in play; each finished prompt goes into S.res as {bz, ks: answers found, p: their points, k/pct/g: the rarest} ---------- */
 const bzPts=(p,ks)=>ks.reduce((t,k)=>t+pts(p.a[k][1]),0),plu=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const readBlitz=()=>{try{return JSON.parse(gget('blitz')||'{}')||{}}catch(e){return {}}};
-function blitz(){sfx('blip');T=TB;S.bz=true;S.got=[];S.last=null;card.innerHTML='';document.documentElement.classList.remove('home');
+function blitz(){sfx('blip');bzBox();$('ans').focus({preventScroll:true});bzAsk()}
+function bzBox(){T=TB;S.bz=true;S.got=[];S.last=null;card.innerHTML='';document.documentElement.classList.remove('home');
  // one answer box for the whole night, opened inside the tap on the button, so a phone keyboard comes up at once and stays up
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><span class="answ"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name all you can" aria-label="Your answer"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1" hidden>✕</button></span><button id="go">ADD</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
@@ -1683,9 +1689,8 @@ function blitz(){sfx('blip');T=TB;S.bz=true;S.got=[];S.last=null;card.innerHTML=
    k=m.k}
   if(k<0){go.classList.remove('shake');void go.offsetWidth;go.classList.add('shake');inp.classList.add('bad');setTimeout(()=>inp.classList.remove('bad'),400);if(!TOUCH)inp.select();sfx('nope');return} // on a computer the next keystroke replaces it
   clear();if(S.got.includes(k)){say(`<b>${esc(p.a[k][0])}</b> is already counted.`,1600);sfx('blip');return}
-  bzAdd(p,k)};
- inp.focus({preventScroll:true});bzAsk()}
-function bzAdd(p,k){const stB=cur(),a=p.a[k],r={k,pct:a[1],p:pts(a[1]),g:!!a[3]};S.got.push(k);S.last=r;meta();const stA=cur(),tr=tierOf(r.pct);
+  bzAdd(p,k)}}
+function bzAdd(p,k){const stB=cur(),a=p.a[k],r={k,pct:a[1],p:pts(a[1]),g:!!a[3]};S.got.push(k);S.last=r;if(LIVE)liveSend({t:'hit',i:S.i,p:bzPts(p,S.got),ks:S.got});meta();const stA=cur(),tr=tierOf(r.pct);
  sfx('correct',tr);if(stA>stB){setTimeout(()=>sfx(stA===4?'rem':'stage'),500);toast(stA===4?'ASCEND':STAGES[stA].n.toUpperCase(),STAGES[stA].toast,stA===4)}
  const h=TOP.querySelector('.stg');if(h)h.innerHTML=stgLine();
  const c=document.createElement('span');c.style.setProperty('--c',FLASHC[tr]);c.innerHTML=`${esc(a[0])}<b>+${r.p}</b>`;$('bzGot').prepend(c);ovMeasure();
@@ -1694,14 +1699,15 @@ function bzAsk(){const p=P[S.i];S.phase='ask';S.got=[];wakeVis();moonBar();if(!p
  const c=cur();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg">${stgLine()}</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p><div class="bzgot" id="bzGot" aria-live="polite"></div></div>`;
  drawHypMini($('hmini'));ovMeasure();S.clear();clock(bzDone)}
 function bzDone(){if(S.phase!=='ask')return;clearInterval(tick);const p=P[S.i],ks=S.got,best=ks.reduce((b,k)=>b<0||p.a[k][1]<p.a[b][1]?k:b,-1),last=S.i===P.length-1;
- const r={bz:1,ks,p:bzPts(p,ks),k:best,pct:best<0?100:p.a[best][1],g:ks.some(k=>p.a[k][3])};S.got=[];S.res.push(r);S.phase='show';S.clear();meta();TOP.innerHTML='';
+ const r={bz:1,ks,p:bzPts(p,ks),k:best,pct:best<0?100:p.a[best][1],g:ks.some(k=>p.a[k][3])};S.got=[];S.res.push(r);S.phase='show';if(LIVE)liveSend({t:'ans',i:S.res.length-1,p:r.p,ks});S.clear();meta();TOP.innerHTML='';
  if(!ks.length)sfx('miss');if(last)$('ans').blur();
  flashThen(r,ks.length?`${plu(ks.length,'ANSWER').toUpperCase()} +${r.p}`:'TIME RAN OUT',ks.length?`${total()} points so far`:'No points this round',ks.length?FLASHC[tierOf(r.pct)]:null,()=>{if(last){S.phase='end';bzEnd()}else{S.i++;bzAsk()}})}
 function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('ending');const tot=total(),c=cur(),n=S.res.reduce((t,r)=>t+r.ks.length,0),all=readBlitz(),old=all[NIGHT],best=Math.max(0,...Object.values(all).map(x=>+x.p||0));
  if(!old||tot>old.p){all[NIGHT]={p:tot,n};gset('blitz',JSON.stringify(all))}recordStreak();
+ const ch=VS&&VS.mode==='challenge',mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null,side=LIVE?'':ch?vsBox('back'):VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new');
  let txt=`Black Sheep #${DAYN} ⚡ Blitz\n${plu(n,'answer')} · ${tot} pts\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'}\n${S.res.map(r=>MOONS[lvl(r)]).join('')}\n${SITE}/?ref=share`;
- if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='YOUR BLITZ<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
- card.innerHTML=`<div class="endwrap endgrid"><div class="end-l"><div class="sharecard ${c===4?'rem':''}">
+ if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(VS||LIVE?'DUEL RESULT':'YOUR BLITZ')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
+ card.innerHTML=`<div class="endwrap endgrid"><div class="end-l">${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':''}<div class="sharecard ${c===4?'rem':''}">
   <div class="sc-top"><b>⚡ BLITZ · BLACK SHEEP #${DAYN}</b><span>${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
   <p class="sc-big bzbig">${plu(n,'ANSWER').toUpperCase()}</p><p class="sc-pts"><b>${tot}</b> points</p>
   <p class="sc-joke">${c===4?'Reached REM.':'Reached '+STAGES[c].n+'.'} ${tot>best?(best?`New personal best, up from ${best}.`:'Your first Blitz.'):`Your best is ${best}.`}</p>
@@ -1710,9 +1716,9 @@ function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('en
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div><p class="flock-t" id="bzP" hidden></p><div class="cb" id="cb"></div></div>
  <p class="bubble-cap">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">${SHARE_OK?'SHARE RESULT':'COPY RESULT'}</button><button class="ghost" id="rs">WAKE UP</button></div><p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
- <div class="end-r solo"><div class="endbox"><div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b><span>Keeps new prompts coming</span></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
+ <div class="end-r${side?'':' solo'}"><div class="endbox">${side}<div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b><span>Keeps new prompts coming</span></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${P.map((p,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(p.q)}</span><span class="bzrow"><span>${MOONS[lvl(r)]} <b>${r.ks.length}</b> of ${p.a.length}</span>${r.ks.length?`<span>${r.ks.map(k=>esc(p.a[k][0])).join(', ')}</span>`:''}</span></summary><div class="rv-body" data-i="${i}"></div></details>`}).join('')}</div>`;
- rvWire(card,S.res.map(r=>({k:new Set(r.ks)})));drawHyp($('scH'));comeBack();shareWire(()=>txt);$('rs').onclick=restart;bzRank(tot)}
+ rvWire(card,S.res.map(r=>({k:new Set(r.ks)})));drawHyp($('scH'));comeBack();shareWire(()=>txt);$('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);bzRank(tot);if(LIVE)liveEnd()}
 // tonight's Blitz players are ranked against each other only, and only once enough have played
 async function bzRank(tot){const u='/api/scores/'+NIGHT+'?m=blitz',s=Math.min(MAXPTS,Math.round(tot/10));let d=null;
  try{const r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
@@ -1720,10 +1726,12 @@ async function bzRank(tot){const u='/api/scores/'+NIGHT+'?m=blitz',s=Math.min(MA
  while(h.length<=MAXPTS)h.push(0);el.innerHTML=`Out-blitzed <b>${Math.min(99,flockPct(h,s))}%</b> of tonight's players`;el.hidden=false}
 
 /* ---------- duel ---------- */
-const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.k,r.p])});
-const vsLink=pl=>`${SITE}/?vs=${b64e(JSON.stringify({v:1,d:NIGHT,h:PH,p:pl}))}&ref=duel`;
+const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>r.bz?[r.k,r.p,r.ks]:[r.k,r.p])});
+const vsLink=pl=>`${SITE}/?vs=${b64e(JSON.stringify({v:1,d:NIGHT,h:PH,...(S.bz?{m:'b'}:{}),p:pl.map(x=>({...x,r:x.r.map(a=>a[2]?[a[1],...a[2]]:a)}))}))}&ref=duel`;
 // rebuild a player's night from the link's [answer, points] pairs; when the prompts have changed since, keep their points and guess the rarity back from them
-const resOf=(pl,same,PP=P)=>pl.r.map(([k,p],i)=>{const a=same&&k>=0?PP[i]?.a[k]:null;
+const resOf=(pl,same,PP=P)=>pl.r.map(([k,p,ks],i)=>{if(ks){const A=PP[i]?.a||[],own=same?ks.filter(x=>A[x]):[],b=own.reduce((m,x)=>m<0||A[x][1]<A[m][1]?x:m,-1);
+  return {bz:1,ks:same?own:ks,p:same?bzPts(PP[i],own):p,k:b<0?(ks.length&&!same?-2:-1):b,pct:b<0?(ks.length?20:100):A[b][1],g:own.some(x=>A[x][3]),same}}
+ const a=same&&k>=0?PP[i]?.a[k]:null;
  if(a)return {k,p:pts(a[1]),pct:a[1],g:!!a[3]};
  if(k<0||!p)return {k:-1,p:0,pct:100};
  return {k:-2,p,pct:45*Math.pow(Math.max(0,1-(p-30)/70),2),g:false}});
@@ -1733,15 +1741,15 @@ function vsCard(A,B){
  const ta=A.res.reduce((t,r)=>t+r.p,0),tb=B.res.reduce((t,r)=>t+r.p,0);let wa=0,wb=0;
  A.res.forEach((r,i)=>{const q=B.res[i];if(r.p>q.p)wa++;else if(q.p>r.p)wb++});
  const out=ta!==tb?Math.sign(ta-tb):Math.sign(wa-wb),W=out>0?A:B; // most points wins; if the points tie, more prompts won
- const head=out===0?'DEAD HEAT':W.me?'YOU SLEPT DEEPER':`${vsName(W).toUpperCase()} SLEPT DEEPER`;
+ const bzD=A.res.some(r=>r.bz),head=out===0?'DEAD HEAT':bzD?(W.me?'YOU WIN THE BLITZ':`${vsName(W).toUpperCase()} WINS THE BLITZ`):W.me?'YOU SLEPT DEEPER':`${vsName(W).toUpperCase()} SLEPT DEEPER`;
  const sub=ta!==tb?`by ${Math.abs(ta-tb)} points · prompts won ${wa}–${wb}`:out===0?`${ta} points each · prompts won ${wa}–${wb}`:`tied on points, won more prompts · ${wa}–${wb}`;
- const pl=vsPl;
- const side=(r,i,w,cls)=>`<span class="vs-a${cls}${w?' w':''}"><i>${MOONS[lvl(r)]}</i><em>${r.k>=0?esc(P[i].a[r.k][0]):r.k===-2?'(answered)':'—'}</em><b>+${r.p}</b></span>`;
+ const pl=vsPl,bz=A.res.some(r=>r.bz),own=r=>new Set(r.same===false?[]:r.ks);
+ const side=(r,i,w,cls)=>`<span class="vs-a${cls}${w?' w':''}"><i>${MOONS[lvl(r)]}</i><em>${r.bz?plu(r.ks.length,'answer'):r.k>=0?esc(P[i].a[r.k][0]):r.k===-2?'(answered)':'—'}</em><b>+${r.p}</b></span>`;
  const rows=A.res.map((r,i)=>{const q=B.res[i];return `<details class="vs-row"><summary>${side(r,i,r.p>q.p,'')}<span class="vs-no">${i+1}</span>${side(q,i,q.p>r.p,' r')}</summary>
-  <div class="rv-body"><p class="rv-lab">Prompt</p><p class="vs-q">${esc(P[i].q)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(P[i],r.k,q.k)}</div></details>`}).join('');
+  <div class="rv-body"><p class="rv-lab">Prompt</p><p class="vs-q">${esc(P[i].q)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${bz?answerList(P[i],own(r),own(q)):answerList(P[i],r.k,q.k)}</div></details>`}).join('');
  const nA=vsName(A),nB=vsName(B);
  return `<div class="vs" role="group" aria-label="Duel result">
- <div class="sc-top"><b>DUEL · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
+ <div class="sc-top"><b>${bz?'⚡ BLITZ DUEL':'DUEL'} · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
  <div class="vs-head">${pl(A,ta,out,false)}<span class="vs-mid">VS</span>${pl(B,tb,-out,true)}</div>
  <p class="vs-res">${head}</p><p class="vs-sub">${sub}</p>
  <div class="vs-key"><span>${nA}</span><span>${nB}</span></div>
@@ -1771,7 +1779,7 @@ function vsIntro(){if(!VS)return '';
   <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> invited you to a duel</p><p class="vsin-s">You go first. Play the 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}, then send your night back so they can play it.</p></div>`;
  if(VS.mode==='mine')return `<div class="vsin"><p class="vsin-t">This is your duel link</p><p class="vsin-s">Send it to a friend. They play the same 7 prompts, then send their result back to you.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='challenge')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
-  <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> challenged you to a duel</p><p class="vsin-s">Same 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}. Their score stays hidden until you finish.</p></div>`;
+  <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> challenged you to a ${VS.bz?'⚡ Blitz duel':'duel'}</p><p class="vsin-s">${VS.bz?'Name all you can, 25 seconds a prompt. ':''}Same 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}. Their score stays hidden until you finish.</p></div>`;
  return ''}
 const VSBOX={new:['⚔ Duel','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
  invite:['⚔ Duel',"Your friend plays tonight's prompts first and sends you their night. You play it next, then you both see who slept deeper.",'SEND INVITE'],
@@ -1787,7 +1795,8 @@ function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const
  inp.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}});
  go.onclick=()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}
   const tot=total(),c=cur(),st=c===4?'REM':STAGES[c].n;
-  if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}`;return}
+  if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}${DUELB?'&m=b':''}`;return}
+  if(S.bz){const n=S.res.reduce((t,r)=>t+r.ks.length,0);return kind==='back'?vsShare(`I took your Black Sheep Blitz duel (Night #${DAYN}). See who won ⚡🐑`,vsLink([VS.p[0],meP()]),go,$('vsMsg')):vsShare(`I named ${plu(n,'answer')} for ${tot} pts in Black Sheep Blitz #${DAYN}. Can you beat it? ⚡🐑`,vsLink([meP()]),go,$('vsMsg'))}
   if(kind==='invite')return vsShare(`${MYNAME?MYNAME+' invited you':"You're invited"} to a Black Sheep duel (Night #${DAYN}). Play it, then send me your result 🐑`,vsLink([{i:ME,n:MYNAME,r:[]}]),go,$('vsMsg'));
   if(kind==='reply')return vsShare(`Your turn! I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Play it and see who slept deeper 🐑`,vsLink([meP()]),go,$('vsMsg'));
   if(kind==='new')vsShare(`I reached ${st} with ${tot} pts on Black Sheep #${DAYN}. Can you sleep deeper? 🐑`,vsLink([meP()]),go,$('vsMsg'));
@@ -1816,28 +1825,28 @@ const vsPl=(X,t,win,flip,note)=>{const st=stageOfScore(t);return `<div class="vs
 
 /* ---------- live duel: a room on the server, both players at once ---------- */
 const LV={ws:null,st:null,off:0,tries:0,got:false,dead:false,cd:0,ping:0,last:''};
-const liveURL=()=>`${SITE}/?room=${ROOM.c}&ref=room`;
+const liveURL=()=>`${SITE}/?room=${ROOM.c}${ROOM.bz?'&m=b':''}&ref=room`;
 function liveSend(m){try{if(LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify(m))}catch(e){}}
 function liveConnect(){if(LV.dead||(LV.ws&&LV.ws.readyState<2))return;clearTimeout(LV.re); // never two connections at once
- let w;try{w=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/room/${ROOM.c}?id=${ME}&n=${encodeURIComponent(MYNAME)}&d=${NIGHT}`)}catch(e){return liveDown()}
+ let w;try{w=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/room/${ROOM.c}?id=${ME}&n=${encodeURIComponent(MYNAME)}&d=${NIGHT}${ROOM.bz?'&m=b':''}`)}catch(e){return liveDown()}
  LV.ws=w;LV.seen=performance.now();w.onmessage=e=>{if(LV.ws!==w)return;LV.seen=performance.now();let m;try{m=JSON.parse(e.data)}catch(x){return}
   if(m.t==='full'){LV.dead=true;return liveFull()}
-  if(m.t==='state'){LV.got=true;LV.tries=0;LV.st=m;LV.off=m.now-Date.now();liveState()}};
+  if(m.t==='state'){LV.got=true;LV.tries=0;LV.st=m;LV.off=m.now-Date.now();if(S.phase==='lobby')ROOM.bz=m.mode==='b';liveState()}};
  w.onclose=()=>{if(LV.dead||LV.ws!==w)return;LV.tries++;if(!LV.got&&LV.tries>=3)return liveDown();LV.re=setTimeout(liveConnect,Math.min(10000,800*2**LV.tries))};
  // a connection that has gone silent (a phone that changed networks) is replaced instead of waiting for the browser to notice
  clearInterval(LV.ping);LV.ping=setInterval(()=>{if(performance.now()-LV.seen>130000){LV.ws=null;try{w.close()}catch(e){}liveConnect()}else liveSend({t:'ping'})},25000)}
 document.addEventListener('visibilitychange',()=>{if(LIVE&&!document.hidden&&LV.ws&&LV.ws.readyState>1)liveConnect()});
 const liveMe=()=>LV.st?.players.find(p=>p.you),liveOpp=()=>LV.st?.players.find(p=>!p.you);
-const liveTot=r=>r.reduce((t,a)=>t+a[1],0);
+const liveTot=r=>r.reduce((t,a)=>t+a[1],0),liveNow=op=>liveTot(op.r)+(op.c&&op.c[0]===op.r.length?op.c[1]:0); // liveNow: with the Blitz prompt they are on
 function liveInit(){clearInterval(tick);wakeVis();clearOv();S.phase=S.phase==='start'?'lobby':S.phase;
  if(S.phase==='lobby')liveLobby();liveConnect()}
 // what changed: redraw the lobby, start the countdown, follow the friend's answers, or update the result card
 function liveState(){const m=LV.st,me=liveMe();if(!me)return;
- if(m.start)for(let i=me.r.length;i<S.res.length;i++)liveSend({t:'ans',i,k:S.res[i].k,p:S.res[i].p}); // answers given while the connection was down: the room is still missing them
+ if(m.start)for(let i=me.r.length;i<S.res.length;i++)liveSend({t:'ans',i,k:S.res[i].k,p:S.res[i].p,ks:S.res[i].ks});if(m.start&&S.bz&&S.phase==='ask'&&S.got.length&&!(me.c&&me.c[0]===S.i&&me.c[2]===S.got.length))liveSend({t:'hit',i:S.i,p:bzPts(P[S.i],S.got),ks:S.got}); // answers given while the connection was down: the room is still missing them
  if(m.night&&m.night!==NIGHT&&S.phase==='lobby'){location.replace(`${location.pathname}?room=${ROOM.c}&d=${m.night}`);return} // friend's clock is on another date: load the room's night
  if(m.start&&(S.phase==='lobby'||S.phase==='start')){
   if(me.r.length>S.res.length){S.res=resOf({r:me.r},true);S.i=S.res.length;resetScene();meta()} // back after a reload: pick up where you were
-  if(S.res.length>=7){S.phase='end';return end()}
+  if(S.res.length>=7){S.phase='end';if(ROOM.bz){T=TB;S.bz=true;S.got=[];return bzEnd()}return end()}
   return liveCountdown(m.start-LV.off)}
  if(S.phase==='lobby')liveLobby();
  liveOppBar();
@@ -1849,7 +1858,7 @@ function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend w
  const html=`<div class="px main intro open live"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
- <p class="qn">Live duel · Night #${DAYN} · room ${ROOM.c}</p>
+ <p class="qn">${ROOM.bz?'⚡ Live Blitz duel':'Live duel'} · Night #${DAYN} · room ${ROOM.c}</p>
  <div class="vs-head lb-head">${slot(me||{you:true,on:true},false)}<span class="vs-mid">VS</span>${slot(op,true)}</div>
  <p class="lb-msg">${!LV.st?'Connecting…':!both?'Send a friend the link, then both press ready.':meR&&op.ready?'Here we go…':meR?`Waiting for ${esc(op.n||'your friend')} to press start.`:op.ready?`${esc(op.n||'Your friend')} is ready. Press start!`:'Press start when you are both here.'}</p></div>
  <div class="grass">
@@ -1864,25 +1873,26 @@ function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend w
  $('lvGo').onclick=()=>{sfx('blip');liveSend({t:'ready',on:!meR})};
  $('lvShare').onclick=()=>shareLink('⚔️ Black Sheep duel',liveURL(),$('lvShare'),$('vsMsg'),'sheet');
  $('lvSolo').onclick=()=>location.href=location.pathname}
-function liveCountdown(at){if(LV.cd)return;card.innerHTML='';S.phase='count';liveOppBar();
+function liveCountdown(at){if(LV.cd)return;card.innerHTML='';S.phase='count';if(ROOM.bz){bzBox();$('ans').placeholder='Tap here, get ready';if(!TOUCH)$('ans').focus({preventScroll:true});meta()}liveOppBar(); // Blitz: the answer box is there during the countdown, so a phone keyboard can be up before the first prompt
+
  const el=document.createElement('div');el.className='cd';scene.appendChild(el);let lastN=0;
- const step=()=>{const left=at-Date.now();if(left<=0){clearInterval(LV.cd);el.remove();S.phase='ask';sfx('blip');ask();return}
-  const n=Math.ceil(left/1000);if(n!==lastN){lastN=n;el.innerHTML=`<b>${Math.min(3,n)}</b><span>${n<=1?'Same 7 prompts. Go!':'Get ready'}</span>`;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');sfx('blip')}};
+ const step=()=>{const left=at-Date.now();if(left<=0){clearInterval(LV.cd);el.remove();S.phase='ask';sfx('blip');if(ROOM.bz){$('ans').placeholder='Name all you can';bzAsk()}else ask();return}
+  const n=Math.ceil(left/1000);if(n!==lastN){lastN=n;el.innerHTML=`<b>${Math.min(3,n)}</b><span>${n<=1?(ROOM.bz?'Name all you can. Go!':'Same 7 prompts. Go!'):'Get ready'}</span>`;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');sfx('blip')}};
  LV.cd=setInterval(step,100);step()}
 // the friend, under the moons: their own moon row, stage and points, live
 function liveOppBar(){const el=$('opp'),op=liveOpp();if(!el)return;if(!op||!LV.st?.start||S.phase==='lobby'){el.hidden=true;return}
- const t=liveTot(op.r),st=stageOfScore(t),moons=op.r.map(([k,p])=>MOONS[lvl({k,p,pct:p?45*Math.pow(Math.max(0,1-(p-30)/70),2):100})]).concat(Array(7-op.r.length).fill('<i>·</i>')).join('');
- const key=op.r.length+':'+t+':'+op.on;if(el.dataset.k===key&&!el.hidden)return;const bump=el.dataset.k&&el.dataset.k.split(':')[0]!==String(op.r.length);el.dataset.k=key;
- el.innerHTML=`<span class="dot${op.on?' on':''}"></span><b>${esc(op.n||'Friend')}</b><span class="om">${moons}</span><span class="os" style="color:${HYC[st]}">${STAGES[st].n}</span><span class="op">${t}</span>`;el.hidden=false;
+ const t=liveNow(op),st=stageOfScore(t),moons=op.r.map(([k,p,ks])=>ks?MOONS[[0,1,1,2,2,3,3][ks.length]??4]:MOONS[lvl({k,p,pct:p?45*Math.pow(Math.max(0,1-(p-30)/70),2):100})]).concat(Array(7-op.r.length).fill('<i>·</i>')).join('');
+ const key=op.r.length+':'+t+':'+op.on;if(el.dataset.k===key&&!el.hidden)return;const na=ROOM.bz?op.r.reduce((x,a)=>x+a[2].length,0)+(op.c&&op.c[0]===op.r.length?op.c[2]:0):0;const bump=el.dataset.k&&el.dataset.k.split(':')[0]!==String(op.r.length);el.dataset.k=key;
+ el.innerHTML=`<span class="dot${op.on?' on':''}"></span><b>${esc(op.n||'Friend')}</b><span class="om">${moons}</span><span class="os" style="color:${HYC[st]}">${STAGES[st].n}</span><span class="op">${t}${ROOM.bz?` <small>(${na})</small>`:''}</span>`;el.hidden=false;
  if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
 function liveFull(){clearOv();S.phase='full';card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p><p class="q">This room is full</p><p class="vig">Two sheep are already in this duel.</p><div class="row"><button id="lvSolo" class="play">PLAY BLACK SHEEP</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
 function liveDown(){LV.dead=true;if(S.phase!=='lobby')return;card.innerHTML=`<div class="px main intro"><p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p><p class="q">Live rooms are napping</p><p class="vig">The live duel couldn't connect right now. You can still play tonight's night solo, then challenge a friend from your results.</p><div class="row"><button id="lvSolo" class="play">PLAY SOLO</button></div></div>`;$('lvSolo').onclick=()=>location.href=location.pathname}
 // results: the friend still playing shows as a waiting card that fills in live, then turns into the full comparison
 function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
- const key=op.r.length+':'+liveTot(op.r)+':'+op.on+':'+esc(op.n);if(box.dataset.k===key)return;const was=box.dataset.k;box.dataset.k=key;
- const A={n:MYNAME,res:resOf({r:S.res.map(r=>[r.k,r.p])},true),me:true},B={n:op.n,res:resOf({r:op.r},true),me:false};
- if(op.r.length>=7){saveDuel('l'+ROOM.c,op.n,S.res.map(r=>[r.k,r.p]),op.r,true);box.innerHTML=vsCard(A,B);vsPaint(A,B);if(was&&+was.split(':')[0]<7){const t=A.res.reduce((x,r)=>x+r.p,0),u=B.res.reduce((x,r)=>x+r.p,0);sfx(t>=u?'rem':'stage');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
- const ta=A.res.reduce((x,r)=>x+r.p,0),tb=B.res.reduce((x,r)=>x+r.p,0),nm=esc(op.n||'Your friend');
+ const key=op.r.length+':'+liveNow(op)+':'+op.on+':'+esc(op.n);if(box.dataset.k===key)return;const was=box.dataset.k;box.dataset.k=key;
+ const A={n:MYNAME,res:S.bz?S.res:resOf({r:S.res.map(r=>[r.k,r.p])},true),me:true},B={n:op.n,res:resOf({r:op.r},true),me:false};
+ if(op.r.length>=7){if(!S.bz)saveDuel('l'+ROOM.c,op.n,S.res.map(r=>[r.k,r.p]),op.r,true);box.innerHTML=vsCard(A,B);vsPaint(A,B);if(was&&+was.split(':')[0]<7){const t=A.res.reduce((x,r)=>x+r.p,0),u=B.res.reduce((x,r)=>x+r.p,0);sfx(t>=u?'rem':'stage');box.scrollIntoView({behavior:'smooth',block:'start'})}return}
+ const ta=A.res.reduce((x,r)=>x+r.p,0),tb=liveNow(op),nm=esc(op.n||'Your friend');
  box.innerHTML=`<div class="vs vs-wait"><div class="sc-top"><b>LIVE DUEL · NIGHT #${DAYN}</b><span>${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
  <div class="vs-head">${vsPl(A,ta,0,false,'done')}<span class="vs-mid">VS</span>${vsPl(B,tb,0,true,`prompt ${Math.min(7,op.r.length+1)} of 7`)}</div>
  <p class="vs-res">WAITING FOR ${nm.toUpperCase()}</p><p class="vs-sub">${op.on?`${nm} is still dreaming. This fills in as they answer.`:`${nm} stepped away. Their answers will show up when they're back.`}</p>
@@ -1891,7 +1901,7 @@ function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
 function matchView(){clearInterval(tick);wakeVis();clearOv();S.phase='match';
  const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a,VSSAME),me:mi>=0},B={n:b.n,res:resOf(b,VSSAME),me:false};
- if(mi>=0&&VSSAME)saveDuel('m'+b.i,b.n,a.r,b.r,true);S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
+ if(mi>=0&&VSSAME&&!VS.bz)saveDuel('m'+b.i,b.n,a.r,b.r,true);S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='DUEL RESULT<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  card.innerHTML=`<div class="endwrap solo"><div>${vsCard(A,B)}
  <div class="row"><button class="copybtn" id="vsHome">${mi>=0?'PLAY BLACK SHEEP':'PLAY TONIGHT'}</button></div>${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div></div>`;

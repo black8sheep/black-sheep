@@ -8,6 +8,11 @@
 const CODE = /^\/api\/room\/([A-HJ-NP-Z2-9]{6})$/;
 const clean = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
 const pid = s => String(s || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
+// a Blitz prompt: [first answer or -1, points, every answer found]
+const blitzRow = m => {
+  const ks = [...new Set(Array.isArray(m.ks) ? m.ks.slice(0, 60) : [])].filter(k => Number.isInteger(k) && k >= 0 && k < 60);
+  return [ks.length ? ks[0] : -1, ks.length && Number.isInteger(m.p) && m.p >= 0 && m.p <= 6000 ? m.p : 0, ks];
+};
 const COUNTDOWN = 3500;            // ms between pressing start and the first prompt
 const KEEP = 2 * 24 * 3600 * 1000; // rooms clear themselves after two days
 
@@ -28,7 +33,7 @@ export class Room {
     const pair = new WebSocketPair(), [client, server] = Object.values(pair);
     if (!room) {
       if (!okDay(night)) return new Response('No such room', { status: 404 });
-      room = { night, host: id, start: 0, players: {}, made: Date.now() };
+      room = { night, mode: url.searchParams.get('m') === 'b' ? 'b' : '', host: id, start: 0, players: {}, made: Date.now() };
       await this.ctx.storage.setAlarm(Date.now() + KEEP);
     }
     if (!room.players[id]) {
@@ -60,11 +65,17 @@ export class Room {
       me.ready = m.on !== false;
       const ps = Object.values(room.players);
       if (ps.length === 2 && ps.every(p => p.ready)) room.start = Date.now() + COUNTDOWN;
+    } else if (m.t === 'hit') {
+      // Blitz: the answers found so far on the prompt in play, so the friend sees the points climb: [prompt, points, answers]
+      if (room.mode !== 'b' || !room.start || m.i !== me.r.length || me.r.length >= 7) return;
+      const [, p, ks] = blitzRow(m); me.c = [m.i, p, ks.length];
     } else if (m.t === 'ans') {
       if (!room.start || m.i !== me.r.length || me.r.length >= 7) return;
+      if (room.mode === 'b') { me.r.push(blitzRow(m)); me.c = null; } else {
       const k = Number.isInteger(m.k) && m.k >= -1 && m.k < 60 ? m.k : -1;
       const p = Number.isInteger(m.p) && m.p >= 0 && m.p <= 100 ? m.p : 0;
       me.r.push([k, k < 0 ? 0 : p]);
+      }
     } else if (m.t === 'name') {
       me.n = clean(m.n);
     } else return;
@@ -87,8 +98,8 @@ export class Room {
       const me = this.ctx.getTags(w)[0];
       if (!room.players[me]) continue;
       const players = Object.entries(room.players).sort((a, b) => a[1].at - b[1].at)
-        .map(([i, p]) => ({ n: p.n, r: p.r, on: on.has(i), ready: !!p.ready, you: i === me, host: i === room.host }));
-      try { w.send(JSON.stringify({ t: 'state', now: Date.now(), night: room.night, start: room.start, players })); } catch (e) {}
+        .map(([i, p]) => ({ n: p.n, r: p.r, c: p.c || null, on: on.has(i), ready: !!p.ready, you: i === me, host: i === room.host }));
+      try { w.send(JSON.stringify({ t: 'state', now: Date.now(), night: room.night, mode: room.mode || '', start: room.start, players })); } catch (e) {}
     }
   }
 
