@@ -105,6 +105,7 @@ const KEEP_SCORES = 60 * 24 * 3600 * 1000;
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 import { tickerRoute } from './ticker.js';
+import { learnRoute } from './learn.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
 export { Seen };
 
@@ -293,6 +294,8 @@ export default {
     if (tk) return tk;
     const acct = await accountRoute(req, env);
     if (acct) return acct;
+    const lr = learnRoute(req, pickDay, '2026-11-27', isoDay); // pages of past nights, and the sitemap
+    if (lr) return lr;
     const m = new URL(req.url).pathname.match(CODE);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
     const sc = new URL(req.url).pathname.match(SCORES);

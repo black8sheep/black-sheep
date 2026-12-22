@@ -7,6 +7,7 @@ A daily neurology and psychiatry trivia game. Rarer answers send a black sheep d
 - Run `node tools/validate.js index.html` before every push: it checks the bank with the game's own parser and answer matcher. Add a date and a day count to list nights, e.g. `node tools/validate.js index.html 2026-12-22 7`.
 - Each day the game serves 7 prompts: any dated for today first, then a rotation of the rest. Same 7 for everyone on the same date.
 - Pushing to `main` updates the website, sleepblacksheep.org (Cloudflare Workers with static assets).
+- `/learn` and `/sitemap.xml` (`worker/learn.js`): one page per past prompt, for search engines. They build themselves from `bank.txt` and show a prompt only once its first night is over everywhere.
 - Live duel rooms: `worker/index.js` (one Durable Object per room, WebSockets). Links look like `/?room=ABC234&d=2026-11-28`. Static files never touch the worker; the page itself and `/api/...` do. `_headers` sets how long browsers keep fonts and icons.
 - Link challenges (`/?vs=...`) need no server: the results travel inside the link.
 
