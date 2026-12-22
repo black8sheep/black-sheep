@@ -96,7 +96,7 @@
 .vsbtn{flex:1 1 180px;min-height:46px;background:#f28fbd!important;color:#1b1430!important;box-shadow:0 4px 0 #b4618a!important}
 .vsbtn:hover{background:#f7a9cc!important}
 .vsmsg{margin:8px 0 0;font-size:13px;color:var(--mint);min-height:1em}
-.vsin{margin:10px 0 4px;padding:12px 14px;background:rgba(242,143,189,.1);box-shadow:inset 0 0 0 2px rgba(242,143,189,.55)}
+.vsin{margin:10px 0 4px;padding:12px 14px;background:rgba(13,21,38,.86);box-shadow:inset 0 0 0 2px rgba(242,143,189,.55)}
 .vsin-sh{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}.vsin-sh b{font:600 18px/1 "Pixelify Sans",system-ui,sans-serif;color:#f28fbd}
 
 .vsin-t{margin:0;font:500 clamp(17px,1.8vw,21px)/1.3 "Pixelify Sans",system-ui,sans-serif;color:#fff}.vsin-t b{color:#f6b8d4}
@@ -428,7 +428,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .flock-t b{color:var(--gold);font-weight:600}
 .flock canvas{display:block;width:100%;height:auto;margin-top:8px}
 .flock-cap{margin:6px 0 0;font-size:12px;color:var(--mute)}
-.bubble{background:var(--deep);padding:12px 14px;white-space:pre-wrap;font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;box-shadow:inset 0 0 0 2px #2c3d5c;margin:16px 4px 0;user-select:all}
+.bubble{overflow-wrap:anywhere;background:var(--deep);padding:12px 14px;white-space:pre-wrap;font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;box-shadow:inset 0 0 0 2px #2c3d5c;margin:16px 4px 0;user-select:all}
 .bubble-cap{margin:16px 4px 0;font-size:15px;color:var(--mute)}
 .copybtn{flex:1 1 200px}
 .note{font-size:15px;color:var(--mute);margin:0}
@@ -802,7 +802,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
    <div class="row"><button id="pastX">CLOSE</button></div></div></div>
   <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
   <p class="h3" id="termsH">TERMS &amp; PRIVACY</p>
-  <p class="tdate">Last updated December 14, 2026</p>
+  <p class="tdate">Last updated December 22, 2026</p>
   <section class="tnote"><p class="tlab">Not medical advice</p>
   <p>Black Sheep is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient, or about your own health. In an emergency, call your local emergency number.</p></section>
   <p class="tlab">No guarantees</p>
@@ -820,7 +820,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p class="tlab">Privacy</p>
   <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics.</p>
   <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
-  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name and score in the link itself, so anyone you send it to can see them.</p>
+  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name, score and answers in the link itself, so anyone you send it to can see them. A shared result's link carries your score, your answers and a scrambled ID made for that one night, but no name.</p>
   <p><b>If you sign in with Google</b> (optional, from Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync, only to show your stats on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Sleep log, which removes it and its stats from the server.</p>
   <p><b>Daily reminder</b> (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
@@ -1003,16 +1003,30 @@ const ME=(()=>{const mk=()=>Math.random().toString(36).slice(2,10);try{let v=loc
 let MYNAME='';try{MYNAME=(localStorage.getItem('bs-name')||'').slice(0,16)}catch(e){}
 const cleanName=x=>String(x||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,16);
 const bzRow=(p,ks)=>{ks=[...new Set((Array.isArray(ks)?ks:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<60))];return [ks.length?ks[0]:-1,Number.isInteger(p)&&p>=0&&p<=6000&&ks.length?p:0,ks]}; // Blitz: [first answer, points, every answer]
-const VS=(()=>{try{const q=new URLSearchParams(location.search).get('vs');if(!q||new URLSearchParams(location.search).get('room'))return null;const o=JSON.parse(b64d(q));
+/* a shared result is a challenge too: ?c=<base64url bytes>, short enough for a group chat. It holds no name, and the player id only as a
+   one-way hash for that night. worker/share.js reads the same bytes for the link's preview card. Bytes: 16 + (1 = Blitz), night number (2),
+   prompt fingerprint (4), id hash (4), then per prompt: Classic [answer + 1, points], Blitz [points (2), how many, answers...] */
+const nightId=d=>strHash(ME+'|'+d).toString(36);
+function packC(){const o=[S.bz?17:16,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(PH,36));u4(parseInt(nightId(NIGHT),36));
+ S.res.forEach(r=>r.bz?o.push(r.p>>8,r.p&255,r.ks.length,...r.ks):o.push(Math.max(0,r.k+1),r.k<0?0:r.p));return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpackC(q){const b=[...atob(q.replace(/-/g,'+').replace(/_/g,'/'))].map(c=>c.charCodeAt(0)),bz=b[0]===17;if(!bz&&b[0]!==16)return null;
+ const u4=i=>(b[i]*16777216+(b[i+1]<<16|b[i+2]<<8|b[i+3])).toString(36),r=[];let i=11;
+ for(let k=0;k<7;k++){if(bz){const n=b[i+2];r.push([b[i]<<8|b[i+1],...b.slice(i+3,i+3+n)]);i+=3+n}else{r.push([b[i]-1,b[i+1]]);i+=2}}
+ return i===b.length?{d:shiftDay('2026-11-27',(b[1]<<8|b[2])-1),h:u4(3),...(bz?{m:'b'}:{}),p:[{i:u4(7),n:'',r}]}:null}
+const VS=(()=>{try{const Q=new URLSearchParams(location.search),q=Q.get('vs'),c=q?null:Q.get('c');if(!q&&!c||Q.get('room'))return null;const o=c?unpackC(c):JSON.parse(b64d(q));
  if(!o||!okDay(o.d)||o.d>shiftDay(TODAY,1)||!Array.isArray(o.p)||o.p.length<1||o.p.length>2)return null;
  const bz=o.m==='b',p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,7).map(a=>bz?bzRow(a?.[0],Array.isArray(a)?a.slice(1):[]):[Number.isInteger(a?.[0])&&a[0]>=-1&&a[0]<60?a[0]:-1,Number.isInteger(a?.[1])&&a[1]>=0&&a[1]<=100?a[1]:0])}));
  if(p.some(x=>x.r.length!==7&&!(p.length===1&&x.r.length===0)))return null;
- const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME?(inv?'mineinv':'mine'):inv?'invite':'challenge';return {d:o.d,h:String(o.h||'').slice(0,12),p,mode,bz}}catch(e){return null}})();
+ const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME||p[0].i===nightId(o.d)?(inv?'mineinv':'mine'):inv?'invite':'challenge',v={d:o.d,h:String(o.h||'').slice(0,12),p,mode,bz,s:!!c}; // s: came from a shared result
+ // already played that night on this device? Then there is nothing to play: go straight to the comparison
+ if(c&&mode==='challenge'&&!bz){const a=JSON.parse(localStorage.getItem('bs-ans')||'{}')[o.d];if(a&&a.h===v.h&&Array.isArray(a.r)&&a.r.length===7){v.p=[{i:ME,n:MYNAME,r:a.r.map(x=>[x[0]>=0?x[0]:-1,x[0]>=0?x[1]:0])},p[0]];v.mode='match'}}
+ return v}catch(e){return null}})();
 // live duel: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
 const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase(),d=q.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&okDay(d)?{c,d,bz:q.get('m')==='b'}:null})(),LIVE=!!ROOM; // the short link carries only the room; the night comes from the room itself
+// DUEL: a night played for a duel. A night opened from a shared result still counts as the player's own
 // a past night from the archive: /?d=2026-12-01 replays that night's prompts; it never counts toward the streak
 const ARCH=(()=>{const q=new URLSearchParams(location.search),d=q.get('d')||'';return !q.get('room')&&!q.get('vs')&&okDay(d)&&d>='2026-11-27'&&d<TODAY?d:null})();
-const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT);if(LIVE)document.documentElement.classList.add('live');if(VS&&VS.bz)T=TB;
+const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT),DUEL=LIVE||!!VS&&!VS.s;if(LIVE)document.documentElement.classList.add('live');if(VS&&VS.bz)T=TB;
 function pickDay(bank,day=NIGHT){ // prompts dated that day first, then a rotation of the undated and earlier-dated ones, the same for everyone that day
  const pinned=bank.filter(p=>p.date===day),pool=bank.filter(p=>!p.date||p.date<day).sort((x,y)=>strHash(x.q)-strHash(y.q));
  const out=pinned.slice(0,7),start=pool.length?((dayNum(day)-1)*7)%pool.length:0;
@@ -1267,7 +1281,7 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  card.innerHTML=`<div class="px main intro open"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
- <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS?' · duel':''}</p>${vsIntro()}
+ <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS&&!VS.s?' · duel':''}</p>${vsIntro()}
  <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<div class="archrow"><button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button><button class="archlink acctlink" id="acctL"></button></div>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
  <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
  <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
@@ -1344,7 +1358,7 @@ function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=54,T
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('bs-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('bs-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
-const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||'direct';gset('ref',v)}return v})();
+const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||(VS&&VS.s?'share':'direct');gset('ref',v)}return v})();
 // your own devices: open the site once with ?me=1 and this browser's plays stop counting toward the nightly numbers (?me=0 undoes it)
 const SELF=(()=>{const q=new URLSearchParams(location.search).get('me');if(q==='1'||q==='0')gset('me',q);return gget('me')==='1'})();
 const dayBefore=d=>shiftDay(d,-1);
@@ -1359,7 +1373,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;comeBack
 function comeBack(){const el=$('cb');if(!el)return;const s=readStreak();
  el.innerHTML=`<p class="cb-l">${s?`🔥 <b>${s.n}</b>-night streak${s.b>s.n?` (best ${s.b})`:''} · `:''}New prompts in <b id="cbT">${untilNext()}</b></p>`+
   (STANDALONE?'':INSTALL?`<button class="ghost cb-i" id="cbI">ADD TO HOME SCREEN</button>`:IOS?'<p class="cb-h">Play every day from your home screen: tap Share, then Add to Home Screen.</p>':'')+
-  (VS||LIVE?'':'<p class="cb-p"><button class="howlink" id="cbP">☾ Count more sheep</button><button class="howlink" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
+  (DUEL?'':'<p class="cb-p"><button class="howlink" id="cbP">☾ Count more sheep</button><button class="howlink" id="cbR">'+(PUSH_OK?'🔔':'📅')+' Daily reminder</button></p><div id="cbRem" hidden></div>');
  const pb=$('cbP');if(pb)pb.onclick=pastOpen;const rb=$('cbR');if(rb)rb.onclick=()=>{sfx('blip');if(!PUSH_OK){location.href='/reminder.ics';return}const x=$('cbRem');x.hidden=!x.hidden;if(!x.hidden){x.innerHTML=remHtml();remWire()}};const b=$('cbI');if(b)b.onclick=()=>{const p=INSTALL;INSTALL=null;p.prompt();(p.userChoice||Promise.resolve()).finally(comeBack)};
  clearInterval(CBT);CBT=setInterval(()=>{const t=$('cbT');if(t)t.textContent=untilNext();else clearInterval(CBT)},30000)}
 // ---------- your stats: accuracy by topic over time. Kept on this device; signing in with Google keeps them on every device ----------
@@ -1487,7 +1501,7 @@ function mergeAns(x,y){if(!x||typeof x!=='object')return y;if(!y||typeof y!=='ob
  if(!(Array.isArray(o.r)&&o.r.length)&&Array.isArray(y.r)&&y.r.length){o.r=y.r;o.t=y.t;o.h=y.h;o.q=y.q}if(!o.q&&y.q&&y.h===o.h)o.q=y.q;if(!o.h)o.h=y.h;
  const d=[...(Array.isArray(o.d)?o.d:[])];(Array.isArray(y.d)?y.d:[]).forEach(e=>{if(e&&!d.some(f=>f.k===e.k))d.push(e)});if(d.length)o.d=d.slice(0,10);return o}
 const ansBase=()=>({h:PH,q:P.map(qh)});
-function saveAns(){if(VS||LIVE||S.res.length!==P.length)return;const a=readAns(),o=a[NIGHT];if(o&&Array.isArray(o.r)&&o.r.length)return;
+function saveAns(){if(DUEL||S.res.length!==P.length)return;const a=readAns(),o=a[NIGHT];if(o&&Array.isArray(o.r)&&o.r.length)return;
  a[NIGHT]=mergeAns({...ansBase(),r:S.res.map(r=>[r.k,r.p]),t:S.res.map(r=>r.k<0&&r.t?String(r.t).slice(0,60):'')},o);writeAns(a)}
 // a duel's two sides, kept with its night so the Sleep log shows both; one entry per friend or room
 function saveDuel(k,n,m,o,same){if(!Array.isArray(m)||m.length!==P.length||!Array.isArray(o)||o.length<P.length)return;const a=readAns(),x=a[NIGHT];k=String(k).slice(0,16);
@@ -1630,13 +1644,13 @@ const SLEEPQ=['Lay awake replaying an awkward conversation from 2014.',
  'A respectable nap. Woke up unsure what year it is.',
  'Slept like a rock. Pillow drool achieved.',
  'Chased your unconscious desires all night. Still out of reach. Always will be.'];
-const SITE='https://sleepblacksheep.org';
+const SITE='https://sleepblacksheep.org',BEAT=()=>`Beat my night: ${SITE}/?c=${packC()}`;
 function end(){document.documentElement.classList.remove('home');wakeVis();
  const tot=total(),c=cur();
  const day=DAYN;
  // rarity per prompt as moon phases: the fuller the moon, the rarer the answer (new moon = no points)
  const moons=S.res.map(r=>MOONS[lvl(r)]).join('');
- let txt=`Black Sheep #${day}\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'} · ${tot} pts\n${moons}\n${SLEEPQ[c]}\n${SITE}/?ref=share`;
+ let txt=`Black Sheep #${day}\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'} · ${tot} pts\n${moons}\n${SLEEPQ[c]}\n${BEAT()}`;
  clearOv();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(VS||LIVE?'DUEL RESULT':'YOUR NIGHT')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  const ch=VS&&VS.mode==='challenge',mine=ch?{n:MYNAME,res:resOf(meP(),true),me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null;
@@ -1651,7 +1665,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
   <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><canvas id="flC" width="1040" height="440" aria-hidden="true"></canvas><p class="flock-cap" id="flS">&nbsp;</p></div><div class="cb" id="cb"></div>
  </div>
- <p class="bubble-cap">What your friends will see</p>
+ <p class="bubble-cap">What your friends will see. The link lets them play your night, then compare answers.</p>
  <div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">${SHARE_OK?'SHARE RESULT':'COPY RESULT'}</button><button class="ghost" id="rs">WAKE UP</button></div>
  <p id="cpm" class="vsub" style="margin:10px 4px 0"></p><p class="revjump"><button class="howlink" id="revJump">📖 Every question and answer ▾</button></p></div>
@@ -1660,7 +1674,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  rvWire(card,S.res);saveAns();
  $('revJump').onclick=()=>{sfx('blip');card.querySelector('.end-all').scrollIntoView({behavior:'smooth'})};
- drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+VS.p[0].i,VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
+ drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=Beat my night)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!DUEL?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=Beat my night)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+VS.p[0].i,VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
  shareWire(()=>txt);
  $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
 // the share button on the results: copy, and on a phone the share sheet
@@ -1715,7 +1729,7 @@ function bzDone(){if(S.phase!=='ask')return;clearInterval(tick);const p=P[S.i],k
 function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('ending');const tot=total(),c=cur(),n=S.res.reduce((t,r)=>t+r.ks.length,0),all=readBlitz(),old=all[NIGHT],best=Math.max(0,...Object.values(all).map(x=>+x.p||0));
  if(!old||tot>old.p){all[NIGHT]={p:tot,n};gset('blitz',JSON.stringify(all))}recordStreak();
  const ch=VS&&VS.mode==='challenge',mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null,side=LIVE?'':ch?vsBox('back'):VS?(VS.mode==='invite'?vsBox('reply'):''):vsBox('new');
- let txt=`Black Sheep #${DAYN} ⚡ Blitz\n${plu(n,'answer')} · ${tot} pts\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'}\n${S.res.map(r=>MOONS[lvl(r)]).join('')}\n${SITE}/?ref=share`;
+ let txt=`Black Sheep #${DAYN} ⚡ Blitz\n${plu(n,'answer')} · ${tot} pts\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'}\n${S.res.map(r=>MOONS[lvl(r)]).join('')}\n${BEAT()}`;
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(VS||LIVE?'DUEL RESULT':'YOUR BLITZ')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  card.innerHTML=`<div class="endwrap endgrid"><div class="end-l">${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':''}<div class="sharecard ${c===4?'rem':''}">
   <div class="sc-top"><b>⚡ BLITZ · BLACK SHEEP #${DAYN}</b><span>${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
@@ -1724,7 +1738,7 @@ function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('en
   <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>${r.ks.length}</small></div>`).join('')}</div>
   <p class="tiles-cap">Answers named per prompt. The fuller the moon, the more you named.${S.res.some(r=>r.g)?' 🌞 = gunner.':''}</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div><p class="flock-t" id="bzP" hidden></p><div class="cb" id="cb"></div></div>
- <p class="bubble-cap">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
+ <p class="bubble-cap">What your friends will see. The link lets them play your night, then compare answers.</p><div class="bubble" id="bub">${esc(txt)}</div>
  <div class="row"><button class="copybtn" id="cp">${SHARE_OK?'SHARE RESULT':'COPY RESULT'}</button><button class="ghost" id="rs">WAKE UP</button></div><p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
  <div class="end-r${side?'':' solo'}"><div class="endbox">${side}<div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b><span>Keeps new prompts coming</span></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${P.map((p,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(p.q)}</span><span class="bzrow"><span>${MOONS[lvl(r)]} <b>${r.ks.length}</b> of ${p.a.length}</span>${r.ks.length?`<span>${r.ks.map(k=>esc(p.a[k][0])).join(', ')}</span>`:''}</span></summary><div class="rv-body" data-i="${i}"></div></details>`}).join('')}</div>`;
@@ -1783,13 +1797,17 @@ function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); /
   el.replaceWith(w)})}
 // a little pixel crown, centred on x with its base at y (scene units)
 const CRX=[14.5,-10],EAR=[7.75,-8.25]; // EAR: the ear the loser's megaphone aims at // where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
+// the friend's night from a shared result: their score is already in the message, so it is the one to beat
+function vsBeat(){const r=VS.p[0].r,t=r.reduce((a,x)=>a+x[1],0),n=r.reduce((a,x)=>a+(x[2]?x[2].length:0),0),st=stageOfScore(t);
+ return `<p class="vsin-t">Beat <b>${t} pts</b></p><p class="vsin-s">A friend ${VS.bz?`named ${plu(n,'answer')} in ⚡ Blitz`:st?`reached ${STAGES[st].n}`:'stayed awake'}${NIGHT<TODAY?` on Night #${DAYN}`:' tonight'}. Play the same 7 prompts${VS.bz?', 25 seconds each,':''} and see who ${VS.bz?'wins':'slept deeper'}.</p>`}
 function vsIntro(){if(!VS)return '';
  if(VS.mode==='mineinv')return `<div class="vsin"><p class="vsin-t">This is your duel invite</p><p class="vsin-s">Send it to a friend. They play first and send their night back to you; you play it next and you both see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='invite')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
   <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> invited you to a duel</p><p class="vsin-s">You go first. Play the 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}, then send your night back so they can play it.</p></div>`;
+ if(VS.mode==='mine'&&VS.s)return `<div class="vsin"><p class="vsin-t">This is your shared result</p><p class="vsin-s">Friends who open it play the same 7 prompts, then see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='mine')return `<div class="vsin"><p class="vsin-t">This is your duel link</p><p class="vsin-s">Send it to a friend. They play the same 7 prompts, then send their result back to you.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='challenge')return `<div class="vsin"><div class="vsin-sh"><span class="vs-sh" data-skin="plain"></span><b>VS</b><span class="vs-sh" data-skin="plain" data-f="1"></span></div>
-  <p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> challenged you to a ${VS.bz?'⚡ Blitz duel':'duel'}</p><p class="vsin-s">${VS.bz?'Name all you can, 25 seconds a prompt. ':''}Same 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}. Their score stays hidden until you finish.</p></div>`;
+  ${VS.s?vsBeat():`<p class="vsin-t"><b>${esc(VS.p[0].n||'A friend')}</b> challenged you to a ${VS.bz?'⚡ Blitz duel':'duel'}</p><p class="vsin-s">${VS.bz?'Name all you can, 25 seconds a prompt. ':''}Same 7 prompts${NIGHT<TODAY?` from Night #${DAYN}`:''}. Their score stays hidden until you finish.</p>`}</div>`;
  return ''}
 const VSBOX={new:['⚔ Duel','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
  invite:['⚔ Duel',"Your friend plays tonight's prompts first and sends you their night. You play it next, then you both see who slept deeper.",'SEND INVITE'],
@@ -1909,7 +1927,7 @@ function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  <div class="wait-moons">${B.res.map(r=>`<span>${MOONS[lvl(r)]}</span>`).join('')}${'<span class="e">·</span>'.repeat(7-B.res.length)}</div></div>`;vsSheep()}
 // a finished match link: straight to the comparison, no night to play
 function matchView(){clearInterval(tick);wakeVis();clearOv();S.phase='match';
- const pl=VS.p,mi=pl.findIndex(x=>x.i===ME),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
+ const pl=VS.p,mi=pl.findIndex(x=>x.i===ME||x.i===nightId(NIGHT)),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a,VSSAME),me:mi>=0},B={n:b.n,res:resOf(b,VSSAME),me:false};
  if(mi>=0&&VSSAME&&!VS.bz)saveDuel('m'+b.i,b.n,a.r,b.r,true);S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='DUEL RESULT<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}

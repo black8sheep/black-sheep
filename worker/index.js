@@ -117,6 +117,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 
 import { tickerRoute } from './ticker.js';
 import { learnRoute } from './learn.js';
+import { sharedNight, shareTags } from './share.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
 export { Seen };
 
@@ -262,9 +263,7 @@ const okDay = d => { if (typeof d !== 'string' || !DAY_RE.test(d)) return false;
 // earlier night the link asks for (an archive night, a duel challenge or a live room). Never a night that has not begun anywhere
 function nightsFor(url) {
   const now = Date.now(), last = isoDay(now + 864e5), set = new Set([isoDay(now - 864e5), isoDay(now), last]);
-  const q = url.searchParams; let d = q.get('d') || '';
-  const vs = q.get('vs');
-  if (vs && !q.get('room')) { try { d = JSON.parse(decodeURIComponent(escape(atob(vs.replace(/-/g, '+').replace(/_/g, '/'))))).d; } catch (e) {} }
+  const s = sharedNight(url.searchParams), d = s ? s.d : url.searchParams.get('d') || '';
   if (okDay(d) && d >= '2026-11-27' && d <= last) set.add(d);
   return [...set].sort();
 }
@@ -292,11 +291,16 @@ async function page(req, env) {
     const html = (await res.text()).replace('<meta name="gcid" content="">', `<meta name="gcid" content="${gcid}">`), a = html.indexOf(BANK_TAG);
     if (a < 0) return new Response(html, res);
     const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
-    sh = SHELL = { etag: res.headers.get('etag'), head: enc.encode(html.slice(0, a + BANK_TAG.length) + '\n'), tail: enc.encode('\n' + html.slice(html.indexOf('</script>', a))), h };
+    const top = html.slice(0, a + BANK_TAG.length) + '\n', o0 = top.indexOf('<meta property="og:'), o1 = top.indexOf('>', top.indexOf('<meta property="og:image"')) + 1;
+    sh = SHELL = { etag: res.headers.get('etag'), head: enc.encode(top), og: top.slice(o0, o1), o0: enc.encode(top.slice(0, o0)).length, o1: enc.encode(top.slice(0, o1)).length, tail: enc.encode('\n' + html.slice(html.indexOf('</script>', a))), h };
   }
   if (req.method === 'HEAD') return new Response(null, { status: 200, headers: sh.h });
-  const mid = enc.encode(nightBank(nightsFor(url))), out = new Uint8Array(sh.head.length + mid.length + sh.tail.length);
-  out.set(sh.head); out.set(mid, sh.head.length); out.set(sh.tail, sh.head.length + mid.length);
+  // a shared result or a challenge gets a preview card of its own
+  const night = sharedNight(url.searchParams), own = night && night.p !== undefined;
+  const parts = own ? [sh.head.subarray(0, sh.o0), enc.encode(shareTags(sh.og, night, url)), sh.head.subarray(sh.o1)] : [sh.head];
+  parts.push(enc.encode(nightBank(nightsFor(url))), sh.tail);
+  const out = new Uint8Array(parts.reduce((t, x) => t + x.length, 0)); let at = 0;
+  for (const x of parts) { out.set(x, at); at += x.length; }
   return new Response(out, { status: 200, headers: sh.h });
 }
 
