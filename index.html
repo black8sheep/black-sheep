@@ -1194,8 +1194,8 @@ function musHush(){if(!AC)return;try{if(MG){MG.gain.cancelScheduledValues(AC.cur
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)musHush();else if(!QUIET){AC.resume();MUS.next=0;if(MG&&!MUS.off&&MUS.st>=0)MG.gain.setTargetAtTime(MST[MUS.st].vol,AC.currentTime,.4)}});
 addEventListener('pagehide',musHush);
 // the device, checked once for the whole game
-const MQ=matchMedia('(max-width:620px)'),COARSE=matchMedia('(pointer:coarse)').matches,TOUCH=COARSE||MQ.matches,SHARE_OK=!!navigator.share&&COARSE;
 const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/i.test(navigator.userAgent);
+const MQ=matchMedia('(max-width:620px)'),COARSE=matchMedia('(pointer:coarse)').matches,TOUCH=COARSE||PHONE||MQ.matches,SHARE_OK=!!navigator.share&&COARSE;
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
 MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');document.documentElement.style.removeProperty('--sceneH');$('more')?.remove();S=fresh();T=TC;$('toast').hidden=true;wakeScene();meta();intro();scrollTo({top:0,behavior:'smooth'})}
@@ -1671,12 +1671,14 @@ function shareWire(get){
    answers found on the prompt in play; each finished prompt goes into S.res as {bz, ks: answers found, p: their points, k/pct/g: the rarest} ---------- */
 const bzPts=(p,ks)=>ks.reduce((t,k)=>t+pts(p.a[k][1]),0),plu=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const readBlitz=()=>{try{return JSON.parse(gget('blitz')||'{}')||{}}catch(e){return {}}};
-function blitz(){sfx('blip');bzBox();$('ans').focus({preventScroll:true});bzAsk()}
+function blitz(){sfx('blip');bzBox();if(!TOUCH)$('ans').focus({preventScroll:true});bzAsk()} // phones and tablets: the keyboard waits for a tap
+const TAPME='Tap here to type';
 function bzBox(){T=TB;S.bz=true;S.got=[];S.last=null;card.innerHTML='';document.documentElement.classList.remove('home');
- // one answer box for the whole night, opened inside the tap on the button, so a phone keyboard comes up at once and stays up
+ // one answer box for the whole night, so once a player taps it on a phone the keyboard stays up from prompt to prompt
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><span class="answ"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name all you can" aria-label="Your answer"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1" hidden>✕</button></span><button id="go">ADD</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans'),go=$('go'),ac=$('ac'),clr=$('clr');let pend=-1,acT=0;
+ if(TOUCH){inp.placeholder=TAPME;inp.addEventListener('focus',()=>{inp.placeholder='Name all you can'},{once:true})}
  const say=(h,ms)=>{clearTimeout(acT);ac.innerHTML=h;ac.hidden=!h;if(ms)acT=setTimeout(()=>ac.hidden=true,ms)};
  const clear=()=>{inp.value='';clr.hidden=true;pend=-1;inp.classList.remove('pend');go.textContent='ADD';say('')};S.clear=clear;
  ['pointerdown','mousedown'].forEach(t=>{go.addEventListener(t,e=>e.preventDefault());clr.addEventListener(t,e=>e.preventDefault())}); // taps never take the keyboard away
@@ -1880,7 +1882,7 @@ function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend w
 function liveCountdown(at){if(LV.cd)return;card.innerHTML='';S.phase='count';if(ROOM.bz){bzBox();$('ans').placeholder='Tap here, get ready';if(!TOUCH)$('ans').focus({preventScroll:true});meta()}liveOppBar(); // Blitz: the answer box is there during the countdown, so a phone keyboard can be up before the first prompt
 
  const el=document.createElement('div');el.className='cd';scene.appendChild(el);let lastN=0;
- const step=()=>{const left=at-Date.now();if(left<=0){clearInterval(LV.cd);el.remove();S.phase='ask';sfx('blip');if(ROOM.bz){$('ans').placeholder='Name all you can';bzAsk()}else ask();return}
+ const step=()=>{const left=at-Date.now();if(left<=0){clearInterval(LV.cd);el.remove();S.phase='ask';sfx('blip');if(ROOM.bz){const a=$('ans');a.placeholder=TOUCH&&document.activeElement!==a?TAPME:'Name all you can';bzAsk()}else ask();return}
   const n=Math.ceil(left/1000);if(n!==lastN){lastN=n;el.innerHTML=`<b>${Math.min(3,n)}</b><span>${n<=1?(ROOM.bz?'Name all you can. Go!':'Same 7 prompts. Go!'):'Get ready'}</span>`;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');sfx('blip')}};
  LV.cd=setInterval(step,100);step()}
 // the friend, under the moons: their own moon row, stage and points, live
