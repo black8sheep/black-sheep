@@ -729,15 +729,11 @@ html body .intro.open .sndtip .homesnd{pointer-events:auto;margin:0 0 0 6px!impo
 html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px))!important;left:max(16px,calc(env(safe-area-inset-left,0px) + 12px))!important;right:auto!important;margin:0!important;z-index:3}
 .rv-lab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}.rv-lab span{float:none!important;margin-left:auto}
 .list{clear:both;width:100%;box-sizing:border-box}
-.intro.picking :is(.archrow,.introlinks,.daily,.coffee,.sndtip),.intro.picking~.cnl{visibility:hidden}.intro.picking .archrow{height:0;margin:0!important}
-.pick{order:0;outline:none;display:flex;gap:16px;width:100%;margin:22px 0 0;animation:pickin .25s ease-out}@keyframes pickin{from{opacity:0;transform:translateY(8px)}}
-.pickc,.pickc:hover,.pickc:focus-visible{flex:1 1 0;min-width:0;display:block;padding:0;background:none!important;box-shadow:none!important;outline:none;letter-spacing:0;text-align:center}
-/* the same button as Start the Night: its height, tint, ring, corners and lettering */
-.pickc b{--c:#f0c674;display:flex;align-items:center;justify-content:center;gap:.45em;height:clamp(54px,6vw,60px);border-radius:10px;background:rgba(16,20,44,.38);box-shadow:0 0 0 3px var(--c),0 4px 0 3px rgba(10,16,28,.35);color:#ffe2a6;font:600 clamp(19px,5.4vw,27px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.05em;text-shadow:0 1px 0 rgba(10,16,28,.85)}
-.pickc.bz b{--c:#7fc0f0;color:#d3ecff}.pickc:hover b{background:rgba(16,20,44,.55)}.pickc:focus-visible b{outline:3px solid #86c5be;outline-offset:4px}.pickc svg{height:.9em;width:auto}
-/* white with a solid dark edge, so it reads on any part of the sky */
-.pickc span{display:block;margin-top:16px;font:700 clamp(15px,4.1vw,18px)/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:#fff;text-shadow:2px 0 #171c3d,-2px 0 #171c3d,0 2px #171c3d,0 -2px #171c3d,1.5px 1.5px #171c3d,-1.5px 1.5px #171c3d,1.5px -1.5px #171c3d,-1.5px -1.5px #171c3d,0 3px 5px rgba(10,16,28,.6)}
-.intro.open.picking #mX{order:0;margin:20px auto 0!important;padding:0 26px!important}
+.modebox{outline:none}.modebox .h3{text-align:center;margin-bottom:16px}
+.pickc{--c:#f0c674;--t:#ffe2a6;display:block;width:100%;margin:0 0 14px;padding:17px 16px 18px;text-align:left;letter-spacing:0;background:var(--deep);box-shadow:inset 0 0 0 3px var(--c);color:#fff}
+.pickc.bz{--c:#7fc0f0;--t:#cfeaff}.pickc:hover{background:#22304f}.pickc:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px var(--c)}
+.pickc b{display:flex;align-items:center;gap:.4em;margin-bottom:9px;font:600 26px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em;color:var(--t)}.pickc svg{height:.9em;width:auto}
+.pickc span{display:block;font:400 17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
 .bzgot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:88px;overflow:hidden}.bzgot:not(:empty){margin-top:10px}.bzgot span{font:400 15px/1 "Pixelify Sans",system-ui,sans-serif;padding:5px 8px;background:rgba(10,16,30,.7);box-shadow:inset 0 0 0 2px var(--c);color:#edf1f8;white-space:nowrap}.bzgot b{color:var(--c);font-weight:500;margin-left:4px}.bzgot span:first-child{animation:pop .3s ease-out}.bzbig{font-size:36px!important;color:var(--gold)!important}
 @media(max-width:620px){.bzgot{max-height:56px}.q-main:has(.bzgot){padding-bottom:42px}.bzgot span{font-size:14px;line-height:15px}} /* the strip under the chips is where "already counted" and "did you mean" show */
 .bzrow{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--mute)}.bzrow b{color:var(--gold)}
@@ -772,6 +768,11 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
  <div class="strip" aria-hidden="true"></div>
  <div id="bot" class="ov-bot"></div>
  <div id="card" class="ov-card"></div>
+ <div id="mode" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="modeH"><div class="howbox modebox" tabindex="-1">
+  <p class="h3" id="modeH">HOW WILL YOU PLAY?</p>
+  <button class="pickc" id="mC"><b><svg viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg>CLASSIC</b><span>One answer per prompt. The rarer it is, the more it scores.</span></button>
+  <button class="pickc bz" id="mB"><b><svg viewBox="0 0 7 10" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h2v1H4zM3 1h3v1H3zM2 2h3v1H2zM1 3h3v1H1zM0 4h6v1H0zM3 5h3v1H3zM2 6h3v1H2zM2 7h2v1H2zM1 8h2v1H1zM1 9h1v1H1z" fill="currentColor"/></svg>BLITZ</b><span>Name all you can in 25 seconds. Every right answer scores.</span></button>
+  <div class="row"><button class="ghost" id="mX">CLOSE</button></div></div></div>
  <div id="howto" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="howbox">
   <p class="h3" id="howH">HOW TO PLAY</p>
   <p>7 neurology and psychiatry prompts, 25 seconds each. Two ways to play them:</p>
@@ -1272,13 +1273,10 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep duel: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
  $('play').onclick=()=>VS?classic():pickMode();$('play').focus({preventScroll:true})}
 const classic=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};
-// Start the Night turns into two buttons in the same place, Classic and Blitz; everything else but the title steps aside
-function pickMode(){sfx('blip');const it=card.querySelector('.intro'),row=it.querySelector('.row');it.classList.add('picking');
- const ic=(b,d)=>`<svg viewBox="0 0 ${b}" aria-hidden="true" shape-rendering="crispEdges"><path d="${d}" fill="currentColor"/></svg>`;
- row.className='pick';row.innerHTML=`<button class="pickc" id="mC"><b>${ic('8 9','M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z')}CLASSIC</b><span>One rare answer<br>per prompt</span></button><button class="pickc bz" id="mB"><b>${ic('7 10','M4 0h2v1H4zM3 1h3v1H3zM2 2h3v1H2zM1 3h3v1H1zM0 4h6v1H0zM3 5h3v1H3zM2 6h3v1H2zM2 7h2v1H2zM1 8h2v1H1zM1 9h1v1H1z')}BLITZ</b><span>All you can name<br>in 25 seconds</span></button>`;
- row.insertAdjacentHTML('afterend','<button class="archlink" id="mX">◂ BACK</button>');
- $('mC').onclick=classic;$('mB').onclick=blitz;$('mX').onclick=()=>{sfx('blip');intro()};row.tabIndex=-1;row.focus({preventScroll:true})}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mX'))$('mX').onclick()});
+// Start the Night opens a small window with the two ways to play; the home page stays as it is behind it
+const pickMode=()=>{$('mode').hidden=false;sfx('blip');$('mode').querySelector('.howbox').focus({preventScroll:true})},pickClose=()=>{$('mode').hidden=true;$('play')?.focus({preventScroll:true})};
+$('mC').onclick=()=>{$('mode').hidden=true;classic()};$('mB').onclick=()=>{$('mode').hidden=true;blitz()};$('mX').onclick=pickClose;
+$('mode').addEventListener('click',e=>{if(e.target.id==='mode')pickClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mode').hidden)pickClose()});
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
 
