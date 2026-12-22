@@ -735,8 +735,8 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
 .pickc.bz{--c:#7fc0f0;--t:#cfeaff}.pickc:hover{background:#22304f}.pickc:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px var(--c)}
 .pickc b{display:flex;align-items:center;gap:.4em;margin-bottom:9px;font:600 26px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em;color:var(--t)}.pickc svg{height:.9em;width:auto}
 .pickc span{display:block;font:400 17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
-.bzgot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:88px;overflow:hidden}.bzgot:not(:empty){margin-top:10px}.bzgot span{font:400 15px/1 "Pixelify Sans",system-ui,sans-serif;padding:5px 8px;background:rgba(10,16,30,.7);box-shadow:inset 0 0 0 2px var(--c);color:#edf1f8;white-space:nowrap}.bzgot b{color:var(--c);font-weight:500;margin-left:4px}.bzgot span:first-child{animation:pop .3s ease-out}.bzbig{font-size:36px!important;color:var(--gold)!important}
-@media(max-width:620px){.bzgot{max-height:56px}.q-main:has(.bzgot){padding-bottom:42px}.bzgot span{font-size:14px;line-height:15px}} /* the strip under the chips is where "already counted" and "did you mean" show */
+.bzgot{margin-top:9px;height:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 17px/22px "Pixelify Sans",system-ui,sans-serif;color:#c9d5ea;text-align:center}.bzgot b{color:var(--gold);font-weight:500}.bzgot.new{color:#fff;animation:bzin .2s ease-out}.bzgot.new b{color:var(--c)}@keyframes bzin{from{opacity:0;transform:translateY(7px)}}.bzbig{font-size:36px!important;color:var(--gold)!important}
+@media(max-width:620px){.q-main:has(.bzgot){padding-bottom:12px}html:has(#ac:not([hidden])) .bzgot{visibility:hidden}} /* on a phone "already counted" and "did you mean" show in this line's place */
 .bzrow{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--mute)}.bzrow b{color:var(--gold)}
 </style>
 </head>
@@ -1693,11 +1693,15 @@ function bzBox(){T=TB;S.bz=true;S.got=[];S.last=null;card.innerHTML='';document.
 function bzAdd(p,k){const stB=cur(),a=p.a[k],r={k,pct:a[1],p:pts(a[1]),g:!!a[3]};S.got.push(k);S.last=r;if(LIVE)liveSend({t:'hit',i:S.i,p:bzPts(p,S.got),ks:S.got});meta();const stA=cur(),tr=tierOf(r.pct);
  sfx('correct',tr);if(stA>stB){setTimeout(()=>sfx(stA===4?'rem':'stage'),500);toast(stA===4?'ASCEND':STAGES[stA].n.toUpperCase(),STAGES[stA].toast,stA===4)}
  const h=TOP.querySelector('.stg');if(h)h.innerHTML=stgLine();
- const c=document.createElement('span');c.style.setProperty('--c',FLASHC[tr]);c.innerHTML=`${esc(a[0])}<b>+${r.p}</b>`;$('bzGot').prepend(c);ovMeasure();
+ bzLine(a[0],r.p,FLASHC[tr]);
  if(S.got.length===p.a.length)bzDone()}
+// one line under the question, always the same height: the answer just named for a moment, then the running count.
+// The full list waits for the results, so the screen stays clear while you type
+let bzT=0;function bzLine(name,p,col){const el=$('bzGot');if(!el)return;clearTimeout(bzT);const tally=()=>{const e=$('bzGot');if(e){e.className='bzgot';e.innerHTML=S.got.length?`<b>${S.got.length}</b> named · <b>+${bzPts(P[S.i],S.got)}</b>`:'Name all you can'}};
+ if(!name)return tally();el.className='bzgot';void el.offsetWidth;el.className='bzgot new';el.style.setProperty('--c',col);el.innerHTML=`<b>+${p}</b> ${esc(name)}`;bzT=setTimeout(tally,1100)}
 function bzAsk(){const p=P[S.i];S.phase='ask';S.got=[];wakeVis();moonBar();if(!p){clearOv();ask();return}
  const c=cur();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg">${stgLine()}</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p><div class="bzgot" id="bzGot" aria-live="polite"></div></div>`;
- drawHypMini($('hmini'));ovMeasure();S.clear();clock(bzDone)}
+ bzLine();drawHypMini($('hmini'));ovMeasure();S.clear();clock(bzDone)}
 function bzDone(){if(S.phase!=='ask')return;clearInterval(tick);const p=P[S.i],ks=S.got,best=ks.reduce((b,k)=>b<0||p.a[k][1]<p.a[b][1]?k:b,-1),last=S.i===P.length-1;
  const r={bz:1,ks,p:bzPts(p,ks),k:best,pct:best<0?100:p.a[best][1],g:ks.some(k=>p.a[k][3])};S.got=[];S.res.push(r);S.phase='show';if(LIVE)liveSend({t:'ans',i:S.res.length-1,p:r.p,ks});S.clear();meta();TOP.innerHTML='';
  if(!ks.length)sfx('miss');if(last)$('ans').blur();
