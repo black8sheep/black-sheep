@@ -113,7 +113,7 @@ export class Day {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
 
   async fetch(req) {
-    const path = new URL(req.url).pathname;
+    const { pathname: path, searchParams: q } = new URL(req.url), blitz = q.get('m') === 'blitz';
     if (!path.startsWith('/api/')) return dayInternal(this.ctx.storage, path, req); // only other Durable Objects reach these
     const night = (path.match(SCORES) || [])[1];
     let h, me;
@@ -133,7 +133,7 @@ export class Day {
         const refs = (await this.ctx.storage.get('refs')) || {};
         if (refs[r] !== undefined || Object.keys(refs).length < 50) refs[r] = (refs[r] || 0) + 1;
         await this.ctx.storage.put({ h, refs, [key]: s });
-        if (night) await countReturning(this.env, this.ctx.storage, id, night);
+        if (night && !blitz) await countReturning(this.env, this.ctx.storage, id, night);
       }
     } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
     else h = await this.ctx.storage.get('h');
@@ -141,6 +141,7 @@ export class Day {
     const refs = (await this.ctx.storage.get('refs')) || {};
     const n = h.reduce((a, c) => a + c, 0);
     // new vs returning players (counted since the first kept night, see worker/returning.js)
+    if (blitz) return json({ n, h, refs, me });
     // me: the score this player is counted with tonight (their first), so the page can leave it out of "everyone else"
     return json({ n, h, refs, me, ...(await returningFields(this.env, this.ctx.storage, n)) });
   }
@@ -302,7 +303,9 @@ export default {
     if (sc) {
       if (!okDay(sc[1])) return json({ error: 'bad night' }, 400);
       if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
-      return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
+      // Blitz has a curve of its own (points in tens), kept apart from Classic's
+      const blitz = new URL(req.url).searchParams.get('m') === 'blitz';
+      return env.DAYS.get(env.DAYS.idFromName(sc[1] + (blitz ? ':blitz' : ''))).fetch(req);
     }
     const path = new URL(req.url).pathname;
     const nq = path.match(NIGHTQ);

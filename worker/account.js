@@ -191,7 +191,7 @@ export class Accounts {
       const have = await st.list({ prefix: pre });
       if (!have.has(k) && have.size >= 5) await st.delete([...have.keys()][0]);
       const old = have.get(k);
-      await st.put(k, { e: b.e, hr, tz, last: old && old.hr === hr ? old.last : '' });
+      await st.put(k, { e: b.e, hr, tz, last: b.done === true ? localNow(tz).d : old && old.hr === hr ? old.last : '' }); // done: finished tonight, in either mode
       return out(req, { ok: true, on: true });
     }
     return out(req, { error: 'not found' }, 404);

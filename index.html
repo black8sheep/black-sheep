@@ -729,6 +729,18 @@ html body .intro.open .sndtip .homesnd{pointer-events:auto;margin:0 0 0 6px!impo
 html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px))!important;left:max(16px,calc(env(safe-area-inset-left,0px) + 12px))!important;right:auto!important;margin:0!important;z-index:3}
 .rv-lab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}.rv-lab span{float:none!important;margin-left:auto}
 .list{clear:both;width:100%;box-sizing:border-box}
+.intro.picking :is(.archrow,.introlinks,.daily,.coffee,.sndtip),.intro.picking~.cnl{visibility:hidden}.intro.picking .archrow{height:0;margin:0!important}
+.pick{order:0;outline:none;display:flex;gap:16px;width:100%;margin:22px 0 0;animation:pickin .25s ease-out}@keyframes pickin{from{opacity:0;transform:translateY(8px)}}
+.pickc,.pickc:hover,.pickc:focus-visible{flex:1 1 0;min-width:0;display:block;padding:0;background:none!important;box-shadow:none!important;outline:none;letter-spacing:0;text-align:center}
+/* the same button as Start the Night: its height, tint, ring, corners and lettering */
+.pickc b{--c:#f0c674;display:flex;align-items:center;justify-content:center;gap:.45em;height:clamp(54px,6vw,60px);border-radius:10px;background:rgba(16,20,44,.38);box-shadow:0 0 0 3px var(--c),0 4px 0 3px rgba(10,16,28,.35);color:#ffe2a6;font:600 clamp(19px,5.4vw,27px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.05em;text-shadow:0 1px 0 rgba(10,16,28,.85)}
+.pickc.bz b{--c:#7fc0f0;color:#d3ecff}.pickc:hover b{background:rgba(16,20,44,.55)}.pickc:focus-visible b{outline:3px solid #86c5be;outline-offset:4px}.pickc svg{height:.9em;width:auto}
+/* white with a solid dark edge, so it reads on any part of the sky */
+.pickc span{display:block;margin-top:16px;font:700 clamp(15px,4.1vw,18px)/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:#fff;text-shadow:2px 0 #171c3d,-2px 0 #171c3d,0 2px #171c3d,0 -2px #171c3d,1.5px 1.5px #171c3d,-1.5px 1.5px #171c3d,1.5px -1.5px #171c3d,-1.5px -1.5px #171c3d,0 3px 5px rgba(10,16,28,.6)}
+.intro.open.picking #mX{order:0;margin:20px auto 0!important;padding:0 26px!important}
+.bzgot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:88px;overflow:hidden}.bzgot:not(:empty){margin-top:10px}.bzgot span{font:400 15px/1 "Pixelify Sans",system-ui,sans-serif;padding:5px 8px;background:rgba(10,16,30,.7);box-shadow:inset 0 0 0 2px var(--c);color:#edf1f8;white-space:nowrap}.bzgot b{color:var(--c);font-weight:500;margin-left:4px}.bzgot span:first-child{animation:pop .3s ease-out}.bzbig{font-size:36px!important;color:var(--gold)!important}
+@media(max-width:620px){.bzgot{max-height:56px}.q-main:has(.bzgot){padding-bottom:42px}.bzgot span{font-size:14px;line-height:15px}} /* the strip under the chips is where "already counted" and "did you mean" show */
+.bzrow{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--mute)}.bzrow b{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -762,9 +774,10 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
  <div id="card" class="ov-card"></div>
  <div id="howto" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="howbox">
   <p class="h3" id="howH">HOW TO PLAY</p>
-  <p>7 neurology and psychiatry prompts. One answer each, 25 seconds.</p>
-  <p><b>Rarer answers score more</b> and sink the sheep deeper into sleep:</p>
+  <p>7 neurology and psychiatry prompts, 25 seconds each. Two ways to play them:</p>
+  <p><b>Classic:</b> one answer per prompt. Rarer answers score more and sink the sheep deeper into sleep:</p>
   <div class="legend" id="howL"></div>
+  <p><b>Blitz:</b> name as many answers as you can before time runs out. Every one adds points, and rarer ones add more. Wrong answers cost nothing.</p>
   <p>Rare answers change its fleece. The rarest unlock a secret look.</p>
   <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
@@ -957,7 +970,7 @@ const STAGES=[
  {n:'N2',name:'light sleep',wave:'spindles, K-complexes',col:'#a7d6e0',toast:'Light sleep. Into the misty forest.'},
  {n:'N3',name:'deep sleep',wave:'delta waves',col:'#9bb0dc',toast:'Slow-wave sleep. The deepest point of the night.'},
  {n:'REM',name:'dreaming',wave:'sawtooth waves',col:'#e3a0b8',toast:'Paradoxical sleep. The brain lights up and the sheep rises into the dream.'}];
-const T=[0,30,140,260,400]; // any first answer drifts off into N1; N2 and N3 take real rarity; REM needs mostly uncommon-or-rarer answers. Seven common answers only just reach N3
+const TC=[0,30,140,260,400],TB=[0,30,500,1100,1900];let T=TC; // TC: Classic; TB: Blitz, where points pile up faster. T is the one in play. // any first answer drifts off into N1; N2 and N3 take real rarity; REM needs mostly uncommon-or-rarer answers. Seven common answers only just reach N3
 const TIERS=[['Common',20],['Uncommon',6],['Rare',2],['Very rare',0]];
 const tierOf=p=>TIERS.findIndex(([,m])=>p>=m);
 const pts=p=>Math.round(30+70*(1-Math.sqrt(Math.min(p,45)/45)));
@@ -1049,7 +1062,7 @@ setInterval(()=>{if(newDay()&&S.phase==='start')location.reload()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&newDay()&&(S.phase==='start'||S.phase==='end'))location.reload()});
 const DAYKEY=NIGHT+(ROOM?':room:'+ROOM.c:VS?':vs':''),fresh=()=>({v:5,day:DAYKEY,i:0,res:[],phase:'start'}); // a saved night only carries over within the same day's prompts
 let S=window.claude?.hot?.data??{};
-if(S.v!==5||S.day!==DAYKEY)S=fresh();
+if(S.v!==5||S.day!==DAYKEY||S.bz)S=fresh();
 window.claude?.hot?.snapshot?.(()=>S);
 const $=id=>document.getElementById(id);
 const card=$('card');
@@ -1061,11 +1074,11 @@ function fitIntro(){const c=card;if(!c||!c.querySelector(':scope>.intro.open'))r
  while(c.scrollHeight>c.clientHeight+1&&f>.62){f=Math.round((f-.04)*100)/100;c.style.setProperty('--fit',String(f))}}
 addEventListener('resize',()=>requestAnimationFrame(fitIntro));document.fonts?.ready?.then(()=>fitIntro());
 let tick=null;
-const total=()=>S.res.reduce((t,r)=>t+r.p,0);
+const total=()=>S.res.reduce((t,r)=>t+r.p,0)+(S.bz?bzPts(P[S.i],S.got):0);
 const cur=()=>stageOfScore(total());
 // the sheep's look follows its latest answer: common plain, uncommon cotton candy, rare gold, very rare rainbow; only the 1-2 flagged gunner answers per prompt make the Gunner
 const lookOf=r=>r.g?'gunner':['plain','cotton','gold','rainbow'][tierOf(r.pct)];
-const skinNow=()=>{const r=S.res[S.res.length-1];return r&&r.k>=0?lookOf(r):'plain'};
+const skinNow=()=>{const r=S.bz?S.last:S.res[S.res.length-1];return r&&r.k>=0?lookOf(r):'plain'};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- sound: a tiny synthesized bleat and chime ---------- */
@@ -1182,11 +1195,11 @@ const MQ=matchMedia('(max-width:620px)'),COARSE=matchMedia('(pointer:coarse)').m
 const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/i.test(navigator.userAgent);
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
 MQ.addEventListener?.('change',placeBtns);placeBtns();
-function restart(){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');document.documentElement.style.removeProperty('--sceneH');$('more')?.remove();S=fresh();$('toast').hidden=true;wakeScene();meta();intro();scrollTo({top:0,behavior:'smooth'})}
+function restart(){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');document.documentElement.style.removeProperty('--sceneH');$('more')?.remove();S=fresh();T=TC;$('toast').hidden=true;wakeScene();meta();intro();scrollTo({top:0,behavior:'smooth'})}
 
 // the little BLACK SHEEP in the top-left corner goes back to the start page; mid-night it asks first
 $('homeT').onclick=e=>{e.preventDefault();if(LIVE||VS){location.href=location.pathname;return}
- if((S.phase==='ask'||S.phase==='show')&&S.res.length&&!confirm("Leave tonight's night? Your progress will be lost."))return;
+ if((S.phase==='ask'||S.phase==='show')&&(S.res.length||S.bz)&&!confirm("Leave tonight's night? Your progress will be lost."))return;
  sfx('blip');restart()};
 // the start page: tonight's number, how it works, and nothing runs until the player is ready
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ ${t}</a>`;
@@ -1227,7 +1240,7 @@ const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" 
 // a quiet nudge under the start button: pixel headphones and a little equalizer that dances
 const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 14 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h6v1H4zM2 1h10v1H2zM1 2h3v1H1zM10 2h3v1H10zM1 3h2v1H1zM11 3h2v1H11zM0 4h2v1H0zM12 4h2v1H12zM0 5h2v1H0zM12 5h2v1H12zM0 6h3v1H0zM11 6h3v1H11zM0 7h3v1H0zM11 7h3v1H11zM0 8h3v1H0zM11 8h3v1H11zM0 9h3v1H0zM11 9h3v1H11zM0 10h3v1H0zM11 10h3v1H11zM1 11h2v1H1zM11 11h2v1H11z" fill="currentColor"/><path d="M3 6h1v1H3zM10 6h1v1H10zM3 7h1v1H3zM10 7h1v1H10zM3 8h1v1H3zM10 8h1v1H10zM3 9h1v1H3zM10 9h1v1H10zM3 10h1v1H3zM10 10h1v1H10zM3 11h1v1H3zM10 11h1v1H10z" fill="#3b4663"/></svg><span>Best with sound on</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><button class="snd homesnd" id="sndL" aria-pressed="true">♪ ON</button></p>`;
 // how to play: only reachable from the start screen, as a pop-up
-function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${T[i]} pts</span>`).join('');$('howto').hidden=false;sfx('blip');$('howX').focus({preventScroll:true})}
+function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${TC[i]} pts</span>`).join('');$('howto').hidden=false;sfx('blip');$('howX').focus({preventScroll:true})}
 const pastDays=()=>{const out=[];let d=dayBefore(TODAY);while(d>='2026-11-27'&&out.length<400){out.push(d);d=dayBefore(d)}return out};
 const readPlayed=()=>{try{return JSON.parse(gget('played')||'{}')||{}}catch(e){return {}}};
 function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
@@ -1257,7 +1270,15 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
   $('vsStart').onclick=()=>{set(true);sfx('blip')};$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
  if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?'Black Sheep duel: play tonight, then send me your result 🐑':'Can you sleep deeper than me? 🐑',location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
- $('play').onclick=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};$('play').focus({preventScroll:true})}
+ $('play').onclick=()=>VS?classic():pickMode();$('play').focus({preventScroll:true})}
+const classic=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};
+// Start the Night turns into two buttons in the same place, Classic and Blitz; everything else but the title steps aside
+function pickMode(){sfx('blip');const it=card.querySelector('.intro'),row=it.querySelector('.row');it.classList.add('picking');
+ const ic=(b,d)=>`<svg viewBox="0 0 ${b}" aria-hidden="true" shape-rendering="crispEdges"><path d="${d}" fill="currentColor"/></svg>`;
+ row.className='pick';row.innerHTML=`<button class="pickc" id="mC"><b>${ic('8 9','M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z')}CLASSIC</b><span>One rare answer<br>per prompt</span></button><button class="pickc bz" id="mB"><b>${ic('7 10','M4 0h2v1H4zM3 1h3v1H3zM2 2h3v1H2zM1 3h3v1H1zM0 4h6v1H0zM3 5h3v1H3zM2 6h3v1H2zM2 7h2v1H2zM1 8h2v1H1zM1 9h1v1H1z')}BLITZ</b><span>All you can name<br>in 25 seconds</span></button>`;
+ row.insertAdjacentHTML('afterend','<button class="archlink" id="mX">◂ BACK</button>');
+ $('mC').onclick=classic;$('mB').onclick=blitz;$('mX').onclick=()=>{sfx('blip');intro()};row.tabIndex=-1;row.focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mX'))$('mX').onclick()});
 $('wake').onclick=()=>{const b=$('wake');if(S.res.length===0)return;if(S.phase==='end'||b.classList.contains('arm')){clearTimeout(b._t);b.classList.remove('arm');b.textContent='WAKE UP';sfx('blip');restart();return}
  b.classList.add('arm');b.textContent='SURE?';b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent='WAKE UP'},3000)};
 
@@ -1414,9 +1435,9 @@ async function remRefresh(){if(!PUSH_OK||gget('rem')!=='1')return;try{const reg=
  if(!sub||Notification.permission!=='granted'){gdel('rem');return}
  await acctApi(remPath(),{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:remTz(),on:true,done:recToday()})});
  if(TOK()&&gget('rema')==='1'){await acctApi('/api/push/anon',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,on:false})});gdel('rema')}else if(!TOK())gset('rema','1')}catch(e){}}
-// a signed-out browser tells the server it finished tonight, so tonight's reminder is skipped (signed in, the account's saved night does that)
+// tells the server this browser finished tonight, in either mode, so tonight's reminder is skipped
 const recToday=()=>{const s=readStreak();return !!(s&&s.d===TODAY)};
-async function remDone(){if(!PUSH_OK||TOK()||gget('rem')!=='1')return;try{const reg=await navigator.serviceWorker.getRegistration('/'),sub=reg&&await reg.pushManager.getSubscription();if(sub)await acctApi('/api/push/anon',{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:remTz(),on:true,done:true})})}catch(e){}}
+async function remDone(){if(!PUSH_OK||gget('rem')!=='1')return;try{const reg=await navigator.serviceWorker.getRegistration('/'),sub=reg&&await reg.pushManager.getSubscription();if(sub)await acctApi(remPath(),{method:'POST',body:JSON.stringify({g:GAME_ID,e:sub.endpoint,hr:remHr(),tz:remTz(),on:true,done:true})})}catch(e){}}
 setTimeout(remRefresh,3000);
 let LOCALVIEW=false;
 function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('statsH').textContent='SLEEP LOG';
@@ -1501,14 +1522,14 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
   s.textContent=real?`${n.toLocaleString()} sheep played tonight's prompts.`:`Estimated from how often each answer is given${n?` · ${n} sheep so far`:''}.`;
   drawFlock(c,h,tot);return p};
  const est=flockEst();show(est,false,0); // something right away; the real flock replaces it once it loads
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF&&!readBlitz()[NIGHT]?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
  if(!d||!Array.isArray(d.h)||!$('flC'))return;
  const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(Number.isInteger(d.me)?1:0);
  if(h[d.me]>0)h[d.me]--; // compare against everyone else
  if(others<FLOCK_MIN){$('flS').textContent=`Estimated from how often each answer is given${others>0?` · ${others} other sheep so far`:''}.`;return}
  const p=show(h,true,others);share&&share(p>=50?`Top ${Math.max(1,100-p)}% of the flock 🐑`:`Deeper than ${p}% of the flock 🐑`)}
 
-const lvl=r=>r.k===-1||!r.p?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','🌞'];
+const lvl=r=>r.bz&&!r.g?[0,1,1,2,2,3,3][r.ks.length]??4:r.k===-1||!r.p?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','🌞'];
 // prompt tracker: one moon per prompt across the top; answered ones show how rare the answer was, the current one glows
 function moonBar(){const el=$('moons');if(!el||!P.length)return;const n=S.res.length;
  el.innerHTML=P.map((_,i)=>i<n?`<span class="done">${MOONS[lvl(S.res[i])]}</span>`:`<span class="${i===n&&S.phase==='ask'?'now':''}">🌑</span>`).join('');
@@ -1539,9 +1560,13 @@ function meta(){moonBar();drawHypMini($('hmini'));
  if(still&&w){db=c;tr=null;amp=0;draw()}} // reduced motion: no animation loop, so jump straight to the new stage
 function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textContent=s;t.classList.toggle('rem',!!rem);t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3600)}
 
+const stgLine=()=>{const c=cur(),tot=total();return `<b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts`};
+// 25 seconds by the clock, so a busy or sleeping page can't stretch it
+function clock(done){clearInterval(tick);const dead=performance.now()+25e3;let left=25;const paint=()=>{const tm=$('tm');if(tm){[...tm.children].forEach((c,i)=>c.classList.toggle('off',i>=left));tm.classList.toggle('low',left<=6)}};paint();
+ tick=setInterval(()=>{const l=Math.max(0,Math.ceil((dead-performance.now())/1000));if(l===left)return;left=l;paint();if(left<=0)done()},200)}
 function ask(){document.documentElement.classList.remove('home');wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
- const c=cur(),tot=total();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg"><b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini'));ovMeasure(); // just the prompt, so the scene stays in view
+ const c=cur();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg">${stgLine()}</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini'));ovMeasure(); // just the prompt, so the scene stays in view
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><span class="answ"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Your answer" aria-label="Your answer"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1" hidden>✕</button></span><button id="go">DESCEND</button></form>
  <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
  const inp=$('ans');if(!TOUCH)inp.focus({preventScroll:true}); // on phones the keyboard waits for a tap, so it doesn't cover the sheep
@@ -1559,8 +1584,7 @@ function ask(){document.documentElement.classList.remove('home');wakeVis();card.
   if(m.k>=0&&!m.exact){pend=p.a[m.k][0];inp.value=pend;showClr();inp.classList.add('pend');$('go').textContent='CONFIRM';
    ac.innerHTML=`Autocorrected to <b>${esc(pend)}</b>. Press <kbd>ENTER</kbd> again to confirm, or edit it.`;ac.hidden=false;sfx('blip');return}
   answer(v)};
- // 25 seconds by the clock, so a busy or sleeping page can't stretch it
- clearInterval(tick);const dead=performance.now()+25e3;let left=25;tick=setInterval(()=>{const l=Math.max(0,Math.ceil((dead-performance.now())/1000));if(l===left)return;left=l;const tm=$('tm');if(tm){[...tm.children].forEach((c,i)=>c.classList.toggle('off',i>=left));tm.classList.toggle('low',left<=6)}if(left<=0)answer(pend||'')},200)}
+ clock(()=>answer(pend||''))}
 
 function answer(txt){
  clearInterval(tick);const p=P[S.i];const k=txt?match(txt,p.a):-1;
@@ -1574,7 +1598,7 @@ function answer(txt){
  show()}
 
 // every answer for a prompt, most common first, with the player's own highlighted
-function answerList(p,k,k2=-2){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k?'you':''}${i===k2?' them':''}"><span>${esc(a[0])}${a[3]?' <em class="gtag">GUNNER</em>':''}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
+function answerList(p,k,k2=-2){const max=Math.max(...p.a.map(a=>a[1]));return `<ul class="list">${[...p.a].map((a,i)=>({a,i})).sort((x,y)=>y.a[1]-x.a[1]).map(({a,i})=>`<li class="${i===k||(k.has&&k.has(i))?'you':''}${i===k2?' them':''}"><span>${esc(a[0])}${a[3]?' <em class="gtag">GUNNER</em>':''}</span><b>${a[1]}% · +${pts(a[1])}</b><div class="bar"><i style="width:${Math.max(2,a[1]/max*100)}%"></i></div></li>`).join('')}</ul>`}
 const yours=(r,i,PP=P)=>r.k<0?(r.t?esc(r.t)+' (not in bank)':'No answer'):esc(PP[i].a[r.k][0]);
 // a miss while the sheep is still up reads STILL AWAKE; once it's asleep, say plainly what happened
 const MISSAWAKE=()=>total()===0,MISSH=r=>MISSAWAKE()?'STILL AWAKE':r.t?'KEEP COUNTING SHEEP':'TIME RAN OUT';
@@ -1585,9 +1609,11 @@ function show(){wakeVis();card.innerHTML='';clearOv();
  const p=P[S.i],r=S.res[S.i],last=S.i===P.length-1,tr=r.k<0?-1:tierOf(r.pct);
  const big=r.k<0?MISSH(r):`${r.g?'GUNNER':TIERS[tr][0].toUpperCase()} +${r.p}`,
   sub=r.k<0?(r.t?`"${esc(r.t)}" isn't on the list`:'No points this round'):(r.look&&LOOKS[r.look]&&!r.g?LOOKS[r.look]:`${esc(p.a[r.k][0])} · ${p.a[r.k][1]}% of players`);
- const f=document.createElement('div');f.className='flash'+(r.k<0?' miss':'');f.style.setProperty('--c',r.k<0?'#c9d2e3':FLASHC[tr]);f.setAttribute('role','status');
+ flashThen(r,big,sub,r.k<0?null:FLASHC[tr],()=>{if(last){S.phase='end';end()}else{S.i++;S.phase='ask';ask()}})}
+// a word on what just happened floats up over the sheep; what comes next follows once it has faded
+function flashThen(r,big,sub,col,next){const f=document.createElement('div');f.className='flash'+(col?'':' miss');f.style.setProperty('--c',col||'#c9d2e3');f.setAttribute('role','status');
  f.innerHTML=`<b>${big}</b><span>${sub}</span>`;scene.querySelectorAll('.flash').forEach(e=>e.remove());scene.appendChild(f);
- const go=()=>{if(S.phase!=='show'||show._s!==r)return;f.remove();if(last){S.phase='end';end()}else{S.i++;S.phase='ask';ask()}};show._s=r;
+ const go=()=>{if(S.phase!=='show'||show._s!==r)return;f.remove();next()};show._s=r;
  // the word's own fade decides when the next prompt comes, so a busy frame (a stage change, the keyboard closing) can never cut it short;
  // the timer is only a backstop, started once the word is actually on screen
  f.addEventListener('animationend',e=>{if(e.target===f)go()});f.addEventListener('click',go);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(go,still?2400:3400)))}
@@ -1628,13 +1654,72 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  rvWire(card,S.res);saveAns();
  $('revJump').onclick=()=>{sfx('blip');card.querySelector('.end-all').scrollIntoView({behavior:'smooth'})};
  drawHyp($('scH'));flock(tot,line=>{txt=txt.replace(/\n(?=https?:)/,`\n${line}\n`);$('bub').textContent=txt});recordStreak();{const sk=NIGHT===TODAY&&!VS&&!LIVE?readStreak():null;if(sk&&sk.n>=2){txt=txt.replace(/\n(?=https?:)/,`\n🔥 ${sk.n}-night streak\n`);$('bub').textContent=txt}}if(!VS&&!LIVE){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+VS.p[0].i,VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(LIVE?'':ch?'back':VS?(VS.mode==='invite'?'reply':''):'new',mine,them);if(LIVE)liveEnd();
+ shareWire(()=>txt);
+ $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
+// the share button on the results: copy, and on a phone the share sheet
+function shareWire(get){
  const cpDone=ok=>{const b=$('cp');
   if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent=SHARE_OK?'SHARE RESULT':'COPY RESULT',2000)}
   else{selectAll($('bub'));$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}};
- $('cp').onclick=()=>{const copied=copyText(txt);if(!SHARE_OK)return copied.then(cpDone);sfx('blip');
-  navigator.share({text:txt}).then(()=>{$('cpm').textContent='Sent. See you tomorrow night.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copied.then(cpDone)})};
- $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
+ $('cp').onclick=()=>{const copied=copyText(get());if(!SHARE_OK)return copied.then(cpDone);sfx('blip');
+  navigator.share({text:get()}).then(()=>{$('cpm').textContent='Sent. See you tomorrow night.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copied.then(cpDone)})};}
 
+/* ---------- Blitz: the same 7 prompts and 25 seconds, but every answer counts. S.bz marks a Blitz night; S.got holds the
+   answers found on the prompt in play; each finished prompt goes into S.res as {bz, ks: answers found, p: their points, k/pct/g: the rarest} ---------- */
+const bzPts=(p,ks)=>ks.reduce((t,k)=>t+pts(p.a[k][1]),0),plu=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const readBlitz=()=>{try{return JSON.parse(gget('blitz')||'{}')||{}}catch(e){return {}}};
+function blitz(){sfx('blip');T=TB;S.bz=true;S.got=[];S.last=null;card.innerHTML='';document.documentElement.classList.remove('home');
+ // one answer box for the whole night, opened inside the tap on the button, so a phone keyboard comes up at once and stays up
+ BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><span class="answ"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name all you can" aria-label="Your answer"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1" hidden>✕</button></span><button id="go">ADD</button></form>
+ <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
+ const inp=$('ans'),go=$('go'),ac=$('ac'),clr=$('clr');let pend=-1,acT=0;
+ const say=(h,ms)=>{clearTimeout(acT);ac.innerHTML=h;ac.hidden=!h;if(ms)acT=setTimeout(()=>ac.hidden=true,ms)};
+ const clear=()=>{inp.value='';clr.hidden=true;pend=-1;inp.classList.remove('pend');go.textContent='ADD';say('')};S.clear=clear;
+ ['pointerdown','mousedown'].forEach(t=>{go.addEventListener(t,e=>e.preventDefault());clr.addEventListener(t,e=>e.preventDefault())}); // taps never take the keyboard away
+ clr.onclick=()=>{clear();inp.focus({preventScroll:true})};
+ inp.addEventListener('input',()=>{clr.hidden=!inp.value;if(pend>=0){pend=-1;inp.classList.remove('pend');go.textContent='ADD';say('')}});
+ $('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim(),p=P[S.i];if(!v||S.phase!=='ask')return;
+  let k=pend>=0?pend:match(v,p.a);
+  if(k<0){const m=suggest(v,p.a);
+   if(m.k>=0&&!S.got.includes(m.k)){pend=m.k;inp.value=p.a[pend][0];inp.classList.add('pend');go.textContent='CONFIRM';say(`Did you mean <b>${esc(p.a[pend][0])}</b>? Press <kbd>ENTER</kbd> to add it.`);sfx('blip');return}
+   k=m.k}
+  if(k<0){go.classList.remove('shake');void go.offsetWidth;go.classList.add('shake');inp.classList.add('bad');setTimeout(()=>inp.classList.remove('bad'),400);if(!TOUCH)inp.select();sfx('nope');return} // on a computer the next keystroke replaces it
+  clear();if(S.got.includes(k)){say(`<b>${esc(p.a[k][0])}</b> is already counted.`,1600);sfx('blip');return}
+  bzAdd(p,k)};
+ inp.focus({preventScroll:true});bzAsk()}
+function bzAdd(p,k){const stB=cur(),a=p.a[k],r={k,pct:a[1],p:pts(a[1]),g:!!a[3]};S.got.push(k);S.last=r;meta();const stA=cur(),tr=tierOf(r.pct);
+ sfx('correct',tr);if(stA>stB){setTimeout(()=>sfx(stA===4?'rem':'stage'),500);toast(stA===4?'ASCEND':STAGES[stA].n.toUpperCase(),STAGES[stA].toast,stA===4)}
+ const h=TOP.querySelector('.stg');if(h)h.innerHTML=stgLine();
+ const c=document.createElement('span');c.style.setProperty('--c',FLASHC[tr]);c.innerHTML=`${esc(a[0])}<b>+${r.p}</b>`;$('bzGot').prepend(c);ovMeasure();
+ if(S.got.length===p.a.length)bzDone()}
+function bzAsk(){const p=P[S.i];S.phase='ask';S.got=[];wakeVis();moonBar();if(!p){clearOv();ask();return}
+ const c=cur();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg">${stgLine()}</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p><div class="bzgot" id="bzGot" aria-live="polite"></div></div>`;
+ drawHypMini($('hmini'));ovMeasure();S.clear();clock(bzDone)}
+function bzDone(){if(S.phase!=='ask')return;clearInterval(tick);const p=P[S.i],ks=S.got,best=ks.reduce((b,k)=>b<0||p.a[k][1]<p.a[b][1]?k:b,-1),last=S.i===P.length-1;
+ const r={bz:1,ks,p:bzPts(p,ks),k:best,pct:best<0?100:p.a[best][1],g:ks.some(k=>p.a[k][3])};S.got=[];S.res.push(r);S.phase='show';S.clear();meta();TOP.innerHTML='';
+ if(!ks.length)sfx('miss');if(last)$('ans').blur();
+ flashThen(r,ks.length?`${plu(ks.length,'ANSWER').toUpperCase()} +${r.p}`:'TIME RAN OUT',ks.length?`${total()} points so far`:'No points this round',ks.length?FLASHC[tierOf(r.pct)]:null,()=>{if(last){S.phase='end';bzEnd()}else{S.i++;bzAsk()}})}
+function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('ending');const tot=total(),c=cur(),n=S.res.reduce((t,r)=>t+r.ks.length,0),all=readBlitz(),old=all[NIGHT],best=Math.max(0,...Object.values(all).map(x=>+x.p||0));
+ if(!old||tot>old.p){all[NIGHT]={p:tot,n};gset('blitz',JSON.stringify(all))}recordStreak();
+ let txt=`Black Sheep #${DAYN} ⚡ Blitz\n${plu(n,'answer')} · ${tot} pts\n${c===4?'Reached REM 🌙':'Reached '+STAGES[c].n+' 💤'}\n${S.res.map(r=>MOONS[lvl(r)]).join('')}\n${SITE}/?ref=share`;
+ if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='YOUR BLITZ<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
+ card.innerHTML=`<div class="endwrap endgrid"><div class="end-l"><div class="sharecard ${c===4?'rem':''}">
+  <div class="sc-top"><b>⚡ BLITZ · BLACK SHEEP #${DAYN}</b><span>${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
+  <p class="sc-big bzbig">${plu(n,'ANSWER').toUpperCase()}</p><p class="sc-pts"><b>${tot}</b> points</p>
+  <p class="sc-joke">${c===4?'Reached REM.':'Reached '+STAGES[c].n+'.'} ${tot>best?(best?`New personal best, up from ${best}.`:'Your first Blitz.'):`Your best is ${best}.`}</p>
+  <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>${r.ks.length}</small></div>`).join('')}</div>
+  <p class="tiles-cap">Answers named per prompt. The fuller the moon, the more you named.${S.res.some(r=>r.g)?' 🌞 = gunner.':''}</p>
+  <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div><p class="flock-t" id="bzP" hidden></p><div class="cb" id="cb"></div></div>
+ <p class="bubble-cap">What your friends will see</p><div class="bubble" id="bub">${esc(txt)}</div>
+ <div class="row"><button class="copybtn" id="cp">${SHARE_OK?'SHARE RESULT':'COPY RESULT'}</button><button class="ghost" id="rs">WAKE UP</button></div><p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
+ <div class="end-r solo"><div class="endbox"><div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b><span>Keeps new prompts coming</span></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
+ <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${P.map((p,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(p.q)}</span><span class="bzrow"><span>${MOONS[lvl(r)]} <b>${r.ks.length}</b> of ${p.a.length}</span>${r.ks.length?`<span>${r.ks.map(k=>esc(p.a[k][0])).join(', ')}</span>`:''}</span></summary><div class="rv-body" data-i="${i}"></div></details>`}).join('')}</div>`;
+ rvWire(card,S.res.map(r=>({k:new Set(r.ks)})));drawHyp($('scH'));comeBack();shareWire(()=>txt);$('rs').onclick=restart;bzRank(tot)}
+// tonight's Blitz players are ranked against each other only, and only once enough have played
+async function bzRank(tot){const u='/api/scores/'+NIGHT+'?m=blitz',s=Math.min(MAXPTS,Math.round(tot/10));let d=null;
+ try{const r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ const el=$('bzP');if(!el||!d||!Array.isArray(d.h))return;const h=d.h.slice();if(h[d.me]>0)h[d.me]--;const n=h.reduce((a,b)=>a+b,0);if(n<FLOCK_MIN)return;
+ while(h.length<=MAXPTS)h.push(0);el.innerHTML=`Out-blitzed <b>${Math.min(99,flockPct(h,s))}%</b> of tonight's players`;el.hidden=false}
 
 /* ---------- duel ---------- */
 const meP=()=>({i:ME,n:MYNAME,r:S.res.map(r=>[r.k,r.p])});

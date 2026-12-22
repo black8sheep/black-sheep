@@ -26,11 +26,12 @@ export async function tickerRoute(req, env) {
   const d = m[3];
   if (d < FIRST) return new Response('{}', { status: 400, headers: PRIVATE });
   const get = async f => { try { const r = await f(); return r.ok ? pick(await r.json()) : null; } catch (e) { return null; } };
-  const [bs, cn] = await Promise.all([
+  const [bs, cn, bz] = await Promise.all([
     get(() => env.DAYS.get(env.DAYS.idFromName(d)).fetch(new Request('https://sleepblacksheep.org/api/scores/' + d))),
     get(() => fetch('https://medconstellation.org/api/scores/' + d, { headers: { 'user-agent': 'black-sheep-ticker' } })),
+    get(() => env.DAYS.get(env.DAYS.idFromName(d + ':blitz')).fetch(new Request('https://sleepblacksheep.org/api/scores/' + d + '?m=blitz'))),
   ]);
-  return new Response(JSON.stringify({ d, bs, cn }), { headers: { 'content-type': 'application/json', ...PRIVATE } });
+  return new Response(JSON.stringify({ d, bs, cn, bz: bz ? bz.n : 0 }), { headers: { 'content-type': 'application/json', ...PRIVATE } });
 }
 
 const PAGE = `<!DOCTYPE html>
@@ -83,10 +84,10 @@ function srcName(k){
   m=k.match(/^dir-([a-z0-9-]+)$/);if(m)return DIR[m[1]]||'Game directory';
   return 'Other link';
 }
-function card(id,g,yest){
+function card(id,g,yest,bz){
   const el=document.getElementById(id);
   el.querySelector('.big').textContent=g?g.n:'–';
-  el.querySelector('.sub').textContent=yest?('Yesterday '+yest.n):'';
+  el.querySelector('.sub').textContent=(yest?'Yesterday '+yest.n:'')+(bz===undefined?'':' · Blitz today '+bz);
   el.querySelector('.split').innerHTML=g?'<div><b>'+g.new+'</b> new</div><div><b>'+g.ret+'</b> returning</div><div><b>'+g.back+'</b> back from yesterday</div>':'';
   const m={};if(g)for(const [k,v] of Object.entries(g.refs)){const n=srcName(k);m[n]=(m[n]||0)+v}
   const refs=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6);
@@ -119,7 +120,7 @@ async function tick(){
   await Promise.all(ds.filter(d=>full||d===today||d===yest||!days[d]).map(load));
   if(full)lastFull=Date.now();
   const t=days[today]||{}, y=days[yest]||{};
-  card('c-bs',t.bs,y.bs);card('c-cn',t.cn,y.cn);chart(ds);
+  card('c-bs',t.bs,y.bs,t.bz||0);card('c-cn',t.cn,y.cn);chart(ds);
   document.getElementById('upd').textContent='Updated '+new Date().toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',second:'2-digit'})+' ET · every minute';
 }
 tick();setInterval(tick,60e3);
