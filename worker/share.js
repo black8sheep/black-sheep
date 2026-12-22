@@ -1,7 +1,7 @@
-// Shared results: /?c=<night> and duel challenges /?vs=<night> open the game on that night, and the title in their link preview
-// gives the score to beat (the picture is the site's usual one).
+// Shared results: /?c=<night> and duel challenges /?vs=<night> open the game on that night, and their link previews say how that
+// night went: a title with the score and a picture of the sleep stage reached (icons/share-<mode>-<stage>.png).
 // The bytes in ?c= are written by packC in index.html
-const T = [0, 30, 140, 260, 400], TB = [0, 30, 500, 1100, 1900], STAGE = ['Wake', 'N1', 'N2', 'N3', 'REM'];
+const T = [0, 30, 140, 260, 400], TB = [0, 30, 500, 1100, 1900], STAGE = ['Wake', 'N1', 'N2', 'N3', 'REM'], FILE = ['wake', 'n1', 'n2', 'n3', 'rem'];
 const raw = q => atob(q.replace(/-/g, '+').replace(/_/g, '/'));
 const day0 = Date.UTC(2026, 10, 27, 12);
 
@@ -34,6 +34,7 @@ export function shareTags(og, s, url) {
   const title = s.bz ? `I named ${s.a} answer${s.a === 1 ? '' : 's'} for ${pts} points in Blitz. Can you beat it?`
     : st ? `I reached ${STAGE[st]} with ${pts} points. Can you ${st === 4 ? 'match that' : 'sleep deeper'}?` : `I stayed awake with ${pts} points. Can you fall asleep?`;
   const key = url.searchParams.get('c') ? 'c' : 'vs', self = `${url.origin}/?${key}=${url.searchParams.get(key).replace(/[^\w-]/g, '')}`;
-  const set = { 'og:title': title, 'og:description': `Black Sheep #${s.n}. Play the same 7 psychiatry and neurology prompts, then see who won.`, 'og:url': self };
+  const set = { 'og:title': title, 'og:description': `Black Sheep #${s.n}. Play the same 7 psychiatry and neurology prompts, then see who won.`, 'og:url': self,
+    'og:image': `https://sleepblacksheep.org/icons/share-${s.bz ? 'blitz' : 'classic'}-${FILE[st]}.png` };
   return og.replace(/(<meta property="(og:[a-z]+)" content=")[^"]*/g, (m, a, k) => set[k] ? a + set[k] : m);
 }
