@@ -293,8 +293,8 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .pastlist a.now{box-shadow:inset 0 0 0 2px var(--gold)}
 .pastlist .pn{color:var(--gold);min-width:4.2em}.pastlist .pd{flex:1;color:#c2cde0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:15px}.pastlist .pp{color:var(--mint);font-size:14px}
 .archrow{order:0;align-self:center;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 14px;margin:16px auto 6px}.archrow .archlink{margin:0!important}
-.archlink.acctlink{background:#a8e0d7!important;color:#0f2a26!important;box-shadow:0 0 0 4px #5f9e96,0 4px 0 4px var(--shadow)!important}.archlink.acctlink:hover{background:#c1ebe4!important}
-.intro.open .archlink.acctlink{background:rgba(16,20,44,.38)!important;color:#d6f5ee!important;box-shadow:0 0 0 3px #86c5be,0 4px 0 3px rgba(10,16,28,.35)!important}.intro.open .archlink.acctlink:hover{background:rgba(16,20,44,.55)!important}
+
+
 @media(max-width:400px){.archrow{gap:10px}.archrow .archlink{padding:0 14px!important;font-size:14px!important}}
 .statbox{display:flex;flex-direction:column;overflow:hidden}.statbox>.row{flex:none;margin-top:12px}.statbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .statbody p{font:400 15px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:#c2cde0;margin:0 0 10px}
@@ -730,7 +730,13 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* "Best with sound on" always sits in the top left corner of the screen, in portrait and landscape */
-html body .intro.open .sndtip .homesnd{pointer-events:auto;margin:0 0 0 6px!important;background:rgba(10,16,28,.28)!important;box-shadow:none!important;min-height:0!important;padding:2px 8px!important;font-size:13px!important;line-height:1.2;letter-spacing:.06em;color:#eef2f8!important;text-shadow:0 1px 0 #0a101c,0 0 6px rgba(10,16,28,.8);border-radius:8px}
+/* the two corner buttons of the home page: sound on the left, Menu on the right */
+html body .intro.open .sndtip .homesnd,.menub{display:inline-flex!important;align-items:center;gap:8px;min-height:38px!important;margin:0!important;padding:0 14px!important;background:rgba(10,16,28,.62)!important;box-shadow:none!important;border:0;border-radius:10px;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif!important;letter-spacing:.06em;color:#fff!important;text-shadow:none;cursor:pointer;pointer-events:auto}
+.menub{position:fixed;z-index:3;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px));right:max(16px,calc(env(safe-area-inset-right,0px) + 12px))}.menub svg{width:15px;height:12px}.menub:hover{background:rgba(10,16,28,.82)!important}
+.menubox{width:min(440px,100%)}.menubox .h3{text-align:center;margin:0 0 14px}
+.menubox .mrow{display:block;box-sizing:border-box;width:100%;margin:0;padding:13px 4px;background:none;box-shadow:none;border:0;border-top:2px solid var(--edge);border-radius:0;text-align:left;text-decoration:none;font:500 19px/1.2 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.03em;color:#fff;cursor:pointer}
+.menubox .mrow small{display:block;margin-top:4px;font:400 15px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:0;color:#c2cde0}.menubox .mrow:hover,.menubox .mrow:focus-visible{color:var(--gold)}
+.menubox .mx{display:block;width:100%;margin:6px 0 0}
 html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px))!important;left:max(16px,calc(env(safe-area-inset-left,0px) + 12px))!important;right:auto!important;margin:0!important;z-index:3}
 .rv-lab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}.rv-lab span{float:none!important;margin-left:auto}
 .list{clear:both;width:100%;box-sizing:border-box}
@@ -773,6 +779,13 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
  <div class="strip" aria-hidden="true"></div>
  <div id="bot" class="ov-bot"></div>
  <div id="card" class="ov-card"></div>
+ <div id="menu" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="menuH"><div class="howbox menubox" tabindex="-1">
+  <p class="h3" id="menuH">MENU</p>
+  <button class="mrow" id="pastL">COUNT MORE SHEEP<small>Play past nights</small></button>
+  <button class="mrow"><span id="acctL">SIGN IN</span><small>Your stats and past answers</small></button>
+  <a class="mrow" id="menuCN" target="_blank" rel="noopener">CONSTELLATION<small>Our other daily game</small></a>
+  <a class="mrow" id="menuTip" target="_blank" rel="noopener">BUY THE SHEEP A COFFEE<small>Tips keep new prompts coming</small></a>
+  <button class="mx" id="menuX">CLOSE</button></div></div>
  <div id="mode" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="modeH"><div class="howbox modebox" tabindex="-1">
   <p class="h3" id="modeH">HOW WILL YOU PLAY?</p>
   <button class="pickc" id="mC"><b><svg viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg>CLASSIC</b><span>One answer per prompt. The rarer it is, the more it scores.</span></button>
@@ -1258,8 +1271,8 @@ if(window.visualViewport){const vv=visualViewport,de=document.documentElement,kb
  addEventListener('focusin',soon);addEventListener('focusout',soon);addEventListener('input',kb)}
 const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
 const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span>START THE NIGHT</span><svg class="ps" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v7H3zM0 3h7v1H0zM2 2h3v3H2z" fill="currentColor"/></svg></button>`;
-// a quiet nudge under the start button: pixel headphones and a little equalizer that dances
-const SNDTIP=`<p class="sndtip"><svg viewBox="0 0 14 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h6v1H4zM2 1h10v1H2zM1 2h3v1H1zM10 2h3v1H10zM1 3h2v1H1zM11 3h2v1H11zM0 4h2v1H0zM12 4h2v1H12zM0 5h2v1H0zM12 5h2v1H12zM0 6h3v1H0zM11 6h3v1H11zM0 7h3v1H0zM11 7h3v1H11zM0 8h3v1H0zM11 8h3v1H11zM0 9h3v1H0zM11 9h3v1H11zM0 10h3v1H0zM11 10h3v1H11zM1 11h2v1H1zM11 11h2v1H11z" fill="currentColor"/><path d="M3 6h1v1H3zM10 6h1v1H10zM3 7h1v1H3zM10 7h1v1H10zM3 8h1v1H3zM10 8h1v1H10zM3 9h1v1H3zM10 9h1v1H10zM3 10h1v1H3zM10 10h1v1H10zM3 11h1v1H3zM10 11h1v1H10z" fill="#3b4663"/></svg><span>Best with sound on</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><button class="snd homesnd" id="sndL" aria-pressed="true">♪ ON</button></p>`;
+// sound on or off, in the corner
+const SNDTIP=`<p class="sndtip"><button class="snd homesnd" id="sndL" aria-pressed="true">♪ ON</button></p>`;
 // how to play: only reachable from the start screen, as a pop-up
 function howOpen(){$('howL').innerHTML=[1,2,3,4].map(i=>`<span><b>${STAGES[i].n}</b> ${TC[i]} pts</span>`).join('');$('howto').hidden=false;sfx('blip');$('howX').focus({preventScroll:true})}
 const pastDays=()=>{const out=[];let d=dayBefore(TODAY);while(d>='2026-11-27'&&out.length<400){out.push(d);d=dayBefore(d)}return out};
@@ -1268,7 +1281,12 @@ function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDa
  const row=(d,href,lab)=>`<a href="${href}"${d===NIGHT?' class="now" aria-current="page"':''}><span class="pn">#${dayNum(d)}</span><span class="pd">${lab||fmt(d)}</span>${pl[d]!=null?`<span class="pp">${pl[d]} pts</span>`:''}</a>`;
  $('pastList').innerHTML=row(TODAY,'/','Tonight')+pastDays().map(d=>row(d,'/?d='+d)).join('');
  $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
-function pastClose(){$('past').hidden=true;const l=$('pastL')||$('cbP');if(l)l.focus({preventScroll:true})}
+// the home page's menu: everything that isn't tonight's game
+function menuOpen(){acctBtn();$('menu').hidden=false;sfx('blip');$('menu').querySelector('.howbox').focus({preventScroll:true})}
+function menuClose(){$('menu').hidden=true;$('menuB')?.focus({preventScroll:true})}
+$('menuCN').href=CN_URL;$('menuTip').href=COFFEE_URL;$('menuX').onclick=menuClose;$('pastL').onclick=()=>{menuClose();pastOpen()};
+$('menu').addEventListener('click',e=>{if(e.target.id==='menu')menuClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)menuClose()});
+function pastClose(){$('past').hidden=true;const l=$('menuB')||$('cbP');if(l)l.focus({preventScroll:true})}
 function termsOpen(){$('terms').hidden=false;sfx('blip');$('termsX').focus({preventScroll:true})}
 function termsClose(){$('terms').hidden=true;const l=$('termsL');if(l)l.focus({preventScroll:true})}
 function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preventScroll:true})}
@@ -1282,11 +1300,10 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
  <p class="qn">Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}${VS&&!VS.s?' · duel':''}</p>${vsIntro()}
- <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${VS?'':`<div class="archrow"><button class="archlink" id="pastL">${ARCH?'☾ BACK TO TONIGHT':'☾ COUNT MORE SHEEP'}</button><button class="archlink acctlink" id="acctL"></button></div>`}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
+ <div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${ARCH?'<div class="archrow"><button class="archlink" id="archL">☾ BACK TO TONIGHT</button></div>':''}${VS&&/^mine/.test(VS.mode)?'':SNDTIP}</div>
  <div class="grass"> <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
- <p class="daily">New questions daily. Come back tomorrow for a fresh night of sleep.</p>
- ${COFFEE('Free to play. Tips keep new prompts coming')}</div></div>${VS?'':`<div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}${CNL('corner')}`;
- $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('sndL'))$('sndL').onclick=sndToggle;sndBtn();acctBtn();if($('pastL'))$('pastL').onclick=pastOpen;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
+</div></div>${VS?'':`<button class="menub" id="menuB" aria-haspopup="dialog"><svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h9v1H0zM0 3h9v1H0zM0 6h9v1H0z" fill="currentColor"/></svg>MENU</button><div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}`;
+ $('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('sndL'))$('sndL').onclick=sndToggle;sndBtn();acctBtn();if($('menuB'))$('menuB').onclick=menuOpen;if($('archL'))$('archL').onclick=()=>location.href=location.pathname;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>pickMode('duel');$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
@@ -1426,7 +1443,7 @@ function acctHtml(){
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them. Accounts that keep them on every device are coming soon.</p></div>${remHtml()}`}
 const signedIn=()=>!!(ACCT&&TOK());
 // the home button beside Count more sheep (Sign in until signed in, then Sleep log) opens the sign-in pitch when signed out, stats when signed in
-function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()?'SLEEP LOG':'SIGN IN';b.onclick=statsOpen}
+function acctBtn(){const b=$('acctL');if(!b)return;b.textContent=signedIn()?'SLEEP LOG':'SLEEP LOG & SIGN IN';b.parentNode.onclick=()=>{menuClose();statsOpen()}}
 const GAME_ID='bs',GNAME='Black Sheep',REM_API='';
 // ---------- daily reminder: one notification a day at an hour the player picks, signed in or not (signed out, the server keys it to this browser's push address). The server sends an empty push and sw.js shows the note; it skips days already played ----------
 const PUSH_OK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,REM_HRS=[7,8,9,12,17,18,19,20,21,22];
@@ -1535,7 +1552,7 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
-function statsClose(){$('stats').hidden=true;acctBtn();const l=$('acctL');if(l)l.focus({preventScroll:true})}
+function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
 async function flock(tot,share){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return;
