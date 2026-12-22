@@ -1,0 +1,5 @@
+# fonts never change under the same name; pictures rarely do
+/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/icons/*
+  Cache-Control: public, max-age=604800

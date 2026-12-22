@@ -27,8 +27,9 @@ const sha = async s => hex(await crypto.subtle.digest('SHA-256', new TextEncoder
 
 // Google's signing keys rotate; keep them for an hour in this isolate
 let KEYS = null, KEYS_AT = 0;
-async function googleKeys() {
-  if (KEYS && Date.now() - KEYS_AT < 3600e3) return KEYS;
+async function googleKeys(kid) {
+  // a key we haven't seen means Google has rotated: fetch again, at most once a minute
+  if (KEYS && Date.now() - KEYS_AT < (KEYS.some(k => k.kid === kid) ? 3600e3 : 60e3)) return KEYS;
   const r = await fetch('https://www.googleapis.com/oauth2/v3/certs');
   if (!r.ok) throw new Error('keys');
   KEYS = (await r.json()).keys || []; KEYS_AT = Date.now();
@@ -40,7 +41,7 @@ export async function verifyGoogle(token, clientId) {
   let head, claims;
   try { head = JSON.parse(new TextDecoder().decode(b64u(parts[0]))); claims = JSON.parse(new TextDecoder().decode(b64u(parts[1]))); } catch (e) { return null; }
   if (head.alg !== 'RS256') return null;
-  const jwk = (await googleKeys()).find(k => k.kid === head.kid);
+  const jwk = (await googleKeys(head.kid)).find(k => k.kid === head.kid);
   if (!jwk) return null;
   const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
@@ -116,7 +117,7 @@ export class Accounts {
       const games = {}; for (const g in play) games[g] = play[g].size;
       return out(req, { n, days, games });
     }
-    if (path === '/internal/push-run' && req.method === 'POST') return out(req, await this.pushRun());
+    if (path === '/internal/push-run' && req.method === 'POST') return out(req, await this.pushRun(Math.max(0, b.skip | 0)));
     if (path === '/api/push/anon' && req.method === 'POST') {
       // a signed-out browser's reminder: on (or a new hour), off, or done (it finished tonight, so skip today's).
       // The push address is the only key, and only the browser that holds it knows it.
@@ -167,7 +168,6 @@ export class Accounts {
           // a night's first full record stands; a points-only night gives way to a full one from another browser
           const old = have.get(pre + d);
           if (!NIGHT.test(d)) continue;
-          // answers can catch up later on a night the account already has (played before answers were kept)
           // answers and duels can catch up later on a night the account already has
           if (old && v) { const a = cleanAns(v.a); if (a) { const m = mergeAns(old.a, a); if (JSON.stringify(m) !== JSON.stringify(old.a)) { const c = { ...old, a: m }; add[pre + d] = c; have.set(pre + d, c); } } }
           const cur = have.get(pre + d);
@@ -208,10 +208,10 @@ export class Accounts {
   }
 
   // every hour (cron): remind each device whose chosen hour it is, once a day, unless that player already played today
-  async pushRun() {
+  async pushRun(skip = 0) {
     const st = this.ctx.storage, v = await this.vapid(), subs = new Map([...await st.list({ prefix: 'p:' }), ...await st.list({ prefix: 'a:' })]);
     const key = await crypto.subtle.importKey('jwk', v.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
-    const jwts = {}, now = Math.floor(Date.now() / 1000), stats = { due: 0, sent: 0, gone: 0, failed: 0 };
+    const jwts = {}, now = Math.floor(Date.now() / 1000), stats = { due: 0, sent: 0, gone: 0, failed: 0, left: 0 };
     const jwt = async aud => {
       if (jwts[aud]) return jwts[aud];
       const enc = o => b64e(new TextEncoder().encode(JSON.stringify(o)));
@@ -227,8 +227,10 @@ export class Accounts {
       due.push([k, p, t.d]);
     }
     stats.due = due.length;
-    // a Worker run may make about 50 outside requests; the rest wait for their hour tomorrow
-    for (const [k, p, d] of due.slice(0, 45)) {
+    // one run may make about 50 outside requests, so pushCron calls again for the rest; skip = the ones that already failed this hour
+    const batch = due.slice(skip, skip + 45);
+    stats.left = Math.max(0, due.length - skip - batch.length);
+    for (const [k, p, d] of batch) {
       try {
         const r = await fetch(p.e, { method: 'POST', headers: { authorization: `vapid t=${await jwt(new URL(p.e).origin)}, k=${v.pub}`, ttl: '14400', urgency: 'normal', 'content-length': '0' } });
         if (r.status === 404 || r.status === 410) { await st.delete(k); stats.gone++; }
@@ -244,8 +246,13 @@ export class Accounts {
 export async function pushCron(env) {
   if (!env.ACCOUNTS) return;
   const stub = env.ACCOUNTS.get(env.ACCOUNTS.idFromName('accounts'));
-  const r = await stub.fetch(new Request('https://accounts/internal/push-run', { method: 'POST', body: '{}' }));
-  console.log('reminders', await r.text());
+  let skip = 0;
+  for (let i = 0; i < 20; i++) {
+    const r = await (await stub.fetch(new Request('https://accounts/internal/push-run', { method: 'POST', body: JSON.stringify({ skip }) }))).json();
+    console.log('reminders', JSON.stringify(r));
+    skip += r.failed || 0;
+    if (!r.left) break;
+  }
 }
 
 // routes: /api/auth/config, /api/auth/count, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key, /api/push/anon

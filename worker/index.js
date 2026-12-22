@@ -1,4 +1,4 @@
-// Black Sheep live 1v1 rooms.
+// Black Sheep live duel rooms, nightly scores and the page itself.
 // Static files are served straight from the assets; /api/room/<CODE>, /api/scores/<DATE> and the page itself (/) reach this script.
 // The page gets only the prompts for the nights it may show: the full bank (bank.txt) stays on the server, so no one can read
 // tomorrow's answers in the page source.
@@ -12,7 +12,11 @@ const COUNTDOWN = 3500;            // ms between pressing start and the first pr
 const KEEP = 2 * 24 * 3600 * 1000; // rooms clear themselves after two days
 
 export class Room {
-  constructor(ctx, env) { this.ctx = ctx; this.env = env; }
+  constructor(ctx, env) {
+    this.ctx = ctx; this.env = env;
+    // keep-alive pings are answered without waking the room
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('{"t":"ping"}', '{"t":"pong"}'));
+  }
 
   async fetch(req) {
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
@@ -23,7 +27,7 @@ export class Room {
     let room = await this.ctx.storage.get('room');
     const pair = new WebSocketPair(), [client, server] = Object.values(pair);
     if (!room) {
-      if (!/^\d{4}-\d\d-\d\d$/.test(night)) return new Response('No such room', { status: 404 });
+      if (!okDay(night)) return new Response('No such room', { status: 404 });
       room = { night, host: id, start: 0, players: {}, made: Date.now() };
       await this.ctx.storage.setAlarm(Date.now() + KEEP);
     }
@@ -111,13 +115,16 @@ export class Day {
     const path = new URL(req.url).pathname;
     if (!path.startsWith('/api/')) return dayInternal(this.ctx.storage, path, req); // only other Durable Objects reach these
     const night = (path.match(SCORES) || [])[1];
-    let h = await this.ctx.storage.get('h');
+    let h, me;
     if (req.method === 'POST') {
       let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad body' }, 400); }
+      h = await this.ctx.storage.get('h'); // read after the body has arrived: two players finishing together must not overwrite each other's count
       const id = pid(b && b.id), s = Math.round(Number(b && b.s));
       if (!id || !Number.isFinite(s) || s < 0 || s > MAXPTS) return json({ error: 'bad score' }, 400);
       const key = 'p:' + id;
-      if ((await this.ctx.storage.get(key)) === undefined) {
+      me = await this.ctx.storage.get(key);
+      if (me === undefined) {
+        me = s;
         if (!h) { h = new Array(MAXPTS + 1).fill(0); await this.ctx.storage.setAlarm(Date.now() + KEEP_SCORES); }
         h[s]++;
         // which link brought this player (first tag they arrived with); capped at 50 tags a night
@@ -128,20 +135,22 @@ export class Day {
         if (night) await countReturning(this.env, this.ctx.storage, id, night);
       }
     } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
+    else h = await this.ctx.storage.get('h');
     h = h || [];
     const refs = (await this.ctx.storage.get('refs')) || {};
     const n = h.reduce((a, c) => a + c, 0);
     // new vs returning players (counted since the first kept night, see worker/returning.js)
-    return json({ n, h, refs, ...(await returningFields(this.env, this.ctx.storage, n)) });
+    // me: the score this player is counted with tonight (their first), so the page can leave it out of "everyone else"
+    return json({ n, h, refs, me, ...(await returningFields(this.env, this.ctx.storage, n)) });
   }
 
   async alarm() { await this.ctx.storage.deleteAll(); }
 }
 
 
+// Retired: no route reaches friend groups any more. The class stays only because deleting it would erase its stored data.
 // Friend groups: one Durable Object per group code. Each night keeps the name and total of everyone in the group who
 // finished, so the group sees one another's nights. No ids go out; a reader's own row comes back flagged "you".
-const GROUP = /^\/api\/group\/([A-HJ-NP-Z2-9]{6})$/;
 const KEEP_GROUP_NIGHTS = 21;
 export class Group {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
@@ -224,38 +233,58 @@ const guessTopic = q => (TOPIC_WORDS.find(([, re]) => re.test(q)) || ['Other'])[
 const BANK = parseBank(BANK_TXT);
 const dayNum = d => Math.max(1, Math.round((new Date(d + 'T12:00') - new Date('2026-11-27T12:00')) / 864e5) + 1);
 const strHash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return x >>> 0; };
+// the bank in rotation order, sorted once: sorting it for every page view cost most of the free plan's processor time per visit
+const ORDER = BANK.map(p => [strHash(p.q), p]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 function pickDay(day) {
-  const pinned = BANK.filter(p => p.date === day), pool = BANK.filter(p => !p.date || p.date < day).sort((x, y) => strHash(x.q) - strHash(y.q));
+  const pinned = BANK.filter(p => p.date === day), pool = ORDER.filter(p => !p.date || p.date < day);
   const out = pinned.slice(0, 7), start = pool.length ? ((dayNum(day) - 1) * 7) % pool.length : 0;
   for (let i = 0; out.length < 7 && i < pool.length; i++) { const p = pool[(start + i) % pool.length]; if (!out.includes(p)) out.push(p); }
   return out;
 }
 const isoDay = t => new Date(t).toISOString().slice(0, 10);
 const DAY_RE = /^\d{4}-\d\d-\d\d$/;
+// a real calendar date, so a link with 2026-11-99 in it can't break the page
+const okDay = d => { if (typeof d !== 'string' || !DAY_RE.test(d)) return false; const t = Date.parse(d + 'T12:00:00Z'); return !isNaN(t) && isoDay(t) === d; };
 // the nights this page may show: today anywhere on Earth (UTC-12 to UTC+14 spans yesterday to tomorrow in UTC), plus an
 // earlier night the link asks for (an archive night, a duel challenge or a live room). Never a night that has not begun anywhere
 function nightsFor(url) {
   const now = Date.now(), last = isoDay(now + 864e5), set = new Set([isoDay(now - 864e5), isoDay(now), last]);
   const q = url.searchParams; let d = q.get('d') || '';
   const vs = q.get('vs');
-  if (vs && !q.get('room')) { try { d = JSON.parse(decodeURIComponent(escape(atob(vs.replace(/-/g, '+').replace(/_/g, '/'))))).d || ''; } catch (e) {} }
-  if (DAY_RE.test(d) && d >= '2026-11-27' && d <= last) set.add(d);
+  if (vs && !q.get('room')) { try { d = JSON.parse(decodeURIComponent(escape(atob(vs.replace(/-/g, '+').replace(/_/g, '/'))))).d; } catch (e) {} }
+  if (okDay(d) && d >= '2026-11-27' && d <= last) set.add(d);
   return [...set].sort();
 }
 // each night's 7 prompts, written in the bank format with that night's date, in the order the game shows them
-const nightBank = nights => nights.map(n => pickDay(n).map(p => `Q: ${p.q}\nTOPIC: ${p.topic}\nPEARL: ${p.pearl}\nDATE: ${n}\n${p.a.join('\n')}`).join('\n\n')).join('\n\n');
+const NIGHTS = new Map(); // a night's text never changes while this version runs, so it is written once
+function nightText(n) {
+  let t = NIGHTS.get(n);
+  if (t === undefined) { t = pickDay(n).map(p => `Q: ${p.q}\nTOPIC: ${p.topic}\nPEARL: ${p.pearl}\nDATE: ${n}\n${p.a.join('\n')}`).join('\n\n'); NIGHTS.set(n, t); }
+  return t;
+}
+const nightBank = nights => nights.map(nightText).join('\n\n');
 const BANK_TAG = '<script type="text/plain" id="bank">';
 
+// The page's HTML around the bank block, kept as bytes: each visit asks the assets only whether the file changed, and the
+// night's text is dropped into the gap, so nothing re-reads 300 KB of HTML per visit
+let SHELL = null;
+const enc = new TextEncoder();
 async function page(req, env) {
-  const url = new URL(req.url), res = await env.ASSETS.fetch(new Request(new URL('/', url), req));
-  if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
-  const html = await res.text(), a = html.indexOf(BANK_TAG);
-  if (a < 0) return new Response(html, res);
-  const b = html.indexOf('</script>', a);
-  const gcid = String(env.GOOGLE_CLIENT_ID || '').replace(/[^\w.-]/g, '');
-  const out = (html.slice(0, a + BANK_TAG.length) + '\n' + nightBank(nightsFor(url)) + '\n' + html.slice(b)).replace('<meta name="gcid" content="">', `<meta name="gcid" content="${gcid}">`);
-  const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
-  return new Response(out, { status: 200, headers: h });
+  const url = new URL(req.url);
+  const res = await env.ASSETS.fetch(new Request(new URL('/', url), SHELL && SHELL.etag ? { headers: { 'if-none-match': SHELL.etag } } : {}));
+  let sh = SHELL;
+  if (res.status !== 304 || !sh) {
+    if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+    const gcid = String(env.GOOGLE_CLIENT_ID || '').replace(/[^\w.-]/g, '');
+    const html = (await res.text()).replace('<meta name="gcid" content="">', `<meta name="gcid" content="${gcid}">`), a = html.indexOf(BANK_TAG);
+    if (a < 0) return new Response(html, res);
+    const h = new Headers(res.headers); h.set('cache-control', 'no-store'); h.delete('etag'); h.delete('content-length');
+    sh = SHELL = { etag: res.headers.get('etag'), head: enc.encode(html.slice(0, a + BANK_TAG.length) + '\n'), tail: enc.encode('\n' + html.slice(html.indexOf('</script>', a))), h };
+  }
+  if (req.method === 'HEAD') return new Response(null, { status: 200, headers: sh.h });
+  const mid = enc.encode(nightBank(nightsFor(url))), out = new Uint8Array(sh.head.length + mid.length + sh.tail.length);
+  out.set(sh.head); out.set(mid, sh.head.length); out.set(sh.tail, sh.head.length + mid.length);
+  return new Response(out, { status: 200, headers: sh.h });
 }
 
 export default {
@@ -268,6 +297,7 @@ export default {
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
     const sc = new URL(req.url).pathname.match(SCORES);
     if (sc) {
+      if (!okDay(sc[1])) return json({ error: 'bad night' }, 400);
       if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
       return env.DAYS.get(env.DAYS.idFromName(sc[1])).fetch(req);
     }
@@ -275,7 +305,7 @@ export default {
     const nq = path.match(NIGHTQ);
     if (nq) {
       const d = nq[1];
-      if (d < '2026-11-27' || d > isoDay(Date.now() + 864e5)) return new Response('', { status: 404 });
+      if (!okDay(d) || d < '2026-11-27' || d > isoDay(Date.now() + 864e5)) return new Response('', { status: 404 });
       return new Response(nightBank([d]), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
     if ((path === '/' || path === '/index.html' || /^\/(privacy|terms)\/?$/.test(path)) && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);

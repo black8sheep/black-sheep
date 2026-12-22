@@ -5,6 +5,7 @@ wrangler.jsonc
 .gitignore
 .assetsignore
 worker
+tools
 node_modules
 .wrangler
 bank.txt

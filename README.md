@@ -3,16 +3,17 @@
 A daily neurology and psychiatry trivia game. Rarer answers send a black sheep deeper into sleep, from Wake to REM.
 
 - `index.html` is the whole game.
-- `bank.txt` is the question bank (format in its header comments). It is not served to players: `worker/index.js` writes only the nights a page may show (today in every time zone, plus a past night the link asks for) into the page's `<script type="text/plain" id="bank">` block. To run a check on the bank in node, read `bank.txt` and use `parseBank` and `pickDay` from `index.html`.
+- `bank.txt` is the question bank (format in its header comments). It is not served to players: `worker/index.js` writes only the nights a page may show (today in every time zone, plus a past night the link asks for) into the page's `<script type="text/plain" id="bank">` block.
+- Run `node tools/validate.js index.html` before every push: it checks the bank with the game's own parser and answer matcher. Add a date and a day count to list nights, e.g. `node tools/validate.js index.html 2026-12-22 7`.
 - Each day the game serves 7 prompts: any dated for today first, then a rotation of the rest. Same 7 for everyone on the same date.
 - Pushing to `main` updates the website, sleepblacksheep.org (Cloudflare Workers with static assets).
-- Live 1v1 rooms: `worker/index.js` (one Durable Object per room, WebSockets). Links look like `/?room=ABC234&d=2026-11-28`. Static files never touch the worker; only `/api/room/<code>` does.
+- Live duel rooms: `worker/index.js` (one Durable Object per room, WebSockets). Links look like `/?room=ABC234&d=2026-11-28`. Static files never touch the worker; the page itself and `/api/...` do. `_headers` sets how long browsers keep fonts and icons.
 - Link challenges (`/?vs=...`) need no server: the results travel inside the link.
 
 ## Question format
 
     Q: Name a cause of catatonia.
-    CASE: Mute, posturing, waxy flexibility on exam.
+    TOPIC: Psychotic disorders    (one of the topics in worker/index.js, for accuracy-by-topic stats)
     PEARL: Teaching point shown after answering.
     DATE: 2026-12-01            (optional; pins to that day, hidden before it)
     - Schizophrenia | 26 | schizoaffective, psychosis
