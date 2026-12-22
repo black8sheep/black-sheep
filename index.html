@@ -701,8 +701,12 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 .termsbox p{font:400 15px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:0;margin:0 0 8px;color:#dfe6f2}
 .termsbox p b{font-weight:700;color:#fff}
 .termsbox .h3{font-family:"Pixelify Sans",system-ui,sans-serif}
-.termsbox .tdate{font-size:13px;color:var(--mute);margin-bottom:12px}
-.termsbox .tlab{margin:14px 0 4px;font:500 13px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.howbox.termsbox .h3{font-size:26px;margin:0 0 2px}
+.howbox.termsbox .tdate{font-size:14px;color:var(--mute);margin-bottom:16px}
+.howbox.termsbox .tlab{margin:20px 0 6px;font:500 17px/1.25 "Pixelify Sans",system-ui,sans-serif!important;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+/* the medical disclaimer stands apart from the rest: a tinted panel in the same square pixel frame as the window */
+.termsbox .tnote{margin:0 3px 22px;padding:14px 15px;background:rgba(240,196,106,.09);box-shadow:0 -3px 0 var(--gold),0 3px 0 var(--gold),-3px 0 0 var(--gold),3px 0 0 var(--gold)}
+.howbox.termsbox .tnote .tlab{margin-top:0;font-size:20px!important}.howbox.termsbox .tnote p:last-child{margin-bottom:0;color:#fff}
 .termsbox a{color:var(--mint)}
 .termsbox .row{position:sticky;bottom:-20px;margin:12px -22px -20px;padding:12px 22px 16px;background:var(--panel)}
 .howbox{width:min(560px,100%);max-height:100%;overflow-y:auto;background:var(--panel);padding:20px 22px;box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold),0 10px 0 var(--shadow)}
@@ -799,8 +803,8 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <div id="terms" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="termsH"><div class="howbox termsbox">
   <p class="h3" id="termsH">TERMS &amp; PRIVACY</p>
   <p class="tdate">Last updated December 14, 2026</p>
-  <p class="tlab">Not medical advice</p>
-  <p>Black Sheep is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient, or about your own health. In an emergency, call your local emergency number.</p>
+  <section class="tnote"><p class="tlab">Not medical advice</p>
+  <p>Black Sheep is a free trivia game for study and fun. Nothing in it is medical advice, a diagnosis or a treatment recommendation. It does not replace clinical judgment, supervision, official board materials, or care from a qualified professional. Never use it to make a decision about a patient, or about your own health. In an emergency, call your local emergency number.</p></section>
   <p class="tlab">No guarantees</p>
   <p>Questions, answers, explanations and percentages are written with care, but they can contain errors, simplify, or fall out of date. Answer percentages are estimates, not data from real players. The game is provided as is, without warranties of any kind, and may change, pause or go offline at any time.</p>
   <p class="tlab">Not affiliated</p>
