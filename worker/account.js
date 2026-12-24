@@ -4,6 +4,7 @@
 //   u:<google sub>               -> { e: email, n: first name, made, seen }
 //   s:<sha-256 of session token> -> { u: google sub, made }
 //   h:<sub>:<game>:<night>       -> { p: night total, r: [[topic, got, of], ...] }
+//   i:<sub>:<game>              -> [player ID of each browser signed in here, first one first], so a player's own links are theirs on all of them
 //   p:<sub>:<game>:<endpoint id> -> { e: push endpoint, hr: local hour, tz: time zone, last: local date last sent }
 //   a:<game>:<endpoint id>     -> the same, for a browser that is not signed in (keyed only by its push address)
 //   vapid                        -> { pub: raw public key (base64url), jwk: private key } made on first use
@@ -150,7 +151,7 @@ export class Accounts {
     if (path === '/api/auth/logout' && req.method === 'POST') { await st.delete(sk); return out(req, { ok: true }); }
     if (path === '/api/me' && req.method === 'DELETE') {
       // the account, every night it saved and every session it had
-      const keys = [...(await st.list({ prefix: 'h:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'p:' + sub + ':' })).keys(), 'u:' + sub];
+      const keys = [...(await st.list({ prefix: 'h:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'p:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'i:' + sub + ':' })).keys(), 'u:' + sub];
       const sess = await st.list({ prefix: 's:' });
       for (const [k, v] of sess) if (v && v.u === sub) keys.push(k);
       for (let i = 0; i < keys.length; i += 128) await st.delete(keys.slice(i, i + 128));
@@ -177,9 +178,14 @@ export class Accounts {
         const ks = Object.keys(add);
         for (let i = 0; i < ks.length; i += 128) await st.put(Object.fromEntries(ks.slice(i, i + 128).map(k => [k, add[k]])));
       }
+      const ik = 'i:' + sub + ':' + game, ids = (await st.get(ik)) || [];
+      if (typeof b.i === 'string' && /^[a-z0-9]{4,12}$/.test(b.i) && !ids.includes(b.i)) {
+        if (ids.length >= 12) ids.splice(1, 1); // the first stays: it is the one new links carry
+        ids.push(b.i); await st.put(ik, ids);
+      }
       const n = {};
       for (const [k, v] of have) n[k.slice(pre.length)] = v;
-      return out(req, { n, u: { n: u.n, e: u.e } });
+      return out(req, { n, i: ids, u: { n: u.n, e: u.e } });
     }
     if (path === '/api/me/push' && req.method === 'POST') {
       // turn this device's reminder on (or change its hour) or off; up to 5 devices per game

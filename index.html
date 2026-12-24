@@ -838,7 +838,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics.</p>
   <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
   <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name, score, answers and a scrambled ID made for that one night in the link itself, so anyone you send it to can see them. A shared result's link carries your score, your answers and a scrambled ID made for that one night, but no name. When you finish a friend's challenge, your score and answers, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it can see who won. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
-  <p><b>If you sign in with Google</b> (optional, from Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync, only to show your stats on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Sleep log, which removes it and its stats from the server.</p>
+  <p><b>If you sign in with Google</b> (optional, from Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Sleep log, which removes it and its stats from the server.</p>
   <p><b>Daily reminder</b> (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
   <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
@@ -1017,14 +1017,17 @@ const shiftDay=(d,k)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+k);ret
 const b64e=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=x=>decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/'))));
 const ME=(()=>{const mk=()=>Math.random().toString(36).slice(2,10);try{let v=localStorage.getItem('bs-id');if(!v){v=mk();localStorage.setItem('bs-id',v)}return v}catch(e){return mk()}})();
+// signed in, the account knows every browser I play in (IDS); new links and results carry the first one's ID, so I am the same player on all of them
+const IDS=(()=>{let v=[];try{v=JSON.parse(localStorage.getItem('bs-ids')||'[]')}catch(e){}return [...new Set([...(Array.isArray(v)?v:[]).filter(x=>/^[a-z0-9]{4,12}$/.test(x)),ME])]})();
+const isMe=(x,d)=>IDS.some(i=>x===i||x===strHash(i+'|'+d).toString(36));
 let MYNAME='';try{MYNAME=(localStorage.getItem('bs-name')||'').slice(0,16)}catch(e){}
 const cleanName=x=>String(x||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,16);
 const bzRow=(p,ks)=>{ks=[...new Set((Array.isArray(ks)?ks:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<60))];return [ks.length?ks[0]:-1,Number.isInteger(p)&&p>=0&&p<=6000&&ks.length?p:0,ks]}; // Blitz: [first answer, points, every answer]
 /* a shared result is a challenge too: ?c=<base64url bytes>, short enough for a group chat. It holds no name, and the player id only as a
    one-way hash for that night. worker/share.js reads the same bytes for the link's preview card. Bytes: 16 + (1 = Blitz), night number (2),
    prompt fingerprint (4), id hash (4), then per prompt: Classic [answer + 1, points], Blitz [points (2), how many, answers...] */
-const nightId=d=>strHash(ME+'|'+d).toString(36),hashId=i=>strHash(i+'|'+NIGHT).toString(36); // hashId: the same scramble for a friend's plain id
-function packC(){const o=[S.bz?17:16,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(PH,36));u4(parseInt(nightId(NIGHT),36));
+const nightId=d=>strHash(IDS[0]+'|'+d).toString(36),hashId=i=>strHash(i+'|'+NIGHT).toString(36); // hashId: the same scramble for a friend's plain id
+function packC(){const o=[S.bz?17:16,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(PH,36));u4(parseInt(myKey(),36));
  S.res.forEach(r=>r.bz?o.push(r.p>>8,r.p&255,r.ks.length,...r.ks):o.push(Math.max(0,r.k+1),r.k<0?0:r.p));return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 /* a challenge sent to a friend, or a finished duel: ?c= again, with names. Bytes: 18 (19 = Blitz), night number (2), fingerprint (4),
    then for each player (one = a challenge, two = the result, challenger first) id hash (4), name length, name, their rows */
@@ -1040,13 +1043,13 @@ const VS=(()=>{try{const Q=new URLSearchParams(location.search),q=Q.get('vs'),c=
  if(!o||!okDay(o.d)||o.d>shiftDay(TODAY,1)||!Array.isArray(o.p)||o.p.length<1||o.p.length>2)return null;
  const bz=o.m==='b',p=o.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,12),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).slice(0,7).map(a=>bz?bzRow(a?.[0],Array.isArray(a)?a.slice(1):[]):[Number.isInteger(a?.[0])&&a[0]>=-1&&a[0]<60?a[0]:-1,Number.isInteger(a?.[1])&&a[1]>=0&&a[1]<=100?a[1]:0])}));
  if(p.some(x=>x.r.length!==7&&!(p.length===1&&x.r.length===0)))return null;
- const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':p[0].i===ME||p[0].i===nightId(o.d)?(inv?'mineinv':'mine'):inv?'invite':'challenge',v={d:o.d,h:String(o.h||'').slice(0,12),p,mode,bz,s:!!c&&!o.named,hid:!!c,me:null}; // hid: the ids in the link are already scrambled. s: came from a shared result
+ const inv=p.length===1&&!p[0].r.length,mode=p.length===2?'match':isMe(p[0].i,o.d)?(inv?'mineinv':'mine'):inv?'invite':'challenge',v={d:o.d,h:String(o.h||'').slice(0,12),p,mode,bz,s:!!c&&!o.named,hid:!!c,me:null}; // hid: the ids in the link are already scrambled. s: came from a shared result
  // v.me: my own finished night, when there is one. Then there is nothing to play: the link opens on my results
  const get=k=>JSON.parse(localStorage.getItem(k)||'{}')||{},a=get('bs-ans')[o.d],sv=r=>!bz&&a&&a.h===v.h&&Array.isArray(r)&&r.length===7?r.map(x=>[x[0]>=0?x[0]:-1,x[0]>=0?x[1]:0]):null;
  if(mode==='mine')v.me=p[0].r;else if(mode==='mineinv')v.me=sv(a?.r);
  else if(mode==='challenge'){const e=(Array.isArray(a?.d)?a.d:[]).find(e=>e.k==='c'+p[0].i);v.me=v.s?sv(a?.r)||sv(e?.m):sv(e?.m)||sv(a?.r);
   if(bz){const b=get('bs-bzd')[o.d+':'+p[0].i];if(b&&b.h===v.h&&Array.isArray(b.r)&&b.r.length===7)v.me=b.r.map(ks=>bzRow(0,ks))}}
- else if(mode==='match'){const mi=p.findIndex(x=>x.i===ME||x.i===nightId(o.d));if(mi>=0){v.me=p[mi].r;v.them=1-mi}}
+ else if(mode==='match'){const mi=p.findIndex(x=>isMe(x.i,o.d));if(mi>=0){v.me=p[mi].r;v.them=1-mi}}
  return v}catch(e){return null}})();
 // live duel: ?room=<code>&d=<night>; both players connect to the same room and play the same night at the same time
 const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase(),d=q.get('d')||TODAY;return /^[A-HJ-NP-Z2-9]{6}$/.test(c)&&okDay(d)?{c,d,bz:q.get('m')==='b'}:null})(),LIVE=!!ROOM; // the short link carries only the room; the night comes from the room itself
@@ -1064,9 +1067,11 @@ const PH=strHash(P.map(p=>p.q).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH; /
 // DONE: the link leads to a night I have finished, so it opens on my results, with the friend's beside them when they are known.
 // If the prompts have changed since, only the plain comparison is possible
 const DONE=!!VS&&VSSAME&&!!VS.me;
-if(DONE&&VS.mode==='match'){VS.back=true;VS.bk=VS.them&&!VS.hid?hashId(VS.p[1].i):VS.p[VS.them].i;VS.p=[VS.p[VS.them]];VS.mode='challenge'}
+if(DONE&&VS.mode==='match'){VS.back=true;VS.mk=VS.p[1-VS.them].i;VS.bk=VS.them&&!VS.hid?hashId(VS.p[1].i):VS.p[VS.them].i;VS.p=[VS.p[VS.them]];VS.mode='challenge'}
 else if(VS&&!DONE&&VS.me&&VS.mode==='challenge'){VS.p=[{i:ME,n:MYNAME,r:VS.me},VS.p[0]];VS.mode='match'}
 const MINE=!!VS&&/^mine/.test(VS.mode);
+// my scrambled ID for this night. A link of my own keeps the ID it was sent with, so friends' results stay together
+const myKey=()=>{const k=MINE?VS.p[0].i:VS&&VS.mk;return k?VS.hid?k:hashId(k):nightId(NIGHT)};
 
 const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
@@ -1428,10 +1433,10 @@ async function acctApi(path,opt={}){const h={'content-type':'application/json'},
 // send nights to the account and take back every night it has: a night's first play stands, on whichever device it was
 // every night this browser knows: full records, plus points-only nights played before stats existed
 const allNights=()=>{const h=readHist(),pl=readPlayed(),n={...h};for(const [d,p] of Object.entries(pl))if(!n[d]&&p!=null)n[d]={p:+p||0,r:[]};return n};
-async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'bs',n:withAns(nights||allNights())})});
+async function acctSync(nights){if(!TOK())return false;try{const r=await acctApi('/api/me/sync',{method:'POST',body:JSON.stringify({g:'bs',i:ME,n:withAns(nights||allNights())})});
  if(!r.ok)return false;const d=await r.json(),h=readHist();for(const [k,v] of Object.entries(d.n||{}))if(!h[k]||(!(h[k].r||[]).length&&(v.r||[]).length))h[k]=v;gset('hist',JSON.stringify(h));
  {const a=readAns();let ch=0;for(const [k,v] of Object.entries(d.n||{}))if(v&&v.a){const m=mergeAns(a[k],v.a);if(JSON.stringify(m)!==JSON.stringify(a[k])){a[k]=m;ch=1}}if(ch)writeAns(a)}
- if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
+ if(Array.isArray(d.i))gset('ids',JSON.stringify(d.i));if(d.u){ACCT=d.u;gset('acct',JSON.stringify(d.u))}return true}catch(e){return false}}
 // each night sent to the account carries the player's own answers too, so the review shows them on any device
 function withAns(n){const a=readAns(),o={};for(const [d,v] of Object.entries(n))o[d]=a[d]?{...v,a:a[d]}:v;return o}
 function recordHist(tot){saveAns();const h=readHist();if(h[NIGHT]||S.res.length!==P.length)return;
@@ -1502,9 +1507,9 @@ function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('st
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  const o=$('stOut'),dl=$('stDel'),msg=t=>{const m=$('stMsg');if(m)m.textContent=t};
- if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');ACCT=null;statsRender()};
+ if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='TAP AGAIN TO DELETE';msg('This deletes your account and the stats saved with it. Stats in this browser stay.');return}
-  try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
+  try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;gdel('tok');gdel('acct');gdel('ids');ACCT=null;statsRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
  remWire();if($('gbtn'))gsiButton()}
 // Google's sign-in button loads only when a signed-out player opens their stats
 let GSI=null;
@@ -1793,12 +1798,12 @@ const linkRow=a=>a[2]?[a[1],...a[2]]:[a[0],a[1]],duelAt=k=>`/api/duel/${NIGHT}/$
 // a Blitz challenge's answers stay on this device, so its link opens on the result next time (last 40)
 function saveBz(){if(!VS||VS.back||!VSSAME)return;try{const a=JSON.parse(gget('bzd')||'{}')||{},k=NIGHT+':'+VS.p[0].i;if(a[k])return;a[k]={h:PH,r:S.res.map(r=>r.ks)};const ks=Object.keys(a).sort();while(ks.length>40)delete a[ks.shift()];gset('bzd',JSON.stringify(a))}catch(e){}}
 // a finished challenge goes to the server, so the friend who sent the link sees both nights when they open it again
-function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return;const k=VS.hid?VS.p[0].i:hashId(VS.p[0].i);
+async function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return;if(await WHO){location.reload();return}const k=VS.hid?VS.p[0].i:hashId(VS.p[0].i);
  fetch(duelAt(k),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:nightId(NIGHT),n:MYNAME,r:meP().r.map(linkRow)})}).catch(()=>{})}
 // my own night's results: everyone who has finished my challenge, newest first, compared like a live duel
-async function rivals(){if(!$('rivals'))return;let d;try{const r=await fetch(duelAt(nightId(NIGHT)));if(!r.ok)return;d=await r.json()}catch(e){return}
+async function rivals(){if(!$('rivals'))return;let d;try{const r=await fetch(duelAt(myKey()));if(!r.ok)return;d=await r.json()}catch(e){return}
  const el=$('rivals');if(!el||!Array.isArray(d.p))return;const int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
- const ps=d.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,8),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).filter(Array.isArray).map(a=>S.bz?bzRow(a[0],a.slice(1)):[int(a[0],0,59)?a[0]:-1,int(a[1],0,100)?a[1]:0])})).filter(x=>x.r.length===7);
+ const ps=d.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,8),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).filter(Array.isArray).map(a=>S.bz?bzRow(a[0],a.slice(1)):[int(a[0],0,59)?a[0]:-1,int(a[1],0,100)?a[1]:0])})).filter(x=>x.r.length===7&&!isMe(x.i,NIGHT));
  const key=JSON.stringify(ps);if(!ps.length||el.dataset.k===key)return;el.dataset.k=key;
  const A={n:MYNAME,res:S.bz?S.res:resOf(meP(),true),me:true},Bs=ps.map(x=>({n:x.n,res:resOf(x,true),me:false})),sum=X=>X.res.reduce((t,r)=>t+r.p,0);
  el.innerHTML=Bs.map((B,j)=>{const c=vsCard(A,B),a=sum(A),b=sum(B);return j?`<details class="rival"><summary><b>${vsName(B)}</b><span>${a>b?'You win':a<b?'They win':'Tied'}, ${a} to ${b}</span></summary><div>${c}</div></details>`:`<div>${c}</div>`}).join('');
@@ -1807,7 +1812,7 @@ async function rivals(){if(!$('rivals'))return;let d;try{const r=await fetch(due
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('rivals'))rivals()}); // back from sending the link: a friend may have finished
 // my finished night, opened from its link
 function doneView(){S.res=resOf({r:VS.me},true);S.i=S.res.length;S.phase='end';resetScene();meta();if(VS.bz){T=TB;S.bz=true;S.got=[];bzEnd()}else end()}
-const meP=()=>({i:nightId(NIGHT),n:MYNAME,r:S.res.map(r=>r.bz?[r.k,r.p,r.ks]:[r.k,r.p])});
+const meP=()=>({i:myKey(),n:MYNAME,r:S.res.map(r=>r.bz?[r.k,r.p,r.ks]:[r.k,r.p])});
 const duelLink=pl=>`${SITE}/?c=${packD(pl)}`; // names inside, ids scrambled for the night
 // rebuild a player's night from the link's [answer, points] pairs; when the prompts have changed since, keep their points and guess the rarity back from them
 const resOf=(pl,same,PP=P)=>pl.r.map(([k,p,ks],i)=>{if(ks){const A=PP[i]?.a||[],own=same?ks.filter(x=>A[x]):[],b=own.reduce((m,x)=>m<0||A[x][1]<A[m][1]?x:m,-1);
@@ -1980,7 +1985,7 @@ function liveEnd(){const box=$('liveVs'),op=liveOpp();if(!box||!op)return;
  <div class="wait-moons">${B.res.map(r=>`<span>${MOONS[lvl(r)]}</span>`).join('')}${'<span class="e">·</span>'.repeat(7-B.res.length)}</div></div>`;vsSheep()}
 // a finished match link: straight to the comparison, no night to play
 function matchView(){clearInterval(tick);wakeVis();clearOv();S.phase='match';
- const pl=VS.p,mi=pl.findIndex(x=>x.i===ME||x.i===nightId(NIGHT)),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
+ const pl=VS.p,mi=pl.findIndex(x=>isMe(x.i,NIGHT)),a=mi>=0?pl[mi]:pl[0],b=pl[mi>=0?1-mi:1];
  const A={n:a.n,res:resOf(a,VSSAME),me:mi>=0},B={n:b.n,res:resOf(b,VSSAME),me:false};
  if(mi>=0&&VSSAME&&!VS.bz)saveDuel('m'+b.i,b.n,a.r,b.r,true);S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='DUEL RESULT<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
@@ -2868,7 +2873,15 @@ function warmSheep(){const jobs=[];Object.keys(SK).forEach(sk=>{const n=sk==='ra
  (window.requestIdleCallback||(f=>setTimeout(f,300)))(run,{timeout:2000})}
 function warmScenes(){let k=1;const next=()=>{if(k>4||!w){if(k>4&&!warmSheep.done){warmSheep.done=1;warmSheep()}return}const sm=moonP;try{offscreen(w,h,()=>{moonP=k;BIOME[k](0)})}catch(e){}moonP=sm;k++;
  (window.requestIdleCallback||(f=>setTimeout(f,200)))(next,{timeout:1500})};setTimeout(next,1200)}
-function start(){resize();meta();LIVE?liveInit():DONE?doneView():VS&&VS.mode==='match'?matchView():S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}
+// signed in and opening a challenge: ask the account whether it is my own, sent from another browser. If so, start over as its sender.
+// Also run once in every signed-in browser, so the account learns its ID
+const WHO=(async()=>{const ch=!!VS&&VS.mode==='challenge'&&!VS.back;if(!TOK()||!ch&&gget('ids'))return false;
+ if(!await acctSync({})||!ch)return false;let ids=[];try{ids=JSON.parse(gget('ids')||'[]')}catch(e){}
+ const x=VS.p[0].i;if(!ids.some(i=>x===i||x===strHash(i+'|'+NIGHT).toString(36)))return false;
+ if(S.phase==='start'||S.phase==='end')location.reload();return true})();
+// signed in with a finished night: wait a moment for that answer, so I am never shown, or saved, as my own opponent
+const whenKnown=f=>TOK()&&VS.mode==='challenge'&&!VS.back?Promise.race([WHO,new Promise(r=>setTimeout(r,2500))]).then(me=>{if(me!==true)f()}):f();
+function start(){resize();meta();LIVE?liveInit():DONE?whenKnown(doneView):VS&&VS.mode==='match'?matchView():S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}
  // the results page's reading font loads in the background during the night, so the results never wait on it or reflow when it arrives
  setTimeout(()=>{try{document.fonts.load('400 16px "Atkinson Hyperlegible"');document.fonts.load('700 16px "Atkinson Hyperlegible"')}catch(e){}},3000)}
 start();
