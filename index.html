@@ -1246,7 +1246,7 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidd
 addEventListener('pagehide',musHush);
 // the device, checked once for the whole game
 const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/i.test(navigator.userAgent);
-const MQ=matchMedia('(max-width:620px)'),COARSE=matchMedia('(pointer:coarse)').matches,TOUCH=COARSE||PHONE||MQ.matches,SHARE_OK=!!navigator.share&&COARSE;
+const MQ=matchMedia('(max-width:620px)'),COARSE=matchMedia('(pointer:coarse)').matches,TOUCH=COARSE||PHONE||MQ.matches,SHARE_OK=!!navigator.share&&(COARSE||PHONE); // phones and tablets, also with a keyboard, trackpad or pen attached: every share button opens the share menu
 function placeBtns(){$('sbtns').prepend($('wake'))} // Wake Up lives inside the scene on every screen size
 MQ.addEventListener?.('change',placeBtns);placeBtns();
 function restart(){if(LIVE||newDay()){LIVE?location.href=location.pathname:location.reload();return}clearInterval(tick);document.documentElement.classList.remove('ending');document.documentElement.style.removeProperty('--sceneH');$('more')?.remove();S=fresh();T=TC;$('toast').hidden=true;wakeScene();meta();intro();scrollTo({top:0,behavior:'smooth'})}
@@ -1320,7 +1320,7 @@ function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElemen
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
  <p class="qn">${VS&&!MINE?(VS.bz?'⚡ Blitz challenge · ':'Challenge · '):''}Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:VS&&!MINE?'short':'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}</p>${vsIntro()}
- ${VS&&!MINE?SNDTIP+'</div><div class="grass">':''}<div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">COPY CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${ARCH?'<div class="archrow"><button class="archlink" id="archL">☾ BACK TO TONIGHT</button></div>':''}${VS?'':SNDTIP}${VS&&!MINE?'':'</div><div class="grass">'} <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
+ ${VS&&!MINE?SNDTIP+'</div><div class="grass">':''}<div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">${SHARE_OK?'SHARE':'COPY'} CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${ARCH?'<div class="archrow"><button class="archlink" id="archL">☾ BACK TO TONIGHT</button></div>':''}${VS?'':SNDTIP}${VS&&!MINE?'':'</div><div class="grass">'} <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
 </div></div>${VS?'<button class="menub" id="homeB">HOME</button>':`<button class="menub" id="menuB" aria-haspopup="dialog"><svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h9v1H0zM0 3h9v1H0zM0 6h9v1H0z" fill="currentColor"/></svg>MENU</button><div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}`;
  if($('homeB'))$('homeB').onclick=()=>location.href=location.pathname;$('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('sndL'))$('sndL').onclick=sndToggle;sndBtn();acctBtn();if($('menuB'))$('menuB').onclick=menuOpen;if($('archL'))$('archL').onclick=()=>location.href=location.pathname;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
@@ -1720,7 +1720,7 @@ function shareWire(get){
  const cpDone=ok=>{const b=$('cp');
   if(ok){b.textContent='COPIED!';sfx('blip');$('cpm').textContent='Paste it into your group chat.';setTimeout(()=>b.textContent=SHARE_OK?'SHARE RESULT':'COPY RESULT',2000)}
   else{selectAll($('bub'));$('cpm').textContent='Copying is blocked here. The text is selected; copy it with your keyboard.'}};
- $('cp').onclick=()=>{const copied=copyText(get());if(!SHARE_OK)return copied.then(cpDone);sfx('blip');
+ $('cp').onclick=()=>{const copied=copyText(get(),SHARE_OK);if(!SHARE_OK)return copied.then(cpDone);sfx('blip');
   navigator.share({text:get()}).then(()=>{$('cpm').textContent='Sent. See you tomorrow night.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copied.then(cpDone)})};}
 
 /* ---------- Blitz: the same 7 prompts and 25 seconds, but every answer counts. S.bz marks a Blitz night; S.got holds the
@@ -1884,22 +1884,21 @@ function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const
   if(kind==='back')return vsShare(wonText(),wonLink(),go,$('vsMsg'));
   vsShare(`${kind==='reply'?'Your turn! ':''}Can you sleep deeper than me? ${what}`,duelLink([meP()]),go,$('vsMsg'))}}
 // copy text to the clipboard. The old textarea way runs at once, inside the tap (Safari needs that); the modern way backs it up
-function copyText(t){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+function copyText(t,lite){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
+ if(ok&&lite)return Promise.resolve(true); // before the share menu: nothing else may use up the tap
  const api=navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);return ok?(api.catch(()=>{}),Promise.resolve(true)):api}
 const selectAll=el=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)};
-// sharing a duel link, one way for every button. how='sheet' (live rooms): copy the link and open the share sheet.
-// how='sms' (challenge links): on phones open Messages with the text filled in; touch screens get the share sheet;
-// everywhere else the message and link go on the clipboard. The share call starts in the same tap, before any wait,
-// so Safari keeps the gesture
+// sharing a duel link, one way for every button. On phones and tablets the share menu opens; elsewhere the message and link
+// go on the clipboard. how='sheet' (live rooms): copy the bare link too, and open the share menu wherever there is one.
+// The share call starts in the same tap, before any wait, so Safari keeps the gesture
 function shareLink(text,url,btn,msg,how){sfx('blip');const say=t=>{if(msg)msg.textContent=t},all=`${text}\n${url}`,sheet=how==='sheet';
- const copied=copyText(sheet?url:all),flash=()=>{const o=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000)};
+ const copied=copyText(sheet?url:all,SHARE_OK),flash=()=>{const o=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000)};
  const fallback=()=>copied.then(ok=>{if(ok){flash();say(sheet?'Link copied. Paste it to your friend.':'Paste it to your friend.');return}
   say('');if(msg){msg.innerHTML='';const box=document.createElement('div');box.className='bubble';box.textContent=all;msg.appendChild(box);selectAll(box)}});
- if(!sheet&&PHONE){location.href=(IOS?'sms:&body=':'sms:?body=')+encodeURIComponent(all);say('Opening Messages… The link is copied too.');return}
- if(navigator.share&&(sheet||COARSE)){if(sheet){flash();say('Link copied. Pick where to send it.')}
-  navigator.share({title:'Black Sheep duel',text,url}).then(()=>say(sheet?'Sent. Waiting for your friend to join.':VS&&VS.mode==='challenge'?'Sent.':'Sent. Open your link again to see how they did.'),e=>{if(e&&e.name==='AbortError'){if(sheet)say('Link copied. Paste it to your friend.')}else fallback()});return}
+ if(SHARE_OK||navigator.share&&sheet){if(sheet){flash();say('Link copied. Pick where to send it.')}
+  navigator.share({title:'Black Sheep duel',text,url}).then(()=>say(sheet?'Sent. Waiting for your friend to join.':VS&&VS.mode==='challenge'?'Sent.':'Sent. Open your link again to see how they did.'),e=>{if(e&&e.name==='AbortError'){say('Link copied. Paste it to your friend.')}else fallback()});return}
  fallback()}
-const vsShare=(text,url,btn,msg)=>shareLink(text,url,btn,msg,'sms');
+const vsShare=(text,url,btn,msg)=>shareLink(text,url,btn,msg);
 
 const CONF=['#f0c674','#f28fbd','#7fc0f0','#9fe3bf','#a99cf5','#ff8a6b','#fff3c4'],confetti=()=>`<span class="conf" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37+11)%100}%;background:${CONF[i%CONF.length]};animation-delay:${-((i*0.53)%3).toFixed(2)}s;animation-duration:${(2.4+(i*0.37)%1.6).toFixed(2)}s;--dx:${(i%2?1:-1)*(4+i%5*3)}px"></i>`).join('')}</span>`;
 const vsPl=(X,t,win,flip,note)=>{const st=stageOfScore(t);return `<div class="vs-p${win>0?' win':win<0?' lose':''}" style="--sc:${HYC[st]}">${win>0?confetti():''}<span class="vs-sh" data-skin="${vsSkin(X.res)}" data-f="${flip?1:0}" data-c="${win>0?1:win<0?0:''}"></span>
