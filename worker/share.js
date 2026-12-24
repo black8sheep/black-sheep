@@ -16,9 +16,15 @@ export function sharedNight(q) {
       if (rows.length !== 7) return night; // an invitation or a finished match: the night only
       return { ...night, bz, p: rows.reduce((t, r) => t + (+r[bz ? 0 : 1] || 0), 0), a: rows.reduce((t, r) => t + (bz ? r.length - 1 : r[0] >= 0 ? 1 : 0), 0) };
     }
-    if (!c || c.length > 700) return null;
-    const b = [...raw(c)].map(x => x.charCodeAt(0)), bz = b[0] === 17, n = b[1] << 8 | b[2];
-    if (!bz && b[0] !== 16 || !n) return null;
+    if (!c || c.length > 1500) return null;
+    const b = [...raw(c)].map(x => x.charCodeAt(0)), bz = b[0] === 17 || b[0] === 19, n = b[1] << 8 | b[2];
+    if (!(b[0] >= 16 && b[0] <= 19) || !n) return null;
+    // 18 and 19: a challenge to one friend, or a finished duel. The preview gives nothing away: only which of the two it is
+    if (b[0] > 17) {
+      let i = 7, k = 0;
+      while (i < b.length) { i += 5 + b[i + 4]; for (let j = 0; j < 7; j++) i += bz ? 3 + b[i + 2] : 2; k++; }
+      return i === b.length && (k === 1 || k === 2) ? { d: new Date(day0 + (n - 1) * 864e5).toISOString().slice(0, 10), n, k } : null;
+    }
     let i = 11, p = 0, a = 0;
     for (let k = 0; k < 7; k++) {
       if (bz) { p += b[i] << 8 | b[i + 1]; a += b[i + 2]; i += 3 + b[i + 2]; } else { p += b[i + 1]; if (b[i]) a++; i += 2; }
@@ -29,6 +35,10 @@ export function sharedNight(q) {
 
 // the page's og: tags, rewritten for that night. s holds only numbers by now, so nothing from the link reaches the page as text
 export function shareTags(og, s, url) {
+  if (s.k) {
+    const plain = { 'og:title': s.k === 2 ? 'See who slept deeper' : 'You have been challenged', 'og:description': `Black Sheep #${s.n}: ${s.k === 2 ? 'a duel between two sheep.' : 'the same 7 prompts for both of you.'}`, 'og:url': `${url.origin}/?c=${url.searchParams.get('c').replace(/[^\w-]/g, '')}` };
+    return og.replace(/(<meta property="(og:[a-z]+)" content=")[^"]*/g, (m, a, k) => plain[k] ? a + plain[k] : m);
+  }
   const pts = Math.min(9999, Math.max(0, Math.round(s.p))), t = s.bz ? TB : T;
   let st = 0; while (st < 4 && pts >= t[st + 1]) st++;
   const title = s.bz ? `I named ${s.a} answer${s.a === 1 ? '' : 's'} for ${pts} points in Blitz. Can you beat it?`

@@ -117,6 +117,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 
 import { tickerRoute } from './ticker.js';
 import { learnRoute } from './learn.js';
+import { DUEL, duelStore } from './duel.js';
 import { sharedNight, shareTags } from './share.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
 export { Seen };
@@ -126,6 +127,7 @@ export class Day {
 
   async fetch(req) {
     const { pathname: path, searchParams: q } = new URL(req.url), blitz = q.get('m') === 'blitz';
+    if (DUEL.test(path)) return duelStore(this.ctx.storage, path, req);
     if (!path.startsWith('/api/')) return dayInternal(this.ctx.storage, path, req); // only other Durable Objects reach these
     const night = (path.match(SCORES) || [])[1];
     let h, me;
@@ -296,7 +298,7 @@ async function page(req, env) {
   }
   if (req.method === 'HEAD') return new Response(null, { status: 200, headers: sh.h });
   // a shared result or a challenge gets a preview card of its own
-  const night = sharedNight(url.searchParams), own = night && night.p !== undefined;
+  const night = sharedNight(url.searchParams), own = night && (night.p !== undefined || night.k);
   const parts = own ? [sh.head.subarray(0, sh.o0), enc.encode(shareTags(sh.og, night, url)), sh.head.subarray(sh.o1)] : [sh.head];
   parts.push(enc.encode(nightBank(nightsFor(url))), sh.tail);
   const out = new Uint8Array(parts.reduce((t, x) => t + x.length, 0)); let at = 0;
@@ -314,6 +316,11 @@ export default {
     if (lr) return lr;
     const m = new URL(req.url).pathname.match(CODE);
     if (m) return env.ROOMS.get(env.ROOMS.idFromName(m[1])).fetch(req);
+    const du = new URL(req.url).pathname.match(DUEL); // a finished challenge, kept for the friend who sent it
+    if (du) {
+      if (!okDay(du[1]) || du[1] < '2026-11-27' || du[1] > isoDay(Date.now() + 864e5)) return json({ error: 'bad night' }, 400);
+      return env.DAYS.get(env.DAYS.idFromName('duel:' + du.slice(1).join(':'))).fetch(req);
+    }
     const sc = new URL(req.url).pathname.match(SCORES);
     if (sc) {
       if (!okDay(sc[1])) return json({ error: 'bad night' }, 400);
