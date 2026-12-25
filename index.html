@@ -1448,10 +1448,11 @@ function setRender(){const si=signedIn(),can=si&&!!MYNAME;
   try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;acctGone();setRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
  remWire();if($('gbtn'))gsiButton()}
 function acctGone(){['tok','acct','ids','nameq'].forEach(gdel);ACCT=null;if(FLOCKT!==null)flock(FLOCKT)}
-async function setOpen(){const x=$('cbRem');if(x){x.hidden=true;x.innerHTML=''}$('statBody').innerHTML='';setRender();$('sets').hidden=false;sfx('blip');$('setX').focus({preventScroll:true});
+let SETMENU; // Settings came from the menu, so closing it goes back there (from the results page it goes back to the results)
+async function setOpen(menu){SETMENU=menu;const x=$('cbRem');if(x){x.hidden=true;x.innerHTML=''}$('statBody').innerHTML='';setRender();$('sets').hidden=false;sfx('blip');$('setX').focus({preventScroll:true});
  if(TOK()){const was=JSON.stringify(ACCT);await acctSync();if(!$('sets').hidden&&JSON.stringify(ACCT)!==was&&document.activeElement!==$('setNm'))setRender()}}
-function setClose(){$('sets').hidden=true;$('menuB')?.focus({preventScroll:true})}
-$('setX').onclick=setClose;$('sets').addEventListener('click',e=>{if(e.target.id==='sets')setClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sets').hidden)setClose()});$('setB').onclick=()=>{menuClose();setOpen()};
+function setClose(){$('sets').hidden=true;if(SETMENU)menuOpen()}
+$('setX').onclick=setClose;$('sets').addEventListener('click',e=>{if(e.target.id==='sets')setClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sets').hidden)setClose()});$('setB').onclick=()=>{menuClose();setOpen(true)};
 // Google's sign-in button loads only when a signed-out player opens Settings or their stats
 let GSI=null;
 function gsiButton(){const el=$('gbtn');if(!el)return;
