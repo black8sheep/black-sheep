@@ -122,6 +122,7 @@ import { sharedNight, shareTags } from './share.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
 export { Seen };
 
+const exact = h => Object.fromEntries(h.map((c, i) => [i * 10, c]).filter(x => x[1]));
 export class Day {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
 
@@ -130,17 +131,18 @@ export class Day {
     if (DUEL.test(path)) return duelStore(this.ctx.storage, path, req);
     if (!path.startsWith('/api/')) return dayInternal(this.ctx.storage, path, req); // only other Durable Objects reach these
     const night = (path.match(SCORES) || [])[1];
-    let h, me, mine, at = q.has('s') ? Number(q.get('s')) : NaN; // at: the score of the player who asks
+    let h, hx, me, mx, mine, at = q.has('s') ? Number(q.get('s')) : NaN; // at: the score of the player who asks
     if (req.method === 'POST') {
       let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad body' }, 400); }
       h = await this.ctx.storage.get('h'); // read after the body has arrived: two players finishing together must not overwrite each other's count
       const id = pid(b && b.id), s = Math.round(Number(b && b.s));
       if (!id || !Number.isFinite(s) || s < 0 || s > MAXPTS) return json({ error: 'bad score' }, 400);
-      const key = 'p:' + id; at = s; mine = b.a;
+      const key = 'p:' + id, x = blitz && Number.isInteger(b.x) && Math.min(MAXPTS, Math.round(b.x / 10)) === s ? b.x : s * 10; at = blitz ? x : s; mine = b.a;
       me = await this.ctx.storage.get(key);
       if (me === undefined) {
         me = s;
         if (!h) { h = new Array(MAXPTS + 1).fill(0); await this.ctx.storage.setAlarm(Date.now() + KEEP_SCORES); }
+        if (blitz) { hx = (await this.ctx.storage.get('hx')) || exact(h); hx[x] = (hx[x] || 0) + 1; await this.ctx.storage.put({ hx, ['x:' + id]: x }); }
         h[s]++;
         // which link brought this player (first tag they arrived with); capped at 50 tags a night
         const r = String((b && b.r) || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20) || 'direct';
@@ -149,8 +151,9 @@ export class Day {
         await this.ctx.storage.put({ h, refs, [key]: s });
         if (night && !blitz) await countReturning(this.env, this.ctx.storage, id, night);
       }
+      if (blitz) mx = (await this.ctx.storage.get('x:' + id)) ?? me * 10;
       // a signed-in player who shows their name sends their public tag (worker/account.js of Black Sheep turns it into a name)
-      if (/^[0-9a-f]{32}$/.test(b.a)) await this.ctx.storage.put('a:' + id, { r: b.a, s: me });
+      if (/^[0-9a-f]{32}$/.test(b.a)) await this.ctx.storage.put('a:' + id, { r: b.a, s: blitz ? mx : me });
     } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
     else h = await this.ctx.storage.get('h');
     h = h || [];
@@ -161,7 +164,8 @@ export class Day {
     const refs = (await this.ctx.storage.get('refs')) || {};
     const n = h.reduce((a, c) => a + c, 0);
     // new vs returning players (counted since the first kept night, see worker/returning.js)
-    if (blitz) return json({ n, h, refs, me });
+    // Blitz: h counts points in tens (worker/ticker.js reads it), hx the exact totals the ranking shows: { points: players }
+    if (blitz) return json({ n, h, refs, me, hx: hx || (await this.ctx.storage.get('hx')) || exact(h), mx, who });
     // me: the score this player is counted with tonight (their first), so the page can leave it out of "everyone else"
     return json({ n, h, refs, me, who, ...(await returningFields(this.env, this.ctx.storage, n)) });
   }
