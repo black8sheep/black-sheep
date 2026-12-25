@@ -2283,7 +2283,7 @@ function bWake(yo){
  {const ys=cols(x=>g-h*.16-Math.sin((x+gx*.15)*.05)*1.5-Math.sin((x+gx*.15)*.13)*.8);sil(ys,g,'#7a92ba');lip(ys,.5,'#9fb4d6')}
  const mo=gx*.3,hill=X=>g-h*.1-(Math.sin(X*.018)*4+Math.sin(X*.043+2)*2);
  {const ys=cols(x=>Math.round(hill(x+mo)));sil(ys,g,WINTER?'#b3c6e5':'#4f7a4f');lip(ys,WINTER?1.5:1,WINTER?'#f6f9ff':'#7aa35c')}
- for(let i=Math.floor(mo/22)-2;i<(mo+w)/22+2;i++){const tx=i*22+hsh(i)*10-mo;if(hsh(i*1.7)<.45)continue;if(WINTER)farmTree(tx,Math.round(hill(tx+mo))+2,12+wrap(i,5)*1.6,wrap(i,5));else pines(Math.round(hill(tx+mo))+2,-tx,999,6,6+hsh(i*2.3)*7,'#2f5a3a','#447a48',i)}
+ for(let i=Math.floor(mo/22)-2;i<(mo+w)/22+2;i++){const tx=i*22+hsh(i)*10-mo;if(hsh(i*1.7)<.45)continue;if(WINTER)farmTree(tx,Math.round(hill(tx+mo))+2,12+hsh(wrap(i,9)*2.3)*8|0,wrap(i,9));else pines(Math.round(hill(tx+mo))+2,-tx,999,6,6+hsh(i*2.3)*7,'#2f5a3a','#447a48',i)}
  {const hx=wrap(w*.6-mo,w*2.2)-w*.5;if(hx>-30&&hx<w+10){const y=Math.round(hill(hx+mo+8))+1;onSnow('house',4,22,24,24,house,hx,y,2);smoke(hx,y)}}
  {const bx=wrap(w*.97-mo,w*2.2)-w*.5;if(bx>-60&&bx<w+10)onSnow('barn',4,44,56,46,barn,bx,Math.round(hill(bx+mo+16))+2.5,2)}
  whiteFlock(g,mo);
@@ -2497,16 +2497,17 @@ function fir(tx,base,th,C,seed){ // one bristly cone, lit from the left where th
   if(f>.08&&hsh(seed*3+k*11.7)>.5)fr(l,y,hsh(k*3+seed)>.5?1:.5,.5,lt);
   if(f>.2&&hsh(seed*7+k*3.3)>.82)fr(Math.round((tx-(hsh(k*5+seed)-.3)*hw)*2)/2,y,.5,.5,dk)}
  fr(tx-.25,top-.5,.5,1,md)}
-// winter's cartoon fir: three plump tiers under thick scalloped snow. A few (deco) are Christmas trees, with a swag of ornaments on each tier and a gold star on top
+// winter's cartoon fir: three plump tiers, the tip always snowy. Each lower tier wears its own snow: a full scalloped blanket, a drape over one side, or none. A few (deco) are Christmas trees, with a swag of ornaments on each tier and a gold star on top
 const BALLS=['#ff5a5f','#ffd24a','#5ac0ff','#ff9ad5','#b99aff'],ballAt=(tx,base,th,n,j)=>{const [wd,yb]=BOUGHS[n],u=(j+.5)/(4-n)*2-1;return [tx+u*th*.36*wd*.74,base-th+th*yb+th*.46*(n===2?-.02:-.1)-u*u*th*.03]},BOUGHS=[[1,.92],[.78,.61],[.54,.32]];
-function snowFir(tx,base,th,[md,dk,sn,sd],seed,deco){const tk=Math.max(1,Math.round(th*.09)),H=th*.46;tx=Math.round(tx*2)/2;fr(tx-tk/2,base-th*.12,tk,th*.12+1,'#5a4038');
- BOUGHS.forEach(([wd,yb],n)=>{const W=Math.max(1.5,th*.36*wd),y0=base-th+th*yb-H*(n===2?.7:.78);
-  for(let x=-Math.round(W*2)/2;x<=W;x+=.5){const u=Math.min(1,Math.abs(x)/W),top=y0+H*Math.pow(u,n===2?1.4:1.75)*.8,bot=y0+H*(1.02-Math.pow(u,6)*.16)+Math.abs(Math.sin(x*3.2/W+seed))*th*.018;if(bot<=top)continue;
-   const q=v=>Math.round(v*2)/2,a=q(top),b=q(bot),d=q(Math.min(b-a,H*(.3+.13*Math.abs(Math.sin(x*4.6/W+seed+n)))*(1-u*.25)));
-   fr(tx+x,a,.5,b-a,x>W*.3?dk:md);fr(tx+x,a,.5,d,x>W*.45?sd:sn)}
+function snowFir(tx,base,th,[md,dk,sn,sd],seed,deco){const tk=Math.max(1,Math.round(th*.09)),H=th*.46,H1=k=>hsh(seed*3.7+k*1.9+.4),fat=deco?1:.88+H1(1)*.28;tx=Math.round(tx*2)/2;fr(tx-tk/2,base-th*.12,tk,th*.12+1,'#5a4038');
+ BOUGHS.forEach(([wd,yb],n)=>{const W=Math.max(1.5,th*.36*wd*fat),y0=base-th+th*yb-H*(n===2?.7:.78);
+  const wear=H1(n+3),[c,hw]=n===2||wear<.36?[0,1.5]:wear<.6?[-.62,.85]:wear<.84?[.62,.85]:[0,0],deep=H*(n===2?.4+H1(7)*.18:.34+H1(n+12)*.2),lobes=3.4+H1(n+20)*2.4; // where the snow lies (centre, half width), how thick, how many scallops. Each tier also shades the one below
+  for(let x=-Math.round(W*2)/2;x<=W;x+=.5){const u=Math.min(1,Math.abs(x)/W),top=y0+H*Math.pow(u,n===2?1.4:1.75)*.8,bot=y0+H*(1.02-Math.pow(u,5)*.26)+Math.abs(Math.sin(x*3.2/W+seed))*th*.018;if(bot<=top)continue;
+   const q=v=>Math.round(v*2)/2,a=q(top),b=q(bot),e=hw?1-((x/W-c)/hw)**2:0,d=e>0?q(Math.min(b-a,deep*(.42+.68*Math.sqrt(Math.abs(Math.sin(x*lobes/W+seed+n))))*Math.pow(e,.4))):0;
+   fr(tx+x,a,.5,b-a,x>W*.3?dk:md);if(n)fr(tx+x,b,.5,Math.round(th*.035*2)/2,dk);if(d>0)fr(tx+x,a,.5,d,x>W*.45?sd:sn)}
   if(!deco)return;const r=Math.max(1,Math.round(th*.03*2)/2);for(let j=0;j<4-n;j++){const [x,y]=ballAt(tx,base,th,n,j);disc(x,y,r,BALLS[(j+n*2+seed)%5]);fr(x-r*.5,y-r*.5,.5,.5,'#ffffff')}});
  if(!deco)return;const c='#ffd54a',z=Math.max(1,Math.round(th*.05*2)/2),y=base-th+th*.32-th*.46*.7;fr(tx-z,y-.5,z*2+.5,1,c);fr(tx-.25,y-z,1,z*2,c);if(z>1.5){fr(tx-z*.5,y-z*.5,z+.5,z,c);fr(tx,y-.5,.5,.5,'#fff6c8')}}
-const farmTree=(x,y,th,k,deco)=>{const W=Math.ceil(th*.42);stamp('fir'+th+k,W,Math.ceil(th)+3,W*2,Math.ceil(th)+6,()=>snowFir(0,0,th,['#3f9068','#2f7052','#f6f9ff','#c6d6f0'],k,deco),x,y)};
+const farmTree=(x,y,th,k,deco)=>{const W=Math.ceil(th*.46);stamp('fir'+th+k,W,Math.ceil(th)+3,W*2,Math.ceil(th)+6,()=>snowFir(0,0,th,['#3f9068','#2f7052','#f6f9ff','#c6d6f0'],k,deco),x,y)};
 function buildForest(){ // layers painted once into wide strips, slid past at their own speeds
  const W2=w*2,g=G;
  const L=[[g-h*.31,6,24,38,['#25406f','#2d4a80','#4a6aa6','#22386a'],.05],
