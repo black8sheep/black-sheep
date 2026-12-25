@@ -14,6 +14,7 @@ A daily neurology and psychiatry trivia game. Rarer answers send a black sheep d
 ## Question format
 
     Q: Name a cause of catatonia.
+    ID: The first wording       (only after rewording a prompt that has been played: keeps saved answers and links working)
     TOPIC: Psychotic disorders    (one of the topics in worker/index.js, for accuracy-by-topic stats)
     PEARL: Teaching point shown after answering.
     DATE: 2026-12-01            (optional; pins to that day, hidden before it)

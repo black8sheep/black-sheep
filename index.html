@@ -979,8 +979,8 @@ const stageOfScore=s=>{let i=0;while(i<4&&s>=T[i+1])i++;return i};
    bank.txt, is never sent to players). Seven prompts a night ---------- */
 function parseBank(txt){const out=[];let cur=null;
  for(const raw of txt.split('\n')){const line=raw.trim();if(!line||line[0]==='#')continue;
-  const m=line.match(/^(Q|CASE|PEARL|DATE|TOPIC)\s*:\s*(.*)$/i);
-  if(m){const k=m[1].toUpperCase();if(k==='Q'){cur={q:m[2],v:'',pearl:'',date:'',topic:'',a:[]};out.push(cur)}else if(cur)cur[{CASE:'v',PEARL:'pearl',DATE:'date',TOPIC:'topic'}[k]]=m[2];continue}
+  const m=line.match(/^(Q|ID|CASE|PEARL|DATE|TOPIC)\s*:\s*(.*)$/i);
+  if(m){const k=m[1].toUpperCase();if(k==='Q'){cur={q:m[2],id:m[2],v:'',pearl:'',date:'',topic:'',a:[]};out.push(cur)}else if(cur)cur[{ID:'id',CASE:'v',PEARL:'pearl',DATE:'date',TOPIC:'topic'}[k]]=m[2];continue}
   if(line[0]==='-'&&cur){const [n,p,al,fl]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n&&pct>=0)cur.a.push([n,pct,(al||'').split(',').map(s=>s.trim()).filter(Boolean),/^gunner$/i.test(fl||'')])}}
  return out.filter(p=>p.q&&p.a.length>1)}
 const pad2=n=>String(n).padStart(2,'0'),TODAY=(d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`)(new Date());
@@ -1035,12 +1035,12 @@ const ROOM=(()=>{const q=new URLSearchParams(location.search),c=(q.get('room')||
 const ARCH=(()=>{const q=new URLSearchParams(location.search),d=q.get('d')||'';return !q.get('room')&&!q.get('vs')&&okDay(d)&&d>='2026-11-27'&&d<TODAY?d:null})();
 const NIGHT=ROOM?ROOM.d:VS?VS.d:ARCH||TODAY,DAYN=dayNum(NIGHT),DUEL=LIVE||!!VS&&!VS.s;if(LIVE)document.documentElement.classList.add('live');if(VS&&VS.bz)T=TB;
 function pickDay(bank,day=NIGHT){ // prompts dated that day first, then a rotation of the undated and earlier-dated ones, the same for everyone that day
- const pinned=bank.filter(p=>p.date===day),pool=bank.filter(p=>!p.date||p.date<day).sort((x,y)=>strHash(x.q)-strHash(y.q));
+ const pinned=bank.filter(p=>p.date===day),pool=bank.filter(p=>!p.date||p.date<day).sort((x,y)=>strHash(x.id)-strHash(y.id));
  const out=pinned.slice(0,7),start=pool.length?((dayNum(day)-1)*7)%pool.length:0;
  for(let i=0;out.length<7&&i<pool.length;i++){const p=pool[(start+i)%pool.length];if(!out.includes(p))out.push(p)}
  return out}
 const BANK=parseBank(document.getElementById('bank')?.textContent||''),P=pickDay(BANK);
-const PH=strHash(P.map(p=>p.q).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH; // same prompts as the challenger saw?
+const PH=strHash(P.map(p=>p.id).join('|')).toString(36),VSSAME=!!VS&&VS.h===PH; // same prompts as the challenger saw?
 // DONE: the link leads to a night I have finished, so it opens on my results, with the friend's beside them when they are known.
 // If the prompts have changed since, only the plain comparison is possible
 const DONE=!!VS&&VSSAME&&!!VS.me;
@@ -1506,7 +1506,7 @@ async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false
 // ---------- the night's questions and every accepted answer, kept so a player can look back after waking up ----------
 // bs-ans: { night: { h: prompt-set hash, q: [hash of each prompt], r: [[answer index, points]] from the first solo play, t: [typed text when not on the list],
 //   d: [{k: friend or room, n: their name, m: my [[index, points]], o: theirs, s: 1 when their answers fit these prompts}] } }, last 90 nights
-const qh=p=>strHash(p.q).toString(36);
+const qh=p=>strHash(p.id).toString(36);
 const rvYou=(r,i,PP,who)=>r?`<span class="rv-you${r.k<0?' miss':''}${who?' them':''}"><i>${MOONS[lvl(r)]}</i><span>${who?esc(who)+' said':'You said'} <b>${yours(r,i,PP)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span>`:'';
 const rvList=(res,PP=P,op=null)=>PP.map((p,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(p.q)}</span>
   ${op?`<span class="rv-ys">${rvYou(res[i],i,PP)}${rvYou(op.res[i],i,PP,op.n)}</span>`:rvYou(res[i],i,PP)}</summary><div class="rv-body" data-i="${i}"></div></details>`).join('');
@@ -1552,7 +1552,7 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');($('revPlay')||$('revX')).focus({preventScroll:true});return}
  revMode(false,d);
  if(d!==NIGHT&&!NBANK[d]&&!BANK.some(p=>p.date===d)){const q=REVQ=d,go=()=>{if(REVQ===q&&!$('stats').hidden)revOpen(d,from)};fetch('/api/night/'+d).then(r=>r.ok?r.text():Promise.reject()).then(t=>{NBANK[d]=parseBank(t);go()},()=>{NBANK[d]=[];go();delete NBANK[d]});return}
- const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(p=>p.q).join('|')).toString(36);
+ const a=readAns()[d],PP=nightPrompts(d,a),n=PP.length,same=!!a&&a.h===strHash(PP.map(p=>p.id).join('|')).toString(36);
  const fix=(r,t,ok)=>Array.isArray(r)&&r.length===n?resOf({r},ok,PP).map((x,i)=>(t&&t[i]&&x.k<0?{...x,t:t[i]}:x)):null,sum=res=>res.reduce((x,r)=>x+(r?r.p:0),0);
  const secs=[],solo=a&&fix(a.r,a.t,same);
  (a&&Array.isArray(a.d)?a.d:[]).forEach(e=>{const m=fix(e.m,null,same),o=fix(e.o,null,same&&e.s===1),nm=e.n||'Your friend';if(m&&o)secs.push({h:`Duel with ${esc(nm)} · you ${sum(m)}, ${esc(nm)} ${sum(o)}`,res:m,op:{n:nm,res:o}})});

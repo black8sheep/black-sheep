@@ -205,8 +205,8 @@ function parseBank(txt) {
   const out = []; let cur = null;
   for (const raw of txt.split('\n')) {
     const line = raw.trim(); if (!line || line[0] === '#') continue;
-    const m = line.match(/^(Q|CASE|PEARL|DATE|TOPIC)\s*:\s*(.*)$/i);
-    if (m) { const k = m[1].toUpperCase(); if (k === 'Q') { cur = { q: m[2], pearl: '', date: '', topic: '', a: [] }; out.push(cur); } else if (cur && k !== 'CASE') cur[{ PEARL: 'pearl', DATE: 'date', TOPIC: 'topic' }[k]] = m[2]; continue; }
+    const m = line.match(/^(Q|ID|CASE|PEARL|DATE|TOPIC)\s*:\s*(.*)$/i);
+    if (m) { const k = m[1].toUpperCase(); if (k === 'Q') { cur = { q: m[2], id: m[2], pearl: '', date: '', topic: '', a: [] }; out.push(cur); } else if (cur && k !== 'CASE') cur[{ ID: 'id', PEARL: 'pearl', DATE: 'date', TOPIC: 'topic' }[k]] = m[2]; continue; }
     if (line[0] === '-' && cur) { const [n, p] = line.slice(1).split('|').map(x => (x || '').trim()); if (n && parseFloat(p) >= 0) cur.a.push(line); }
   }
   return out.filter(p => p.q && p.a.length > 1).map(p => (p.topic = TOPICS.has(p.topic) ? p.topic : guessTopic(p.q), p));
@@ -250,7 +250,7 @@ const BANK = parseBank(BANK_TXT);
 const dayNum = d => Math.max(1, Math.round((new Date(d + 'T12:00') - new Date('2026-11-27T12:00')) / 864e5) + 1);
 const strHash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return x >>> 0; };
 // the bank in rotation order, sorted once: sorting it for every page view cost most of the free plan's processor time per visit
-const ORDER = BANK.map(p => [strHash(p.q), p]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const ORDER = BANK.map(p => [strHash(p.id), p]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 function pickDay(day) {
   const pinned = BANK.filter(p => p.date === day), pool = ORDER.filter(p => !p.date || p.date < day);
   const out = pinned.slice(0, 7), start = pool.length ? ((dayNum(day) - 1) * 7) % pool.length : 0;
@@ -273,7 +273,7 @@ function nightsFor(url) {
 const NIGHTS = new Map(); // a night's text never changes while this version runs, so it is written once
 function nightText(n) {
   let t = NIGHTS.get(n);
-  if (t === undefined) { t = pickDay(n).map(p => `Q: ${p.q}\nTOPIC: ${p.topic}\nPEARL: ${p.pearl}\nDATE: ${n}\n${p.a.join('\n')}`).join('\n\n'); NIGHTS.set(n, t); }
+  if (t === undefined) { t = pickDay(n).map(p => `Q: ${p.q}\n${p.id === p.q ? '' : `ID: ${p.id}\n`}TOPIC: ${p.topic}\nPEARL: ${p.pearl}\nDATE: ${n}\n${p.a.join('\n')}`).join('\n\n'); NIGHTS.set(n, t); }
   return t;
 }
 const nightBank = nights => nights.map(nightText).join('\n\n');

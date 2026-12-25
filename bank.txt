@@ -2,6 +2,7 @@
 # Each prompt starts with a Q: line. The lines under it:
 #   CASE:  one-line vignette (not shown in the game; the Q line alone must carry all the context a player needs,
 #          e.g. "Name an ego defense mechanism." not "Name a defense mechanism."). Never name or hint at an answer
+#   ID:    only on a reworded prompt: its first wording, word for word, so saved answers and links from nights that had it still work
 #   PEARL: teaching point shown after answering
 #   TOPIC: the prompt's topic, used for each player's accuracy-by-topic stats. One of exactly these, which follow the
 #          NBME clinical subject exam outlines (Clinical Neurology, Psychiatry) and the USMLE content outline:
@@ -4828,7 +4829,8 @@ DATE: 2026-12-25
 - Tapentadol | 0.8 | tapentadol, nucynta
 - Ayahuasca (harmala alkaloids with DMT) | 0.4 | ayahuasca, harmaline, harmala alkaloids, banisteriopsis caapi, syrian rue, ayahusca | gunner
 
-Q: Name a positive examination sign that supports functional neurological symptom disorder (functional weakness, sensory loss or movement disorder).
+Q: Name an exam finding that supports a diagnosis of functional neurological symptom disorder (conversion disorder).
+ID: Name a positive examination sign that supports functional neurological symptom disorder (functional weakness, sensory loss or movement disorder).
 TOPIC: Somatic symptom & related disorders
 CASE: 34F with sudden weakness of the left leg after a car accident; MRI of the brain and spine is normal.
 PEARL: Functional neurological symptom disorder is diagnosed by positive signs of internal inconsistency, such as Hoover sign or tremor entrainment, not merely by normal tests; la belle indifference does not reliably discriminate functional from structural disease.
