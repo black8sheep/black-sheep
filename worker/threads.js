@@ -6,6 +6,7 @@ import { choose, nyTime, at, BS, CN } from './bluesky.js';
 
 const API = 'https://api.buffer.com', NAME = 'sleepblacksheep';
 const SLOTS = [{ site: BS, from: 13, to: 15 }, { site: CN, from: 19, to: 21 }]; // the first hour is the post's time, the others are for when that failed
+const START = { day: '2026-12-25', site: CN, from: 17, to: 18 }; // the first post, sent early
 
 // Threads takes one topic a post
 const topicOf = tags => tags.includes('PsychSky') ? 'Psychiatry' : tags.includes('NeuroSky') ? 'Neurology' : 'Medical School';
@@ -27,7 +28,7 @@ export const threadsPost = ([site, slug, text, tags], channelId) => ({
 
 // game: { pick(night) }, handed over by index.js
 export async function threadsCron(env, now, game) {
-  const t = nyTime(now), slot = SLOTS.find(x => t.hour >= x.from && t.hour <= x.to);
+  const t = nyTime(now), slot = (t.day === START.day ? [START, ...SLOTS] : SLOTS).find(x => t.hour >= x.from && t.hour <= x.to);
   if (!env.BUFFER_KEY || !slot) return 'off';
   const call = async (query, variables) => {
     const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.BUFFER_KEY }, body: JSON.stringify({ query, variables }) });
