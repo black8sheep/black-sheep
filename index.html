@@ -393,6 +393,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .v1btn:hover{background:#f6a8cb}
 .v1btn span{font-size:1.75em;line-height:.6}
 @media(max-width:420px){.intro .row .play{font-size:17px;letter-spacing:.03em;padding:0 10px;gap:.4em}.intro .row .v1btn{font-size:17px;padding:0 12px}}
+html.lite :is(.play .ps,.more *,.vs-zz i,.lb-wait i){animation:none!important}html.lite .vs-zz i{opacity:.8}
 .play .pm{width:.95em;height:.95em;flex:none}.play .ps{width:.5em;height:.5em;flex:none;margin-top:-.7em;animation:twinkle 1.6s steps(2) infinite}
 @keyframes twinkle{50%{opacity:.25}}
 .coffee{display:block;margin:14px 4px 0;padding:10px 12px;text-align:center;font-size:15px;color:var(--gold);text-decoration:none;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge)}
@@ -2924,14 +2925,14 @@ function draw(){
  // trail: the sheep's path, carrying its stage's wave
  if(!still&&amp>0&&(db>0||tr)&&!(tr&&tr.from===0&&tr.p<.49)&&!(tr&&tr.wake&&tr.to===0)){TR.push([gx,y,st]);while(TR.length&&gx-TR[0][0]>sx)TR.shift()}
  if(tr&&tr.wake&&tr.to===0){const keep=sx*(1-tr.p)*(1-tr.p);while(TR.length&&gx-TR[0][0]>keep)TR.shift()}else if(!tr&&db===0&&TR.length)TR.length=0
- for(let i=1;i<TR.length;i++){const [,y0,s0]=TR[i-1],[g1,y1]=TR[i];const x=Math.round(sx-14-(gx-g1));if(x<0)continue;
+ for(let i=1;i<TR.length;i++){const [g0,y0,s0]=TR[i-1],[g1,y1]=TR[i];const x=Math.round(sx-14-(gx-g1)),n=Math.max(1,Math.min(6,x-Math.round(sx-14-(gx-g0))));if(x<0)continue; // n: reaches back to the last piece, so slower frames leave no gaps
   const f=Math.ceil(Math.pow(x/(sx-14),1.3)*.9*6)/6,lo=Math.min(y0,y1),hi=Math.max(y0,y1); // fades in six steps into the scene behind it
-  fr(x,lo,1,hi-lo+1.5,mix(TRAILBG[s0],s0===4?RAIN[(((Math.floor((x*5-t*120)/30))%7)+7)%7]:STAGES[s0].col,f))}
+  fr(x-n+1,lo,n,hi-lo+1.5,mix(TRAILBG[s0],s0===4?RAIN[(((Math.floor((x*5-t*120)/30))%7)+7)%7]:STAGES[s0].col,f))}
  drawDreams();
  // grazing cycle at Wake: head up a moment, then down to nibble
  const idle=shown===0&&!tr;if(idle){if(!draw._idle)AMB=7;AMB+=FDT}draw._idle=idle; /* the amble has its own clock, started at centre stage each time the sheep comes to rest (page load, waking up), so it never slides over to catch up with a cycle already under way */
- const am=amble(AMB,56,Math.max(w*.1,28));if(tr&&tr.from===0){const q=Math.max(0,(tr.p-.49)/.51);wander=(draw._w0??0)*(1-q*q*(3-2*q))}else{wander+=((idle?am.x:0)-wander)*.08;draw._w0=wander} /* after lying down it drifts back to centre smoothly as it rises */
- const mv=wander-(draw._w??wander);draw._w=wander;gait.p+=Math.abs(mv)/4;gait.a+=(Math.min(1,Math.abs(mv)/FDT/2)-gait.a)*.2;
+ const am=amble(AMB,56,Math.max(w*.1,28));if(tr&&tr.from===0){const q=Math.max(0,(tr.p-.49)/.51);wander=(draw._w0??0)*(1-q*q*(3-2*q))}else{wander+=((idle?am.x:0)-wander)*(1-Math.pow(.92,FDT*60));draw._w0=wander} /* after lying down it drifts back to centre smoothly as it rises */
+ const mv=wander-(draw._w??wander);draw._w=wander;gait.p+=Math.abs(mv)/4;gait.a+=(Math.min(1,Math.abs(mv)/FDT/2)-gait.a)*(1-Math.pow(.8,FDT*60));
  const walking=idle&&gait.a>.25,bx=sx+wander;
  // first answer: the sheep lies down where it stands, its eyes drift shut, then it floats off into sleep
  const lie=tr&&tr.from===0?Math.min(1,tr.p/.28):0;
@@ -2953,7 +2954,13 @@ function draw(){
 
 // the scene is drawn at most about 60-90 times a second (a 120 Hz screen gains nothing from more) and not at all while scrolled out of view
 let INVIEW=true;if(window.IntersectionObserver)new IntersectionObserver(es=>{INVIEW=es[es.length-1].isIntersecting}).observe(cv);
-function loop(now){requestAnimationFrame(loop);if(last&&now-last<10)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;FDT=Math.max(dt,1e-3);
+// LITE: this browser draws without the graphics chip (Chrome with graphics acceleration off, say), or proved too slow. Each frame then costs the
+// processor a redraw of the whole screen, so the scene is drawn 30 times a second (20 while the sheep just grazes) and small endless animations hold still
+let LITE=(()=>{try{const g=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true});if(!g)return true;g.getExtension('WEBGL_lose_context')?.loseContext();return false}catch(e){return true}})();
+const liteOn=()=>{LITE=true;document.documentElement.classList.add('lite')};if(LITE)liteOn();
+let PACE=16,SLOWN=0,lastR=0;
+function loop(now){requestAnimationFrame(loop);const gap=now-lastR;lastR=now;if(gap<700){PACE+=(gap-PACE)*Math.min(.4,gap/350);SLOWN=PACE>40?SLOWN+gap:0}if(!LITE&&SLOWN>2500)liteOn(); // PACE: how long this device's frames really take
+ if(last&&now-last<(LITE?(db>0||tr?30:47):10))return;const dt=Math.min(LITE?.1:.05,(now-(last||now))/1000);last=now;t+=dt;FDT=Math.max(dt,1e-3);
  {const bn=beatNow(),bp=(MUS.st>=0&&!MUS.off?MUS.bpm:MST[tr?tr.to:db||0].bpm)/60;GB+=dt*bp;if(bn!==null){const e=bn-GB;GB=Math.abs(e)>.5?bn:GB+e*Math.min(1,dt*4)}}
  if(db===null)resetScene();
  const c=cur();if(!tr&&db>c)tr={from:db,to:c,p:0,wake:1};
