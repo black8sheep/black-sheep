@@ -6,6 +6,7 @@ A daily neurology and psychiatry trivia game. Rarer answers send a black sheep d
 - `bank.txt` is the question bank (format in its header comments). It is not served to players: `worker/index.js` writes only the nights a page may show (today in every time zone, plus a past night the link asks for) into the page's `<script type="text/plain" id="bank">` block.
 - Run `node tools/validate.js index.html` before every push: it checks the bank with the game's own parser and answer matcher. Add a date and a day count to list nights, e.g. `node tools/validate.js index.html 2026-12-22 7`.
 - Each day the game serves 7 prompts: any dated for today first, then a rotation of the rest. Same 7 for everyone on the same date.
+- Themed nights: `THEMED` in `worker/index.js` fixes all 7 prompts for a date. World Sleep Day, 19 March 2027, is all sleep prompts.
 - Pushing to `main` updates the website, sleepblacksheep.org (Cloudflare Workers with static assets).
 - `/learn` and `/sitemap.xml` (`worker/learn.js`): one page per past prompt, for search engines. They build themselves from `bank.txt` and show a prompt only once its first night is over everywhere.
 - `/daily-medical-games` (`worker/learn.js`): daily medical games compared, ours and others, for search engines. Its facts carry a "checked" date.

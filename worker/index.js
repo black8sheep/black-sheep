@@ -269,8 +269,15 @@ const dayNum = d => Math.max(1, Math.round((new Date(d + 'T12:00') - new Date('2
 const strHash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return x >>> 0; };
 // the bank in rotation order, sorted once: sorting it for every page view cost most of the free plan's processor time per visit
 const ORDER = BANK.map(p => [strHash(p.id), p]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+// themed nights: these seven, whatever the rotation or a DATE line says. They stay in the rotation the rest of the year.
+// World Sleep Day (19 March 2027) is listed on worldsleepday.org as an all-sleep night, so keep it
+const THEMED = {
+  '2027-03-19': ['Name a cause of excessive daytime sleepiness (hypersomnolence).', 'Name a component of cognitive behavioral therapy for insomnia (CBT-I).',
+    'Name a parasomnia (NREM or REM).', 'Name a treatment for narcolepsy.', 'Name a prescription medication used to treat insomnia.',
+    'Name a condition, medication or substance that can cause or worsen restless legs syndrome.', 'Name a medication or safety measure used to manage REM sleep behavior disorder.'],
+};
 function pickDay(day) {
-  const pinned = BANK.filter(p => p.date === day), pool = ORDER.filter(p => !p.date || p.date < day);
+  const pinned = THEMED[day] ? THEMED[day].map(q => BANK.find(p => p.q === q)).filter(Boolean) : BANK.filter(p => p.date === day), pool = ORDER.filter(p => !p.date || p.date < day);
   const out = pinned.slice(0, 7), start = pool.length ? ((dayNum(day) - 1) * 7) % pool.length : 0;
   for (let i = 0; out.length < 7 && i < pool.length; i++) { const p = pool[(start + i) % pool.length]; if (!out.includes(p)) out.push(p); }
   return out;
