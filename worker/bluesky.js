@@ -8,7 +8,6 @@ const HANDLE = 'sleepblacksheep.bsky.social', API = 'https://bsky.social/xrpc/';
 export const BS = 'https://sleepblacksheep.org', CN = 'https://medconstellation.org';
 // New York time. The first hour is the post's time; the later ones are tries for when that failed. n keeps the two posts' keys apart
 const SLOTS = [{ site: BS, from: 13, to: 18, n: 7n }, { site: CN, from: 19, to: 22, n: 8n }];
-const START = { day: '2026-12-25', site: CN, from: 16, to: 18, n: 9n }; // one extra post on the first day, to start things off
 
 // The voice of every post: the third year med student who made the games to help him and his friends learn, talking to classmates. Plain
 // sentences, no slogans, and nothing claimed that he hasn't said himself.
@@ -108,7 +107,7 @@ export function record([site, slug, text, own, title, about], thumb, now) {
 
 // game: { pick(night) }, handed over by index.js
 export async function blueskyCron(env, now, game) {
-  const t = nyTime(now), slot = t.day === START.day && t.hour >= START.from && t.hour <= START.to ? START : SLOTS.find(x => t.hour >= x.from && t.hour <= x.to);
+  const t = nyTime(now), slot = SLOTS.find(x => t.hour >= x.from && t.hour <= x.to);
   if (!env.BSKY_APP_PASSWORD || !slot) return 'off';
   let jwt = '';
   const call = async (name, { body, get, type } = {}) => {
@@ -120,7 +119,7 @@ export async function blueskyCron(env, now, game) {
   const mine = (await call('com.atproto.repo.listRecords', { get: { repo: me.did, collection: 'app.bsky.feed.post', limit: 100 } })).records.map(r => ({ ...r.value, key: String(r.uri).split('/').pop() })).filter(v => !v.reply);
   const keys = SLOTS.map(x => dayKey(t.day, x.n)), key = dayKey(t.day, slot.n);
   if (mine.some(v => v.key === key)) return 'already posted';
-  if (slot !== START && mine.slice(0, 10).some(v => !keys.includes(v.key) && nyTime(v.createdAt).day === t.day)) return 'posted by hand today';
+  if (mine.slice(0, 10).some(v => !keys.includes(v.key) && nyTime(v.createdAt).day === t.day)) return 'posted by hand today';
   const c = await choose(slot.site, t.day, mine.map(v => v.embed?.external?.uri || ''), game);
   if (!c) return 'nothing to post';
   let thumb = null;
