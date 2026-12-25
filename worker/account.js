@@ -154,12 +154,10 @@ export class Accounts {
       return out(req, { tok, n: u.n, e: u.e, pn: u.pn || '', pr: u.pr || '' });
     }
     if (path === '/api/names') {
-      // the player names behind up to 5 public tags (asked by the score servers); a tag exists only while its player shows their name
-      const names = {};
-      for (const r of (url.searchParams.get('r') || '').split(',').slice(0, 5)) {
-        const sub = /^[0-9a-f]{32}$/.test(r) && await st.get('r:' + r), u = sub && await st.get('u:' + sub);
-        if (u && u.pr === r && u.pn) names[r] = u.pn;
-      }
+      // the player names behind up to 100 public tags (asked by the score servers); a tag exists only while its player shows their name
+      const names = {}, tags = (url.searchParams.get('r') || '').split(',').filter(r => /^[0-9a-f]{32}$/.test(r)).slice(0, 100);
+      const subs = await st.get(tags.map(r => 'r:' + r)), us = await st.get([...subs.values()].map(x => 'u:' + x));
+      for (const r of tags) { const u = us.get('u:' + subs.get('r:' + r)); if (u && u.pr === r && u.pn) names[r] = u.pn; }
       return out(req, { names });
     }
     // everything else needs a session
@@ -187,7 +185,7 @@ export class Accounts {
       return out(req, { pn: u.pn || '', pr: u.pr || '' });
     }
     if (path === '/api/me/public' && req.method === 'POST') {
-      // show or hide this player's name in the public top three, in both games
+      // show or hide this player's name in the nightly ranking, in both games
       if (b.on && !u.pn) return out(req, { error: 'no name' }, 400);
       if (b.on && !u.pr) { u.pr = hex(crypto.getRandomValues(new Uint8Array(16))); await st.put({ ['u:' + sub]: u, ['r:' + u.pr]: sub }); }
       else if (!b.on && u.pr) { await st.delete('r:' + u.pr); delete u.pr; await st.put('u:' + sub, u); }

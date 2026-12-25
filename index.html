@@ -372,7 +372,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .flock{margin-top:16px;padding-top:14px;border-top:2px dashed rgba(163,177,200,.22)}
 .sharecard .flock-t{margin:0;font:500 18px/1.3 "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}
 .flock-t b{color:var(--gold);font-weight:600}
-.flock-t{text-align:center}.flock .pod{margin-top:54px}.flock-cap{margin:4px 0 0;text-align:center}.flock-cap:empty{display:none}.pdn.anon{color:var(--mute)}
+.flock-t{text-align:center}.flock .pod{margin-top:54px}.fll{list-style:none;position:relative;max-height:232px;margin:14px 0 0;padding:0;overflow-y:auto;border-top:2px dashed rgba(163,177,200,.22);border-bottom:2px dashed rgba(163,177,200,.22);scrollbar-width:thin;scrollbar-color:#3c4a6e transparent}.fll[hidden]{display:none}.fll li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;height:42px;padding:0 14px}.fll .rks{font-size:17px;font-weight:500;color:var(--mute)}.fll .anon .rkw{color:var(--mute)}.fll .me{background:rgba(240,198,116,.14)}.fll .me .rkw{display:flex;align-items:center;gap:8px}.fll canvas{width:40px;height:32px}.fll .me :is(.rkw,.rks,.fmp){color:var(--gold)}.fmp{font:500 17px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--mute)}.flock-cap{margin:4px 0 0;text-align:center}.flock-cap:empty{display:none}.pdn.anon{color:var(--mute)}@media(max-width:350px){.pdn.anon{font-size:14px;padding:0}}
 .bubble{overflow-wrap:anywhere;background:var(--deep);padding:12px 14px;white-space:pre-wrap;font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;box-shadow:inset 0 0 0 2px #2c3d5c;margin:16px 4px 0;user-select:all}
 .bubble-cap{margin:16px 4px 0;font-size:15px;color:var(--mute)}
 .copybtn{flex:1 1 200px}
@@ -665,8 +665,8 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
 .pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;margin:62px 0 4px}.pod .pd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 10px;min-width:0}
 .pod{position:relative}.pod::before{content:"";position:absolute;width:2px;height:2px;left:17%;top:-22px;background:#dfe7fa;box-shadow:-34px 40px 0 #8d9fcb,52px -10px 0 #8d9fcb,186px 2px 0 #dfe7fa,232px 34px 0 #8d9fcb,150px 74px 0 #8d9fcb,70px 88px 0 #dfe7fa}
 .pda{display:flex;justify-content:center;align-items:flex-end;width:100%;height:60px;margin-bottom:-18px;position:relative;z-index:1}.pda .vs-shw{flex:none}
-.pdb{position:relative;display:block;width:82px;margin-bottom:var(--y)}.pdb img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.pdb i{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;font:600 25px/1 "Pixelify Sans",system-ui,sans-serif;font-style:normal;color:var(--c);background:#151d2e;border:3px solid var(--c)}
+.pdb{display:block;width:82px}.pdb img{display:block;width:100%;height:auto;margin-bottom:var(--y);image-rendering:pixelated}
+.pdr{margin-top:8px;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em;color:var(--c)}.pod .rks{font-size:17px;font-weight:500;color:var(--mute)}
 .p1{--y:46px;--c:#ffd76a}.p2{--y:22px;--c:#d3dcf2}.p3{--y:2px;--c:#e79a6c}
 .pdn{max-width:100%;box-sizing:border-box;padding:0 4px;font:500 16px/1.25 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rkl{margin-top:8px;border-top:2px dashed rgba(60,74,110,.8);padding-top:6px}.rank .rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;box-sizing:border-box;min-height:46px;padding:4px 12px}
@@ -782,7 +782,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics.</p>
   <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
   <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to rank that night's players and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name, score, answers and a scrambled ID made for that one night in the link itself, so anyone you send it to can see them. A shared result's link carries your score, your answers and a scrambled ID made for that one night, but no name. When you finish a friend's challenge, your score and answers, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it, and anyone else who finished the same challenge, can see the ranking. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
-  <p><b>If you sign in with Google</b> (optional, from Settings or Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Settings or Sleep log while signed out, and Google's privacy policy covers it. If you turn on Show my name, everyone who plays sees your player name whenever your score is in a night's top three, here and on Constellation; it is off unless you turn it on, and turning it off hides it everywhere. Otherwise you appear as Anonymous. Your player name is kept with the account so it follows you between devices and games. Delete your account anytime from Settings, which removes it and its stats from the server.</p>
+  <p><b>If you sign in with Google</b> (optional, from Settings or Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Settings or Sleep log while signed out, and Google's privacy policy covers it. If you turn on Show name publicly, other players can see your player name beside your score in the nightly ranking, here and on Constellation; it is off unless you turn it on, and turning it off hides it everywhere. Otherwise you appear as Anonymous. Your player name is kept with the account so it follows you between devices and games. Delete your account anytime from Settings, which removes it and its stats from the server.</p>
   <p><b>Daily reminder</b> (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
   <p>Clearing this site's data in your browser removes everything stored on your device. The game is meant for adults in medical training and is not directed at children under 13.</p>
@@ -1382,7 +1382,7 @@ function acctHtml(){
  return `<div class="st-acct"><p>Your stats are saved in this browser only, so clearing its site data clears them.</p></div>`}
 const GBTN='<div id="gbtn" class="si-g"><span class="si-ph">Continue with Google</span></div><p class="st-msg" id="stMsg"></p>';
 const signedIn=()=>!!(ACCT&&TOK());
-// the one name: friends see it in duels, everyone sees it in the top three if I turn that on. Signed in, it is kept with the account
+// the one name: friends see it in duels, everyone sees it in the nightly ranking if I turn that on. Signed in, it is kept with the account
 // for both games. nameq: changed here and not yet saved there
 let NAMET=0;
 function setName(v){MYNAME=cleanName(v);gset('name',MYNAME);if(!signedIn())return;gset('nameq','1');clearTimeout(NAMET);NAMET=setTimeout(()=>nameSync().catch(()=>{}),700)}
@@ -1430,8 +1430,8 @@ function statsRender(){acctBtn();const pitch=!signedIn()&&GCID&&!LOCALVIEW;$('st
  const lv=$('stLocal');if(lv)lv.onclick=()=>{LOCALVIEW=true;statsRender()};
  const ch=$('stCh');if(ch){const end=()=>{ch.scrollLeft=ch.scrollWidth};end();requestAnimationFrame(end);ch.onclick=e=>{const b=e.target.closest('button.st-c');if(b)revOpen(b.dataset.d,b)}}
  if($('gbtn'))gsiButton()}
-// ---------- settings: my name, the public top three, the reminder and the account. Opened from the menu ----------
-const pubNote=()=>!signedIn()?'Sign in first':MYNAME?'When you make the top three':'Add a name first';
+// ---------- settings: my name, the public ranking, the reminder and the account. Opened from the menu ----------
+const pubNote=()=>!signedIn()?'Sign in first':MYNAME?'In the nightly ranking':'Add a name first';
 function setRender(){const si=signedIn(),can=si&&!!MYNAME;
  $('setBody').innerHTML=`<label class="set-r"><span>Player name</span><input id="setNm" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false"></label><p class="set-m" id="setNf" aria-live="polite"></p>
  <label class="set-r${can?'':' off'}"><span>Show name publicly<small id="pubF">${pubNote()}</small></span><input type="checkbox" class="sw" id="pubOn"${si&&ACCT.pr?' checked':''}${can?'':' disabled'}></label>
@@ -1542,18 +1542,22 @@ function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
 let FLOCKT=null,FLOCKW; // my total on the results page, and what this night's saved total was before it
 async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'';
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF&&!readBlitz()[NIGHT]?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
+ let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF&&!readBlitz()[NIGHT]?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u+'?s='+tot);if(r.ok)d=await r.json()}catch(e){}
  const el=$('flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=NIGHT!==TODAY;if(!h||past&&!h.some(Boolean)){$('flock').style.display='none';return}
  const c=Number.isInteger(d.me)?d.me:past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
- const n=h.reduce((a,b)=>a+b,0)+1,rank=placeOf(h,tot),top=(Array.isArray(d.top)?d.top:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)}));
- let k=pr?top.findIndex(x=>x.t===c&&x.n===nm):-1;if(k<0)k=top.findIndex(x=>x.t===c&&!x.n);if(k>=0)top.splice(k,1);
- const l=[...top,{t:tot,me:true}].sort((a,b)=>b.t-a.t||!!b.me-!!a.me).slice(0,3);l.forEach((x,i)=>x.rank=i&&l[i-1].t===x.t?l[i-1].rank:i+1);
+ const who=(Array.isArray(d.who)?d.who:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)})),mine=pr?who.findIndex(x=>x.t===c&&x.n===nm):-1;if(mine>=0)who.splice(mine,1);
+ // everyone, best first, me ahead of those level with me. Tied players share a place
+ const all=[];for(let t=Math.max(h.length-1,tot);t>=0;t--){if(t===tot)all.push({t,me:true});const w=who.filter(x=>x.t===t);for(let i=0;i<(h[t]||0);i++)all.push({t,n:(w[i]||{}).n})}
+ all.forEach((x,i)=>x.rank=i&&all[i-1].t===x.t?all[i-1].rank:i+1);const n=all.length,at=all.findIndex(x=>x.me),rank=all[at].rank,l=all.slice(0,3);
  $('flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} sheep`:`You're the first sheep in`)+(past?'':' tonight');
  el.innerHTML=podRow(l,(x,j)=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x,j,x.me?'plain':'white')}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);vsSheep(el);
+ // everyone after the top three: a short list that scrolls, opened at my place (on a very busy night, the 300 players around me)
+ const L=$('flL'),a0=Math.max(3,Math.min(at-150,n-300));L.hidden=n<4;L.innerHTML=all.slice(a0,a0+300).map(x=>`<li class="${x.me?'me':x.n?'':'anon'}"><span class="fmp">${ord(x.rank)}</span><b class="rkw">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></li>`).join('');
+ const my=L.querySelector('.me');if(my){my.querySelector('b').prepend(spriteCanvas('flme',200,160,g=>{g.scale(4,4);withCtx(g,()=>drawSheep(ctx,23,20,{skin:'plain',legs:'stand',eyes:'closed',tw:0}))}));L.scrollTop=my.offsetTop-(L.clientHeight-my.offsetHeight)/2}
  // in the top three without a name showing: offer to show it
  const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);$('flS').innerHTML=ask?`<button class="howlink" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
  if(ask)$('flN').onclick=()=>{sfx('blip');signedIn()&&MYNAME?nameShow(true).catch(()=>setOpen()):setOpen()}}
-// show or hide my name in the public top three, in both games
+// show or hide my name in the nightly ranking, in both games
 async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
 
 const lvl=r=>r.bz&&!r.g?[0,1,1,2,2,3,3][r.ks.length]??4:r.k===-1||!r.p?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','🌞'];
@@ -1671,7 +1675,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
   <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>+${r.p}</small></div>`).join('')}</div>
   <p class="tiles-cap">The fuller the moon, the rarer the answer.${S.res.some(r=>r.g)?' 🌞 = gunner.':''}</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div>
-  <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><div class="pod" id="flP"></div><p class="flock-cap" id="flS"></p></div><div class="cb" id="cb"></div>
+  <div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><div class="pod" id="flP"></div><ol class="fll" id="flL" tabindex="0" aria-label="Ranking from 4th place" hidden></ol><p class="flock-cap" id="flS"></p></div><div class="cb" id="cb"></div>
  </div>
  </div>
  <div class="end-r"><p class="bubble-cap">${ch?'The preview shows your result. Opening the link shows who won.':'What your friends will see. The link lets them play your night, then compare answers.'}</p>
@@ -1779,7 +1783,7 @@ const PODM={};function podMoon(k){if(PODM[k])return PODM[k];const c=document.cre
   for(let a=e;a<=q;a++){x.fillStyle=sea.some(([p,o,r])=>Math.abs(y-o)<=r&&Math.abs(a-p)<=half(r,y-o))?'#dcb560':'#f3d487';x.fillRect(R+a,R+y,1,1)}}
  return PODM[k]=c.toDataURL()}
 // one place on the podium: a sheep on its moon. podRow: second, first, third, left to right
-const podArt=(x,j,skin)=>`<span class="pda"><span class="vs-sh" data-skin="${skin}" data-f="${j===2?1:0}"${x.rank>1?'':' data-crown="1"'}></span></span><span class="pdb"><img src="${podMoon(x.rank)}" alt=""><i>${x.rank}</i></span>`;
+const podArt=(x,j,skin)=>`<span class="pda"><span class="vs-sh" data-skin="${skin}" data-f="${j===2?1:0}"${x.rank>1?'':' data-crown="1"'}></span></span><span class="pdb"><img src="${podMoon(x.rank)}" alt=""></span><i class="pdr">${ord(x.rank)}</i>`;
 const podRow=(l,f)=>[1,0,2].map(j=>l[j]?f(l[j],j):'<div class="pd"></div>').join('');
 function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.filter(x=>x.rank===1),long=n>RANKTOP+1,bz=!flat&&s[0].res.some(r=>r.bz),nm=x=>vsName(x).toUpperCase();
  const head=(top.length>2?`${top.length} PLAYERS`:top.map(nm).join(' AND '))+(top.length>1?bz?' TIED THE BLITZ':' TIED FOR DEEPEST SLEEP':bz?top[0].me?' WIN THE BLITZ':' WINS THE BLITZ':' SLEPT DEEPEST');
