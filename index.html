@@ -520,6 +520,9 @@ html.ending .strip{display:none}
 .ov-bot{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + var(--kb,0px));width:min(600px,calc(100% - 16px));transition:bottom .15s}
 .ov-bot .ovp{background:none;box-shadow:none;padding:0}
 .ov-bot .timer{position:absolute;left:0;right:0;top:-9px;margin:0!important;gap:2px}.ov-bot .timer i{height:4px!important}
+.bzt{display:flex;align-items:center;gap:12px;margin-top:12px;padding:5px 12px 5px 5px;border-radius:10px;background:rgba(13,21,38,.86)}.ov-bot .bzt .timer{position:static;flex:1}.ov-bot .bzt .timer i{height:6px!important}
+.bzt .skip{flex:none;min-height:32px;padding:0 14px;margin:0;border-radius:8px;background:none;box-shadow:inset 0 0 0 2px #3c4a6e;color:#c9d5ea;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}.bzt .skip:hover{box-shadow:inset 0 0 0 2px var(--mute);color:#fff}
+.bzt .tleft{min-width:34px;text-align:right;font:500 17px/1 "Pixelify Sans",system-ui,sans-serif;color:#c9d5ea}.bzt .timer.low+.tleft{color:var(--red)}.bzt .tleft.up{animation:tup .8s ease-out}@keyframes tup{0%,45%{color:var(--mint);transform:scale(1.3)}}
 .ov-bot form{position:relative}.ov-bot #ans{min-height:52px}.ov-bot form button{min-height:52px}
 .ov-bot .ac{position:absolute;left:0;right:0;bottom:calc(100% + 14px);margin:0;padding:6px 10px;background:rgba(13,21,38,.92)}
 .ov-bot #nx{min-height:52px!important}
@@ -733,14 +736,14 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
  <div id="mode" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="modeH"><div class="howbox modebox" tabindex="-1">
   <p class="h3" id="modeH">HOW WILL YOU PLAY?</p>
   <button class="pickc" id="mC"><b><svg viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg>CLASSIC</b><span>One answer per prompt. The rarer it is, the more it scores.</span></button>
-  <button class="pickc bz" id="mB"><b><svg viewBox="0 0 7 10" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h2v1H4zM3 1h3v1H3zM2 2h3v1H2zM1 3h3v1H1zM0 4h6v1H0zM3 5h3v1H3zM2 6h3v1H2zM2 7h2v1H2zM1 8h2v1H1zM1 9h1v1H1z" fill="currentColor"/></svg>BLITZ</b><span>Name all you can in 25 seconds. Every right answer scores.</span></button>
+  <button class="pickc bz" id="mB"><b><svg viewBox="0 0 7 10" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h2v1H4zM3 1h3v1H3zM2 2h3v1H2zM1 3h3v1H1zM0 4h6v1H0zM3 5h3v1H3zM2 6h3v1H2zM2 7h2v1H2zM1 8h2v1H1zM1 9h1v1H1z" fill="currentColor"/></svg>BLITZ</b><span>Name all you can. Every right answer adds 5 seconds.</span></button>
   <div class="row"><button class="ghost" id="mX">CLOSE</button></div></div></div>
  <div id="howto" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="howbox">
   <p class="h3" id="howH">HOW TO PLAY</p>
   <p>7 neurology and psychiatry prompts, 25 seconds each. Two ways to play them:</p>
   <p><b>Classic:</b> one answer per prompt. Rarer answers score more and sink the sheep deeper into sleep:</p>
   <div class="legend" id="howL"></div>
-  <p><b>Blitz:</b> name as many answers as you can before time runs out. Every one adds points, and rarer ones add more. Wrong answers cost nothing.</p>
+  <p><b>Blitz:</b> name as many answers as you can before time runs out. Every one adds points and 5 seconds, and rarer ones add more points. Wrong answers cost nothing.</p>
   <p>Rare answers change its fleece. The rarest unlock a secret look.</p>
   <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
@@ -1593,9 +1596,11 @@ function meta(){moonBar();drawHypMini($('hmini'));
 function toast(b,s,rem){const t=$('toast');$('tB').textContent=b;$('tS').textContent=s;t.classList.toggle('rem',!!rem);t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3600)}
 
 const stgLine=()=>{const c=cur(),tot=total();return `<b class="${c===4?'rainb':''}" style="color:${HYC[c]}">${STAGES[c].n.toUpperCase()} · ${STAGES[c].name.toUpperCase()}</b> · ${STAGES[c].wave} · ${tot}${c<4?'/'+T[c+1]:''} pts`};
-// 25 seconds by the clock, so a busy or sleeping page can't stretch it
-function clock(done){clearInterval(tick);const dead=performance.now()+25e3;let left=25;const paint=()=>{const tm=$('tm');if(tm){[...tm.children].forEach((c,i)=>c.classList.toggle('off',i>=left));tm.classList.toggle('low',left<=6)}};paint();
- tick=setInterval(()=>{const l=Math.max(0,Math.ceil((dead-performance.now())/1000));if(l===left)return;left=l;paint();if(left<=0)done()},200)}
+// 25 seconds by the clock, so a busy or sleeping page can't stretch it. DEAD is when they run out; Blitz moves it 5 seconds on for every right answer
+let DEAD=0,clockDraw=()=>{};
+function clock(done){clearInterval(tick);DEAD=performance.now()+25e3;let left=-1;clockDraw=()=>{const l=Math.max(0,Math.ceil((DEAD-performance.now())/1000)),tm=$('tm'),tl=$('tl');if(l===left)return;left=l;if(tm){[...tm.children].forEach((c,i)=>c.classList.toggle('off',i>=left));tm.classList.toggle('low',left<=6)}if(tl)tl.textContent=left+'s'};clockDraw();
+ tick=setInterval(()=>{clockDraw();if(performance.now()>=DEAD)done()},200)}
+function clockAdd(){DEAD+=5e3;clockDraw();const t=$('tl');if(t){t.classList.remove('up');void t.offsetWidth;t.classList.add('up')}}
 function ask(){document.documentElement.classList.remove('home');wakeVis();card.innerHTML='';moonBar();
  const p=P[S.i];if(!p){TOP.innerHTML='<div class="ovp q-box"><p class="q">No prompts in the bank today.</p></div>';return}
  const c=cur();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg">${stgLine()}</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p></div>`;drawHypMini($('hmini'));ovMeasure(); // just the prompt, so the scene stays in view
@@ -1699,7 +1704,7 @@ function shareWire(get){
  $('cp').onclick=()=>{const copied=copyText(get(),SHARE_OK);if(!SHARE_OK)return copied.then(cpDone);sfx('blip');
   navigator.share({text:get()}).then(()=>{$('cpm').textContent='Sent. See you tomorrow night.'},e=>{if(e&&e.name==='AbortError')copied.then(ok=>{if(ok)$('cpm').textContent='Copied too, if you would rather paste it.'});else copied.then(cpDone)})};}
 
-/* ---------- Blitz: the same 7 prompts and 25 seconds, but every answer counts. S.bz marks a Blitz night; S.got holds the
+/* ---------- Blitz: the same 7 prompts and 25 seconds, but every answer counts and adds 5 seconds. S.bz marks a Blitz night; S.got holds the
    answers found on the prompt in play; each finished prompt goes into S.res as {bz, ks: answers found, p: their points, k/pct/g: the rarest} ---------- */
 const bzPts=(p,ks)=>ks.reduce((t,k)=>t+pts(p.a[k][1]),0),plu=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const readBlitz=()=>{try{return JSON.parse(gget('blitz')||'{}')||{}}catch(e){return {}}};
@@ -1708,13 +1713,13 @@ const TAPME='Tap here to type';
 function bzBox(){T=TB;S.bz=true;S.got=[];S.last=null;card.innerHTML='';document.documentElement.classList.remove('home');
  // one answer box for the whole night, so once a player taps it on a phone the keyboard stays up from prompt to prompt
  BOT.innerHTML=`<div class="ovp"><form id="f" autocomplete="off"><span class="answ"><input id="ans" name="bs-answer" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="Name all you can" aria-label="Your answer"><button type="button" class="clr" id="clr" aria-label="Clear answer" tabindex="-1" hidden>✕</button></span><button id="go">ADD</button></form>
- <p class="ac" id="ac" aria-live="polite" hidden></p><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div></div>`;
- const inp=$('ans'),go=$('go'),ac=$('ac'),clr=$('clr');let pend=-1,acT=0;
+ <p class="ac" id="ac" aria-live="polite" hidden></p><div class="bzt"><button type="button" class="skip" id="skip" tabindex="-1">SKIP</button><div class="timer" id="tm">${'<i></i>'.repeat(25)}</div><span class="tleft" id="tl"></span></div></div>`; // Skip is at the far left under the box, away from Add, as in Constellation
+ const inp=$('ans'),go=$('go'),ac=$('ac'),clr=$('clr'),skip=$('skip');let pend=-1,acT=0;
  if(TOUCH){inp.placeholder=TAPME;inp.addEventListener('focus',()=>{inp.placeholder='Name all you can'},{once:true})}
  const say=(h,ms)=>{clearTimeout(acT);ac.innerHTML=h;ac.hidden=!h;if(ms)acT=setTimeout(()=>ac.hidden=true,ms)};
  const clear=()=>{inp.value='';clr.hidden=true;pend=-1;inp.classList.remove('pend');go.textContent='ADD';say('')};S.clear=clear;
- ['pointerdown','mousedown'].forEach(t=>{go.addEventListener(t,e=>e.preventDefault());clr.addEventListener(t,e=>e.preventDefault())}); // taps never take the keyboard away
- clr.onclick=()=>{clear();inp.focus({preventScroll:true})};
+ ['pointerdown','mousedown'].forEach(t=>{go.addEventListener(t,e=>e.preventDefault());clr.addEventListener(t,e=>e.preventDefault());skip.addEventListener(t,e=>e.preventDefault())}); // taps never take the keyboard away
+ skip.onclick=()=>bzDone(true);clr.onclick=()=>{clear();inp.focus({preventScroll:true})};
  inp.addEventListener('input',()=>{clr.hidden=!inp.value;if(pend>=0){pend=-1;inp.classList.remove('pend');go.textContent='ADD';say('')}});
  $('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim(),p=P[S.i];if(!v||S.phase!=='ask')return;
   let k=pend>=0?pend:match(v,p.a);
@@ -1724,7 +1729,7 @@ function bzBox(){T=TB;S.bz=true;S.got=[];S.last=null;card.innerHTML='';document.
   if(k<0){go.classList.remove('shake');void go.offsetWidth;go.classList.add('shake');inp.classList.add('bad');setTimeout(()=>inp.classList.remove('bad'),400);if(!TOUCH)inp.select();sfx('nope');return} // on a computer the next keystroke replaces it
   clear();if(S.got.includes(k)){say(`<b>${esc(p.a[k][0])}</b> is already counted.`,1600);sfx('blip');return}
   bzAdd(p,k)}}
-function bzAdd(p,k){const stB=cur(),a=p.a[k],r={k,pct:a[1],p:pts(a[1]),g:!!a[3]};S.got.push(k);S.last=r;if(LIVE)liveSend({t:'hit',i:S.i,p:bzPts(p,S.got),ks:S.got});meta();const stA=cur(),tr=tierOf(r.pct);
+function bzAdd(p,k){const stB=cur(),a=p.a[k],r={k,pct:a[1],p:pts(a[1]),g:!!a[3]};S.got.push(k);S.last=r;clockAdd();if(LIVE)liveSend({t:'hit',i:S.i,p:bzPts(p,S.got),ks:S.got});meta();const stA=cur(),tr=tierOf(r.pct);
  sfx('correct',tr);if(stA>stB){setTimeout(()=>sfx(stA===4?'rem':'stage'),500);toast(stA===4?'ASCEND':STAGES[stA].n.toUpperCase(),STAGES[stA].toast,stA===4)}
  const h=TOP.querySelector('.stg');if(h)h.innerHTML=stgLine();
  bzLine(a[0],r.p,FLASHC[tr]);
@@ -1735,11 +1740,11 @@ let bzT=0;function bzLine(name,p,col){const el=$('bzGot');if(!el)return;clearTim
  if(!name)return tally();el.className='bzgot';void el.offsetWidth;el.className='bzgot new';el.style.setProperty('--c',col);el.innerHTML=`<b>+${p}</b> ${esc(name)}`;bzT=setTimeout(tally,1100)}
 function bzAsk(){const p=P[S.i];S.phase='ask';S.got=[];wakeVis();moonBar();if(!p){clearOv();ask();return}
  const c=cur();TOP.innerHTML=`<div class="ovp q-box q-head" style="--sc:${HYC[c]}"><p class="qn qrow"><span class="stg">${stgLine()}</span><canvas class="hmini" id="hmini" width="600" height="32" aria-label="Hypnogram of the night so far"></canvas></p></div><div class="ovp q-box q-main" style="--sc:${HYC[c]}"><p class="q">${esc(p.q)}</p><div class="bzgot" id="bzGot" aria-live="polite"></div></div>`;
- bzLine();drawHypMini($('hmini'));ovMeasure();S.clear();clock(bzDone)}
-function bzDone(){if(S.phase!=='ask')return;clearInterval(tick);const p=P[S.i],ks=S.got,best=ks.reduce((b,k)=>b<0||p.a[k][1]<p.a[b][1]?k:b,-1),last=S.i===P.length-1;
+ bzLine();drawHypMini($('hmini'));ovMeasure();S.clear();clock(()=>bzDone())}
+function bzDone(skipped){if(S.phase!=='ask')return;clearInterval(tick);const p=P[S.i],ks=S.got,best=ks.reduce((b,k)=>b<0||p.a[k][1]<p.a[b][1]?k:b,-1),last=S.i===P.length-1;
  const r={bz:1,ks,p:bzPts(p,ks),k:best,pct:best<0?100:p.a[best][1],g:ks.some(k=>p.a[k][3])};S.got=[];S.res.push(r);S.phase='show';if(LIVE)liveSend({t:'ans',i:S.res.length-1,p:r.p,ks});S.clear();meta();TOP.innerHTML='';
  if(!ks.length)sfx('miss');if(last)$('ans').blur();
- flashThen(r,ks.length?`${plu(ks.length,'ANSWER').toUpperCase()} +${r.p}`:'TIME RAN OUT',ks.length?`${total()} points so far`:'No points this round',ks.length?FLASHC[tierOf(r.pct)]:null,()=>{if(last){S.phase='end';bzEnd()}else{S.i++;bzAsk()}})}
+ flashThen(r,ks.length?`${plu(ks.length,'ANSWER').toUpperCase()} +${r.p}`:skipped?'SKIPPED':'TIME RAN OUT',ks.length?`${total()} points so far`:'No points this round',ks.length?FLASHC[tierOf(r.pct)]:null,()=>{if(last){S.phase='end';bzEnd()}else{S.i++;bzAsk()}})}
 function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('ending');const tot=total(),c=cur(),n=S.res.reduce((t,r)=>t+r.ks.length,0),all=readBlitz(),old=all[NIGHT],best=Math.max(0,...Object.values(all).map(x=>+x.p||0));
  if(!old||tot>old.p){all[NIGHT]={p:tot,n};gset('blitz',JSON.stringify(all))}recordStreak();
  const ch=VS&&VS.mode==='challenge',mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null,side=LIVE?'':ch?(VS.back?'':vsBox('back')):SOLO?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
@@ -1863,7 +1868,7 @@ function vsFace(mine,theirs,msg){const who=esc(VS.p[0].n||'Friend'),slot=(me,st)
  return `<div class="vs-head lb-head">${slot(true,mine)}<span class="vs-mid">VS</span>${slot(false,theirs)}</div><p class="lb-msg">${msg}</p>`}
 function vsIntro(){if(!VS)return '';
  if(VS.mode==='mineinv')return `<div class="vsin"><p class="vsin-t">This is your duel invite</p><p class="vsin-s">Send it to a friend. They play first and send their night back to you; you play it next and you both see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
- const w=esc(VS.p[0].n||'A friend'),same=`Same 7 prompts${VS.bz?', 25 seconds each':''}`;
+ const w=esc(VS.p[0].n||'A friend'),same=`Same 7 prompts${VS.bz?', +5 seconds per answer':''}`;
  if(VS.mode==='invite')return vsFace('you go first','plays next',`${w} invited you to a duel. Play, then send your night back.`);
  if(VS.mode==='mine'&&VS.s)return `<div class="vsin"><p class="vsin-t">This is your shared result</p><p class="vsin-s">Friends who open it play the same 7 prompts, then see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='mine')return `<div class="vsin"><p class="vsin-t">This is your duel link</p><p class="vsin-s">Send it to a friend. They play the same 7 prompts, then send their result back to you.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
