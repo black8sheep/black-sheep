@@ -118,6 +118,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 import { tickerRoute } from './ticker.js';
 import { learnRoute } from './learn.js';
 import { blueskyCron } from './bluesky.js'; // two Bluesky posts a day
+import { threadsCron } from './threads.js'; // and two on Threads
 import { DUEL, duelStore } from './duel.js';
 import { sharedNight, shareTags, isGroup, groupTags } from './share.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
@@ -369,5 +370,6 @@ export default {
   async scheduled(ev, env, ctx) {
     ctx.waitUntil(pushCron(env));
     ctx.waitUntil(blueskyCron(env, ev.scheduledTime, { pick: pickDay }).then(r => r === 'off' || console.log('bluesky', r), e => console.log('bluesky failed', String(e))));
+    ctx.waitUntil(threadsCron(env, ev.scheduledTime, { pick: pickDay }).then(r => r === 'off' || console.log('threads', r), e => console.log('threads failed', String(e))));
   }
 };

@@ -5,12 +5,14 @@
 import { headingOf, slugOf } from './learn.js';
 
 const HANDLE = 'sleepblacksheep.bsky.social', API = 'https://bsky.social/xrpc/';
-const BS = 'https://sleepblacksheep.org', CN = 'https://medconstellation.org';
+export const BS = 'https://sleepblacksheep.org', CN = 'https://medconstellation.org';
 // New York time. The first hour is the post's time; the later ones are tries for when that failed. n keeps the two posts' keys apart
 const SLOTS = [{ site: BS, from: 13, to: 18, n: 7n }, { site: CN, from: 19, to: 22, n: 8n }];
 const START = { day: '2026-12-25', site: CN, from: 16, to: 18, n: 9n }; // one extra post on the first day, to start things off
 
-// posts written by hand; each game sends its own, in this order
+// posts written by hand; each game sends its own, in this order. Only until LASTQ: the lists of recent posts reach back a few weeks, and
+// after that these would look unposted and go out again
+const LASTQ = '2027-01-15';
 const QUEUE = [
   [CN, 'charge-syndrome', 'CHARGE syndrome. Can you get all six letters without looking?', ['MedSky', 'MedEd'], 'CHARGE syndrome', 'What each letter stands for, and a teaching pearl.'],
   [BS, 'name-a-drug-habit-change-or-medical-condition-that-raises-serum-clozapine-levels', 'Stopping smoking raises clozapine levels. What else does? Our list has 14 more.', ['MedSky', 'PsychSky'], 'What raises clozapine levels', '15 accepted answers and a teaching pearl.'],
@@ -58,11 +60,11 @@ async function fromStars(night, used) {
 }
 
 // a page's address on its site: a past prompt's own part of the address, or a whole path
-const at = s => (s[0] === '/' ? s : '/learn/' + s);
+export const at = s => (s[0] === '/' ? s : '/learn/' + s);
 
 export async function choose(site, day, links, game) {
   const used = s => links.some(u => u.includes(at(s) + '?') || u.endsWith(at(s))), night = dayBefore(day);
-  return QUEUE.find(x => x[0] === site && !links.some(u => u.startsWith(x[0] + at(x[1])))) || (site === CN ? fromStars(night, used) : fromSheep(night, used, game));
+  return (day <= LASTQ && QUEUE.find(x => x[0] === site && !links.some(u => u.startsWith(x[0] + at(x[1]))))) || (site === CN ? fromStars(night, used) : fromSheep(night, used, game));
 }
 // the hashtags students, residents and educators follow, after the post's own topic; as many as fit in Bluesky's 300 characters
 const PLUS = { PsychSky: ['Psychiatry'], NeuroSky: ['Neurology'] }, ALL = ['MedEd', 'MedStudent', 'USMLE', 'MedSchool', 'DailyGame'];
