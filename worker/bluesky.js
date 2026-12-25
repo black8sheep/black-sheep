@@ -8,6 +8,7 @@ const HANDLE = 'sleepblacksheep.bsky.social', API = 'https://bsky.social/xrpc/';
 export const BS = 'https://sleepblacksheep.org', CN = 'https://medconstellation.org';
 // New York time. The first hour is the post's time; the later ones are tries for when that failed. n keeps the two posts' keys apart
 const SLOTS = [{ site: BS, from: 13, to: 18, n: 7n }, { site: CN, from: 19, to: 22, n: 8n }];
+export const START = { day: '2026-12-25', site: BS, from: 18, to: 20, n: 10n }; // Black Sheep's introduction, the evening before the daily questions start
 
 // The voice of every post: the third year med student who made the games to help him and his friends learn, talking to classmates. Plain
 // sentences, no slogans, and nothing claimed that he hasn't said himself.
@@ -15,7 +16,6 @@ const SLOTS = [{ site: BS, from: 13, to: 18, n: 7n }, { site: CN, from: 19, to: 
 // after that these would look unposted and go out again
 const LASTQ = '2027-01-15';
 const QUEUE = [
-  [CN, '/', "Third year med student here. I made a game that's helped me and my friends learn. Every constellation is a syndrome, and you light its stars by naming the classic features. It's free, with five new ones a night. Tell me what you think!", ['MedSky', 'MedEd'], 'Constellation', 'Name the classic features of five syndromes a night.'],
   [BS, '/', "I'm a third year med student and I made a neurology and psychiatry game that's helped me and my friends learn. The rarer your answer, the deeper your sheep sleeps. It's free and new every night. I'd love to hear what you think.", ['MedSky', 'MedEd'], 'Black Sheep', 'Seven neurology and psychiatry prompts a night.'],
   [CN, 'charge-syndrome', 'Be honest, can you still get all six letters of CHARGE syndrome without looking?', ['MedSky', 'MedEd'], 'CHARGE syndrome', 'What each letter stands for, and a teaching pearl.'],
   [BS, 'name-a-drug-habit-change-or-medical-condition-that-raises-serum-clozapine-levels', 'We all learn that stopping smoking raises clozapine levels. What else does? I have 14 more on my list.', ['MedSky', 'PsychSky'], 'What raises clozapine levels', '15 accepted answers and a teaching pearl.'],
@@ -107,7 +107,7 @@ export function record([site, slug, text, own, title, about], thumb, now) {
 
 // game: { pick(night) }, handed over by index.js
 export async function blueskyCron(env, now, game) {
-  const t = nyTime(now), slot = SLOTS.find(x => t.hour >= x.from && t.hour <= x.to);
+  const t = nyTime(now), slot = t.day === START.day && t.hour >= START.from && t.hour <= START.to ? START : SLOTS.find(x => t.hour >= x.from && t.hour <= x.to);
   if (!env.BSKY_APP_PASSWORD || !slot) return 'off';
   let jwt = '';
   const call = async (name, { body, get, type } = {}) => {
@@ -119,7 +119,7 @@ export async function blueskyCron(env, now, game) {
   const mine = (await call('com.atproto.repo.listRecords', { get: { repo: me.did, collection: 'app.bsky.feed.post', limit: 100 } })).records.map(r => ({ ...r.value, key: String(r.uri).split('/').pop() })).filter(v => !v.reply);
   const keys = SLOTS.map(x => dayKey(t.day, x.n)), key = dayKey(t.day, slot.n);
   if (mine.some(v => v.key === key)) return 'already posted';
-  if (mine.slice(0, 10).some(v => !keys.includes(v.key) && nyTime(v.createdAt).day === t.day)) return 'posted by hand today';
+  if (slot !== START && mine.slice(0, 10).some(v => !keys.includes(v.key) && nyTime(v.createdAt).day === t.day)) return 'posted by hand today';
   const c = await choose(slot.site, t.day, mine.map(v => v.embed?.external?.uri || ''), game);
   if (!c) return 'nothing to post';
   let thumb = null;

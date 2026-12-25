@@ -2,7 +2,7 @@
 // Constellation at 7 PM. Runs only when the secret BUFFER_KEY (a Buffer API key) is set in Cloudflare.
 // The posts are the ones bluesky.js chooses. Nothing is stored here: Buffer's own list of posts says what has gone out.
 // The free plan allows 1,000 requests a month. A slot takes at most 12, so a day takes at most 24.
-import { choose, nyTime, at, BS, CN } from './bluesky.js';
+import { choose, nyTime, at, BS, CN, START } from './bluesky.js';
 
 const API = 'https://api.buffer.com', NAME = 'sleepblacksheep';
 const SLOTS = [{ site: BS, from: 13, to: 15 }, { site: CN, from: 19, to: 21 }]; // the first hour is the post's time, the others are for when that failed
@@ -27,7 +27,7 @@ export const threadsPost = ([site, slug, text], channelId) => ({
 
 // game: { pick(night) }, handed over by index.js
 export async function threadsCron(env, now, game) {
-  const t = nyTime(now), slot = SLOTS.find(x => t.hour >= x.from && t.hour <= x.to);
+  const t = nyTime(now), slot = (t.day === START.day ? [START, ...SLOTS] : SLOTS).find(x => t.hour >= x.from && t.hour <= x.to);
   if (!env.BUFFER_KEY || !slot) return 'off';
   const call = async (query, variables) => {
     const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.BUFFER_KEY }, body: JSON.stringify({ query, variables }) });

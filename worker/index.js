@@ -368,9 +368,9 @@ export default {
     return env.ASSETS.fetch(req);
   },
   async scheduled(ev, env, ctx) {
-    const hourly = ev.cron === '0 * * * *'; // the other trigger is for the first Threads post only
+    const hourly = ev.cron === '0 * * * *'; // the other trigger is for Black Sheep's introduction only
     if (hourly) ctx.waitUntil(pushCron(env));
-    if (hourly) ctx.waitUntil(blueskyCron(env, ev.scheduledTime, { pick: pickDay }).then(r => r === 'off' || console.log('bluesky', r), e => console.log('bluesky failed', String(e))));
+    ctx.waitUntil(blueskyCron(env, ev.scheduledTime, { pick: pickDay }).then(r => r === 'off' || console.log('bluesky', r), e => console.log('bluesky failed', String(e))));
     ctx.waitUntil(threadsCron(env, ev.scheduledTime, { pick: pickDay }).then(r => r === 'off' || console.log('threads', r), e => console.log('threads failed', String(e))));
   }
 };
