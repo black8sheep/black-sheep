@@ -727,7 +727,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
  .intro.open:has(.v1btn) .howlink{font-size:clamp(18px,1.4vw,20px)!important}
  html body .intro.open .sky>.sndtip{zoom:calc(1/(var(--uz)*var(--fit,1)))}
 }
-.revch{flex:1 0 100%;margin:0}.revch input{width:100%;box-sizing:border-box}.revch .vsmsg{margin:0;font-size:15px;line-height:1.35}.revch .vsmsg:empty{display:none}.revch input+.vsmsg:not(:empty){margin-top:8px}.revch:not(:has(input)):has(.vsmsg:empty){display:none}#rev .row #revGo{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}#rev .row:has(#revGo){flex-wrap:wrap;gap:10px}#rev .row:has(#revGo) #revX{flex:0 0 auto;min-width:0;padding-left:16px;padding-right:16px}@media (max-width:380px){.revaf{display:none}}
+.revch{flex:1 0 100%;margin:0}.revch input{width:100%;box-sizing:border-box}.revch .vsmsg{margin:0;font-size:15px;line-height:1.35}.revch .vsmsg:empty{display:none}.revch input+.vsmsg:not(:empty){margin-top:8px}.revch input[hidden]{display:none}.revch:not(:has(input:not([hidden]))):has(.vsmsg:empty){display:none}#rev .row #revGo{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}#rev .row:has(#revGo){flex-wrap:wrap;gap:10px}#rev .row:has(#revGo) #revX{flex:0 0 auto;min-width:0;padding-left:16px;padding-right:16px}@media (max-width:380px){.revaf{display:none}}
 </style>
 </head>
 <body>
@@ -1540,9 +1540,11 @@ function revMode(empty,d){['revCh','revGo'].forEach(i=>{const e=$(i);if(e)e.remo
 function revChal(d){const a=readAns()[d],n=dayNum(d),N=7,ok=r=>Array.isArray(r)&&r.length===N;
  const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;
  const x=$('revX'),row=x.closest('.row'),w=document.createElement('div'),b=document.createElement('button');w.id='revCh';w.className='revch';b.id='revGo';b.className='vsbtn';b.innerHTML='CHALLENGE<span class="revaf"> A FRIEND</span>';
- w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
+ w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" hidden maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
  row.prepend(w);x.before(b);x.classList.add('ghost');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{MYNAME=cleanName(nm.value);gset('name',MYNAME)});
- $('revGo').onclick=()=>{if(!mine)return vsShare(`Can you beat my ${pts} pts? Black Sheep #${n} 🐑`,`${SITE}/?d=${d}`,$('revGo'),null);
+ if(nm)nm.addEventListener('keydown',e=>{if(e.key==='Enter')$('revGo').click()});
+ $('revGo').onclick=()=>{if(nm&&nm.hidden){sfx('blip');nm.hidden=false;$('revGo').textContent='SEND';nm.focus();return} // no name yet: the first tap asks for one, the next sends
+  if(!mine)return vsShare(`Can you beat my ${pts} pts? Black Sheep #${n} 🐑`,`${SITE}/?d=${d}`,$('revGo'),null);
   vsShare(`Can you sleep deeper than me? Black Sheep #${n} 🐑`,`${SITE}/?c=${packD([{i:nightId(d),n:MYNAME,r:mine.map(([k,p])=>[k>=0?k:-1,k>=0?+p||0:0])}],n,a.h,false)}`,$('revGo'),$('revMsg'))}}
 function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null){
  $('revH').textContent=d===TODAY?'TONIGHT':`NIGHT #${dayNum(d)}`;revMode(true,d);
