@@ -19,24 +19,25 @@ export function sharedNight(q) {
     if (!c || c.length > 1500) return null;
     const b = [...raw(c)].map(x => x.charCodeAt(0)), bz = b[0] === 17 || b[0] === 19, n = b[1] << 8 | b[2];
     if (!(b[0] >= 16 && b[0] <= 19) || !n) return null;
-    // 18 and 19: a challenge to one friend, or a finished duel. The preview gives nothing away: only which of the two it is
-    if (b[0] > 17) {
-      let i = 7, k = 0;
-      while (i < b.length) { i += 5 + b[i + 4]; for (let j = 0; j < 7; j++) i += bz ? 3 + b[i + 2] : 2; k++; }
-      return i === b.length && (k === 1 || k === 2) ? { d: new Date(day0 + (n - 1) * 864e5).toISOString().slice(0, 10), n, k } : null;
-    }
-    let i = 11, p = 0, a = 0;
-    for (let k = 0; k < 7; k++) {
-      if (bz) { p += b[i] << 8 | b[i + 1]; a += b[i + 2]; i += 3 + b[i + 2]; } else { p += b[i + 1]; if (b[i]) a++; i += 2; }
-    }
-    return i === b.length ? { d: new Date(day0 + (n - 1) * 864e5).toISOString().slice(0, 10), n, bz, p, a } : null;
+    // 16 and 17: a shared result. 18 and 19 carry names too: one player is a challenge, whose preview shows the sender's night like a
+    // shared result does; two is a finished duel, which gives nothing away, since opening it is what reveals who won
+    const d = new Date(day0 + (n - 1) * 864e5).toISOString().slice(0, 10), named = b[0] > 17;
+    let i = 7, k = 0, p = 0, a = 0;
+    do {
+      i += 4; if (named) i += 1 + b[i];
+      for (let j = 0; j < 7; j++) {
+        if (bz) { p += b[i] << 8 | b[i + 1]; a += b[i + 2]; i += 3 + b[i + 2]; } else { p += b[i + 1]; if (b[i]) a++; i += 2; }
+      }
+      k++;
+    } while (named && i < b.length);
+    return i !== b.length || k > 2 ? null : k === 2 ? { d, n, k } : { d, n, bz, p, a };
   } catch (e) { return null; }
 }
 
 // the page's og: tags, rewritten for that night. s holds only numbers by now, so nothing from the link reaches the page as text
 export function shareTags(og, s, url) {
   if (s.k) {
-    const plain = { 'og:title': s.k === 2 ? 'See who slept deeper' : 'You have been challenged', 'og:description': `Black Sheep #${s.n}: ${s.k === 2 ? 'a duel between two sheep.' : 'the same 7 prompts for both of you.'}`, 'og:url': `${url.origin}/?c=${url.searchParams.get('c').replace(/[^\w-]/g, '')}` };
+    const plain = { 'og:title': 'See who slept deeper', 'og:description': `Black Sheep #${s.n}: a duel between two sheep.`, 'og:url': `${url.origin}/?c=${url.searchParams.get('c').replace(/[^\w-]/g, '')}` };
     return og.replace(/(<meta property="(og:[a-z]+)" content=")[^"]*/g, (m, a, k) => plain[k] ? a + plain[k] : m);
   }
   const pts = Math.min(9999, Math.max(0, Math.round(s.p))), t = s.bz ? TB : T;

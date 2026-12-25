@@ -1661,7 +1661,7 @@ const SLEEPQ=['Lay awake replaying an awkward conversation from 2014.',
  'A respectable nap. Woke up unsure what year it is.',
  'Slept like a rock. Pillow drool achieved.',
  'Chased your unconscious desires all night. Still out of reach. Always will be.'];
-const SITE='https://sleepblacksheep.org',shareText=()=>`Black Sheep #${DAYN}${S.bz?' ⚡ Blitz':''} · ${total()} pts\n${S.res.map(r=>MOONS[lvl(r)]).join('')}\nBeat my night: ${SITE}/?c=${packC()}`;
+const SITE='https://sleepblacksheep.org',shareText=()=>{const c=cur();return `Black Sheep${S.bz?' Blitz':''} #${DAYN}: ${c===4?'REM':STAGES[c].n}\n${SITE}/?c=${packC()}`}; // the number and the stage reached; the link's preview picture shows the rest
 // after a friend's challenge: nothing about how it went, the link shows who won
 const wonText=()=>VS.back?'See who won our Black Sheep duel 🐑':'I finished your Black Sheep challenge. See who won 🐑';
 function wonLink(){const me=meP(),t=VS.p[0],them={...t,i:VS.hid?t.i:hashId(t.i)};return duelLink(VS.back&&VS.them===1?[me,them]:[them,me])}
@@ -1844,8 +1844,8 @@ function vsIntro(){if(!VS)return '';
  if(VS.mode==='invite')return vsFace('you go first','plays next',`${w} invited you to a duel. Play, then send your night back.`);
  if(VS.mode==='mine'&&VS.s)return `<div class="vsin"><p class="vsin-t">This is your shared result</p><p class="vsin-s">Friends who open it play the same 7 prompts, then see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  if(VS.mode==='mine')return `<div class="vsin"><p class="vsin-t">This is your duel link</p><p class="vsin-s">Send it to a friend. They play the same 7 prompts, then send their result back to you.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
- if(VS.mode==='challenge'){const t=VS.p[0].r.reduce((a,x)=>a+x[1],0); // a shared result has its score in the message already, so it is the one to beat
-  return vsFace('your turn',VS.s?`${t} pts`:'done',VS.s?`Beat ${t} pts. ${same}.`:`${w} challenged you. ${same}. Their score stays hidden until you finish.`)}
+ if(VS.mode==='challenge'){const t=VS.p[0].r.reduce((a,x)=>a+x[1],0); // the link's preview shows their score already, so it is the one to beat
+  return vsFace('your turn',`${t} pts`,`${VS.s?'':`${w} challenged you. `}Beat ${t} pts. ${same}.`)}
  return ''}
 const VSBOX={new:['⚔ Duel','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
  invite:['⚔ Duel',"Your friend plays tonight's prompts first and sends you their night. You play it next, then you both see who slept deeper.",'SEND INVITE'],
