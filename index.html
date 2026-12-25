@@ -983,6 +983,7 @@ function parseBank(txt){const out=[];let cur=null;
   if(line[0]==='-'&&cur){const [n,p,al,fl]=line.slice(1).split('|').map(s=>(s||'').trim()),pct=parseFloat(p);if(n&&pct>=0)cur.a.push([n,pct,(al||'').split(',').map(s=>s.trim()).filter(Boolean),/^gunner$/i.test(fl||'')])}}
  return out.filter(p=>p.q&&p.a.length>1)}
 const pad2=n=>String(n).padStart(2,'0'),TODAY=(d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`)(new Date());
+const WINTER=TODAY<='2027-01-01'; // snow on the farm, the lake and the forest; it melts by itself after this date
 const dayNum=d=>Math.max(1,Math.round((new Date(d+'T12:00')-new Date('2026-11-27T12:00'))/864e5)+1); // Black Sheep #1 was 27 Nov 2026
 const strHash=s=>{let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);return x>>>0};
 const shiftDay=(d,k)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+k);return `${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`},okDay=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&shiftDay(d,0)===d; // okDay: a real calendar date
@@ -2051,6 +2052,12 @@ function outlaw(c,P,R,E,k,hx,hy,inH){const C=OUT;
  for(let y=hy-34;y<hy+2;y++)for(let x=hx-30;x<hx+30;x++){const dx=x-px,dy=y-py,u=dx*cs+dy*sn,v=-dx*sn+dy*cs;if(Math.abs(u)<=BW/2&&v<bTop(u))c.clearRect(x,y,1,1)}
  for(let y=hy-34;y<hy+2;y++)for(let x=hx-30;x<hx+30;x++){const q=at(x,y);
   if(q)P(x,y,COL[q]);else if(at(x+1,y)||at(x-1,y)||at(x,y+1)||at(x,y-1))P(x,y,k.ol)}}
+// winter: a soft dusting of snow on the fleece's top curls and the tuft, painted once. caps are the rounds the
+// snow is cut from, flakes are tiny snowflakes caught in the wool
+const furSnow=(key,src,caps,flakes)=>spriteCanvas('snow'+key,src.width,src.height,x=>{const W=src.width,H=src.height,D=src.getContext('2d').getImageData(0,0,W,H).data,P=(a,b,col)=>{x.fillStyle=col;x.fillRect(a,b,1,1)},
+  A=(a,b)=>a>=0&&a<W&&b>=0&&b<H&&D[(b*W+a)*4+3]>128,on=(a,b)=>A(a-1,b+1)&&A(a+1,b+1)&&caps.some(([cx,cy,r])=>(a+.5-cx)**2+(b+.5-cy)**2<=r*r);
+ for(let b=0;b<H;b++)for(let a=0;a<W;a++){if(on(a,b))P(a,b,on(a,b+1)?on(a,b+3)?'#ffffff':'#dfe9fb':'#b9caeb');else if(!A(a,b)&&(on(a+1,b)||on(a-1,b)||on(a,b+1)))P(a,b,SK.plain.ol)}
+ flakes.forEach(([a,b])=>[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([u,v])=>P(a+u,b+v,'#eef4ff')))});
 function drawSheep(c,x,y,o){
  // x,y = body centre in scene units. o: skin, graze 0..1, legs 'stand'|'drag', gp/ga walk phase and amount, tw (time), scale, flip
  const skin=o.skin||'plain',k=SK[skin],sc=o.scale||1,tw=o.tw||0;
@@ -2069,8 +2076,10 @@ function drawSheep(c,x,y,o){
  const ph=skin==='rainbow'?Math.floor(tw*5)%12:0; // the tie-dye slowly turns
  if(skin==='gunner'){drawFlag(c,k,tw);c.drawImage(revolverSprite(k,1),13,-6)} // the second revolver, held on the far side: behind the fleece, only its barrel and cylinder peek out ahead
  c.drawImage(bodySprite(skin,ph),-BCX,-BCY);
+ if(o.snowy)c.drawImage(furSnow('body',bodySprite('plain'),[[34,4,7],[46,4,7],[28.5,10,3.2],[34.5,10.5,3.6],[40.5,10,3],[46,10.5,3.6]],[[19,29],[32,33]]),-BCX,-BCY);
  const g=o.graze||0,hx=30+Math.round(g*4);if(o.hf){c.save();c.translate(hx,0);c.scale(-1,1);c.translate(-hx,0)}
- c.drawImage(headSprite(skin,ph,o.eyes||'closed'),hx-32,-14+Math.round(g*24)-34);if(o.hf)c.restore();
+ if(o.scarf){const y=Math.round(g*24),sw=Math.round(Math.sin(tw*2)*1.5);E(hx-5,y-3,13,6,k.ol);E(hx-5,y-3,12,5,'#d8404a');for(let r=0;r<13;r++){const a=hx-13+Math.round(sw*r/12);R(a-1,y+r,8,1,k.ol);R(a,y+r,6,1,r%5===3||r>10?'#f6ece0':r%5===4?'#b02c38':'#d8404a')}R(hx-14,y+13,8,1,k.ol)}
+ c.drawImage(headSprite(skin,ph,o.eyes||'closed'),hx-32,-14+Math.round(g*24)-34);if(o.snowy)c.drawImage(furSnow('head',headSprite('plain'),[[32,12,6.5],[27.5,17.5,3.2],[32.5,17.5,3.6],[37.5,17.5,3.1]],[]),hx-32,-14+Math.round(g*24)-34);if(o.hf)c.restore();
  if(skin==='gold')[[-22,-12],[6,-17],[-8,2],[16,-4]].forEach(([a,b],i)=>{const on=Math.sin(tw*1.8+i*2.4);if(on>.4){P(a,b,'#ffffff');[[-1,0],[1,0],[0,-1],[0,1]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'));if(on>.8)[[-2,0],[2,0],[0,-2],[0,2]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'))}});
  if(o.groggy)baggy(R,30+Math.round(g*4),-14+Math.round(g*24));
  if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k,tw)}
@@ -2214,6 +2223,30 @@ function halo(x,y,r,R,col,a0,a1,n){SMOOTH=true;for(let i=0;i<n;i++){const f=i/(n
 // static pieces (sun, moon, clouds) are painted once into a sprite, then stamped on the half-unit grid
 let STAMP={};
 function stamp(key,ox,oy,W,H,fn,x,y){const c=STAMP[key]||(STAMP[key]=offscreen(W,H,()=>{ctx.translate(ox,oy);fn()}));ctx.drawImage(c,Math.round((x-ox)*2)/2,Math.round((y-oy)*2)/2,W,H)}
+// winter: things that stand still are painted once with snow settled on their top edges;  flakes drift down
+function onSnow(key,ox,oy,W,H,fn,x,y,deep){if(!WINTER)return fn(x,y);
+ stamp('snow'+key,ox,oy,W,H,()=>{fn(0,0);const D=ctx.getImageData(0,0,W*2,H*2).data;
+  for(let i=0;i<W*2;i++){let j=0;while(j<H*2&&D[(j*W*2+i)*4+3]<128)j++;const d=Math.round(deep*(.75+.55*Math.abs(Math.sin(i*.36)))*2)/2;if(j<H*2){fr(i/2-ox,j/2-oy-.5,.5,d+.5,'#f6f9ff');fr(i/2-ox,j/2-oy+d,.5,.5,'#c2d2ee')}}},x,y)}
+// the winter mountains: a weathered range with one Mount Fuji (k: 0 behind the farm, 1 across the lake), worked out once per screen size
+const RANGE=[],vn=x=>{const i=Math.floor(x),f=x-i,s=f*f*(3-2*f);return hsh(i)*(1-s)+hsh(i+1)*s},fujiX=k=>w*(k?.62:.76),fujiW=()=>Math.min(h*.46,w*.5);
+function winterRidge(X,k=0){const P=w*2;let R=RANGE[k];if(!R||R.w!==w||R.h!==h){R=RANGE[k]=Object.assign(new Float32Array(P*2),{w,h});const z=fujiW()/110,
+  rock=b=>.54*vn(b/(58*z)+k*50+3)+.31*vn(b/(25*z)+9)+.11*vn(b/(11*z)+31)+.04*vn(b/(5*z)+77);
+  for(let i=0;i<P*2;i++){const x=i/2,e=Math.max(0,(x/P-.8)/.2),n=rock(x)*(1-e)+rock(x-P)*e,u=Math.abs(x-fujiX(k))/(104*z); // e: the far end blends back into the start
+   R[i]=Math.max(Math.min(.9,Math.pow(Math.max(0,1-u),1.5))+(n-.5)*.09,Math.pow(n,1.35)*Math.min(1,.45+u*.55))*3.3-1.5}}
+ return R[Math.floor(wrap(X,P)*2)]}
+function winterRange(k,off,y0,amp,y1,[lit,mid,shade,s1,s2,s3]){const P=w*2,top=Math.floor(y0-amp*1.8),z=fujiW()/110,
+  c=STAMP['range'+k]||(STAMP['range'+k]=offscreen(P,y1-top,()=>{for(let i=0;i<P*2;i++){const x=i/2,yt=Math.round((y0-winterRidge(x,k)*amp)*2)/2,near=Math.max(0,1-Math.abs(x-fujiX(k))/(62*z)),
+   line=.05+near*.6-(vn(x/(7*z)+k*9)-.5)*1.1-(vn(x/(2.6*z)+40)-.5)*.45;let a=yt,was='';
+   for(let y=yt;y<=y1;y+=.5){const x2=x+(vn(y/(13*z)+k*5)-.5)*Math.min(y-yt,16*z)*.9,sl=winterRidge(x2+4*z,k)-winterRidge(x2-4*z,k),sn=(y0-y)/amp>line,q=y===y1?'':sl<-.09?(sn?s3:shade):sl>.09?(sn?s1:lit):sn?s2:mid;
+    if(q!==was){if(was)fr(x,a-top,.5,y-a,was);a=y;was=q}}}})),o=Math.round(wrap(off,P)*2)/2;
+ ctx.drawImage(c,-o,top,P,y1-top);if(P-o<w)ctx.drawImage(c,P-o,top,P,y1-top)}
+function drifts(g,yo,X0,P){grad(P.g0,P.g1,g,yo+h,6);const D=h-G;[0,.2,.46,.74].forEach((f,i)=>sil(cols(x=>g+D*f+(i?3-Math.pow(Math.abs(Math.sin((x+X0*(1+i*.18))*(.05-i*.006)+i*1.9)),.7)*(4+i*1.6):Math.sin((x+X0)*.021)*1.2)),yo+h,mix(P.g0,P.g1,f*.85+(i?.06:0))));
+ rowsFill(P.gl,R=>{for(let i=0;i<w/7;i++)if(Math.sin(t*1.3+i*1.7)>.1)R(Math.round(wrap(hsh(i*5.3)*w-X0*1.2,w)*2)/2,g+3+Math.round(hsh(i*2.9)*D*1.4)/2,.5,.5)})} // puffy mounds of snow with a few glints
+function snowfall(yo,H){rowsFill('#ffffff',R=>{for(let i=0;i<w*h/800;i++){const z=hsh(i*1.9),s=z>.85?1.5:z>.4?1:.5;R(Math.round(wrap(hsh(i*7.1)*w+Math.sin(t*.7+i)*3+t*2-gx*(.3+z*.4),w)*2)/2,yo+Math.round(wrap(hsh(i*3.7)*H+t*(5+z*9),H)*2)/2,s,s)}})}
+function snowman(x,g){const D=(dy,r)=>{disc(x,g+dy,r+.5,'#7f97c4');disc(x,g+dy,r,'#c6d5ef');disc(x-r*.15,g+dy-r*.15,r*.82,'#f8fbff')};
+ D(-5,5);D(-12.5,3.8);[[-1,-9,-14.5],[1,3.5,-14.5]].forEach(([s,a,b])=>{fr(x+a,g+b,5.5,.5,'#6e4a34');fr(x+(s<0?a:a+5),g+b-1.5,.5,1.5,'#6e4a34')});D(-18.5,3);
+ [-14,-12,-6].forEach(b=>fr(x+.5,g+b,1,1,'#2a2634'));fr(x-1,g-19.5,.5,1,'#1a1826');fr(x+1.5,g-19.5,.5,1,'#1a1826');fr(x+.5,g-18.5,2.5,.5,'#f08a3c');fr(x+.5,g-18,1.5,.5,'#d06a24');
+ fr(x-3,g-16.5,6.5,1.5,'#3f8fc4');fr(x+1.5,g-15,1.5,3.5,'#3f8fc4');fr(x+1.5,g-12,1.5,.5,'#9fd0ee');fr(x-3.5,g-21.5,7.5,1,'#2a2634');fr(x-2,g-26,4.5,4.5,'#2a2634');fr(x-2,g-22.5,4.5,1,'#c8404a')}
 // stepped terrain: sample a curve once per half-unit column, then fill it as one path instead of a rect per column
 function cols(f){const a=new Float32Array(Math.ceil(w*2));for(let i=0;i<a.length;i++)a[i]=Math.round(f(i/2)*2)/2;return a}
 function sil(ys,y1,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,y1);for(let i=0;i<ys.length;i++){ctx.lineTo(i/2,ys[i]);ctx.lineTo(i/2+.5,ys[i])}ctx.lineTo(ys.length/2,y1);ctx.closePath();ctx.fill()}
@@ -2222,7 +2255,7 @@ function lip(ys,th,col,keep){ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<ys.
 function stem(x,base,ht,lean,c0,c1,split){const n=Math.ceil(ht*2);let j0=0,px=0,pc='';
  for(let j=0;j<=n;j++){const k=j/2,X=j<n?Math.round((x+lean*k/ht)*2)/2:NaN,C=k<ht*split?c0:c1;
   if(j===n||j>0&&(X!==px||C!==pc)){fr(px,base-(j-1)/2,.5,(j-j0)/2,pc);j0=j}px=X;pc=C}}
-const ridge=X=>Math.sin(X*.012)+Math.sin(X*.029+1)*.6+Math.abs(Math.sin(X*.061))*.4;
+const ridge=WINTER?winterRidge:X=>Math.sin(X*.012)+Math.sin(X*.029+1)*.6+Math.abs(Math.sin(X*.061))*.4;
 function pines(base,X0,sp,h0,h1,col,hi,seed){for(let i=Math.floor(X0/sp)-2;i<(X0+w)/sp+2;i++){const tx=Math.round((i*sp+hsh(i+seed)*sp*.5-X0)*2)/2,th=h0+hsh(i*2.3+seed)*(h1-h0);
  if(tx<-th||tx>w+th)continue;pine(tx,base,th,col,hi)}} // trees off screen are skipped
 function stars(yo,y1,n,a,seed){for(let i=0;i<n;i++){const x=hsh(i*3.1+seed)*w,y=yo+hsh(i*7.7+seed)*y1,ph=hsh(i*1.9+seed),b=a*(.4+.6*((Math.sin(t*2+ph*30)+1)/2));if(b<.28)continue; // twinkle by stepping colour, not by dithering
@@ -2245,19 +2278,20 @@ function bWake(yo){
  for(let i=0;i<5;i++){const x=wrap(hsh(i)*w*1.5-t*1.5-gx*.05,w*1.5)-w*.25,y=yo+h*(.1+hsh(i+9)*.26);dawnCloud(x,y,.7+hsh(i+3)*.7,i,SUNSET)}
  {const r=MOONR(),mx=w*.9,ry=g-h*.24-ridge(mx+gx*.08)*h*.06,y0=ry+r*.3,q=DUSK*DUSK*(3-2*DUSK),[ex,ey]=moonRest(1); // the crescent's upper tip peeks over the far hills on the right; at dusk it climbs out
   crescent(mx+(ex-mx)*q,y0+(yo+ey-y0)*q,r)}
- {const ys=cols(x=>g-h*.24-ridge(x+gx*.08)*h*.06),lit=i=>(ys[i-3]??ys[i])>(ys[i+3]??ys[i]),dim=i=>!lit(i); // slopes facing the sun catch the light
+ if(WINTER)winterRange(0,gx*.08,g-h*.24,h*.06,g,['#7089ba','#5f78aa','#4f6698','#fbfdff','#e4edfb','#b7c9e9']);else{const ys=cols(x=>g-h*.24-ridge(x+gx*.08)*h*.06),lit=i=>(ys[i-3]??ys[i])>(ys[i+3]??ys[i]),dim=i=>!lit(i); // slopes facing the sun catch the light
   sil(ys,g,'#5d76a6');lip(ys,2.5,'#7e98c6',lit);lip(ys,2.5,'#6880ae',dim);lip(ys,.5,'#d2e0f5',lit);lip(ys,.5,'#9fb4d8',dim)}
  {const ys=cols(x=>g-h*.16-Math.sin((x+gx*.15)*.05)*1.5-Math.sin((x+gx*.15)*.13)*.8);sil(ys,g,'#7a92ba');lip(ys,.5,'#9fb4d6')}
  const mo=gx*.3,hill=X=>g-h*.1-(Math.sin(X*.018)*4+Math.sin(X*.043+2)*2);
- {const ys=cols(x=>Math.round(hill(x+mo)));sil(ys,g,'#4f7a4f');lip(ys,1,'#7aa35c')}
- for(let i=Math.floor(mo/22)-2;i<(mo+w)/22+2;i++){const tx=i*22+hsh(i)*10-mo;if(hsh(i*1.7)<.45)continue;pines(Math.round(hill(tx+mo))+2,-tx,999,6,6+hsh(i*2.3)*7,'#2f5a3a','#447a48',i)}
- {const hx=wrap(w*.6-mo,w*2.2)-w*.5;if(hx>-30&&hx<w+10)house(hx,Math.round(hill(hx+mo+8))+1,true)}
- {const bx=wrap(w*.97-mo,w*2.2)-w*.5;if(bx>-60&&bx<w+10)barn(bx,Math.round(hill(bx+mo+16))+2.5,1.6)}
+ {const ys=cols(x=>Math.round(hill(x+mo)));sil(ys,g,WINTER?'#b3c6e5':'#4f7a4f');lip(ys,WINTER?1.5:1,WINTER?'#f6f9ff':'#7aa35c')}
+ for(let i=Math.floor(mo/22)-2;i<(mo+w)/22+2;i++){const tx=i*22+hsh(i)*10-mo;if(hsh(i*1.7)<.45)continue;if(WINTER)farmTree(tx,Math.round(hill(tx+mo))+2,12+wrap(i,5)*1.6,wrap(i,5));else pines(Math.round(hill(tx+mo))+2,-tx,999,6,6+hsh(i*2.3)*7,'#2f5a3a','#447a48',i)}
+ {const hx=wrap(w*.6-mo,w*2.2)-w*.5;if(hx>-30&&hx<w+10){const y=Math.round(hill(hx+mo+8))+1;onSnow('house',4,22,24,24,house,hx,y,2);smoke(hx,y)}}
+ {const bx=wrap(w*.97-mo,w*2.2)-w*.5;if(bx>-60&&bx<w+10)onSnow('barn',4,44,56,46,barn,bx,Math.round(hill(bx+mo+16))+2.5,2)}
  whiteFlock(g,mo);
  // weathered fence, then the lone tree beside the black sheep
- {const fx0=w*.06-gx*.9;[-10.5,-5.5].forEach(dy=>{fr(fx0-2,g+dy,52,1.5,'#a07048');fr(fx0-2,g+dy,52,.5,'#d0a070');fr(fx0-2,g+dy+1.5,52,.5,'#6a4430');for(let q=2;q<50;q+=7)fr(fx0+q,g+dy+.5,1.5,.5,'#8a5c3a')});
-  for(let n=0;n<4;n++){const fx=fx0+n*16;fr(fx,g-12,2.5,12,'#8a5a3c');fr(fx,g-12,.5,12,'#c99a6a');fr(fx+2,g-12,.5,12,'#6a4430');fr(fx-.5,g-12.5,3.5,1,'#6e4630');fr(fx+.5,g-8,1,.5,'#6a4430')}}
- loneTree(w*.24-gx*.9,g);
+ onSnow('fence',4,14,58,16,(fx0,g)=>{[-10.5,-5.5].forEach(dy=>{fr(fx0-2,g+dy,52,1.5,'#a07048');fr(fx0-2,g+dy,52,.5,'#d0a070');fr(fx0-2,g+dy+1.5,52,.5,'#6a4430');for(let q=2;q<50;q+=7)fr(fx0+q,g+dy+.5,1.5,.5,'#8a5c3a')});
+  for(let n=0;n<4;n++){const fx=fx0+n*16;fr(fx,g-12,2.5,12,'#8a5a3c');fr(fx,g-12,.5,12,'#c99a6a');fr(fx+2,g-12,.5,12,'#6a4430');fr(fx-.5,g-12.5,3.5,1,'#6e4630');fr(fx+.5,g-8,1,.5,'#6a4430')}},w*.06-gx*.9,g,1);
+ if(WINTER){const x=w*.24-gx*.9;farmTree(x,g+1,42,1,true);for(let n=0;n<3;n++)for(let j=0;j<3-n;j++){const [a,b]=ballAt(x,g+1,42,n,j+.5),on=Math.sin(t*2+j*2.1+n*1.3)>-.2;fr(a,b-1.5,1,1,on?'#fff3b0':'#8a8a5a')}}else loneTree(w*.24-gx*.9,g); // little lights blink between the ornaments
+ if(WINTER){drifts(g,yo,gx,SNOW);rocks(g,gx);snowman(Math.round((w*.8-gx)*2)/2,g+5);return snowfall(yo,G+4)}
  meadow(g,yo,gx,FIELD);rocks(g,gx);grass(g,'#5fa04a','#a6d86e',['#ff6b8a','#ffe066','#ffffff','#b48aff'],gx);
  for(let i=0;i<3;i++){const bx=wrap(w*(.55+i*.18)+Math.sin(t*.7+i*2)*20,w),by=g-14-Math.sin(t*1.3+i)*6-i*4,fl=Math.sin(t*14+i)>0;const c=['#ffffff','#ffe066','#ff9ec4'][i];fr(bx,by,1,2,'#3a2a4a');fr(bx-(fl?2:1),by-(fl?1:0),fl?2:1,fl?2:2,c);fr(bx+1,by-(fl?1:0),fl?2:1,2,c)}}
 
@@ -2287,7 +2321,7 @@ function dawnCloud(x,y,s,seed,C){ // every cloud its own shape: a long low base 
  stamp('cl2'+seed+C[0]+s.toFixed(2),ox,top,ox*2,H2,()=>{
   B.forEach(([a,b,r])=>D(a,b+1,r,C[0]));B.forEach(([a,b,r])=>D(a,b,r,C[1]));
   B.forEach(([a,b,r])=>D(a-r*.15,b-r*.2,r*.8,C[2]));T.forEach(([a,b,r])=>D(a-r*.3,b-r*.35,r*.48,C[3]))},x,y)}
-function barn(x,by,s){const F=(a,b,ww,hh,c)=>fr(x+a*s,by+b*s,ww*s,hh*s,c),D=(a,b,r,c)=>disc(x+a*s,by+b*s,r*s,c); // red barn with a gambrel roof, white trim, X-braced doors, hayloft window and a silo
+function barn(x,by,s=1.6){const F=(a,b,ww,hh,c)=>fr(x+a*s,by+b*s,ww*s,hh*s,c),D=(a,b,r,c)=>disc(x+a*s,by+b*s,r*s,c); // red barn with a gambrel roof, white trim, X-braced doors, hayloft window and a silo
  F(23,-21,6,21,'#c8c0b4');F(27.5,-21,1.5,21,'#a29a90');for(let q=3;q<21;q+=4)F(23,-q,6,.5,'#9a9288');D(26,-21,3,'#8a8f98');D(25.2,-21.8,1.2,'#b8bcc6');
  F(0,-12,22,12,'#b33a32');F(17,-12,5,12,'#922e28');for(let q=1;q<22;q+=2)F(q,-12,.5,12,q>17?'#7e2622':'#a1322c');
  for(let k=0;k<8;k+=.5){const hw=k<3.5?11.5-k*.25:10.6-(k-3.5)*2.25;if(hw<=0)break;F(11-hw,-12.5-k,hw*2,.5,k<3.5?'#5a3a36':'#4a3030');F(11-hw,-12.5-k,.5,.5,'#f4ece0');F(11+hw-.5,-12.5-k,.5,.5,'#f4ece0')}
@@ -2296,7 +2330,7 @@ function barn(x,by,s){const F=(a,b,ww,hh,c)=>fr(x+a*s,by+b*s,ww*s,hh*s,c),D=(a,b
  for(let q=0;q<7.5;q+=.5){F(7+q*.48,-7.5+q,.5,.5,'#f4ece0');F(10.75-q*.48,-7.5+q,.5,.5,'#f4ece0');F(11.25+q*.48,-7.5+q,.5,.5,'#f4ece0');F(14.5-q*.48,-7.5+q,.5,.5,'#f4ece0')}
  F(9.5,-16.5,3,3,'#f4ece0');F(10,-16,2,2,'#2a1a1a');F(10,-15,2,1,'#e8c060');
  F(1.5,-1,4,1,'#e8c060');F(2,-1.5,3,.5,'#d4a848')}
-function house(x,by,lit){
+function house(x,by,lit=true){
  // stone footing, plaster walls with a shaded side, timber trim
  fr(x,by-10,16,10,'#e8b682');fr(x+12,by-10,4,10,'#cc9866');fr(x,by-2,16,2,'#9a8f88');for(let q=0;q<16;q+=2.5)fr(x+q+(q%5?0:1),by-1.5,1,.5,'#7e746e');
  fr(x,by-10,.5,10,'#8a5a3c');fr(x+15.5,by-10,.5,10,'#6e4630');fr(x,by-10.5,16,.5,'#8a5a3c');fr(x+.5,by-4,1,.5,'#4f8a4a');fr(x+.5,by-5,.5,1,'#6fae5a');
@@ -2311,7 +2345,8 @@ function house(x,by,lit){
  // roof: shingle rows, lit eave, dark ridge
  for(let k=0;k<7;k+=.5){const ww=20-k*2.6,rx=x-2+k*1.3,ry=by-10.5-k;fr(rx,ry,ww,.5,(k*2)%3===0?'#8e3e38':'#b0524a');if((k*2)%3===0)for(let q=1+(k%1.5?0:1);q<ww-1;q+=3)fr(rx+q,ry+.5,.5,.5,'#8e3e38')}
  fr(x-2,by-10.5,20,.5,'#d06a5a');fr(x+7.1,by-17.5,1.8,.5,'#6e2e2a');
- for(let i=0;i<4;i++){const ph=(t*.4+i/4)%1;if(ph>.85)continue;disc(x+13+Math.sin(ph*6+i)*2,by-21-ph*12,.8+ph*1.6,mix('#7e98c6','#efe6f5',(1-ph)*.85))}}
+}
+function smoke(x,by){for(let i=0;i<4;i++){const ph=(t*.4+i/4)%1;if(ph>.85)continue;disc(x+13+Math.sin(ph*6+i)*2,by-21-ph*12,.8+ph*1.6,mix('#7e98c6','#efe6f5',(1-ph)*.85))}}
 function loneTree(x,g){ // the round tree the black sheep grazes beside
  fr(x-1.5,g-16,3.5,16,'#6e4a34');fr(x-1.5,g-16,1,16,'#94684a');fr(x+1.5,g-16,.5,16,'#4e3424');fr(x-3,g-1,7,1,'#6e4a34');fr(x+1,g-9,4,1,'#6e4a34');
  [[-7,-20,7,'#2f6a3a'],[6,-21,7,'#2f6a3a'],[0,-27,8,'#35753f'],[-4,-23,7,'#3f8a48'],[4,-25,6.5,'#3f8a48'],[-1,-30,5,'#4a9a50']].forEach(([dx,dy,r,c])=>disc(x+dx,g+dy,r,c));
@@ -2319,7 +2354,7 @@ function loneTree(x,g){ // the round tree the black sheep grazes beside
  [[5,-18],[-9,-17],[8,-22],[-3,-19]].forEach(([dx,dy])=>disc(x+dx,g+dy,1.2,'#245a30'));
  [[-5,-28],[2,-24],[6,-27],[-2,-21],[-8,-24]].forEach(([dx,dy])=>{fr(x+dx,g+dy,1,1,'#ffc8dc');fr(x+dx+.5,g+dy+.5,.5,.5,'#ff8fb8')})}
 // the same grass tufts carpet the meadow by day and the forest floor by night, only the palette changes
-const FIELD={key:'f',g0:'#4a8c40',g1:'#2c6630',C:['#2f6a2c','#57a048','#a6d86e','#3f8a3a','#6fb85a'],F:['#ffffff','#ffe066','#ff8aa8','#c8a8ff'],fl:.86,eye:'#ffd54a',S:['#5fa850','#245a28']},
+const SNOW={g0:'#e4eefd',g1:'#8aa5dc',gl:'#ffffff'},SNOWN={g0:'#8ba6da',g1:'#2c4480',gl:'#dbe7fb'},FIELD={key:'f',g0:'#4a8c40',g1:'#2c6630',C:['#2f6a2c','#57a048','#a6d86e','#3f8a3a','#6fb85a'],F:['#ffffff','#ffe066','#ff8aa8','#c8a8ff'],fl:.86,eye:'#ffd54a',S:['#5fa850','#245a28']},
  FLOOR={key:'n',g0:'#11223c',g1:'#060c1a',C:['#123038','#1c4a48','#3a7a6a','#1c4a48','#2a6a5a'],F:['#7a9cf0','#b8ccff','#5ff2c6'],fl:.9,eye:'#e0ecff',S:['#1e3a4c','#0a1424']};
 let MDW={};
 function buildMeadow(P){ // the grass rows are painted once into wide strips, then slid past at their own speeds
@@ -2335,7 +2370,7 @@ function buildMeadow(P){ // the grass rows are painted once into wide strips, th
 function meadow(g,yo,X0,P){
  const M=MDW[P.key]||buildMeadow(P),W2=w*2,top=G-14;grad(P.g0,P.g1,g,yo+h,6);
  M.forEach((c,ri)=>{const off=wrap(X0*(1+ri*.18),W2),y=Math.round((top+yo)*2)/2;ctx.drawImage(c,Math.round(-off*2)/2,y,W2,h-top);if(W2-off<w)ctx.drawImage(c,Math.round((W2-off)*2)/2,y,W2,h-top)})}
-function rocks(g,X0){for(let i=Math.floor(X0/31)-1;i<(X0+w)/31+1;i++){if(hsh(i*3.7)<.55)continue;const rx=i*31+hsh(i)*12-X0,r=1+hsh(i*2.2)*1.6;disc(rx,g+.5,r,'#8a8f98');disc(rx-r*.3,g-r*.2,r*.5,'#b8bcc6');fr(rx-r,g+.5,r*2,.5,'#5e6470')}}
+function rocks(g,X0){for(let i=Math.floor(X0/31)-1;i<(X0+w)/31+1;i++){if(hsh(i*3.7)<.55)continue;const rx=i*31+hsh(i)*12-X0,r=1+hsh(i*2.2)*1.6;disc(rx,g+.5,r,'#8a8f98');disc(rx-r*.3,g-r*.2,r*.5,WINTER?'#f6f9ff':'#b8bcc6');fr(rx-r,g+.5,r*2,.5,'#5e6470')}}
 
 /* N1: drifting out over a still lake at dusk; mountains, moon and far-shore lights mirrored in the water */
 function crescent(x,y,r,sky){const R=Math.ceil(r+6); // the same moon in every night sky, halo and all, painted once
@@ -2370,8 +2405,8 @@ function bN1(yo){
  grad('#0e1b40','#3d5f9a',yo,mid,12);grad('#3d5f9a','#e0ae86',mid,hz,10);stars(yo,h*.32,40,.6,11);
  const [mx,my,mr]=MOON();crescent(mx,yo+my,mr,mix('#0e1b40','#3d5f9a',.35));
  // far mountains and the wooded far shore
- const mt=x=>hz-h*.05-ridge(x+gx*.03+300)*h*.07,sh=x=>hz-1.5-Math.abs(Math.sin((x+gx*.08)*.05))*1.5;
- {const ys=cols(mt);sil(ys,hz,'#2c4170');lip(ys,.5,'#4f6ea4')}
+ const mt=x=>hz-h*.05-ridge(x+gx*.03+(WINTER?0:300),1)*h*.07,sh=x=>hz-1.5-Math.abs(Math.sin((x+gx*.08)*.05))*1.5;
+ if(WINTER)winterRange(1,gx*.03,hz-h*.05,h*.07,hz,['#3a5286','#2f4676','#263a66','#dfe9fb','#bccdec','#8ea5d2']);else{const ys=cols(mt);sil(ys,hz,'#2c4170');lip(ys,.5,'#4f6ea4')}
  sil(cols(sh),hz+.5,'#1d2e54');
  for(let i=0;i<40;i++){const x=wrap(hsh(i*4.7)*w*1.3-gx*.08,w*1.3)-w*.15;pine(x,hz-.5,3+hsh(i*2.1)*4,'#182850',null)}
  // water: deepening toward us, the mountains mirrored and broken by slow ripples, drawn row by row as runs
@@ -2443,6 +2478,7 @@ function bN1(yo){
   stem(x,base,ht,sw,'#0c1630','#162846',.4);
   if(hsh(i*9.1)>.45){fr(x+sw-.5,base-ht-1,1.5,5,'#4a2e22');fr(x+sw-.5,base-ht-1,.5,5,'#6a4430');fr(x+sw,base-ht-2.5,.5,1.5,'#162846')}
   if(hsh(i*4.4)>.6)stem(x+3,base,ht*.7,2.1,'#0e1a36','#0e1a36',1)}
+ if(WINTER)return snowfall(yo,G+4);
  for(let i=0;i<22;i++){const ph=hsh(i*9.2);if(Math.sin(t*3+ph*30)<.2)continue;const x=wrap(hsh(i*4.4)*w+Math.sin(t+ph*9)*6,w),y=yo+h*(.4+hsh(i*2.6)*.45)+Math.sin(t*1.3+ph*7)*3,gl=mix(y>hz?wa(y):'#3d5f9a','#ffe066',.35);
   fr(x-1,y,3,1,gl);fr(x,y-1,1,3,gl);fr(x,y,.5,1,'#fff6a0')}}
 
@@ -2461,6 +2497,16 @@ function fir(tx,base,th,C,seed){ // one bristly cone, lit from the left where th
   if(f>.08&&hsh(seed*3+k*11.7)>.5)fr(l,y,hsh(k*3+seed)>.5?1:.5,.5,lt);
   if(f>.2&&hsh(seed*7+k*3.3)>.82)fr(Math.round((tx-(hsh(k*5+seed)-.3)*hw)*2)/2,y,.5,.5,dk)}
  fr(tx-.25,top-.5,.5,1,md)}
+// winter's cartoon fir: three plump tiers under thick scalloped snow. A few (deco) are Christmas trees, with a swag of ornaments on each tier and a gold star on top
+const BALLS=['#ff5a5f','#ffd24a','#5ac0ff','#ff9ad5','#b99aff'],ballAt=(tx,base,th,n,j)=>{const [wd,yb]=BOUGHS[n],u=(j+.5)/(4-n)*2-1;return [tx+u*th*.36*wd*.74,base-th+th*yb+th*.46*(n===2?-.02:-.1)-u*u*th*.03]},BOUGHS=[[1,.92],[.78,.61],[.54,.32]];
+function snowFir(tx,base,th,[md,dk,sn,sd],seed,deco){const tk=Math.max(1,Math.round(th*.09)),H=th*.46;tx=Math.round(tx*2)/2;fr(tx-tk/2,base-th*.12,tk,th*.12+1,'#5a4038');
+ BOUGHS.forEach(([wd,yb],n)=>{const W=Math.max(1.5,th*.36*wd),y0=base-th+th*yb-H*(n===2?.7:.78);
+  for(let x=-Math.round(W*2)/2;x<=W;x+=.5){const u=Math.min(1,Math.abs(x)/W),top=y0+H*Math.pow(u,n===2?1.4:1.75)*.8,bot=y0+H*(1.02-Math.pow(u,6)*.16)+Math.abs(Math.sin(x*3.2/W+seed))*th*.018;if(bot<=top)continue;
+   const q=v=>Math.round(v*2)/2,a=q(top),b=q(bot),d=q(Math.min(b-a,H*(.3+.13*Math.abs(Math.sin(x*4.6/W+seed+n)))*(1-u*.25)));
+   fr(tx+x,a,.5,b-a,x>W*.3?dk:md);fr(tx+x,a,.5,d,x>W*.45?sd:sn)}
+  if(!deco)return;const r=Math.max(1,Math.round(th*.03*2)/2);for(let j=0;j<4-n;j++){const [x,y]=ballAt(tx,base,th,n,j);disc(x,y,r,BALLS[(j+n*2+seed)%5]);fr(x-r*.5,y-r*.5,.5,.5,'#ffffff')}});
+ if(!deco)return;const c='#ffd54a',z=Math.max(1,Math.round(th*.05*2)/2),y=base-th+th*.32-th*.46*.7;fr(tx-z,y-.5,z*2+.5,1,c);fr(tx-.25,y-z,1,z*2,c);if(z>1.5){fr(tx-z*.5,y-z*.5,z+.5,z,c);fr(tx,y-.5,.5,.5,'#fff6c8')}}
+const farmTree=(x,y,th,k,deco)=>{const W=Math.ceil(th*.42);stamp('fir'+th+k,W,Math.ceil(th)+3,W*2,Math.ceil(th)+6,()=>snowFir(0,0,th,['#3f9068','#2f7052','#f6f9ff','#c6d6f0'],k,deco),x,y)};
 function buildForest(){ // layers painted once into wide strips, slid past at their own speeds
  const W2=w*2,g=G;
  const L=[[g-h*.31,6,24,38,['#25406f','#2d4a80','#4a6aa6','#22386a'],.05],
@@ -2469,20 +2515,21 @@ function buildForest(){ // layers painted once into wide strips, slid past at th
   [g-h*.04,12,44,62,['#0d1a3c','#13234c','#26407a','#0c1734'],.3],
   [g+2,19,56,80,['#070f24','#0b1730','#1d3462','#070d1e'],.5]];
  FOREST=L.map(([base,sp,h0,h1,C,par],li)=>{const top=Math.max(0,Math.floor(base-h1-6));return {par,base,top,col:C[0],c:offscreen(W2,h-top,()=>{ctx.translate(0,-top); // only the band the trees occupy, not the empty sky above
-  fr(0,base,W2,h-base,C[0]);
+  const far=1-li/4,snow=WINTER&&[mix('#2f7f78','#35579a',far*.75),mix('#22605f','#2c4a88',far*.75),mix('#f2f7ff','#5f82c6',far*.62),mix('#bcd0f2','#4f70b4',far*.62)];if(WINTER)sp*=2.6;
+  fr(0,base,W2,h-base,WINTER?mix('#86a0d2','#3a5a9c',far*.8):C[0]);
   const n=Math.ceil(W2/sp),seed=li*97;
   for(let i=0;i<n;i++){const tx=Math.round((i*sp+hsh(i+seed)*sp*.7)*2)/2,th=h0+hsh(i*2.3+seed)*(h1-h0),b=base+hsh(i*5.1+seed)*3;
-   for(const off of [0,W2,-W2]){const x=tx+off;if(x>-th*.4&&x<W2+th*.4)fir(x,b,th,C,i+seed)}}})}});
+   for(const off of [0,W2,-W2]){const x=tx+off;if(x>-th*.4&&x<W2+th*.4)WINTER?snowFir(x,b,th*.82,snow,i+seed,li===4&&i%3===1):fir(x,b,th,C,i+seed)}}})}});
 }
 function slideStrip(c,par,yo,top=0){const W2=w*2,o=wrap(gx*par,W2),y=Math.round((yo+top)*2)/2,H=h-top;ctx.drawImage(c,Math.round(-o*2)/2,y,W2,H);if(W2-o<w)ctx.drawImage(c,Math.round((W2-o)*2)/2,y,W2,H)} // the second copy only when it reaches the screen
 function bN2(yo){
  if(!FOREST)buildForest();const g=G+yo;
  grad('#0a1440','#2a4078',yo,yo+h*.42,10);fr(0,yo+h*.42,w,h*.3,'#2a4078');stars(yo,h*.3,40,.8,21);
  {const [mx,my,mr]=MOON();crescent(mx,yo+my,mr,mix('#0a1440','#2a4078',.45))}
- FOREST.forEach((L,i)=>{slideStrip(L.c,L.par,yo,L.top);if(i===1||i===2)mist(L.base+yo+2,i,mix(L.col,'#c8d4ff',.14));
+ FOREST.forEach((L,i)=>{slideStrip(L.c,L.par,yo,L.top);if(!WINTER&&(i===1||i===2))mist(L.base+yo+2,i,mix(L.col,'#c8d4ff',.14));
   if(i===3)owl(wrap(w*.66-gx*.3,w*1.4)-w*.2,L.base+yo-34)});
- meadow(g+1,yo,gx,FLOOR);grass(g+1,'#1f4a4a','#3a7a6a',null,gx);
- for(let i=Math.floor(gx/18)-1;i<(gx+w)/18+1;i++){if(hsh(i*3.3)<.6)continue;const fx=i*18-gx;[[0,0],[-1,-1],[1,-1],[-2,-2],[2,-2],[0,-2],[0,-3]].forEach(([a,b])=>fr(fx+a,g+b,1,1,'#2a6a5a'))}
+ if(WINTER)drifts(g+1,yo,gx,SNOWN);else{meadow(g+1,yo,gx,FLOOR);grass(g+1,'#1f4a4a','#3a7a6a',null,gx)}
+ for(let i=Math.floor(gx/18)-1;i<(gx+w)/18+1;i++){if(hsh(i*3.3)<.6)continue;const fx=i*18-gx;[[0,0],[-1,-1],[1,-1],[-2,-2],[2,-2],[0,-2],[0,-3]].forEach(([a,b])=>fr(fx+a,g+b,1,1,WINTER?'#a9bce0':'#2a6a5a'))}
  // rabbits mostly sit and chill, now and then hopping a little left or right; one has a kit that stays near her
  if(!N2R)N2R=[[.12,1,0],[.12,.6,-18],[.52,1,0],[.83,1,0]].map(([b,z,o],k)=>({b,z,o,a:o,c:o,t0:-9,nx:1+k*1.3+Math.random()*2,fc:k%2?-1:1}));
  {const W2=w*1.3,HD=.42;N2R.forEach((R,k)=>{if(k===3||(w<330&&k!==2))return;
@@ -2493,7 +2540,7 @@ function bN2(yo){
   const u=R.t0===-9?1:Math.min(1,(t-R.t0)/HD),e=u*u*(3-2*u),o=R.t0===-9?R.o:R.a+(R.c-R.a)*e,air=R.t0!==-9&&u<1,
    X=wrap(R.b*W2+o-gx*.95,W2)-w*.15;
   crit('rabbit',air?1:0,X,g+3-(air?Math.sin(Math.PI*u)*(R.z>.9?6:4):0),1,R.fc<0,R.z)})}
- for(let i=0;i<10;i++){const ph=hsh(i*9.2);if(Math.sin(t*2.4+ph*30)<.4)continue;const x=wrap(hsh(i*4.4)*w-gx*.5,w),y=yo+h*(.55+hsh(i*2.6)*.2);fr(x-1,y,3,1,mix('#13234c','#5ff2c6',.3));fr(x,y,.5,1,'#b8ffe8')}}
+ if(WINTER)snowfall(yo,G+4);else for(let i=0;i<10;i++){const ph=hsh(i*9.2);if(Math.sin(t*2.4+ph*30)<.4)continue;const x=wrap(hsh(i*4.4)*w-gx*.5,w),y=yo+h*(.55+hsh(i*2.6)*.2);fr(x-1,y,3,1,mix('#13234c','#5ff2c6',.3));fr(x,y,.5,1,'#b8ffe8')}}
 // night animals built like the sheep: overlapping round shapes, one outline around the whole silhouette,
 // light on top and shade underneath, little dot eyes with a shine. Each is painted once per frame into a sprite.
 const CRITC={};
@@ -2753,7 +2800,7 @@ function resize(){
  if(nw===w&&nh===h&&ne===EXT)return;ZOOM=nz; // unchanged: resetting the canvas would blank it for a frame
  w=nw;h=nh;EXT=ne;cv.width=w*2;cv.height=(h+EXT)*2;mainCtx.imageSmoothingEnabled=false;G=Math.round(h*.84);TR.length=0;OCN=null;REEF=null;MDW={};FOREST=null;STAMP={};
  // paint the heavy strips ahead of time, one per pause, so no stage change ever waits on them
- clearTimeout(resize._f);const jobs=[()=>FOREST||buildForest(),()=>MDW.n||buildMeadow(FLOOR),()=>OCN||buildOcean()];let j=0;
+ clearTimeout(resize._f);const jobs=[()=>FOREST||buildForest(),()=>WINTER||MDW.n||buildMeadow(FLOOR),()=>OCN||buildOcean()];let j=0;
  const next=()=>{if(j<jobs.length&&w){withCtx(mainCtx,jobs[j++]);resize._f=setTimeout(next,150)}};resize._f=setTimeout(next,60);
  ovMeasure();draw()} // repaint at once so a resize never shows an empty frame
 const ro=new ResizeObserver(resize);ro.observe(scene);
@@ -2816,7 +2863,7 @@ function draw(){
  const eyes=shown===0&&!tr?((t%4.6)<.13?'half':'open'):lie>0&&lie<1?(lie<.35?'open':lie<.7?'half':'closed'):'closed';
  const gz=idle?am.gz:0;
 
- const TB=turnS('B',idle&&am.face<0?-1:1);drawSheep(ctx,bx,by-TB.hop,{gp:gait.p,ga:idle?gait.a:0,fx:TB.fx,hf:TB.hf,tw:t,skin:skinNow(),graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.53?'none':'drag'});
+ const TB=turnS('B',idle&&am.face<0?-1:1);drawSheep(ctx,bx,by-TB.hop,{gp:gait.p,ga:idle?gait.a:0,fx:TB.fx,hf:TB.hf,tw:t,skin:skinNow(),scarf:WINTER&&skinNow()!=='gunner',snowy:WINTER&&shown<3&&skinNow()!=='gunner',graze:gz,eyes,legs:shown===0&&!tr?'stand':lie>0&&tr.p<.53?'none':'drag'});
  if(shown>=1&&skinNow()!=="gunner"&&!(lie>0&&lie<.75)){const n=Math.min(shown,3); /* the gunner is locked in, not snoozing: no Zzz */for(let i=0;i<n;i++){const ph=(t*.45+i/n)%1;if(ph>.85)continue;const zx=sx+18+i*4+ph*6,zy=y-14-ph*18,zc=shown===4?(ph<.45?'#1d3f7a':ph<.68?'#3f6fb8':'#7aa8e0'):(ph<.45?'#ffffff':ph<.68?'#c8d0f0':'#8a98c8');["ZZZ","..Z",".Z.","ZZZ"].forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='Z')fr(zx+xx,zy+yy,1,1,zc)}))}}
  if(EXT>0){const c=mainCtx,k=extK(),H0=h*2;c.setTransform(1,0,0,1,0,0); // more ground below the landscape: the soil keeps going down behind the answer box
   // copy the bottom strip once into a small scratch canvas (copying the canvas onto itself would snapshot the whole screen every time), then tile it down, every other copy mirrored.
