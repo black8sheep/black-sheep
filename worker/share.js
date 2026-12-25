@@ -46,3 +46,10 @@ export function shareTags(og, s, url) {
     'og:image': `https://sleepblacksheep.org/icons/share-${s.bz ? 'blitz' : 'classic'}-${FILE[st]}.png` };
   return og.replace(/(<meta property="(og:[a-z]+)" content=")[^"]*/g, (m, a, k) => set[k] ? a + set[k] : m);
 }
+
+// a group link, /?g=<8 letters>: its card invites the group to play
+export const isGroup = q => /^[a-z2-9]{8}$/.test((q.get('g') || '').toLowerCase());
+export function groupTags(og, url) {
+  const set = { 'og:title': 'Play Black Sheep with your group', 'og:description': 'Seven psychiatry and neurology prompts, everyone on their own phone, one ranking. Free, with no accounts.', 'og:url': `${url.origin}/?g=${url.searchParams.get('g').toLowerCase()}`, 'og:image': 'https://sleepblacksheep.org/icons/share-groups.png' };
+  return og.replace(/(<meta property="(og:[a-z]+)" content=")[^"]*/g, (m, a, k) => set[k] ? a + set[k] : m);
+}

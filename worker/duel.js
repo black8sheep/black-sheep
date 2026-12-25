@@ -4,7 +4,8 @@
 // GET  /api/duel/<night>/<c or b>/<key>  -> { p: [{ i, n, r }] }, newest first
 // POST the same path { i, n, r }         -> the first result of each player stands; only the name can change
 export const DUEL = /^\/api\/duel\/(\d{4}-\d\d-\d\d)\/([cb])\/([a-z0-9]{1,8})$/;
-const KEEP = 60 * 24 * 3600 * 1000, MOST = 40, MAXBODY = 4000;
+// a group round (/?g= in the game) keeps its ranking here too, under a key of exactly 8 letters, which a scrambled ID never has: room for a whole class
+const KEEP = 60 * 24 * 3600 * 1000, MOST = 40, CLASS = 200, MAXBODY = 4000;
 const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const clean = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
@@ -13,7 +14,7 @@ const clean = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slic
 const okRows = (r, kind) => Array.isArray(r) && r.length === 7 && r.every(a => Array.isArray(a) && (kind === 'c' ? a.length === 2 && int(a[0], -1, 59) && int(a[1], 0, 100) : a.length >= 1 && a.length <= 61 && int(a[0], 0, 6000) && a.slice(1).every(k => int(k, 0, 59))));
 
 export async function duelStore(storage, path, req) {
-  const [, , kind] = path.match(DUEL);
+  const [, , kind, key] = path.match(DUEL);
   if (req.method === 'POST') {
     const t = await req.text(); if (t.length > MAXBODY) return json({ error: 'too long' }, 400);
     let b; try { b = JSON.parse(t); } catch (e) { return json({ error: 'bad body' }, 400); }
@@ -21,7 +22,7 @@ export async function duelStore(storage, path, req) {
     if (!/^[a-z0-9]{1,8}$/.test(i) || !okRows(r, kind)) return json({ error: 'bad result' }, 400);
     const p = (await storage.get('duel')) || [], old = p.find(x => x.i === i);
     if (old) { if (!n || n === old.n) return json({ ok: 1 }); old.n = n; }
-    else { if (p.length >= MOST) return json({ error: 'full' }, 400); if (!p.length) await storage.setAlarm(Date.now() + KEEP); p.unshift({ i, n, r }); }
+    else { if (p.length >= (key.length === 8 ? CLASS : MOST)) return json({ error: 'full' }, 400); if (!p.length) await storage.setAlarm(Date.now() + KEEP); p.unshift({ i, n, r }); }
     await storage.put('duel', p);
     return json({ ok: 1 });
   }

@@ -17,6 +17,8 @@ const QUEUE = [
   [CN, 'parinaud-syndrome', 'Parinaud syndrome has four classic eye findings. How many can you name?', ['MedSky', 'NeuroSky'], 'Parinaud syndrome', 'The four classic findings and a teaching pearl.'],
   [BS, 'causes-of-a-unilateral-dilated-pupil-mydriasis-in-one-eye', "One dilated pupil. Name a cause that isn't a third nerve palsy. Two on our list are plants.", ['MedSky', 'NeuroSky'], 'Causes of a unilateral dilated pupil', '16 accepted answers and a teaching pearl.'],
   [BS, 'psychiatric-or-medical-causes-of-catatonia', "Name a cause of catatonia that isn't schizophrenia or a mood disorder. Our list has 12.", ['MedSky', 'PsychSky'], 'Causes of catatonia', '15 accepted answers and a teaching pearl.'],
+  [BS, '/groups', 'Small group coming up? Everyone gets the same seven psychiatry and neurology prompts on their own phone, then one shared ranking. Free, with no accounts.', ['MedSky', 'MedEd', 'MedEdSky'], 'Play with your group', 'How to play one round with a class, team or call room.', 'share-groups'],
+  [CN, '/groups', 'A warm-up for small group or morning report: five medical constellations, everyone on their own phone, one shared ranking. Free, with no accounts.', ['MedSky', 'MedEd', 'MedEdSky'], 'Play with your group', 'How to play one round with a class, team or call room.', 'share-groups'],
 ];
 // never made into a quiz post
 const SKIP = /suicid|self-harm|violen|abus|neglect|brain death|overdose|anorexia|bulimia|purging|assault|stillbirth|miscarriage/i;
@@ -55,15 +57,27 @@ async function fromStars(night, used) {
   return best && [CN, best.s, `From ${best.d === night ? 'last night' : 'a past night'}: ${best.name}. It has ${best.n} classic features. How many can you name?`, ['MedSky', 'MedEd'], best.name, `The ${best.n} classic features and a teaching pearl.`];
 }
 
+// a page's address on its site: a past prompt's own part of the address, or a whole path
+const at = s => (s[0] === '/' ? s : '/learn/' + s);
+
 export async function choose(site, day, links, game) {
-  const used = s => links.some(u => u.includes('/learn/' + s + '?') || u.endsWith('/learn/' + s)), night = dayBefore(day);
-  return QUEUE.find(x => x[0] === site && !used(x[1])) || (site === CN ? fromStars(night, used) : fromSheep(night, used, game));
+  const used = s => links.some(u => u.includes(at(s) + '?') || u.endsWith(at(s))), night = dayBefore(day);
+  return QUEUE.find(x => x[0] === site && !links.some(u => u.startsWith(x[0] + at(x[1])))) || (site === CN ? fromStars(night, used) : fromSheep(night, used, game));
 }
-export function record([site, slug, text, tags, title, about], thumb, now) {
+// the hashtags students, residents and educators follow, after the post's own topic; as many as fit in Bluesky's 300 characters
+const PLUS = { PsychSky: ['Psychiatry'], NeuroSky: ['Neurology'] }, ALL = ['MedEd', 'MedStudent', 'USMLE', 'MedSchool', 'DailyGame'];
+function withTags(text, own) {
+  const out = [];
+  for (const t of new Set([...own, ...own.flatMap(x => PLUS[x] || []), ...ALL])) if ([...`${text}\n\n${[...out, t].map(x => '#' + x).join(' ')}`].length <= 300) out.push(t);
+  return out;
+}
+
+export function record([site, slug, text, own, title, about], thumb, now) {
+  const tags = withTags(text, own);
   const body = `${text}\n\n${tags.map(t => '#' + t).join(' ')}`, bytes = s => new TextEncoder().encode(s).length;
   return { $type: 'app.bsky.feed.post', text: body, createdAt: new Date(now).toISOString(), langs: ['en'],
-    facets: tags.map(t => { const i = bytes(body.slice(0, body.lastIndexOf('#' + t))); return { index: { byteStart: i, byteEnd: i + bytes('#' + t) }, features: [{ $type: 'app.bsky.richtext.facet#tag', tag: t }] }; }),
-    embed: { $type: 'app.bsky.embed.external', external: { uri: `${site}/learn/${slug}?ref=bsky`, title: `${title} | ${site === CN ? 'Constellation' : 'Black Sheep'}`, description: about, ...(thumb ? { thumb } : {}) } } };
+    facets: tags.map((t, k) => { const i = bytes(`${text}\n\n${tags.slice(0, k).map(x => '#' + x + ' ').join('')}`); return { index: { byteStart: i, byteEnd: i + bytes('#' + t) }, features: [{ $type: 'app.bsky.richtext.facet#tag', tag: t }] }; }),
+    embed: { $type: 'app.bsky.embed.external', external: { uri: `${site}${at(slug)}?ref=bsky`, title: `${title} | ${site === CN ? 'Constellation' : 'Black Sheep'}`, description: about, ...(thumb ? { thumb } : {}) } } };
 }
 
 // game: { pick(night) }, handed over by index.js
@@ -85,12 +99,12 @@ export async function blueskyCron(env, now, game) {
   if (!c) return 'nothing to post';
   let thumb = null;
   try {
-    const img = c[0] === BS ? await env.ASSETS.fetch(new Request(BS + '/icons/share-1200x630.png')) : await fetch(CN + '/icons/share-1200x630.png');
+    const pic = `${c[0]}/icons/${c[6] || 'share-card'}.png`, img = c[0] === BS ? await env.ASSETS.fetch(new Request(pic)) : await fetch(pic);
     if (img.ok) thumb = (await call('com.atproto.repo.uploadBlob', { body: await img.arrayBuffer(), type: 'image/png' })).blob;
   } catch (e) { console.log('bluesky picture', String(e)); } // the post still goes out, without the picture
   await call('com.atproto.repo.createRecord', { body: { repo: me.did, collection: 'app.bsky.feed.post', rkey: key, record: record(c, thumb, now) } });
-  // Bluesky asks accounts that post by themselves to say so: add its "bot" label to the profile once
+  // no "bot" label on the profile (Bluesky recommends one but doesn't require it): take off the one added on the first day
   const p = await call('com.atproto.repo.getRecord', { get: { repo: me.did, collection: 'app.bsky.actor.profile', rkey: 'self' } }), had = p.value.labels?.values || [];
-  if (!had.some(l => l.val === 'bot')) await call('com.atproto.repo.putRecord', { body: { repo: me.did, collection: 'app.bsky.actor.profile', rkey: 'self', swapRecord: p.cid, record: { ...p.value, labels: { $type: 'com.atproto.label.defs#selfLabels', values: [...had, { val: 'bot' }] } } } });
+  if (had.some(l => l.val === 'bot')) await call('com.atproto.repo.putRecord', { body: { repo: me.did, collection: 'app.bsky.actor.profile', rkey: 'self', swapRecord: p.cid, record: { ...p.value, labels: { $type: 'com.atproto.label.defs#selfLabels', values: had.filter(l => l.val !== 'bot') } } } });
   return 'posted ' + c[1];
 }

@@ -16,7 +16,7 @@
 <meta property="og:description" content="A daily neurology and psychiatry trivia game. Rarer answers send a black sheep deeper into sleep.">
 <link rel="canonical" href="https://sleepblacksheep.org/">
 <meta property="og:url" content="https://sleepblacksheep.org/">
-<meta property="og:image" content="https://sleepblacksheep.org/icons/share-1200x630.png">
+<meta property="og:image" content="https://sleepblacksheep.org/icons/share-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -259,8 +259,8 @@ button.st-c:hover i,button.st-c:focus-visible i{opacity:1;background:#fff0b0}
 .set-m{margin:0!important;padding:0 0 10px;font:400 14px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:var(--mint)!important}.set-m:empty{display:none}.set-g{border-top:2px solid var(--edge);padding-top:16px;text-align:center}.set-g p{margin:0 0 12px!important;font:400 15px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:var(--ink)!important}.set-g .st-msg:empty{display:none}.set-d{margin:10px 0 0!important;text-align:center}.set-d button{font-size:14px!important}.set-x .rem{margin:0;padding:14px 0;border-top:2px solid var(--edge)}
 .sw{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:46px;height:26px;min-height:0;margin:0;padding:0;border:0;cursor:pointer;background:var(--track);box-shadow:none;border-radius:0}.sw::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;transition:left .15s;background:var(--mute)}.sw:checked{background:var(--mint)}.sw:checked::after{left:24px;background:var(--deep)}.sw:disabled{opacity:.5;cursor:default}.sw:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .set-r select{padding:0 8px;background:var(--track);color:var(--ink);border:0;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;border-radius:0}.setbox #setH{margin:0 0 8px;text-align:center}.setbox>.row{justify-content:center;margin-top:18px}
-@media(max-height:740px){.menubox:has(#rankB:not([hidden])) .mrow{padding-top:8px;padding-bottom:8px;margin-bottom:11px}.menubox:has(#rankB:not([hidden])) .mt small{margin-top:2px}}
-@media(max-height:600px){.menubox .mt small{display:none}.menubox .mrow{margin-bottom:12px}}
+@media(max-height:740px){.howbox.menubox{padding-top:14px;padding-bottom:12px}#menu .mrow{padding-top:8px;padding-bottom:8px;margin-bottom:10px}#menu .mt small{margin-top:2px}}
+@media(max-height:600px){.menubox .mt small{display:none}.howbox.menubox .h3{margin-bottom:8px}}
 .rem{margin:0 0 12px;padding:10px 0 0;border-top:2px solid var(--edge)}.rem-r{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.rem-c{display:flex;align-items:center;gap:8px;font:400 15px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);cursor:pointer}.rem-c input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:40px;height:22px;min-height:0;margin:0;padding:0;font:0/0 a;background:var(--track);box-shadow:none;cursor:pointer}.rem-c input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;background:var(--mute);transition:left .15s}.rem-c input:checked{background:var(--mint)}.rem-c input:checked::after{left:21px;background:var(--deep)}.rem-c input:focus{outline:none;box-shadow:none}.rem-c input:focus-visible{box-shadow:0 0 0 2px var(--gold)}.rem-c input:disabled{opacity:.6}
 .rem select{min-height:36px;padding:0 8px;background:var(--track);color:var(--ink);border:0;box-shadow:inset 0 0 0 2px var(--edge);font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;border-radius:0}.rem .rem-f,.rem:not(.sharecard)>p{margin:8px 0 0!important;font-size:13px!important;color:var(--mute)!important}.rem .st-msg{color:var(--mint)!important}
 #cbRem .rem{margin:10px auto 0;max-width:360px}.cb-p{margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap;gap:0 20px}.cb-p .howlink{margin:6px 0 0!important}
@@ -391,7 +391,7 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 @media(max-width:360px){.intro .row .v1btn{padding:0 9px;font-size:16px;letter-spacing:.03em}.intro .row .play{padding:0 8px}}
 .intro .row .v1btn{box-shadow:0 0 0 4px #b8577f,0 4px 0 4px var(--shadow)}
 .v1btn:hover{background:#f6a8cb}
-.v1btn span{font-size:.85em}
+.v1btn span{font-size:1.75em;line-height:.6}
 @media(max-width:420px){.intro .row .play{font-size:17px;letter-spacing:.03em;padding:0 10px;gap:.4em}.intro .row .v1btn{font-size:17px;padding:0 12px}}
 .play .pm{width:.95em;height:.95em;flex:none}.play .ps{width:.5em;height:.5em;flex:none;margin-top:-.7em;animation:twinkle 1.6s steps(2) infinite}
 @keyframes twinkle{50%{opacity:.25}}
@@ -642,6 +642,7 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 html body .intro.open .sndtip .homesnd,.menub{display:inline-flex!important;align-items:center;gap:8px;min-height:38px!important;margin:0!important;padding:0 14px!important;background:rgba(10,16,28,.62)!important;box-shadow:none!important;border:0;border-radius:10px;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif!important;letter-spacing:.06em;color:#fff!important;text-shadow:none;cursor:pointer;pointer-events:auto}
 .menub{position:fixed;z-index:3;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px));right:max(16px,calc(env(safe-area-inset-right,0px) + 12px))}.menub svg{width:15px;height:12px}.menub:hover{background:rgba(10,16,28,.82)!important}
 .menubox{width:min(440px,100%)}.menubox .h3{text-align:center;margin:0 0 14px}
+.grpbox{width:min(440px,100%);text-align:center}.howbox .grpl{margin:0 0 14px;padding:14px 10px;background:var(--deep);box-shadow:inset 0 0 0 2px #8fd17c;color:#fff!important;font-weight:700;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}.grpb{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 4px}.grpb button{width:100%;margin:0;min-height:54px;padding:0 8px;font:600 18px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em}.howbox .grps{margin:16px 0 0;font-size:15px!important}.howbox .grps .howlink{display:inline!important;margin:0!important;padding:0;min-height:0!important;width:auto;font:inherit!important;letter-spacing:inherit}.grpbox .vsmsg{margin:12px 0 0;min-height:0}.grpbox .vsmsg:empty{display:none}.grpbox .row:last-child{margin-top:16px}.gin{text-align:center}.gin input{display:block;box-sizing:border-box;width:min(280px,100%);min-height:46px;margin:10px auto 0;text-align:center;font:700 17px/1 "Atkinson Hyperlegible",system-ui,sans-serif}.gin .vsmsg:empty,.gin [hidden]{display:none!important}.intro.open .gin .howlink{margin:6px auto 0!important;width:auto;display:block}
 .menubox{outline:none}.menubox .mrow{--c:#a893e8;--t:#ddd2ff;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;margin:0 0 14px;padding:12px 14px;text-align:left;text-decoration:none;letter-spacing:0;background:var(--deep);box-shadow:inset 0 0 0 3px var(--c),0 5px 0 var(--shadow);border-radius:10px;color:#fff;cursor:pointer}
 .menubox .c2{--c:#86c5be;--t:#c8f0e9}.menubox .c3{--c:#7fc0f0;--t:#cfeaff}.menubox .c4{--c:#f0c674;--t:#ffe2a6}.menubox .c5{--c:#f28fbd;--t:#ffd3e6}.menubox .c6{--c:#f0a070;--t:#ffd9c2}.menubox .mrow[hidden]{display:none}.rkbox{width:min(480px,100%)}.rkbox .flock{margin:0;padding:0;border:0}.rkbox .row{justify-content:center;margin-top:18px}.rktabs{display:flex;justify-content:center;gap:8px;margin:0 0 14px}.rktabs button{flex:0 1 130px;min-height:36px;margin:0;padding:0 10px;background:none;box-shadow:inset 0 0 0 2px var(--edge);border-radius:8px;color:var(--mute);font-size:15px}.rktabs button:active{transform:none}.rktabs [aria-pressed=true]{background:rgba(240,198,116,.14);box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}.rkbox .fll{max-height:clamp(126px,calc(100svh - 480px),232px)}.rktabs~div .fll{max-height:clamp(84px,calc(100svh - 530px),232px)}.howbox.rkbox .flock-t{font:500 18px/1.3 "Pixelify Sans",system-ui,sans-serif!important;letter-spacing:0!important}@media(max-height:600px){.howbox.rkbox{padding-top:14px;padding-bottom:12px}.rkbox .pod{margin-top:22px!important}.rkbox .pod .pd{padding-bottom:4px}.rkbox .row{margin-top:10px}}.menubox .mrow:hover{background:#22304f}.menubox .mrow:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px var(--c),0 1px 0 var(--shadow)}
 .mrow svg{flex:none;width:30px;height:28px;color:var(--c)}.mt{flex:1;min-width:0}.mt b{display:block;font:600 19px/1.15 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.03em;color:var(--t)}.mt small{display:block;margin-top:5px;font:400 15px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:#fff}.mrow i{flex:none;font:normal 22px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--c)}
@@ -650,7 +651,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
 .list{clear:both;width:100%;box-sizing:border-box}
 .modebox{outline:none}.modebox .h3{text-align:center;margin-bottom:16px}
 .pickc{--c:#f0c674;--t:#ffe2a6;display:block;width:100%;margin:0 0 14px;padding:17px 16px 18px;text-align:left;letter-spacing:0;background:var(--deep);box-shadow:inset 0 0 0 3px var(--c);color:#fff}
-.pickc.bz{--c:#7fc0f0;--t:#cfeaff}.pickc:hover{background:#22304f}.pickc:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px var(--c)}
+.pickc.bz{--c:#7fc0f0;--t:#cfeaff}.pickc.gp{--c:#8fd17c;--t:#d3f5c8}.pickc[hidden]{display:none}.pickc:hover{background:#22304f}.pickc:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px var(--c)}
 .pickc b{display:flex;align-items:center;gap:.4em;margin-bottom:9px;font:600 26px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em;color:var(--t)}.pickc svg{height:.9em;width:auto}
 .pickc span{display:block;font:400 17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
 .bzgot{margin-top:9px;height:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 17px/22px "Pixelify Sans",system-ui,sans-serif;color:#c9d5ea;text-align:center}.bzgot b{color:var(--gold);font-weight:500}.bzgot.new{color:#fff;animation:bzin .2s ease-out}.bzgot.new b{color:var(--c)}@keyframes bzin{from{opacity:0;transform:translateY(7px)}}.bzbig{font-size:36px!important;color:var(--gold)!important}
@@ -734,6 +735,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p class="h3" id="modeH">HOW WILL YOU PLAY?</p>
   <button class="pickc" id="mC"><b><svg viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg>CLASSIC</b><span>One answer per prompt. The rarer it is, the more it scores.</span></button>
   <button class="pickc bz" id="mB"><b><svg viewBox="0 0 7 10" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h2v1H4zM3 1h3v1H3zM2 2h3v1H2zM1 3h3v1H1zM0 4h6v1H0zM3 5h3v1H3zM2 6h3v1H2zM2 7h2v1H2zM1 8h2v1H1zM1 9h1v1H1z" fill="currentColor"/></svg>BLITZ</b><span>Name all you can. Every right answer adds 5 seconds.</span></button>
+  <button class="pickc gp" id="mG" hidden><b><svg viewBox="0 0 11 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h3v3H4zM1 2h2v2H1zM8 2h2v2H8zM3 4h5v5H3zM0 5h2v4H0zM9 5h2v4H9z" fill="currentColor"/></svg>GROUP</b><span>One link for a class or team, one shared ranking.</span></button>
   <div class="row"><button class="ghost" id="mX">CLOSE</button></div></div></div>
  <div id="howto" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="howbox">
   <p class="h3" id="howH">HOW TO PLAY</p>
@@ -744,6 +746,14 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p>Rare answers change its fleece. The rarest unlock a secret look.</p>
   <p>Every answer is revealed in the morning.</p>
   <div class="row"><button id="howX">GOT IT</button></div></div></div>
+ <div id="grp" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="grpH"><div class="howbox grpbox">
+  <p class="h3" id="grpH">PLAY AS A GROUP</p>
+  <p>Everyone plays the same 7 prompts on their own phone, then sees one ranking.</p>
+  <p class="grpl" id="grpL"></p>
+  <div class="grpb"><button id="grpC">SHARE LINK</button><button class="ghost" id="grpP">PLAY NOW</button></div>
+  <p class="vsmsg" id="grpM" aria-live="polite"></p>
+  <p class="grps">This link works every night. <button class="howlink" id="grpN">Get a new one</button></p>
+  <div class="row"><button class="ghost" id="grpX">CLOSE</button></div></div></div>
  <div id="stats" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="statsH"><div class="howbox statbox">
    <p class="h3" id="statsH">SLEEP LOG</p>
    <div class="statbody" id="statBody"></div>
@@ -781,8 +791,8 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p>Links to other sites, such as Constellation and Buy Me a Coffee, are there for convenience, and those sites' own terms apply. Tips are voluntary and unlock nothing.</p>
   <p class="tlab">Privacy</p>
   <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics.</p>
-  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
-  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to rank that night's players and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name, score, answers and a scrambled ID made for that one night in the link itself, so anyone you send it to can see them. A shared result's link carries your score, your answers and a scrambled ID made for that one night, but no name. When you finish a friend's challenge, your score and answers, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it, and anyone else who finished the same challenge, can see the ranking. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
+  <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your group link, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
+  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to rank that night's players and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name, score, answers and a scrambled ID made for that one night in the link itself, so anyone you send it to can see them. A shared result's link carries your score, your answers and a scrambled ID made for that one night, but no name. When you finish a friend's challenge, your score and answers, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it, and anyone else who finished the same challenge, can see the ranking. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result. A group link works the same way: when you open one and finish that night, or have already finished it, your name, score, answers and that night's scrambled ID go to the server, and anyone with the link can see them until they are deleted 60 days after the group's first result that night.</p>
   <p><b>If you sign in with Google</b> (optional, from Settings or Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Settings or Sleep log while signed out, and Google's privacy policy covers it. If you turn on Show name publicly, other players can see your player name beside your score in the nightly ranking, here and on Constellation; it is off unless you turn it on, and turning it off hides it everywhere. Otherwise you appear as Anonymous. Your player name is kept with the account so it follows you between devices and games. Delete your account anytime from Settings, which removes it and its stats from the server.</p>
   <p><b>Daily reminder</b> (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
@@ -1013,6 +1023,8 @@ const DONE=!!VS&&VSSAME&&!!VS.me;
 if(DONE&&VS.mode==='match'){VS.back=true;VS.mk=VS.p[1-VS.them].i;VS.bk=VS.them&&!VS.hid?hashId(VS.p[1].i):VS.p[VS.them].i;VS.p=[VS.p[VS.them]];VS.mode='challenge'}
 else if(VS&&!DONE&&VS.me&&VS.mode==='challenge'){VS.p=[{i:ME,n:MYNAME,r:VS.me},VS.p[0]];VS.mode='match'}
 const MINE=!!VS&&/^mine/.test(VS.mode);
+const GRP=(()=>{const g=(new URLSearchParams(location.search).get('g')||'').toLowerCase();return !VS&&!LIVE&&!ARCH&&/^[a-z2-9]{8}$/.test(g)?g:null})(); // a group round: /?g=<8 letters>
+const LOB=!!VS&&!MINE||!!GRP; // the home page as a lobby: someone's link was opened
 // my scrambled ID for this night. A link of my own keeps the ID it was sent with, so friends' results stay together
 const myKey=()=>{const k=MINE?VS.p[0].i:VS&&VS.mk;return k?VS.hid?k:hashId(k):nightId(NIGHT)};
 
@@ -1254,7 +1266,7 @@ function menuOpen(){acctBtn();$('rankB').hidden=myPts()==null&&myPts(true)==null
 function menuClose(){$('menu').hidden=true;$('menuB')?.focus({preventScroll:true})}
 $('menuCN').href=CN_URL;$('menuTip').href=COFFEE_URL;$('menuX').onclick=menuClose;$('pastL').onclick=()=>{menuClose();pastOpen()};
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')menuClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)menuClose()});
-function pastClose(){$('past').hidden=true;const l=$('menuB');if(l)l.focus({preventScroll:true})}
+function pastClose(){$('past').hidden=true;menuOpen()} // every panel opened from the menu goes back to it when closed
 function termsOpen(){$('terms').hidden=false;sfx('blip');$('termsX').focus({preventScroll:true})}
 function termsClose(){$('terms').hidden=true;const l=$('termsL');if(l)l.focus({preventScroll:true})}
 function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preventScroll:true})}
@@ -1264,22 +1276,24 @@ $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.targ
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('terms').hidden)termsClose()});
 addEventListener('keydown',e=>{const b=$('vsStartBox');if(e.key==='Escape'&&b&&!b.hidden)$('vsX').onclick()});
 function intro(){clearInterval(tick);wakeVis();clearOv();document.documentElement.classList.add('home');
- card.innerHTML=`<div class="px main intro open${VS&&!MINE?' live chal':''}"><div class="sky">
+ card.innerHTML=`<div class="px main intro open${LOB?' live chal':''}"><div class="sky">
  <p class="mtitle" aria-label="Black Sheep">BLACK S<svg class="pxH" viewBox="0 0 52 78" aria-hidden="true"><path d="M0 13H6V6H14V33H38V6H46V13H52V77H46V84H38V48H14V84H6V77H0Z" fill="#0a101c" shape-rendering="crispEdges"/><path d="M0 7H6V0H14V27H38V0H46V7H52V71H46V78H38V42H14V78H6V71H0Z" fill="currentColor" stroke="rgba(240,198,116,.4)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>EEP</p>
  <p class="q">Don't follow the flock.</p>
- <p class="qn">${VS&&!MINE?(VS.bz?'⚡ Blitz challenge · ':'Challenge · '):''}Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:VS&&!MINE?'short':'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}</p>${vsIntro()}
- ${VS&&!MINE?SNDTIP+'</div><div class="grass">':''}<div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">${SHARE_OK?'SHARE':'COPY'} CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${ARCH?'<div class="archrow"><button class="archlink" id="archL">☾ BACK TO TONIGHT</button></div>':''}${VS?'':SNDTIP}${VS&&!MINE?'':'</div><div class="grass">'} <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
-</div></div>${VS?'<button class="menub" id="homeB">HOME</button>':`<button class="menub" id="menuB" aria-haspopup="dialog"><svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h9v1H0zM0 3h9v1H0zM0 6h9v1H0z" fill="currentColor"/></svg>MENU</button><div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}`;
+ <p class="qn">${GRP?'':LOB?(VS.bz?'⚡ Blitz challenge · ':'Challenge · '):''}Night #${DAYN} · ${new Date(NIGHT+'T12:00').toLocaleDateString(undefined,{weekday:LOB?'short':'long',month:'short',day:'numeric',year:ARCH?'numeric':undefined})}</p>${vsIntro()}
+ ${LOB?SNDTIP+'</div><div class="grass">':''}<div class="row">${VS&&/^mine/.test(VS.mode)?`<button id="vsCopy" class="copybtn">${SHARE_OK?'SHARE':'COPY'} CHALLENGE LINK</button><button class="ghost" id="vsHome">PLAY TODAY</button>`:PLAYBTN+(GRP?`<button id="gShare" class="v1btn">${SHARE_OK?'SHARE LINK':'COPY LINK'}</button>`:VS?'':'<button id="vsStart" class="v1btn" aria-expanded="false" aria-label="Duel: play a friend live"><span aria-hidden="true">⚔</span>DUEL</button>')}</div>${ARCH?'<div class="archrow"><button class="archlink" id="archL">☾ BACK TO TONIGHT</button></div>':''}${VS||GRP?'':SNDTIP}${LOB?'':'</div><div class="grass">'} <div class="introlinks"><button class="howlink" id="how">How to play</button><button class="howlink" id="termsL">Terms &amp; privacy</button></div>
+</div></div>${VS||GRP?'<button class="menub" id="homeB">HOME</button>':`<button class="menub" id="menuB" aria-haspopup="dialog"><svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h9v1H0zM0 3h9v1H0zM0 6h9v1H0z" fill="currentColor"/></svg>MENU</button><div class="vsstart livepop" id="vsStartBox" hidden role="dialog" aria-modal="true" aria-label="Play a friend live"><div class="livebox">${vsBox('live')}<div class="row"><button class="ghost" id="vsX">NOT NOW</button></div></div></div>`}`;
  if($('homeB'))$('homeB').onclick=()=>location.href=location.pathname;$('how').onclick=howOpen;$('termsL').onclick=termsOpen;if($('sndL'))$('sndL').onclick=sndToggle;sndBtn();acctBtn();if($('menuB'))$('menuB').onclick=menuOpen;if($('archL'))$('archL').onclick=()=>location.href=location.pathname;requestAnimationFrame(fitIntro);vsSheep();if(!window.termsAuto&&/^\/(privacy|terms)\/?$/.test(location.pathname)){window.termsAuto=1;termsOpen()}
+ if(GRP){grpLobby(classic);return}
  if(!VS){const bx=$('vsStartBox'),set=o=>{bx.hidden=!o;$('vsStart').setAttribute('aria-expanded',o)};
   $('vsStart').onclick=()=>pickMode('duel');$('vsX').onclick=()=>{set(false);$('vsStart').focus({preventScroll:true})};
   bx.addEventListener('click',e=>{if(e.target===bx)$('vsX').onclick()});vsWire('live')} // no auto-focus: the phone keyboard only opens if they tap the name box
  if(VS&&/^mine/.test(VS.mode)){$('vsCopy').onclick=()=>vsShare(VS.mode==='mineinv'?`Duel me on Black Sheep #${DAYN} 🐑`:dareText(DAYN,resOf(VS.p[0],true),VS.bz),location.href,$('vsCopy'),$('vsMsg'));$('vsHome').onclick=()=>location.href=location.pathname;return}
- $('play').onclick=()=>VS?(VS.bz?blitz():classic()):pickMode();$('play').focus({preventScroll:true})}
+ if(!VS&&!window.grpAuto&&new URLSearchParams(location.search).has('group')){window.grpAuto=1;history.replaceState(null,'','/');grpOpen()}
+ $('play').onclick=()=>VS?(VS.bz?blitz():classic()):pickMode();if($('grp').hidden)$('play').focus({preventScroll:true})}
 const classic=()=>{card.innerHTML='';S.phase='ask';sfx('blip');ask()};
 // Start the Night opens a small window with the two ways to play; the home page stays as it is behind it
 let PICK='solo'; // what the window is choosing for: a night of your own, or a duel
-const pickMode=(f='solo')=>{PICK=f;$('modeH').textContent=f==='duel'?'HOW WILL YOU DUEL?':'HOW WILL YOU PLAY?';$('mode').hidden=false;sfx('blip');$('mode').querySelector('.howbox').focus({preventScroll:true})},pickClose=()=>{$('mode').hidden=true;$(PICK==='duel'?'vsStart':'play')?.focus({preventScroll:true})};
+const pickMode=(f='solo')=>{PICK=f;$('modeH').textContent=f==='duel'?'HOW WILL YOU DUEL?':'HOW WILL YOU PLAY?';$('mG').hidden=f!=='duel';$('mode').hidden=false;sfx('blip');$('mode').querySelector('.howbox').focus({preventScroll:true})},pickClose=()=>{$('mode').hidden=true;$(PICK==='duel'?'vsStart':'play')?.focus({preventScroll:true})};
 const picked=b=>{$('mode').hidden=true;PICK==='duel'?duelOpen(b):b?blitz():classic()};$('mC').onclick=()=>picked(false);$('mB').onclick=()=>picked(true);
 // the duel window, for the mode just picked
 let DUELB=false;function duelOpen(b){DUELB=b;const x=$('vsStartBox');x.querySelector('.vsbox-h').textContent=b?'⚡ Live Blitz duel':'⚔ Live duel';x.querySelector('.vsbox-s').textContent=b?'Send a friend the link. Same 7 prompts, same time. Name all you can; most points wins.':VSBOX.live[1];x.hidden=false;$('vsStart').setAttribute('aria-expanded',true);sfx('blip')}$('mX').onclick=pickClose;
@@ -1312,7 +1326,7 @@ const MAXPTS=700;
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('bs-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('bs-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
-const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||(VS?VS.s?'share':'duel':'direct');gset('ref',v)}return v})();
+const REF=(()=>{const q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20);let v=gget('ref');if(v===null){v=q||(VS?VS.s?'share':'duel':GRP?'group':'direct');gset('ref',v)}return v})();
 // your own devices: open the site once with ?me=1 and this browser's plays stop counting toward the nightly numbers (?me=0 undoes it)
 const SELF=(()=>{const q=new URLSearchParams(location.search).get('me');if(q==='1'||q==='0')gset('me',q);return gget('me')==='1'})();
 const dayBefore=d=>shiftDay(d,-1);
@@ -1537,7 +1551,7 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
-function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
+function statsClose(){$('stats').hidden=true;menuOpen()}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
 const FLOCKH='<div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><div class="pod" id="flP"></div><ol class="fll" id="flL" tabindex="0" aria-label="Ranking from 4th place" hidden></ol><p class="flock-cap" id="flS"></p></div>';
 let FLOCKW,FLOCKR=null,MYRANK=''; // what this night's saved total was before this page's results; draws the ranking again; my place, for the challenge text
@@ -1569,7 +1583,7 @@ async function flock(tot,root,view,bz){const at0=q=>root.querySelector(q);if(!at
 function rankOpen(bz=myPts()==null){const b=$('rkB'),two=myPts()!=null&&myPts(true)!=null,f=document.createElement('div');f.innerHTML=FLOCKH;b.innerHTML=two?`<div class="rktabs">${['CLASSIC','BLITZ'].map((t,i)=>`<button aria-pressed="${bz===!!i}">${t}</button>`).join('')}</div>`:'';b.append(f);
  b.querySelectorAll('.rktabs button').forEach((x,i)=>x.onclick=()=>{rankOpen(!!i);b.querySelectorAll('.rktabs button')[i].focus({preventScroll:true})});sfx('blip');if($('rk').hidden){$('rk').hidden=false;$('rkX').focus({preventScroll:true})}
  flock(myPts(bz),f,()=>{f.innerHTML='<p class="revmsg">Couldn\'t load the ranking. Check your connection and try again.</p>'},bz)}
-function rankClose(){$('rk').hidden=true;$('rkB').innerHTML='';menuOpen()}
+function rankClose(){$('rk').hidden=true;$('rkB').innerHTML='';if(!GRP)menuOpen()}
 $('rankB').onclick=()=>{menuClose();rankOpen()};$('rkX').onclick=rankClose;$('rk').addEventListener('click',e=>{if(e.target.id==='rk')rankClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rk').hidden)rankClose()});
 // my place on an earlier night, for a challenge sent from the Sleep log
 async function nightRank(d,s){try{const r=await fetch('/api/scores/'+d),h=r.ok&&(await r.json()).h;if(!Array.isArray(h)||!h.some(Boolean))return '';return rankLine(h.reduce((t,c,i)=>i>s?t+c:t,1),h.reduce((a,b)=>a+b,0)+(h[s]?0:1))}catch(e){return ''}}
@@ -1685,7 +1699,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  clearOv();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(!SOLO||LIVE?'DUEL RESULT':'YOUR NIGHT')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  const mine=ch?{n:MYNAME,res:resOf(meP(),true),me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null;
- const side=LIVE?'':ch?(VS.back?'':vsBox('back')):SOLO?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
+ const side=LIVE?'':GRP?grpBox():ch?(VS.back?'':vsBox('back')):SOLO?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
  card.innerHTML=`<div class="endwrap wide">${LIVE?'<div id="liveVs"></div>':ch||SOLO?`<div id="rivals">${ch?vsCard(mine,them):''}</div>`:''}
  <div class="sharecard two ${c===4?'rem':''}"><div>
   <div class="sc-top"><b>BLACK SHEEP #${day}</b><span>${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
@@ -1696,12 +1710,12 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div></div>
   <div>${FLOCKH}<div class="cb" id="cb"></div></div>
  </div>
- ${side?`<div class="endbox">${side}</div>`:''}<div class="row endhome"><button class="ghost" id="rs">${DONE?'HOME':'WAKE UP'}</button></div></div>
+ ${side?`<div class="endbox">${side}</div>`:''}<div class="row endhome"><button class="ghost" id="rs">${DONE||GRP?'HOME':'WAKE UP'}</button></div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${rvList(S.res)}</div>${ENDLINKS}`;
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  rvWire(card,S.res);saveAns();
- drawHyp($('scH'));MYRANK='';flock(tot,card);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(!side?'':ch?'back':SOLO?'new':'reply',mine,them);if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
- $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
+ drawHyp($('scH'));MYRANK='';flock(tot,card);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(!side||GRP?'':ch?'back':SOLO?'new':'reply',mine,them);if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();else if(GRP)grpEnd();
+ $('rs').onclick=()=>VS||LIVE||GRP?location.href=location.pathname:restart()}
 /* ---------- Blitz: the same 7 prompts and 25 seconds, but every answer counts and adds 5 seconds. S.bz marks a Blitz night; S.got holds the
    answers found on the prompt in play; each finished prompt goes into S.res as {bz, ks: answers found, p: their points, k/pct/g: the rarest} ---------- */
 const bzPts=(p,ks)=>ks.reduce((t,k)=>t+pts(p.a[k][1]),0),plu=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
@@ -1790,7 +1804,7 @@ function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.f
  const ent=(x,j,cls,html)=>{const tap=me&&!x.me&&!flat;return `<${tap?'button':'div'} class="${cls}${x.me?' me':''}"${tap?` data-j="${j}" aria-expanded="false"`:''}>${html}</${tap?'button':'div'}>`},score=x=>x.t;
  const pod=podRow(s,(x,j)=>ent(x,j,'pd p'+x.rank,`${podArt(x)}<b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`));
  const rows=s.slice(3).map((x,i)=>{const far=long&&i+3>=RANKTOP;return ent(x,i+3,'rk'+(far?x.me?' far':' xt':''),`<span class="rkn">${x.rank}</span><b class="rkw">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
- return `<div class="rank" role="group" aria-label="Group ranking"><div class="sc-top"><b>${bz?'⚡ BLITZ':'NIGHT'} #${night} RANKING</b><span>${n} players</span></div>
+ return `<div class="rank" role="group" aria-label="Group ranking"><div class="sc-top"><b>${bz?'⚡ BLITZ':'NIGHT'} #${night} RANKING</b><span>${plu(n,'player')}</span></div>
  <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod">${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="howlink rkall">Show all ${n}</button>`:''}</div>`}
 function rankWire(root,s){const A=s.find(x=>x.me),box=root.querySelector('.rank'),all=box.querySelector('.rkall');if(all)all.onclick=()=>{sfx('blip');box.classList.add('all')};
  box.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{sfx('blip');const was=b.getAttribute('aria-expanded')==='true',old=box.querySelector('.rkd');if(old)old.remove();
@@ -1807,8 +1821,48 @@ async function rivals(){const ch=VS&&/^(challenge|match)$/.test(VS.mode),fin=S.p
  if(s.length>2){el.innerHTML=rankHtml(s);rankWire(el,s);vsSheep()}else if(MINE&&fr.length){el.innerHTML=vsCard(A,Bs[0]);vsPaint(A,Bs[0],el)}else return;
  el.dataset.k=key;const m=$('more');if(m)m.firstChild.textContent=s.length>2?'RANKING':'DUEL RESULT';if(fin&&!S.bz)saveDuels(fr.map(x=>['c'+x.i,x.n,S.res.map(r=>[r.k,r.p]),x.r]))}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rivals()}); // back from sending the link: a friend may have finished
+// ---------- group round: one link, made before anyone plays. /?g=<8 letters> plays tonight's night, and everyone who finishes it is in one
+// ranking. The same link works every night, each night with a ranking of its own (kept like a finished challenge, worker/duel.js) ----------
+let GCODE='';const newCode=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789',b=new Uint8Array(8);crypto.getRandomValues(b);GCODE=[...b].map(x=>A[x%A.length]).join('');gset('grp',GCODE);return GCODE};
+const myGroup=()=>GCODE||(/^[a-z2-9]{8}$/.test(gget('grp')||'')?GCODE=gget('grp'):newCode()),grpURL=c=>`${location.origin}/?g=${c}`;
+function grpShare(c,btn,msg){sfx('blip');const say=t=>{msg.textContent=t},url=grpURL(c),text=`Play Black Sheep with us. Same 7 prompts, one ranking 🐑`,all=`${text}\n${url}`,copied=copyText(all,SHARE_OK);
+ const flash=()=>{const o=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent='LINK COPIED!';setTimeout(()=>btn.textContent=o,2000)};
+ const fallback=()=>copied.then(ok=>{if(ok){flash();say('Paste it to your group.')}else say('Copy this link: '+url)});
+ if(SHARE_OK){navigator.share({title:'Black Sheep',text,url}).then(()=>say('Sent.'),e=>{if(e&&e.name==='AbortError')say('Link copied. Paste it to your group.');else fallback()});return}
+ fallback()}
+// the window with my group's link: from Duel on the home page, or from the group page. Closing it goes back to where it was opened
+let GBACK=null;function grpShow(){$('grpL').textContent=grpURL(myGroup()).replace(/^https?:\/\//,'');$('grpM').textContent=''}
+function grpOpen(back){GBACK=back||null;grpShow();$('grp').hidden=false;sfx('blip');$('grpC').focus({preventScroll:true})}
+function grpClose(){$('grp').hidden=true;if(GBACK)GBACK();else $('menuB')?.focus({preventScroll:true})}
+$('grpC').textContent=SHARE_OK?'SHARE LINK':'COPY LINK';$('grpC').onclick=()=>grpShare(myGroup(),$('grpC'),$('grpM'));$('grpP').onclick=()=>location.href='/?g='+myGroup();$('grpN').onclick=()=>{sfx('blip');newCode();grpShow();$('grpM').textContent='New link ready. The old one still works.'};
+$('grpX').onclick=grpClose;$('grp').addEventListener('click',e=>{if(e.target.id==='grp')grpClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('grp').hidden)grpClose()});
+$('mG').onclick=()=>{$('mode').hidden=true;grpOpen(()=>pickMode('duel'))};
+// the page a group link opens on
+const grpName=`<input id="vsName" maxlength="16" placeholder="Your name" value="${esc(MYNAME)}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">`;
+const grpIntro=()=>`<div class="vsin gin"><p class="vsin-t">Group round</p><p class="vsin-s">Everyone plays the same 7 prompts, then sees one ranking.</p>${grpName}<p class="vsmsg" id="gMsg" aria-live="polite"></p><button class="howlink" id="gSee" hidden></button></div>`;
+function grpLobby(go){$('gShare').onclick=()=>grpShare(GRP,$('gShare'),$('gMsg'));$('gSee').onclick=()=>{grpBoard();$('rk').hidden=false;sfx('blip');$('rkX').focus({preventScroll:true})};
+ const inp=$('vsName'),start=()=>{const v=cleanName(inp.value);if(!v){$('gMsg').textContent='Add your name for the ranking.';inp.focus();return}if(v!==MYNAME)setName(v);inp.blur();go()};
+ $('play').onclick=start;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();start()}});grpRank()}
+// tonight's own play, already finished before the link was opened, counts for the group too
+const grpMine=()=>{const a=readAns()[NIGHT];return a&&a.h===PH&&Array.isArray(a.r)&&a.r.length===P.length?a.r:null};
+let GPS=[],GTICK=0;const grpAll=()=>{let me=false;const l=GPS.map(x=>{const m=!me&&isMe(x.i,NIGHT);me=me||m;return {i:x.i,n:x.n,r:x.r,res:resOf(x,true),me:m}});if(!me&&S.phase==='end')l.push({n:MYNAME,res:resOf(meP(),true),me:true});return l};
+const grpBoard=()=>{const l=grpAll();$('rkB').innerHTML=l.length?rankHtml(ranked(l),DAYN,true):''};
+async function grpRank(send){if(!GRP)return;const u=`/api/duel/${NIGHT}/c/${GRP}`;let d;
+ try{if(send)await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:nightId(NIGHT),n:MYNAME,r:meP().r.map(linkRow)})});const r=await fetch(u);if(!r.ok)return;d=await r.json()}catch(e){return}
+ if(!Array.isArray(d.p))return;GPS=d.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,8),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).filter(Array.isArray).map(a=>[Number.isInteger(a[0])&&a[0]>=0&&a[0]<60?a[0]:-1,Number.isInteger(a[1])&&a[1]>=0&&a[1]<=100?a[1]:0])})).filter(x=>x.r.length===P.length);
+ const b=$('gSee');if(b){b.hidden=!GPS.length;b.textContent=`See the ranking (${GPS.length} finished)`}
+ if(S.phase!=='end'){if(!$('rk').hidden)grpBoard();return}
+ const el=$('rivals'),key=JSON.stringify(GPS);if(!el||el.dataset.k===key||el.querySelector('.rkd,details[open]'))return;const open=!!el.querySelector('.rank.all');
+ const s=ranked(grpAll()),A=s.find(x=>x.me),fr=s.filter(x=>!x.me);
+ if(s.length>2){el.innerHTML=rankHtml(s);rankWire(el,s);if(open)el.querySelector('.rank').classList.add('all');vsSheep(el)}else if(fr.length){el.innerHTML=vsCard(A,fr[0]);vsPaint(A,fr[0],el)}
+ else el.innerHTML=`<div class="vs"><p class="vs-res">YOU'RE FIRST TO FINISH</p><p class="vs-sub">The ranking fills in here as others finish.</p></div>`;
+ el.dataset.k=key;const m=$('more');if(m&&s.length>2)m.firstChild.textContent='RANKING';if(S.res.length===P.length)saveDuels(fr.slice(0,40).map(x=>['c'+x.i,x.n,S.res.map(r=>[r.k,r.p]),x.r]))}
+// under the ranking: my name in it, and the link again
+const grpBox=()=>`<div class="vsbox"><p class="vsbox-h">Your group</p><p class="vsbox-s">The same link works every night.</p><div class="vsform">${grpName}<button id="gShare" class="vsbtn">${SHARE_OK?'SHARE LINK':'COPY LINK'}</button></div><p class="vsmsg" id="gMsg" aria-live="polite"></p></div>`;
+function grpEnd(){const inp=$('vsName');inp.addEventListener('change',()=>{setName(inp.value);grpRank(true)});$('gShare').onclick=()=>grpShare(GRP,$('gShare'),$('gMsg'));grpRank(true)}
+if(GRP){document.addEventListener('visibilitychange',()=>{if(!document.hidden)grpRank()});setInterval(()=>{if(!document.hidden&&/^(start|end)$/.test(S.phase)&&GTICK++<60)grpRank()},15000)} // fills in as others finish, for 15 minutes
 // my finished night, opened from its link
-function doneView(){S.res=resOf({r:VS.me},true);S.i=S.res.length;S.phase='end';resetScene();meta();if(VS.bz){T=TB;S.bz=true;S.got=[];bzEnd()}else end()}
+function doneView(r=VS.me){S.res=resOf({r},true);S.i=S.res.length;S.phase='end';resetScene();meta();if(VS&&VS.bz){T=TB;S.bz=true;S.got=[];bzEnd()}else end()}
 const meP=()=>({i:myKey(),n:MYNAME,r:S.res.map(r=>r.bz?[r.k,r.p,r.ks]:[r.k,r.p])});
 const duelLink=pl=>`${SITE}/?c=${packD(pl)}`; // names inside, ids scrambled for the night
 // rebuild a player's night from the link's [answer, points] pairs; when the prompts have changed since, keep their points and guess the rarity back from them
@@ -1860,7 +1914,7 @@ const CRX=[14.5,-10],EAR=[7.75,-8.25];
 // a challenge opens like the live duel's lobby: my sheep against my rival, the surgeon
 function vsFace(mine,theirs,msg){const who=esc(VS.p[0].n||'Friend'),slot=(me,st)=>`<div class="vs-p lb ${me?'me':'them rdy'}"><span class="vs-sh" data-skin="plain" data-f="${me?0:1}"${me?'':' data-cap="1"'}></span><b class="vs-n">${me?'You':who}</b><span class="lb-st">${st}</span></div>`;
  return `<div class="vs-head lb-head">${slot(true,mine)}<span class="vs-mid">VS</span>${slot(false,theirs)}</div><p class="lb-msg">${msg}</p>`}
-function vsIntro(){if(!VS)return '';
+function vsIntro(){if(GRP)return grpIntro();if(!VS)return '';
  if(VS.mode==='mineinv')return `<div class="vsin"><p class="vsin-t">This is your duel invite</p><p class="vsin-s">Send it to a friend. They play first and send their night back to you; you play it next and you both see who slept deeper.</p><p class="vsmsg" id="vsMsg" aria-live="polite"></p></div>`;
  const w=esc(VS.p[0].n||'A friend'),same=`Same 7 prompts${VS.bz?', +5 seconds per answer':''}`;
  if(VS.mode==='invite')return vsFace('you go first','plays next',`${w} invited you to a duel. Play, then send your night back.`);
@@ -2924,7 +2978,7 @@ const WHO=(async()=>{const ch=!!VS&&VS.mode==='challenge'&&!VS.back;if(!TOK()||!
  if(S.phase==='start'||S.phase==='end')location.reload();return true})();
 // signed in with a finished night: wait a moment for that answer, so I am never shown, or saved, as my own opponent
 const whenKnown=f=>TOK()&&VS.mode==='challenge'&&!VS.back?Promise.race([WHO,new Promise(r=>setTimeout(r,2500))]).then(me=>{if(me!==true)f()}):f();
-function start(){resize();meta();LIVE?liveInit():DONE?whenKnown(doneView):VS&&VS.mode==='match'?matchView():S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}
+function start(){resize();meta();LIVE?liveInit():DONE?whenKnown(doneView):GRP&&S.phase!=='end'&&grpMine()?doneView(grpMine()):VS&&VS.mode==='match'?matchView():S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}
  // the results page's reading font loads in the background during the night, so the results never wait on it or reflow when it arrives
  setTimeout(()=>{try{document.fonts.load('400 16px "Atkinson Hyperlegible"');document.fonts.load('700 16px "Atkinson Hyperlegible"')}catch(e){}},3000)}
 start();
