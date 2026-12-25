@@ -1,7 +1,7 @@
 // Optional accounts, for players who want their stats on every device and browser.
 // Sign-in is Google only for now: the page gets a Google ID token, this script checks its signature and claims,
 // and hands back a session token of our own. One Durable Object ("accounts") holds every account:
-//   u:<google sub>               -> { e: email, n: first name, made, seen, pr: public tag, only while the player shows their name }
+//   u:<google sub>               -> { e: email, n: first name, pn: player name (the player's own choice, used in both games), made, seen, pr: public tag, only while they show it }
 //   r:<public tag>               -> google sub; a night's scores keep the tag, so turning the name off hides it everywhere at once
 //   s:<sha-256 of session token> -> { u: google sub, made }
 //   h:<sub>:<game>:<night>       -> { p: night total, r: [[topic, got, of], ...] }
@@ -103,6 +103,17 @@ function mergeAns(x, y) {
   return o;
 }
 
+// A player name can be public, so the plainly offensive ones are refused. The list is rot13 to keep it out of sight. ANY: refused
+// anywhere in the name. WORD: only as a word of its own, because each sits inside real names (Akshita, Nazir, Siriporn) or words
+const rot = w => w.replace(/[a-z]/g, c => String.fromCharCode((c.charCodeAt(0) - 84) % 26 + 97)), stretch = w => [...rot(w)].map(c => c + '+').join('');
+const ANY = new RegExp('shpx phag avttre avttn snttbg ovgpu juber fyhg chffl cravf uvgyre ergneq genaal nffubyr qvyqb jrgonpx oybjwbo zbgureshpxre ohyyfuvg fuvgurnq'.split(' ').map(stretch).join('|'));
+const WORD = new RegExp('^(' + 'fuvg nff phz pbpx gvgf snt encr encvfg anmv cbea jnax wvmm puvax tbbx fcvp nabalzbhf lbh nqzva'.split(' ').map(stretch).join('|') + ')$');
+export function nameOk(n) {
+  const t = n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[013457@$!]/g, c => ({ 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' })[c]);
+  const all = t.replace(/[^a-z]/g, '');
+  return !ANY.test(all) && !WORD.test(all) && !t.split(/[^a-z]+/).some(w => WORD.test(w));
+}
+
 export class Accounts {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
   async fetch(req) {
@@ -140,14 +151,14 @@ export class Accounts {
       u.e = g.email; u.n = g.name; u.seen = Date.now();
       const tok = hex(crypto.getRandomValues(new Uint8Array(32)));
       await st.put({ [uk]: u, ['s:' + await sha(tok)]: { u: g.sub, made: Date.now() } });
-      return out(req, { tok, n: u.n, e: u.e, pr: u.pr || '' });
+      return out(req, { tok, n: u.n, e: u.e, pn: u.pn || '', pr: u.pr || '' });
     }
     if (path === '/api/names') {
-      // the first names behind up to 5 public tags (asked by the score servers); a tag exists only while its player shows their name
+      // the player names behind up to 5 public tags (asked by the score servers); a tag exists only while its player shows their name
       const names = {};
       for (const r of (url.searchParams.get('r') || '').split(',').slice(0, 5)) {
         const sub = /^[0-9a-f]{32}$/.test(r) && await st.get('r:' + r), u = sub && await st.get('u:' + sub);
-        if (u && u.pr === r && u.n) names[r] = u.n;
+        if (u && u.pr === r && u.pn) names[r] = u.pn;
       }
       return out(req, { names });
     }
@@ -167,8 +178,17 @@ export class Accounts {
       for (let i = 0; i < keys.length; i += 128) await st.delete(keys.slice(i, i + 128));
       return out(req, { ok: true });
     }
+    if (path === '/api/me/name' && req.method === 'POST') {
+      // the player's own name; without one there is nothing to show, so an empty name also turns the public one off
+      const n = String(b.n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
+      if (n && !nameOk(n)) return out(req, { error: 'name' }, 400);
+      if (n) u.pn = n; else { delete u.pn; if (u.pr) { await st.delete('r:' + u.pr); delete u.pr; } }
+      await st.put('u:' + sub, u);
+      return out(req, { pn: u.pn || '', pr: u.pr || '' });
+    }
     if (path === '/api/me/public' && req.method === 'POST') {
-      // show or hide this player's first name in the public top three, in both games
+      // show or hide this player's name in the public top three, in both games
+      if (b.on && !u.pn) return out(req, { error: 'no name' }, 400);
       if (b.on && !u.pr) { u.pr = hex(crypto.getRandomValues(new Uint8Array(16))); await st.put({ ['u:' + sub]: u, ['r:' + u.pr]: sub }); }
       else if (!b.on && u.pr) { await st.delete('r:' + u.pr); delete u.pr; await st.put('u:' + sub, u); }
       return out(req, { pr: u.pr || '' });
@@ -201,7 +221,7 @@ export class Accounts {
       }
       const n = {};
       for (const [k, v] of have) n[k.slice(pre.length)] = v;
-      return out(req, { n, i: ids, u: { n: u.n, e: u.e, pr: u.pr || '' } });
+      return out(req, { n, i: ids, u: { n: u.n, e: u.e, pn: u.pn || '', pr: u.pr || '' } });
     }
     if (path === '/api/me/push' && req.method === 'POST') {
       // turn this device's reminder on (or change its hour) or off; up to 5 devices per game
@@ -280,7 +300,7 @@ export async function pushCron(env) {
 // routes: /api/auth/config, /api/auth/count, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key, /api/push/anon
 export async function accountRoute(req, env) {
   const path = new URL(req.url).pathname;
-  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/push|\/public)?|names|push\/(key|anon))$/.test(path)) return null;
+  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/push|\/public|\/name)?|names|push\/(key|anon))$/.test(path)) return null;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   const cid = env.GOOGLE_CLIENT_ID || '';
   if (path === '/api/auth/config') return out(req, { google: cid });
