@@ -7,6 +7,7 @@ import { choose, nyTime, at, BS, CN } from './bluesky.js';
 const API = 'https://api.buffer.com', NAME = 'sleepblacksheep';
 const SLOTS = [{ site: BS, from: 13, to: 15 }, { site: CN, from: 19, to: 21 }]; // the first hour is the post's time, the others are for when that failed
 const START = { day: '2026-12-25', site: CN, from: 17, to: 18 }; // the first post, sent early
+const HELLO = [CN, '/', "I'm a third year med student and I made a game that's helped me and my friends learn. Each constellation is a syndrome, and you light up its stars by naming the classic features before time runs out.\n\nThere are five new ones every night and it's free. Would love to know what you think!"];
 
 // Threads takes one topic a post, and further hashtags stay plain text. This one is its medical community, with 59,000 members in December 2026
 const TOPIC = 'MedThreads';
@@ -50,7 +51,7 @@ export async function threadsCron(env, now, game) {
     if (!pageInfo.hasNextPage) break;
     after = pageInfo.endCursor;
   }
-  const c = await choose(slot.site, t.day, mine.map(p => p.url), game);
+  const c = slot === START ? HELLO : await choose(slot.site, t.day, mine.map(p => p.url), game);
   if (!c) return 'nothing to post';
   const { createPost: r } = await call(CREATE, { input: threadsPost(c, ch.id) });
   if (!r.post) throw new Error('buffer said ' + r.message);
