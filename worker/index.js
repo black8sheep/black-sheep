@@ -298,7 +298,7 @@ async function page(req, env) {
   }
   if (req.method === 'HEAD') return new Response(null, { status: 200, headers: sh.h });
   // a shared result or a challenge gets a preview card of its own
-  const night = sharedNight(url.searchParams), own = night && (night.p !== undefined || night.k);
+  const night = sharedNight(url.searchParams), own = night && night.p !== undefined;
   const parts = own ? [sh.head.subarray(0, sh.o0), enc.encode(shareTags(sh.og, night, url)), sh.head.subarray(sh.o1)] : [sh.head];
   parts.push(enc.encode(nightBank(nightsFor(url))), sh.tail);
   const out = new Uint8Array(parts.reduce((t, x) => t + x.length, 0)); let at = 0;

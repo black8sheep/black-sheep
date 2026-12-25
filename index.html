@@ -570,9 +570,6 @@ html.live .toast{top:calc(max(12px,env(safe-area-inset-top,0px)) + 46px)} /* a l
 .ov-card .intro .daily{margin:10px 0 4px}
 .sndtip{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;font:500 clamp(14px,1.3vw,16px)/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.08em;color:#d9c3ef}
 .sndtip svg{width:17px;height:15px;color:var(--gold);flex:none;filter:drop-shadow(0 2px 0 rgba(10,16,28,.9))}
-.sndtip .eq{display:flex;align-items:flex-end;gap:2px;height:12px}.sndtip .eq b{display:block;width:3px;height:12px;background:#f2a9b8;transform-origin:bottom;animation:eq 1.1s steps(4) infinite}
-.sndtip .eq b:nth-child(2){background:#f0c674;animation-delay:-.45s}.sndtip .eq b:nth-child(3){background:#9ad9c8;animation-delay:-.8s}
-@keyframes eq{0%,100%{transform:scaleY(.34)}25%{transform:scaleY(1)}50%{transform:scaleY(.6)}75%{transform:scaleY(.85)}}
 .px.main.intro .sndtip{order:-1;margin:16px 0 2px}
 /* ---------- start page, open sky: no panel. The words sit in the sky up top, the links on the grass at the bottom,
    and the hills, barn and grazing sheep in between stay in view ---------- */
@@ -992,7 +989,6 @@ const shiftDay=(d,k)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+k);ret
 /* ---------- duel: the whole challenge travels inside the link, no server ----------
    ?vs=<base64url JSON {d: night date, h: prompt fingerprint, p: [{i: player id, n: name, r: [[answer index or -1, points], ...]}]}>
    one player = a challenge to play; two players = a finished match to look at */
-const b64e=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=x=>decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/'))));
 const ME=(()=>{const mk=()=>Math.random().toString(36).slice(2,10);try{let v=localStorage.getItem('bs-id');if(!v){v=mk();localStorage.setItem('bs-id',v)}return v}catch(e){return mk()}})();
 // signed in, the account knows every browser I play in (IDS); new links and results carry the first one's ID, so I am the same player on all of them
@@ -1560,7 +1556,7 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  if(solo||!secs.length)secs.unshift({h:solo?`Your night · ${sum(solo)} pts`:'',res:solo||PP.map(()=>null)});
  // one list for the whole night: my answers, then under each of them what every friend I dueled had. ops: those extra lines.
  // A duel I played differently from my own night adds my answers in it too
- const base=secs[0].res,duels=secs.filter(x=>x.op),alike=x=>x.res.every((r,i)=>{const y=base;return r.k===y[i].k}),ops=duels.flatMap(x=>[...(alike(x)?[]:[{n:`You (vs ${x.op.n})`,res:x.res,me:1}]),x.op]),
+ const base=secs[0].res,duels=secs.filter(x=>x.op),alike=x=>x.res.every((r,i)=>r.k===base[i].k),ops=duels.flatMap(x=>[...(alike(x)?[]:[{n:`You (vs ${x.op.n})`,res:x.res,me:1}]),x.op]),
   heads=secs.filter(x=>x.op||!duels.some(alike)).map(x=>x.h);
  $('revH').textContent=d===TODAY?"TONIGHT'S ANSWERS":`NIGHT #${dayNum(d)} ANSWERS`;
  const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a question for its pearl and every accepted answer.':(readHist()[d]||readPlayed()[d]!=null)?"Your answers weren't saved for this night. Tap a question to see its pearl and every accepted answer.":"Tap a question to see its pearl and every accepted answer.");
@@ -1571,7 +1567,7 @@ function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?RE
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
 function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
-async function flock(tot,share){const c=$('flC');if(!c)return;
+async function flock(tot){const c=$('flC');if(!c)return;
  const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return;
   t.innerHTML=`Slept deeper than <b>${Math.min(99,p)}%</b> of the flock`;
   s.textContent=real?`${n.toLocaleString()} sheep played tonight's prompts.`:`Estimated from how often each answer is given${n?` · ${n} sheep so far`:''}.`;
@@ -1582,7 +1578,7 @@ async function flock(tot,share){const c=$('flC');if(!c)return;
  const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(Number.isInteger(d.me)?1:0);
  if(h[d.me]>0)h[d.me]--; // compare against everyone else
  if(others<FLOCK_MIN){$('flS').textContent=`Estimated from how often each answer is given${others>0?` · ${others} other sheep so far`:''}.`;return}
- const p=show(h,true,others);share&&share(p>=50?`Top ${Math.max(1,100-p)}% of the flock 🐑`:`Deeper than ${p}% of the flock 🐑`)}
+ show(h,true,others)}
 
 const lvl=r=>r.bz&&!r.g?[0,1,1,2,2,3,3][r.ks.length]??4:r.k===-1||!r.p?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','🌞'];
 // prompt tracker: one moon per prompt across the top; answered ones show how rare the answer was, the current one glows
@@ -1851,7 +1847,8 @@ function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); /
    if(b>a)w.style.left=Math.round((c.width/2-(a+b)/2)/k)+'px'} // centre what's actually drawn, not the canvas (the head and props stick out on one side)
   el.replaceWith(w)})}
 // a little pixel crown, centred on x with its base at y (scene units)
-const CRX=[14.5,-10],EAR=[7.75,-8.25]; // EAR: the ear the loser's megaphone aims at // where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
+// EAR: the ear the loser's megaphone aims at. CRX: where the crown sits, from the sheep's centre (scene units, facing right). The sprite spans x -15.5..24, y -16.5..16
+const CRX=[14.5,-10],EAR=[7.75,-8.25];
 // a challenge opens like the live duel's lobby: my sheep against my rival, the surgeon
 function vsFace(mine,theirs,msg){const who=esc(VS.p[0].n||'Friend'),slot=(me,st)=>`<div class="vs-p lb ${me?'me':'them rdy'}"><span class="vs-sh" data-skin="plain" data-f="${me?0:1}"${me?'':' data-cap="1"'}></span><b class="vs-n">${me?'You':who}</b><span class="lb-st">${st}</span></div>`;
  return `<div class="vs-head lb-head">${slot(true,mine)}<span class="vs-mid">VS</span>${slot(false,theirs)}</div><p class="lb-msg">${msg}</p>`}
@@ -1865,7 +1862,6 @@ function vsIntro(){if(!VS)return '';
   return vsFace('your turn',`${t} pts`,`${VS.s?'':`${w} challenged you. `}Beat ${t} pts. ${same}.`)}
  return ''}
 const VSBOX={new:['⚔ Duel','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
- invite:['⚔ Duel',"Your friend plays tonight's prompts first and sends you their night. You play it next, then you both see who slept deeper.",'SEND INVITE'],
  live:['⚔ Live duel',"Send a friend the link. Same 7 prompts, same time.",'CREATE ROOM'],
  back:['Send it back','WHO sees who won when they open their challenge link again. You can also send it to them now.','SEND RESULT'],
  reply:['Your turn to send','Send your night to WHO. They play it next, then you both see who slept deeper.','SEND TO WHO']};
@@ -1931,7 +1927,7 @@ function liveState(){const m=LV.st,me=liveMe();if(!me)return;
  liveOppBar();
  if(S.phase==='end')liveEnd()}
 function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend who arrived by link without a name gets a name box
- const m=LV.st,me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
+ const me=liveMe(),op=liveOpp(),meR=!!me?.ready,both=!!op;
  const slot=(X,flip)=>X?`<div class="vs-p lb ${X.you?'me':'them'}${X.ready?' rdy':''}"><span class="vs-sh" data-skin="plain" data-f="${flip?1:0}"${X.you?'':' data-cap="1"'}></span><b class="vs-n">${X.you?'You':esc(X.n||'Friend')}</b>
    <span class="lb-st">${X.ready?'READY':X.on?'not ready':'away'}</span></div>`:`<div class="vs-p lb empty"><span class="lb-wait">z<i>z</i><i>z</i></span><b class="vs-n">Waiting…</b><span class="lb-st">send the link</span></div>`;
  const html=`<div class="px main intro open live"><div class="sky">
@@ -2099,7 +2095,7 @@ function drawSheep(c,x,y,o){
  c.drawImage(headSprite(skin,ph,o.eyes||'closed'),hx-32,-14+Math.round(g*24)-34);if(o.snowy)c.drawImage(furSnow('head',headSprite('plain'),[[32,12,6.5],[27.5,17.5,3.2],[32.5,17.5,3.6],[37.5,17.5,3.1]],[]),hx-32,-14+Math.round(g*24)-34);if(o.hf)c.restore();
  if(skin==='gold')[[-22,-12],[6,-17],[-8,2],[16,-4]].forEach(([a,b],i)=>{const on=Math.sin(tw*1.8+i*2.4);if(on>.4){P(a,b,'#ffffff');[[-1,0],[1,0],[0,-1],[0,1]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'));if(on>.8)[[-2,0],[2,0],[0,-2],[0,2]].forEach(([u,v])=>P(a+u,b+v,'#fff6c8'))}});
  if(o.groggy)baggy(R,30+Math.round(g*4),-14+Math.round(g*24));
- if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k,tw)}
+ if(skin==='gunner'){const hx=30+Math.round(g*4),hy=-14+Math.round(g*24),pl=Math.sin(tw*4);[[hx-2,hy+1],[hx+7,hy]].forEach(([ex,ey])=>{if(pl>.3){P(ex,ey-4,'#fff6c8');P(ex,ey+4,'#fff6c8');P(ex-4,ey,'#fff6c8');P(ex+4,ey,'#fff6c8')}});drawKit(c,k)}
  c.restore()}
 // the duel loser: up all night, heavy bags under droopy eyes
 const GROG=['.OOOOO.','OLLLLLO','OLLLLLO','OOOOOOO','OWWPWWO','.OWWWO.','.BBBBB.','..CCC..'],GROGC={O:'#0e0c12',L:'#57506a',W:'#e9e4f2',P:'#16131c',B:'#7a6890',C:'#4f4264'};
@@ -2172,7 +2168,7 @@ function drawFlag(c,k,tw){ // the GUNNER flag, planted behind the sheep: the pol
  c.font='600 11px "Pixelify Sans",system-ui,sans-serif';c.textBaseline='middle';c.fillStyle='#ffffff';
  {const word='GUNNER';let lx=-47-c.measureText(word).width/2;for(const ch of word){const cw=c.measureText(ch).width;c.fillText(ch,Math.round(lx),-57.5+wave(-20-(lx+cw/2)));lx+=cw}}
 }
-function drawKit(c,k,tw){
+function drawKit(c,k){
  // the near six-shooter held out front, hammer back, ready to fire (its twin is drawn behind the body, in the far 'hand')
  c.drawImage(revolverSprite(k,0),4,2)}
 // an old single-action revolver side on, barrel to the right: long barrel and ejector rod, fluted cylinder, cocked hammer,
@@ -2390,7 +2386,7 @@ function meadow(g,yo,X0,P){
 function rocks(g,X0){for(let i=Math.floor(X0/31)-1;i<(X0+w)/31+1;i++){if(hsh(i*3.7)<.55)continue;const rx=i*31+hsh(i)*12-X0,r=1+hsh(i*2.2)*1.6;disc(rx,g+.5,r,'#8a8f98');disc(rx-r*.3,g-r*.2,r*.5,WINTER?'#f6f9ff':'#b8bcc6');fr(rx-r,g+.5,r*2,.5,'#5e6470')}}
 
 /* N1: drifting out over a still lake at dusk; mountains, moon and far-shore lights mirrored in the water */
-function crescent(x,y,r,sky){const R=Math.ceil(r+6); // the same moon in every night sky, halo and all, painted once
+function crescent(x,y,r){const R=Math.ceil(r+6); // the same moon in every night sky, halo and all, painted once
  stamp('moon3'+r,R,R,R*2,R*2,()=>{halo(0,0,r+1.5,r+5,'#fff0c8',.08,.2,3);
   // only the lit sliver is painted: the shadowed part is simply left open, so the sky and halo show through and nothing bulges out
   const sx=-r*.45,sy=-1,sr=r*.85;
@@ -2418,9 +2414,9 @@ const MOON=()=>{const r=MOONR(),A=moonRest(1),B=moonRest(2),q=Math.max(0,Math.mi
  if(MOON._t!==t){MOON._t=t;if(MV.x===null||still||tr){MV.x=tx;MV.y=ty}else{MV.x+=(tx-MV.x)*.12;MV.y+=(ty-MV.y)*.12}} // follows the arc exactly while moving; only eases when the boxes change size
  return [Math.round(MV.x*2)/2,Math.round(MV.y*2)/2,r]};
 function bN1(yo){
- const g=G+yo,hz=yo+h*.5,mid=yo+(hz-yo)*.6,wa=y=>gradAt('#5a78a8','#14254a',hz,yo+h,y);
+ const hz=yo+h*.5,mid=yo+(hz-yo)*.6,wa=y=>gradAt('#5a78a8','#14254a',hz,yo+h,y);
  grad('#0e1b40','#3d5f9a',yo,mid,12);grad('#3d5f9a','#e0ae86',mid,hz,10);stars(yo,h*.32,40,.6,11);
- const [mx,my,mr]=MOON();crescent(mx,yo+my,mr,mix('#0e1b40','#3d5f9a',.35));
+ const [mx,my,mr]=MOON();crescent(mx,yo+my,mr);
  // far mountains and the wooded far shore
  const mt=x=>hz-h*.05-ridge(x+gx*.03+(WINTER?0:300),1)*h*.07,sh=x=>hz-1.5-Math.abs(Math.sin((x+gx*.08)*.05))*1.5;
  if(WINTER)winterRange(1,gx*.03,hz-h*.05,h*.07,hz,['#3a5286','#2f4676','#263a66','#dfe9fb','#bccdec','#8ea5d2']);else{const ys=cols(mt);sil(ys,hz,'#2c4170');lip(ys,.5,'#4f6ea4')}
@@ -2543,7 +2539,7 @@ function slideStrip(c,par,yo,top=0){const W2=w*2,o=wrap(gx*par,W2),y=Math.round(
 function bN2(yo){
  if(!FOREST)buildForest();const g=G+yo;
  grad('#0a1440','#2a4078',yo,yo+h*.42,10);fr(0,yo+h*.42,w,h*.3,'#2a4078');stars(yo,h*.3,40,.8,21);
- {const [mx,my,mr]=MOON();crescent(mx,yo+my,mr,mix('#0a1440','#2a4078',.45))}
+ {const [mx,my,mr]=MOON();crescent(mx,yo+my,mr)}
  FOREST.forEach((L,i)=>{slideStrip(L.c,L.par,yo,L.top);if(!WINTER&&(i===1||i===2))mist(L.base+yo+2,i,mix(L.col,'#c8d4ff',.14));
   if(i===3)owl(wrap(w*.66-gx*.3,w*1.4)-w*.2,L.base+yo-34)});
  if(WINTER)drifts(g+1,yo,gx,SNOWN);else{meadow(g+1,yo,gx,FLOOR);grass(g+1,'#1f4a4a','#3a7a6a',null,gx)}
