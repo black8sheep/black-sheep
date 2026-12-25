@@ -8,8 +8,8 @@ const API = 'https://api.buffer.com', NAME = 'sleepblacksheep';
 const SLOTS = [{ site: BS, from: 13, to: 15 }, { site: CN, from: 19, to: 21 }]; // the first hour is the post's time, the others are for when that failed
 const START = { day: '2026-12-25', site: CN, from: 17, to: 18 }; // the first post, sent early
 
-// Threads takes one topic a post
-const topicOf = tags => tags.includes('PsychSky') ? 'Psychiatry' : tags.includes('NeuroSky') ? 'Neurology' : 'Medical School';
+// Threads takes one topic a post, and further hashtags stay plain text. This one is its medical community, with 59,000 members in December 2026
+const TOPIC = 'MedThreads';
 
 export const ORGS = 'query { account { organizations { id } } }';
 export const CHANNELS = 'query ($org: OrganizationId!) { channels(input: { organizationId: $org }) { id name service } }';
@@ -21,9 +21,9 @@ export const POSTS = `query ($org: OrganizationId!, $ch: ChannelId!, $after: Str
 }`;
 export const CREATE = 'mutation ($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id } } ... on MutationError { message } } }';
 
-export const threadsPost = ([site, slug, text, tags], channelId) => ({
+export const threadsPost = ([site, slug, text], channelId) => ({
   text, channelId, schedulingType: 'automatic', mode: 'shareNow', assets: [],
-  metadata: { threads: { type: 'post', topic: topicOf(tags), linkAttachment: { url: `${site}${at(slug)}?ref=threads` } } },
+  metadata: { threads: { type: 'post', topic: TOPIC, linkAttachment: { url: `${site}${at(slug)}?ref=threads` } } },
 });
 
 // game: { pick(night) }, handed over by index.js
