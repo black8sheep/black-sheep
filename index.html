@@ -259,6 +259,7 @@ button.st-c:hover i,button.st-c:focus-visible i{opacity:1;background:#fff0b0}
 .set-m{margin:0!important;padding:0 0 10px;font:400 14px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:var(--mint)!important}.set-m:empty{display:none}.set-g{border-top:2px solid var(--edge);padding-top:16px;text-align:center}.set-g p{margin:0 0 12px!important;font:400 15px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif!important;color:var(--ink)!important}.set-g .st-msg:empty{display:none}.set-d{margin:10px 0 0!important;text-align:center}.set-d button{font-size:14px!important}.set-x .rem{margin:0;padding:14px 0;border-top:2px solid var(--edge)}
 .sw{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:46px;height:26px;min-height:0;margin:0;padding:0;border:0;cursor:pointer;background:var(--track);box-shadow:none;border-radius:0}.sw::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;transition:left .15s;background:var(--mute)}.sw:checked{background:var(--mint)}.sw:checked::after{left:24px;background:var(--deep)}.sw:disabled{opacity:.5;cursor:default}.sw:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .set-r select{padding:0 8px;background:var(--track);color:var(--ink);border:0;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;border-radius:0}.setbox #setH{margin:0 0 8px;text-align:center}.setbox>.row{justify-content:center;margin-top:18px}
+@media(max-height:740px){.menubox:has(#rankB:not([hidden])) .mrow{padding-top:8px;padding-bottom:8px;margin-bottom:11px}.menubox:has(#rankB:not([hidden])) .mt small{margin-top:2px}}
 @media(max-height:600px){.menubox .mt small{display:none}.menubox .mrow{margin-bottom:12px}}
 .rem{margin:0 0 12px;padding:10px 0 0;border-top:2px solid var(--edge)}.rem-r{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.rem-c{display:flex;align-items:center;gap:8px;font:400 15px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);cursor:pointer}.rem-c input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:40px;height:22px;min-height:0;margin:0;padding:0;font:0/0 a;background:var(--track);box-shadow:none;cursor:pointer}.rem-c input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;background:var(--mute);transition:left .15s}.rem-c input:checked{background:var(--mint)}.rem-c input:checked::after{left:21px;background:var(--deep)}.rem-c input:focus{outline:none;box-shadow:none}.rem-c input:focus-visible{box-shadow:0 0 0 2px var(--gold)}.rem-c input:disabled{opacity:.6}
 .rem select{min-height:36px;padding:0 8px;background:var(--track);color:var(--ink);border:0;box-shadow:inset 0 0 0 2px var(--edge);font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;border-radius:0}.rem .rem-f,.rem:not(.sharecard)>p{margin:8px 0 0!important;font-size:13px!important;color:var(--mute)!important}.rem .st-msg{color:var(--mint)!important}
@@ -369,9 +370,9 @@ input.bad{box-shadow:inset 0 0 0 3px var(--red)}
 .sc-low{margin-top:16px}
 .sc-low canvas.h{display:block;width:100%;height:auto}
 .flock{margin-top:16px;padding-top:14px;border-top:2px dashed rgba(163,177,200,.22)}
-.sharecard .flock-t{margin:0;font:500 18px/1.3 "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}
+#card .flock-t,.howbox.rkbox .flock-t{margin:0;font:500 18px/1.3 "Pixelify Sans",system-ui,sans-serif;color:var(--ink)}
 .flock-t b{color:var(--gold);font-weight:600}
-.flock-t{text-align:center}.flock .pod{margin-top:54px}.fll{list-style:none;position:relative;max-height:232px;margin:14px 0 0;padding:0;overflow-y:auto;border-top:2px dashed rgba(163,177,200,.22);border-bottom:2px dashed rgba(163,177,200,.22);scrollbar-width:thin;scrollbar-color:#3c4a6e transparent}.fll[hidden]{display:none}.fll li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;height:42px;padding:0 14px}.fll .rks{font-size:17px;font-weight:500;color:var(--mute)}.fll .anon .rkw{color:var(--mute)}.fll .me{background:rgba(240,198,116,.14)}.fll .me .rkw{display:flex;align-items:center;gap:8px}.fll canvas{width:40px;height:32px}.fll .me :is(.rkw,.rks,.fmp){color:var(--gold)}.fmp{font:500 17px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--mute)}.flock-cap{margin:4px 0 0;text-align:center}.flock-cap:empty{display:none}.pdn.anon{color:var(--mute)}@media(max-width:350px){.pdn.anon{font-size:14px;padding:0}}
+.flock-t{text-align:center}.flock .pod{margin-top:30px}.fll{list-style:none;position:relative;max-height:232px;margin:14px 0 0;padding:0;overflow-y:auto;border-top:2px dashed rgba(163,177,200,.22);border-bottom:2px dashed rgba(163,177,200,.22);scrollbar-width:thin;scrollbar-color:#3c4a6e transparent}.fll[hidden]{display:none}.fll li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;height:42px;padding:0 14px}.fll .rks{font-size:17px;font-weight:500;color:var(--mute)}.fll .anon .rkw{color:var(--mute)}.fll .me{background:rgba(240,198,116,.14)}.fll .me .rkw{display:flex;align-items:center;gap:8px}.fll canvas{width:40px;height:32px}.fll .me :is(.rkw,.rks,.fmp){color:var(--gold)}.fmp{font:500 17px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--mute)}.flock-cap{margin:4px 0 0;text-align:center}.flock-cap:empty{display:none}.pdn.anon{color:var(--mute)}@media(max-width:350px){.pdn.anon{font-size:14px;padding:0}}
 .bubble{overflow-wrap:anywhere;background:var(--deep);padding:12px 14px;white-space:pre-wrap;font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;box-shadow:inset 0 0 0 2px #2c3d5c;margin:16px 4px 0;user-select:all}
 .copybtn{flex:1 1 200px}
 .note{font-size:15px;color:var(--mute);margin:0}
@@ -642,7 +643,7 @@ html body .intro.open .sndtip .homesnd,.menub{display:inline-flex!important;alig
 .menub{position:fixed;z-index:3;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px));right:max(16px,calc(env(safe-area-inset-right,0px) + 12px))}.menub svg{width:15px;height:12px}.menub:hover{background:rgba(10,16,28,.82)!important}
 .menubox{width:min(440px,100%)}.menubox .h3{text-align:center;margin:0 0 14px}
 .menubox{outline:none}.menubox .mrow{--c:#a893e8;--t:#ddd2ff;display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;margin:0 0 14px;padding:12px 14px;text-align:left;text-decoration:none;letter-spacing:0;background:var(--deep);box-shadow:inset 0 0 0 3px var(--c),0 5px 0 var(--shadow);border-radius:10px;color:#fff;cursor:pointer}
-.menubox .c2{--c:#86c5be;--t:#c8f0e9}.menubox .c3{--c:#7fc0f0;--t:#cfeaff}.menubox .c4{--c:#f0c674;--t:#ffe2a6}.menubox .c5{--c:#f28fbd;--t:#ffd3e6}.menubox .mrow:hover{background:#22304f}.menubox .mrow:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px var(--c),0 1px 0 var(--shadow)}
+.menubox .c2{--c:#86c5be;--t:#c8f0e9}.menubox .c3{--c:#7fc0f0;--t:#cfeaff}.menubox .c4{--c:#f0c674;--t:#ffe2a6}.menubox .c5{--c:#f28fbd;--t:#ffd3e6}.menubox .c6{--c:#f0a070;--t:#ffd9c2}.menubox .mrow[hidden]{display:none}.rkbox{width:min(480px,100%)}.rkbox .flock{margin:0;padding:0;border:0}.rkbox .row{justify-content:center;margin-top:18px}.rkbox .fll{max-height:clamp(126px,calc(100svh - 480px),232px)}.howbox.rkbox .flock-t{font:500 18px/1.3 "Pixelify Sans",system-ui,sans-serif!important;letter-spacing:0!important}@media(max-height:600px){.howbox.rkbox{padding-top:14px;padding-bottom:12px}.rkbox .pod{margin-top:22px!important}.rkbox .pod .pd{padding-bottom:4px}.rkbox .row{margin-top:10px}}.menubox .mrow:hover{background:#22304f}.menubox .mrow:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px var(--c),0 1px 0 var(--shadow)}
 .mrow svg{flex:none;width:30px;height:28px;color:var(--c)}.mt{flex:1;min-width:0}.mt b{display:block;font:600 19px/1.15 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.03em;color:var(--t)}.mt small{display:block;margin-top:5px;font:400 15px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:#fff}.mrow i{flex:none;font:normal 22px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--c)}
 html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(safe-area-inset-top,0px) + 10px))!important;left:max(16px,calc(env(safe-area-inset-left,0px) + 12px))!important;right:auto!important;margin:0!important;z-index:3}
 .rv-lab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}.rv-lab span{float:none!important;margin-left:auto}
@@ -662,18 +663,16 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
 .rank{background:linear-gradient(165deg,#2b2a57,#161c34 62%,#1b1730);box-shadow:0 -4px 0 #f28fbd,0 4px 0 #f28fbd,-4px 0 0 #f28fbd,4px 0 0 #f28fbd,0 10px 0 var(--shadow);padding:18px 16px 14px;margin:4px 4px 22px}.rank .sc-top b{color:#f6b8d4}
 .rkh{margin:12px 0 0;font:600 clamp(22px,4.6vw,28px)/1.15 "Pixelify Sans",system-ui,sans-serif;color:#fff;text-align:center;text-wrap:balance;text-shadow:0 3px 0 rgba(5,12,26,.6)}.rkp{margin:6px 0 0;text-wrap:balance;color:var(--mute);text-align:center;font-size:16px}
 .rank button{font:inherit;color:inherit;background:none;border:0;box-shadow:none;margin:0;cursor:pointer;min-width:0;min-height:0;text-align:center;letter-spacing:0;text-transform:none;text-shadow:none}.rank button:hover,.rank button:active{transform:none}
-.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;margin:62px 0 4px}.pod .pd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 10px;min-width:0}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;margin:30px 0 4px}.pod .pd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 10px;min-width:0}
 .pod{position:relative}.pod::before{content:"";position:absolute;width:2px;height:2px;left:17%;top:-22px;background:#dfe7fa;box-shadow:-34px 40px 0 #8d9fcb,52px -10px 0 #8d9fcb,186px 2px 0 #dfe7fa,232px 34px 0 #8d9fcb,150px 74px 0 #8d9fcb,70px 88px 0 #dfe7fa}
-.pda{display:flex;justify-content:center;align-items:flex-end;width:100%;height:60px;margin-bottom:-18px;position:relative;z-index:1}.pda .vs-shw{flex:none}
-.pdb{display:block;width:82px}.pdb img{display:block;width:100%;height:auto;margin-bottom:var(--y);image-rendering:pixelated}
+.pdb{display:block;width:var(--w);height:auto;margin-bottom:var(--y);image-rendering:pixelated;filter:drop-shadow(0 0 var(--g) color-mix(in srgb,var(--c) 55%,transparent))}
 .pdr{margin-top:8px;font:500 15px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.04em;color:var(--c)}.pod .rks{font-size:17px;font-weight:500;color:var(--mute)}
-.p1{--y:46px;--c:#ffd76a}.p2{--y:22px;--c:#d3dcf2}.p3{--y:2px;--c:#e79a6c}
+.p1{--y:34px;--w:84px;--g:9px;--c:#ffd76a}.p2{--y:14px;--w:72px;--g:6px;--c:#d3dcf2}.p3{--y:0px;--w:64px;--g:4px;--c:#e79a6c}
 .pdn{max-width:100%;box-sizing:border-box;padding:0 4px;font:500 16px/1.25 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rkl{margin-top:8px;border-top:2px dashed rgba(60,74,110,.8);padding-top:6px}.rank .rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;box-sizing:border-box;min-height:46px;padding:4px 12px}
 .rank button:hover,.rank [aria-expanded=true]{background:rgba(10,16,30,.45)}.rank .rk.me{background:rgba(240,198,116,.14)}.pod .me .pdn,.rk.me .rkw{color:var(--gold)}
 .rkn{font:600 18px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--mute);text-align:center}.rkw{font:500 17px/1.2 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rks{font:600 20px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold)}
-@media(max-width:350px){.pda .vs-shw{zoom:.85}.pdb{width:72px}}
 .rank:not(.all) .xt,.rank.all .rkall{display:none}.rank:not(.all) .rk.far:not(:first-child){margin-top:16px;position:relative}.rank:not(.all) .rk.far:not(:first-child)::before{content:"";position:absolute;top:-9px;left:10px;right:10px;border-top:2px dashed rgba(60,74,110,.8)}
 .rank .rkall{display:block;margin:8px auto 0;min-height:40px;text-decoration:underline;color:var(--mint)}.rank.all .rkall{display:none}.rkd .vs{background:none;box-shadow:none;margin:0;padding:4px 4px 16px}.rkd .vs .sc-top{display:none}
 #revBody .rank{margin:16px 4px 22px}#revBody .rkh,#revBody .rkp{font-family:"Pixelify Sans",system-ui,sans-serif!important}#revBody .rkh{font-weight:600!important;font-size:22px!important;color:#fff!important;margin:14px 0 0!important}#revBody .rkp{margin:4px 0 0!important}
@@ -724,6 +723,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
  <div id="card" class="ov-card"></div>
  <div id="menu" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="menuH"><div class="howbox menubox" tabindex="-1">
   <p class="h3" id="menuH">MENU</p>
+  <button class="mrow c6" id="rankB" hidden><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 2h1v6H0zM1 4h1v4H1zM2 5h1v3H2zM3 3h1v5H3zM4 1h1v7H4zM5 3h1v5H5zM6 5h1v3H6zM7 4h1v4H7zM8 2h1v6H8z" fill="currentColor"/></svg><span class="mt"><b>RANKING</b><small>Your place tonight</small></span><i aria-hidden="true">▸</i></button>
   <button class="mrow c1" id="pastL"><svg viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span class="mt"><b>COUNT MORE SHEEP</b><small>Play past nights</small></span><i aria-hidden="true">▸</i></button>
   <button class="mrow c2" id="logB"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 5h2v4H0zM3 2h2v7H3zM6 0h2v9H6z" fill="currentColor"/></svg><span class="mt"><b><span id="acctL">SLEEP LOG</span></b><small>Stats and past answers</small></span><i aria-hidden="true">▸</i></button>
   <button class="mrow c5" id="setB"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 1h9v1H0zM5 0h2v3H5zM0 4h9v1H0zM2 3h2v3H2zM0 7h9v1H0zM6 6h2v3H6z" fill="currentColor"/></svg><span class="mt"><b>SETTINGS</b><small>Name, reminder, account</small></span><i aria-hidden="true">▸</i></button>
@@ -752,6 +752,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
    <p class="h3" id="setH">SETTINGS</p>
    <div id="setBody"></div>
    <div class="row"><button id="setX">CLOSE</button></div></div></div>
+ <div id="rk" class="howto" hidden role="dialog" aria-modal="true" aria-label="Tonight's ranking"><div class="howbox rkbox"><div id="rkB"></div><div class="row"><button id="rkX">CLOSE</button></div></div></div>
  <div id="rev" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="revH"><div class="howbox statbox revbox">
    <p class="h3" id="revH">TONIGHT'S ANSWERS</p>
    <div class="statbody" id="revBody"></div>
@@ -1249,7 +1250,7 @@ function pastOpen(){const pl=readPlayed(),fmt=d=>new Date(d+'T12:00').toLocaleDa
  $('pastList').innerHTML=row(TODAY,'/','Tonight')+pastDays().map(d=>row(d,'/?d='+d)).join('');
  $('past').hidden=false;sfx('blip');$('pastX').focus({preventScroll:true})}
 // the home page's menu: everything that isn't tonight's game
-function menuOpen(){acctBtn();$('menu').hidden=false;sfx('blip');$('menu').querySelector('.howbox').focus({preventScroll:true})}
+function menuOpen(){acctBtn();$('rankB').hidden=myPts()==null;$('menu').hidden=false;sfx('blip');$('menu').querySelector('.howbox').focus({preventScroll:true})}
 function menuClose(){$('menu').hidden=true;$('menuB')?.focus({preventScroll:true})}
 $('menuCN').href=CN_URL;$('menuTip').href=COFFEE_URL;$('menuX').onclick=menuClose;$('pastL').onclick=()=>{menuClose();pastOpen()};
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')menuClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)menuClose()});
@@ -1438,14 +1439,14 @@ function setRender(){const si=signedIn(),can=si&&!!MYNAME;
  const msg=t=>{const m=$('stMsg');if(m)m.textContent=t},nm=$('setNm'),nf=t=>{const e=$('setNf');if(e)e.textContent=t},pb=$('pubOn'),o=$('stOut'),dl=$('stDel');let nt=0;const done=()=>{nf('Saved');setTimeout(()=>{const e=$('setNf');if(e&&e.textContent==='Saved')e.textContent=''},1800)};
  const save=async()=>{clearTimeout(nt);if(cleanName(nm.value)===MYNAME&&(!signedIn()||ACCT.pn===MYNAME))return;const was=ACCT&&ACCT.pn||'';setName(nm.value);if(!signedIn())return done();
   try{await nameSync();done()}catch(e){if(e==='name'){MYNAME=was;gset('name',was);nf("That name can't be used. Try another.")}else return nf('Saved on this device. Your account updates when you are back online.')}
-  const c=!!MYNAME;pb.disabled=!c;pb.checked=!!ACCT.pr;pb.parentNode.classList.toggle('off',!c);$('pubF').textContent=pubNote();if(FLOCKT!==null)flock(FLOCKT)};
+  const c=!!MYNAME;pb.disabled=!c;pb.checked=!!ACCT.pr;pb.parentNode.classList.toggle('off',!c);$('pubF').textContent=pubNote();if(FLOCKR)FLOCKR()};
  nm.addEventListener('input',()=>{nf('');clearTimeout(nt);nt=setTimeout(save,900)});nm.addEventListener('change',save);nm.addEventListener('keydown',e=>{if(e.key==='Enter')nm.blur()});
  pb.onchange=()=>{sfx('blip');nameShow(pb.checked).catch(()=>{pb.checked=!pb.checked;$('pubF').textContent='Could not change that. Try again later.'})};
  if(o)o.onclick=async()=>{sfx('blip');await remStop();try{await acctApi('/api/auth/logout',{method:'POST',body:'{}'})}catch(e){}acctGone();setRender()};
  if(dl)dl.onclick=async()=>{if(dl.dataset.sure!=='1'){dl.dataset.sure='1';dl.textContent='Tap again to delete';msg('This also deletes the stats saved with it, for both games.');return}
   try{await remStop();const r=await acctApi('/api/me',{method:'DELETE'});if(!r.ok)throw 0;acctGone();setRender();msg('Account deleted.')}catch(e){msg('Could not delete right now. Try again later.')}};
  remWire();if($('gbtn'))gsiButton()}
-function acctGone(){['tok','acct','ids','nameq'].forEach(gdel);ACCT=null;if(FLOCKT!==null)flock(FLOCKT)}
+function acctGone(){['tok','acct','ids','nameq'].forEach(gdel);ACCT=null;if(FLOCKR)FLOCKR()}
 let SETMENU; // Settings came from the menu, so closing it goes back there (from the results page it goes back to the results)
 async function setOpen(menu){SETMENU=menu;const x=$('cbRem');if(x){x.hidden=true;x.innerHTML=''}$('statBody').innerHTML='';setRender();$('sets').hidden=false;sfx('blip');$('setX').focus({preventScroll:true});
  if(TOK()){const was=JSON.stringify(ACCT);await acctSync();if(!$('sets').hidden&&JSON.stringify(ACCT)!==was&&document.activeElement!==$('setNm'))setRender()}}
@@ -1462,7 +1463,7 @@ function gsiButton(){const el=$('gbtn');if(!el)return;
  .catch(()=>{const m=$('stMsg');if(m)m.textContent='Google sign-in could not load. Check your connection or ad blocker.'})}
 async function gsiDone(res){const m=$('stMsg');if(m)m.textContent='Signing in…';
  try{const r=await fetch('/api/auth/google',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({credential:res&&res.credential})});if(!r.ok)throw 0;
-  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pn:d.pn,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();$('sets').hidden?statsRender():setRender();if(FLOCKT!==null)flock(FLOCKT)}
+  const d=await r.json();gset('tok',d.tok);ACCT={n:d.n,e:d.e,pn:d.pn,pr:d.pr};gset('acct',JSON.stringify(ACCT));sfx('blip');await acctSync();$('sets').hidden?statsRender():setRender();if(FLOCKR)FLOCKR()}
  catch(e){if(m)m.textContent='Sign-in did not work. Try again.'}}
 async function statsOpen(){LOCALVIEW=false;$('setBody').innerHTML='';statsRender();$('stats').hidden=false;sfx('blip');$('statsX').focus({preventScroll:true});
  if(TOK()){await acctSync();if(!$('stats').hidden)statsRender()}}
@@ -1505,14 +1506,14 @@ function revMode(empty,d){['revCh','revGo'].forEach(i=>{const e=$(i);if(e)e.remo
 // a played night can be sent to a friend from its review, as a challenge with that night's saved answers. A night whose answers
 // were never saved has only its points, so its link opens the night to play, with no comparison after
 function revChal(d,res){const a=readAns()[d],n=dayNum(d),N=7,ok=r=>Array.isArray(r)&&r.length===N;
- const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;
+ const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;let rank='';if(pts!=null)nightRank(d,pts).then(x=>rank=x);
  const x=$('revX'),row=x.closest('.row'),w=document.createElement('div'),b=document.createElement('button');w.id='revCh';w.className='revch';b.id='revGo';b.className='vsbtn';b.innerHTML='CHALLENGE<span class="revaf"> A FRIEND</span>';
  w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" hidden maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
  row.prepend(w);x.before(b);x.classList.add('ghost');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{setName(nm.value)});
  if(nm)nm.addEventListener('keydown',e=>{if(e.key==='Enter')$('revGo').click()});
  $('revGo').onclick=()=>{if(nm&&nm.hidden){sfx('blip');nm.hidden=false;$('revGo').textContent='SEND';nm.focus();return} // no name yet: the first tap asks for one, the next sends
   if(!mine)return vsShare(`Can you beat my ${pts} pts? Black Sheep #${n} 🐑`,`${SITE}/?d=${d}`,$('revGo'),null);
-  vsShare(dareText(n,res),`${SITE}/?c=${packD([{i:nightId(d),n:MYNAME,r:mine.map(([k,p])=>[k>=0?k:-1,k>=0?+p||0:0])}],n,a.h,false)}`,$('revGo'),$('revMsg'))}}
+  vsShare(dareText(n,res,false,rank),`${SITE}/?c=${packD([{i:nightId(d),n:MYNAME,r:mine.map(([k,p])=>[k>=0?k:-1,k>=0?+p||0:0])}],n,a.h,false)}`,$('revGo'),$('revMsg'))}}
 function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null){
  $('revH').textContent=d===TODAY?'TONIGHT':`NIGHT #${dayNum(d)}`;revMode(true,d);
  $('revBody').innerHTML=`<p class="revicon" aria-hidden="true"><svg viewBox="0 0 52 52" width="54" height="54"><defs><mask id="revMoon"><rect width="52" height="52" fill="#fff"/><circle cx="41" cy="18" r="16" fill="#000"/></mask></defs><circle cx="31" cy="26" r="20" fill="currentColor" mask="url(#revMoon)"/></svg></p><p class="revcap">${d===TODAY?'Tonight':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p><p class="revmsg">${d===TODAY?"You haven't played tonight yet. Its questions show here once you do.":"You haven't played this night yet. Play it to see its questions and answers here."}</p>`;
@@ -1539,29 +1540,42 @@ function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?RE
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
 function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
-let FLOCKT=null,FLOCKW; // my total on the results page, and what this night's saved total was before it
-async function flock(tot){if(!$('flP'))return;if(FLOCKT===null)FLOCKW=readPlayed()[NIGHT];FLOCKT=tot;const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'';
- let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF&&!readBlitz()[NIGHT]?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u+'?s='+tot);if(r.ok)d=await r.json()}catch(e){}
- const el=$('flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=NIGHT!==TODAY;if(!h||past&&!h.some(Boolean)){$('flock').style.display='none';return}
- const c=Number.isInteger(d.me)?d.me:past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
+const FLOCKH='<div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><div class="pod" id="flP"></div><ol class="fll" id="flL" tabindex="0" aria-label="Ranking from 4th place" hidden></ol><p class="flock-cap" id="flS"></p></div>';
+let FLOCKW,FLOCKR=null,MYRANK=''; // what this night's saved total was before this page's results; draws the ranking again; my place, for the challenge text
+// tonight's score as the ranking counts it: the one the server kept from this browser, or else the saved one (played on another device)
+const counted=()=>{try{const a=JSON.parse(gget('cnt'));return Array.isArray(a)&&a[0]===TODAY&&Number.isInteger(a[1])?a[1]:null}catch(e){return null}};
+const myPts=()=>counted()??readPlayed()[TODAY]??(readHist()[TODAY]||{}).p??null;
+const rankLine=(rank,n)=>n>1?`Ranked ${ord(rank)} of ${n.toLocaleString()} sheep`:'';
+// the ranking of everyone: on the results page, or opened from the menu (view), which counts nobody anew
+async function flock(tot,root,view){const at0=q=>root.querySelector(q);if(!at0('#flP'))return;if(!FLOCKR)FLOCKW=readPlayed()[NIGHT];FLOCKR=()=>flock(tot,root,view);const pr=signedIn()&&ACCT.pr||'',nm=signedIn()?ACCT.pn||'':'',night=view?TODAY:NIGHT;
+ let d=null;try{const u='/api/scores/'+night,r=(view?counted()!=null:NIGHT===TODAY&&!SELF&&!readBlitz()[NIGHT])?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF,a:pr})}):await fetch(u+'?s='+tot);if(r.ok)d=await r.json()}catch(e){}
+ const el=at0('#flP');if(!el)return;const h=d&&Array.isArray(d.h)?d.h.slice():null,past=night!==TODAY;if(!h||past&&!h.some(Boolean)){at0('#flock').style.display='none';if(view)view();return}
+ if(!past&&Number.isInteger(d.me))gset('cnt',JSON.stringify([TODAY,d.me]));
+ const c=Number.isInteger(d.me)?d.me:view?(SELF||!!readBlitz()[TODAY]?-1:tot):past&&FLOCKW===tot?tot:-1;if(h[c]>0)h[c]--; // c: the score I am counted with; h is now everyone else
  const who=(Array.isArray(d.who)?d.who:[]).map(x=>({t:+x.s||0,n:cleanName(x.n)})),mine=pr?who.findIndex(x=>x.t===c&&x.n===nm):-1;if(mine>=0)who.splice(mine,1);
  // everyone, best first, me ahead of those level with me. Tied players share a place
  const all=[];for(let t=Math.max(h.length-1,tot);t>=0;t--){if(t===tot)all.push({t,me:true});const w=who.filter(x=>x.t===t);for(let i=0;i<(h[t]||0);i++)all.push({t,n:(w[i]||{}).n})}
- all.forEach((x,i)=>x.rank=i&&all[i-1].t===x.t?all[i-1].rank:i+1);const n=all.length,at=all.findIndex(x=>x.me),rank=all[at].rank,l=all.slice(0,3);
- $('flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} sheep`:`You're the first sheep in`)+(past?'':' tonight');
- el.innerHTML=podRow(l,(x,j)=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x,j,x.me?'plain':'white')}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);vsSheep(el);
+ all.forEach((x,i)=>x.rank=i&&all[i-1].t===x.t?all[i-1].rank:i+1);const n=all.length,at=all.findIndex(x=>x.me),rank=all[at].rank,l=all.slice(0,3);if(!view)MYRANK=rankLine(rank,n);
+ at0('#flT').innerHTML=(n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} sheep`:`You're the first sheep in`)+(past?'':' tonight');
+ el.innerHTML=podRow(l,x=>`<div class="pd p${x.rank}${x.me?' me':''}">${podArt(x)}<b class="pdn${x.me||x.n?'':' anon'}">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></div>`);
  // everyone after the top three: a short list that scrolls, opened at my place (on a very busy night, the 300 players around me)
- const L=$('flL'),a0=Math.max(3,Math.min(at-150,n-300));L.hidden=n<4;L.innerHTML=all.slice(a0,a0+300).map(x=>`<li class="${x.me?'me':x.n?'':'anon'}"><span class="fmp">${ord(x.rank)}</span><b class="rkw">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></li>`).join('');
+ const L=at0('#flL'),a0=Math.max(3,Math.min(at-150,n-300));L.hidden=n<4;L.innerHTML=all.slice(a0,a0+300).map(x=>`<li class="${x.me?'me':x.n?'':'anon'}"><span class="fmp">${ord(x.rank)}</span><b class="rkw">${x.me?'You':esc(x.n||'Anonymous')}</b><span class="rks">${x.t}</span></li>`).join('');
  const my=L.querySelector('.me');if(my){my.querySelector('b').prepend(spriteCanvas('flme',200,160,g=>{g.scale(4,4);withCtx(g,()=>drawSheep(ctx,23,20,{skin:'plain',legs:'stand',eyes:'closed',tw:0}))}));L.scrollTop=my.offsetTop-(L.clientHeight-my.offsetHeight)/2}
  // in the top three without a name showing: offer to show it
- const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);$('flS').innerHTML=ask?`<button class="howlink" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
- if(ask)$('flN').onclick=()=>{sfx('blip');signedIn()&&MYNAME?nameShow(true).catch(()=>setOpen()):setOpen()}}
+ const ask=!pr&&l.some(x=>x.me)&&(signedIn()||GCID);at0('#flS').innerHTML=ask?`<button class="howlink" id="flN">${signedIn()?'Show my name'+(MYNAME?', '+esc(MYNAME):''):'Sign in to show your name'}</button>`:'';
+ const sets=()=>{if(view)$('rk').hidden=true;setOpen(!!view)};if(ask)at0('#flN').onclick=()=>{sfx('blip');signedIn()&&MYNAME?nameShow(true).catch(sets):sets()}}
 // show or hide my name in the nightly ranking, in both games
-async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKT!==null)flock(FLOCKT)}
+// from the menu, once tonight is played. Closing it goes back to the menu, like Settings
+function rankOpen(){const b=$('rkB');b.innerHTML=FLOCKH;$('rk').hidden=false;sfx('blip');$('rkX').focus({preventScroll:true});flock(myPts(),b,()=>{b.innerHTML='<p class="revmsg">Couldn\'t load the ranking. Check your connection and try again.</p>'})}
+function rankClose(){$('rk').hidden=true;$('rkB').innerHTML='';menuOpen()}
+$('rankB').onclick=()=>{menuClose();rankOpen()};$('rkX').onclick=rankClose;$('rk').addEventListener('click',e=>{if(e.target.id==='rk')rankClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rk').hidden)rankClose()});
+// my place on an earlier night, for a challenge sent from the Sleep log
+async function nightRank(d,s){try{const r=await fetch('/api/scores/'+d),h=r.ok&&(await r.json()).h;if(!Array.isArray(h)||!h.some(Boolean))return '';return rankLine(h.reduce((t,c,i)=>i>s?t+c:t,1),h.reduce((a,b)=>a+b,0)+(h[s]?0:1))}catch(e){return ''}}
+async function nameShow(on){if(on&&ACCT.pn!==MYNAME)await nameSync();const r=await acctApi('/api/me/public',{method:'POST',body:JSON.stringify({on})});if(!r.ok)throw 0;ACCT.pr=(await r.json()).pr;gset('acct',JSON.stringify(ACCT));if(FLOCKR)FLOCKR()}
 
 const lvl=r=>r.bz&&!r.g?[0,1,1,2,2,3,3][r.ks.length]??4:r.k===-1||!r.p?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','🌞'];
 // the text that goes with a challenge: a moon per prompt under it, the fuller the rarer (or, in Blitz, the more answers)
-const dareText=(n,res,bz)=>`Can you sleep deeper than me? Black Sheep #${n}${bz?' ⚡ Blitz':''} 🐑${res.length?'\n'+res.map(r=>MOONS[lvl(r)]).join(''):''}`;
+const dareText=(n,res,bz,rank)=>`Can you sleep deeper than me? Black Sheep #${n}${bz?' ⚡ Blitz':''} 🐑${res.length?'\n'+res.map(r=>MOONS[lvl(r)]).join(''):''}${rank?'\n'+rank:''}`;
 // prompt tracker: one moon per prompt across the top; answered ones show how rare the answer was, the current one glows
 function moonBar(){const el=$('moons');if(!el||!P.length)return;const n=S.res.length;
  el.innerHTML=P.map((_,i)=>i<n?`<span class="done">${MOONS[lvl(S.res[i])]}</span>`:`<span class="${i===n&&S.phase==='ask'?'now':''}">🌑</span>`).join('');
@@ -1678,13 +1692,13 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
   <div class="tiles">${S.res.map(r=>`<div><span class="moon">${MOONS[lvl(r)]}</span><small>+${r.p}</small></div>`).join('')}</div>
   <p class="tiles-cap">The fuller the moon, the rarer the answer.${S.res.some(r=>r.g)?' 🌞 = gunner.':''}</p>
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div></div>
-  <div><div class="flock" id="flock"><p class="flock-t" id="flT">&nbsp;</p><div class="pod" id="flP"></div><ol class="fll" id="flL" tabindex="0" aria-label="Ranking from 4th place" hidden></ol><p class="flock-cap" id="flS"></p></div><div class="cb" id="cb"></div></div>
+  <div>${FLOCKH}<div class="cb" id="cb"></div></div>
  </div>
  ${side?`<div class="endbox">${side}</div>`:''}<div class="row endhome"><button class="ghost" id="rs">${DONE?'HOME':'WAKE UP'}</button></div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${rvList(S.res)}</div>${ENDLINKS}`;
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  rvWire(card,S.res);saveAns();
- drawHyp($('scH'));flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(!side?'':ch?'back':SOLO?'new':'reply',mine,them);if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
+ drawHyp($('scH'));MYRANK='';flock(tot,card);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(!side?'':ch?'back':SOLO?'new':'reply',mine,them);if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
  $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
 /* ---------- Blitz: the same 7 prompts and 25 seconds, but every answer counts and adds 5 seconds. S.bz marks a Blitz night; S.got holds the
    answers found on the prompt in play; each finished prompt goes into S.res as {bz, ks: answers found, p: their points, k/pct/g: the rarest} ---------- */
@@ -1727,7 +1741,7 @@ function bzDone(skipped){if(S.phase!=='ask')return;clearInterval(tick);const p=P
  const r={bz:1,ks,p:bzPts(p,ks),k:best,pct:best<0?100:p.a[best][1],g:ks.some(k=>p.a[k][3])};S.got=[];S.res.push(r);S.phase='show';if(LIVE)liveSend({t:'ans',i:S.res.length-1,p:r.p,ks});S.clear();meta();TOP.innerHTML='';
  if(!ks.length)sfx('miss');if(last)$('ans').blur();
  flashThen(r,ks.length?`${plu(ks.length,'ANSWER').toUpperCase()} +${r.p}`:skipped?'SKIPPED':'TIME RAN OUT',ks.length?`${total()} points so far`:'No points this round',ks.length?FLASHC[tierOf(r.pct)]:null,()=>{if(last){S.phase='end';bzEnd()}else{S.i++;bzAsk()}})}
-function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('ending');const tot=total(),c=cur(),n=S.res.reduce((t,r)=>t+r.ks.length,0),all=readBlitz(),old=all[NIGHT],best=Math.max(0,...Object.values(all).map(x=>+x.p||0));
+function bzEnd(){MYRANK='';clearOv();pinScene();document.documentElement.classList.add('ending');const tot=total(),c=cur(),n=S.res.reduce((t,r)=>t+r.ks.length,0),all=readBlitz(),old=all[NIGHT],best=Math.max(0,...Object.values(all).map(x=>+x.p||0));
  if(!old||tot>old.p){all[NIGHT]={p:tot,n};gset('blitz',JSON.stringify(all))}recordStreak();
  const ch=VS&&VS.mode==='challenge',mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null,side=LIVE?'':ch?(VS.back?'':vsBox('back')):SOLO?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(!SOLO||LIVE?'DUEL RESULT':'YOUR BLITZ')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
@@ -1745,7 +1759,7 @@ function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('en
 async function bzRank(tot){const u='/api/scores/'+NIGHT+'?m=blitz',s=Math.min(MAXPTS,Math.round(tot/10));let d=null;
  try{const r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
  const el=$('bzP');if(!el||!d||!Array.isArray(d.h))return;const h=d.h.slice();if(h[d.me]>0)h[d.me]--;const n=h.reduce((a,b)=>a+b,0);if(!n)return;
- el.innerHTML=`You're <b>${ord(placeOf(h,s))}</b> of ${(n+1).toLocaleString()} Blitz players${NIGHT===TODAY?' tonight':''}`;el.hidden=false}
+ el.innerHTML=`You're <b>${ord(placeOf(h,s))}</b> of ${(n+1).toLocaleString()} Blitz players${NIGHT===TODAY?' tonight':''}`;el.hidden=false;MYRANK=`Ranked ${ord(placeOf(h,s))} of ${(n+1).toLocaleString()} Blitz players`}
 
 /* ---------- duel ---------- */
 const SOLO=!LIVE&&(!VS||MINE); // my own night, not one played against a friend's link
@@ -1761,18 +1775,22 @@ async function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return
 const RANKTOP=5,ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const ptsAll=res=>res.reduce((t,r)=>t+r.p,0);
 function ranked(all){const s=all.map(x=>({...x,t:ptsAll(x.res)})).sort((a,b)=>b.t-a.t||!!b.me-!!a.me);s.forEach((x,i)=>{const p=s[i-1];x.rank=p&&p.t===x.t?p.rank:i+1});return s}
-// the podium: the top three stand on moons, fuller and higher for a better place (tied players get the same one)
-const PODM={};function podMoon(k){if(PODM[k])return PODM[k];const c=document.createElement('canvas');c.width=c.height=41;const x=c.getContext('2d'),R=20,lit=[0,1,.62,.3][k],sea=[[6,-6,4],[10,5,3],[2,10,3],[-8,2,4],[-4,-10,3]],half=(r,y)=>Math.floor(Math.sqrt(r*r-y*y));
- for(let y=-R;y<=R;y++){const q=half(R,y),e=Math.round(q*(1-2*lit));x.fillStyle='#39406b';x.fillRect(R-q,R+y,q*2+1,1); // the dark side, then the lit part from its edge e outward
-  for(let a=e;a<=q;a++){x.fillStyle=sea.some(([p,o,r])=>Math.abs(y-o)<=r&&Math.abs(a-p)<=half(r,y-o))?'#dcb560':'#f3d487';x.fillRect(R+a,R+y,1,1)}}
+// the podium: three full moons, gold, silver and bronze, larger and higher for a better place (tied players get the same one)
+const MOONPAL=[,['#fff6d2','#fce8a6','#f5d47c','#e4b95c','#bd8f47','#8d6538'],['#ffffff','#eaf0ff','#d0daf4','#adbade','#828fbd','#5b6696'],['#ffe6cd','#f8c6a0','#e8a477','#cc8158','#a06045','#714438']];
+const PODM={};function podMoon(k){if(PODM[k])return PODM[k];const N=56,R=27,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),near=(u,v,a,b,q)=>Math.hypot(u-a,v-b)/q;
+ // every pixel: light from the upper left, dimmed over the soft dark seas, then the craters (a shaded bowl, its far rim bright), in six flat shades
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=(i+.5-N/2)/R,v=(j+.5-N/2)/R,r=u*u+v*v;if(r>1)continue;let l=.3+.78*Math.max(0,-.42*u-.5*v+.76*Math.sqrt(1-r)),s=0;
+  for(const [a,b,q] of [[-.34,-.3,.3],[-.02,-.42,.22],[-.42,.08,.26],[.26,-.12,.24],[.1,.12,.17]])s=Math.max(s,Math.min(1,(1.1-near(u,v,a,b,q)-.16*Math.sin(u*17+b*9)-.13*Math.sin(v*19+a*7))/.35));l-=.17*s;
+  for(const [a,b,q] of [[.42,.42,.2],[-.12,.55,.15],[.58,-.38,.12],[-.62,.42,.11],[.12,-.7,.1],[.3,.16,.07],[-.3,.3,.07]]){const d=near(u,v,a,b,q),t=((u-a)*.64+(v-b)*.77)/q;if(d<1)l+=d>.72?t*.3:t*.16-.12;else if(d<1.28)l+=.03-t/d*.05}
+  x.fillStyle=MOONPAL[k][Math.max(0,Math.min(5,Math.round((1.02-l)*5.2)))];x.fillRect(i,j,1,1)}
  return PODM[k]=c.toDataURL()}
-// one place on the podium: a sheep on its moon. podRow: second, first, third, left to right
-const podArt=(x,j,skin)=>`<span class="pda"><span class="vs-sh" data-skin="${skin}" data-f="${j===2?1:0}"${x.rank>1?'':' data-crown="1"'}></span></span><span class="pdb"><img src="${podMoon(x.rank)}" alt=""></span><i class="pdr">${ord(x.rank)}</i>`;
+// one place on the podium: a full moon with its place under it. podRow: second, first, third, left to right
+const podArt=x=>`<img class="pdb" src="${podMoon(x.rank)}" alt=""><i class="pdr">${ord(x.rank)}</i>`;
 const podRow=(l,f)=>[1,0,2].map(j=>l[j]?f(l[j],j):'<div class="pd"></div>').join('');
 function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.filter(x=>x.rank===1),long=n>RANKTOP+1,bz=!flat&&s[0].res.some(r=>r.bz),nm=x=>vsName(x).toUpperCase();
  const head=(top.length>2?`${top.length} PLAYERS`:top.map(nm).join(' AND '))+(top.length>1?bz?' TIED THE BLITZ':' TIED FOR DEEPEST SLEEP':bz?top[0].me?' WIN THE BLITZ':' WINS THE BLITZ':' SLEPT DEEPEST');
  const ent=(x,j,cls,html)=>{const tap=me&&!x.me&&!flat;return `<${tap?'button':'div'} class="${cls}${x.me?' me':''}"${tap?` data-j="${j}" aria-expanded="false"`:''}>${html}</${tap?'button':'div'}>`},score=x=>x.t;
- const pod=podRow(s,(x,j)=>ent(x,j,'pd p'+x.rank,`${podArt(x,j,vsSkin(x.res))}<b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`));
+ const pod=podRow(s,(x,j)=>ent(x,j,'pd p'+x.rank,`${podArt(x)}<b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`));
  const rows=s.slice(3).map((x,i)=>{const far=long&&i+3>=RANKTOP;return ent(x,i+3,'rk'+(far?x.me?' far':' xt':''),`<span class="rkn">${x.rank}</span><b class="rkw">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
  return `<div class="rank" role="group" aria-label="Group ranking"><div class="sc-top"><b>${bz?'⚡ BLITZ':'NIGHT'} #${night} RANKING</b><span>${n} players</span></div>
  <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod">${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="howlink rkall">Show all ${n}</button>`:''}</div>`}
@@ -1827,7 +1845,7 @@ function vsCard(A,B){
 // after a vs card is in the page: draw both sheep and both hypnograms
 function vsPaint(A,B,root=card){vsSheep();root.querySelectorAll('.vs-hyp canvas').forEach(c=>drawHyp(c,(c.dataset.who==='a'?A:B).res))}
 function vsSheep(root=card){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); // backing store at the screen's own pixel density, so the sprite stays crisp
- root.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',win=el.dataset.c==='1',crown=win||!!el.dataset.crown,cap=!!el.dataset.cap, // the sprite's full extent around its centre, facing right (the gunner's kit reaches further)
+ root.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',win=el.dataset.c==='1',crown=win,cap=!!el.dataset.cap, // the sprite's full extent around its centre, facing right (the gunner's kit reaches further)
   lose=el.dataset.c==='0',L=win?-26:gun?-38.5:-17.5,Rt=win?30:cap?30:gun?28.5:24.5,T=gun?-37.5:lose?-20:-18.5,B=win?22.5:17.5,W=Rt-L,H=B-T,sx0=-L,sy0=-T,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
   const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>{const cx=f?W-sx0:sx0;if(win)bedBack(cx,sy0);drawSheep(ctx,cx,sy0+(win?2:0),{skin:el.dataset.skin||'plain',legs:win?'none':'stand',eyes:'closed',fx:f?-1:1,tw:0,groggy:el.dataset.c==='0'});if(win)bedFront(cx,sy0);if(lose)megaphone(cx+(f?-1:1)*EAR[0],sy0+EAR[1],f?-1:1);if(el.dataset.cap)surgeon(cx,sy0,f?-1:1)});
   c.className='vs-shc';c.style.width=W*2+'px';c.style.height=H*2+'px';
@@ -1867,7 +1885,7 @@ function vsWire(kind,mine,them){if(them)vsPaint(mine,them);if(!kind)return;const
  go.onclick=()=>{setName(inp.value)
   if(kind==='live'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);location.href=`${location.pathname}?room=${[...b].map(x=>A[x%A.length]).join('')}${DUELB?'&m=b':''}`;return}
   if(kind==='back')return vsShare(wonText(),wonLink(),go,$('vsMsg'));
-  vsShare((kind==='reply'?'Your turn! ':'')+dareText(DAYN,S.res,S.bz),duelLink([meP()]),go,$('vsMsg'))}}
+  vsShare((kind==='reply'?'Your turn! ':'')+dareText(DAYN,S.res,S.bz,MYRANK),duelLink([meP()]),go,$('vsMsg'))}}
 // copy text to the clipboard. The old textarea way runs at once, inside the tap (Safari needs that); the modern way backs it up
 function copyText(t,lite){let ok=false;try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}
  if(ok&&lite)return Promise.resolve(true); // before the share menu: nothing else may use up the tap
