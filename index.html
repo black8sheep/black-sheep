@@ -727,6 +727,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
  .intro.open:has(.v1btn) .howlink{font-size:clamp(18px,1.4vw,20px)!important}
  html body .intro.open .sky>.sndtip{zoom:calc(1/(var(--uz)*var(--fit,1)))}
 }
+.revch{flex:1 0 100%;margin:0}.revch input{width:100%;box-sizing:border-box}.revch .vsmsg{margin:0;font-size:15px;line-height:1.35}.revch .vsmsg:empty{display:none}.revch input+.vsmsg:not(:empty){margin-top:8px}.revch:not(:has(input)):has(.vsmsg:empty){display:none}#rev .row #revGo{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}#rev .row:has(#revGo){flex-wrap:wrap;gap:10px}#rev .row:has(#revGo) #revX{flex:0 0 auto;min-width:0;padding-left:16px;padding-right:16px}@media (max-width:380px){.revaf{display:none}}
 </style>
 </head>
 <body>
@@ -1007,7 +1008,7 @@ function packC(){const o=[S.bz?17:16,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>1
  S.res.forEach(r=>r.bz?o.push(r.p>>8,r.p&255,r.ks.length,...r.ks):o.push(Math.max(0,r.k+1),r.k<0?0:r.p));return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 /* a challenge sent to a friend, or a finished duel: ?c= again, with names. Bytes: 18 (19 = Blitz), night number (2), fingerprint (4),
    then for each player (one = a challenge, two = the result, challenger first) id hash (4), name length, name, their rows */
-function packD(pl){const o=[S.bz?19:18,DAYN>>8,DAYN&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(PH,36));
+function packD(pl,no=DAYN,h=PH,bz=S.bz){const o=[bz?19:18,no>>8,no&255],u4=x=>o.push(x>>>24,x>>>16&255,x>>>8&255,x&255);u4(parseInt(h,36));
  pl.forEach(p=>{const n=new TextEncoder().encode(p.n||'');u4(parseInt(p.i,36));o.push(n.length,...n);p.r.forEach(a=>a[2]?o.push(a[1]>>8,a[1]&255,a[2].length,...a[2]):o.push(Math.max(0,a[0]+1),a[0]<0?0:a[1]))});return btoa(String.fromCharCode(...o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function unpackC(q){const b=[...atob(q.replace(/-/g,'+').replace(/_/g,'/'))].map(c=>c.charCodeAt(0)),bz=b[0]===17||b[0]===19;if(!(b[0]>=16&&b[0]<=19))return null;
  const u4=i=>(b[i]*16777216+(b[i+1]<<16|b[i+2]<<8|b[i+3])).toString(36),p=[],named=b[0]>17;let i=7;
@@ -1531,9 +1532,18 @@ function nightPrompts(d,a){const all=NBANK[d]?BANK.concat(NBANK[d]):BANK;if(a&&A
  return d===NIGHT?P:pickDay(NBANK[d]||BANK,d)}
 let REVFROM=null,REVQ=''; // REVQ: the night being fetched, so a slow one never opens over a newer tap or after the panel is closed
 // a night you haven't played stays hidden until you play it: a short note, and a button that opens that night to play
-function revMode(empty,d){const x=$('revX'),box=x.closest('.revbox'),old=$('revPlay');if(old)old.remove();box.classList.toggle('revempty',empty);
+function revMode(empty,d){['revCh','revGo'].forEach(i=>{const e=$(i);if(e)e.remove()});const x=$('revX'),box=x.closest('.revbox'),old=$('revPlay');if(old)old.remove();box.classList.toggle('revempty',empty);
  const play=empty&&d!==TODAY;x.classList.toggle('ghost',play);
  if(play){const pb=document.createElement('button');pb.id='revPlay';pb.textContent='PLAY THIS NIGHT';pb.onclick=()=>{location.href='?d='+d};x.before(pb)}}
+// a played night can be sent to a friend from its review, as a challenge with that night's saved answers. A night whose answers
+// were never saved has only its points, so its link opens the night to play, with no comparison after
+function revChal(d){const a=readAns()[d],n=dayNum(d),N=7,ok=r=>Array.isArray(r)&&r.length===N;
+ const mine=a&&a.h?(ok(a.r)?a.r:((Array.isArray(a.d)?a.d:[]).find(e=>ok(e.m))||{}).m):null,pts=readPlayed()[d]??(readHist()[d]||{}).p;if(!mine&&pts==null)return;
+ const x=$('revX'),row=x.closest('.row'),w=document.createElement('div'),b=document.createElement('button');w.id='revCh';w.className='revch';b.id='revGo';b.className='vsbtn';b.innerHTML='CHALLENGE<span class="revaf"> A FRIEND</span>';
+ w.innerHTML=`${MYNAME||!mine?'':'<input id="revNm" maxlength="16" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name">'}<p class="vsmsg" id="revMsg" aria-live="polite">${mine?'':"Answers weren't saved for this night, so no comparison after."}</p>`;
+ row.prepend(w);x.before(b);x.classList.add('ghost');const nm=$('revNm');if(nm)nm.addEventListener('input',()=>{MYNAME=cleanName(nm.value);gset('name',MYNAME)});
+ $('revGo').onclick=()=>{if(!mine)return vsShare(`Can you beat my ${pts} pts? Black Sheep #${n} 🐑`,`${SITE}/?d=${d}`,$('revGo'),null);
+  vsShare(`Can you sleep deeper than me? Black Sheep #${n} 🐑`,`${SITE}/?c=${packD([{i:nightId(d),n:MYNAME,r:mine.map(([k,p])=>[k>=0?k:-1,k>=0?+p||0:0])}],n,a.h,false)}`,$('revGo'),$('revMsg'))}}
 function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null){
  $('revH').textContent=d===TODAY?'TONIGHT':`NIGHT #${dayNum(d)}`;revMode(true,d);
  $('revBody').innerHTML=`<p class="revicon" aria-hidden="true"><svg viewBox="0 0 52 52" width="54" height="54"><defs><mask id="revMoon"><rect width="52" height="52" fill="#fff"/><circle cx="41" cy="18" r="16" fill="#000"/></mask></defs><circle cx="31" cy="26" r="20" fill="currentColor" mask="url(#revMoon)"/></svg></p><p class="revcap">${d===TODAY?'Tonight':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</p><p class="revmsg">${d===TODAY?"You haven't played tonight yet. Its questions show here once you do.":"You haven't played this night yet. Play it to see its questions and answers here."}</p>`;
@@ -1548,7 +1558,7 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  $('revH').textContent=d===TODAY?"TONIGHT'S ANSWERS":`NIGHT #${dayNum(d)} ANSWERS`;
  const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a question for its pearl and every accepted answer.':(readHist()[d]||readPlayed()[d]!=null)?"Your answers weren't saved for this night. Tap a question to see its pearl and every accepted answer.":"Tap a question to see its pearl and every accepted answer.");
  $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+secs.map(x=>`<div class="revsec">${secs.length>1||x.op?`<p class="revsh">${x.h}</p>`:''}${rvList(x.res,PP,x.op)}</div>`).join('');
- $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;
+ $('revBody').querySelectorAll('.revsec').forEach((el,j)=>rvWire(el,secs[j].res,PP,secs[j].op));$('revBody').scrollTop=0;revChal(d);
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
