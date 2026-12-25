@@ -1,0 +1,92 @@
+// One Bluesky post a day from @sleepblacksheep.bsky.social, sent by the hourly job at 1 PM New York time.
+// It runs only when the secret BSKY_APP_PASSWORD is set in Cloudflare (a Bluesky app password, never the account password).
+// First it works through QUEUE, then it posts something from last night: Black Sheep and Constellation on alternate days.
+// Nothing is stored here. The account's own recent posts say what has gone out, so a day is never posted twice.
+import { headingOf, slugOf } from './learn.js';
+
+const HANDLE = 'sleepblacksheep.bsky.social', API = 'https://bsky.social/xrpc/';
+const BS = 'https://sleepblacksheep.org', CN = 'https://medconstellation.org';
+const FROM = 13, TO = 20; // New York time: 1 PM, then once an hour until 8 PM if that try failed
+
+// posts written by hand, sent in this order
+const QUEUE = [
+  [CN, 'charge-syndrome', 'CHARGE syndrome. Can you get all six letters without looking?', ['MedSky', 'MedEd'], 'CHARGE syndrome', 'What each letter stands for, and a teaching pearl.'],
+  [BS, 'name-a-drug-habit-change-or-medical-condition-that-raises-serum-clozapine-levels', 'Stopping smoking raises clozapine levels. What else does? Our list has 14 more.', ['MedSky', 'PsychSky'], 'What raises clozapine levels', '15 accepted answers and a teaching pearl.'],
+  [CN, 'parinaud-syndrome', 'Parinaud syndrome has four classic eye findings. How many can you name?', ['MedSky', 'NeuroSky'], 'Parinaud syndrome', 'The four classic findings and a teaching pearl.'],
+  [BS, 'causes-of-a-unilateral-dilated-pupil-mydriasis-in-one-eye', "One dilated pupil. Name a cause that isn't a third nerve palsy. Two on our list are plants.", ['MedSky', 'NeuroSky'], 'Causes of a unilateral dilated pupil', '16 accepted answers and a teaching pearl.'],
+  [BS, 'psychiatric-or-medical-causes-of-catatonia', "Name a cause of catatonia that isn't schizophrenia or a mood disorder. Our list has 12.", ['MedSky', 'PsychSky'], 'Causes of catatonia', '15 accepted answers and a teaching pearl.'],
+];
+// never made into a quiz post
+const SKIP = /suicid|self-harm|violen|abus|neglect|brain death|overdose|anorexia|bulimia|purging|assault|stillbirth|miscarriage/i;
+const PSYCH = /^(Medical ethics|Psychosocial|Adverse effects of drugs|Psychotherapy|Normal processes|Sleep|Substance|Childhood|Eating|Personality|Somatic|Psychotic|Mood|Anxiety)/;
+
+// the date and hour in New York, worked out by hand (Intl is slow to start): summer time runs from the second Sunday of March to the first of November
+export const nyTime = t => {
+  t = typeof t === 'number' ? t : Date.parse(t);
+  const y = new Date(t).getUTCFullYear(), sunday = (m, n) => Date.UTC(y, m, 1 + (7 - new Date(Date.UTC(y, m, 1)).getUTCDay()) % 7 + 7 * (n - 1));
+  const s = new Date(t - (t >= sunday(2, 2) + 7 * 36e5 && t < sunday(10, 1) + 6 * 36e5 ? 4 : 5) * 36e5).toISOString();
+  return { day: s.slice(0, 10), hour: +s.slice(11, 13) };
+};
+const dayBefore = d => new Date(Date.parse(d + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+// a post's record key is a timestamp in Bluesky's base 32. Noon UTC of the day gives every day one key, so a second try cannot double-post
+export const dayKey = d => { let n = (BigInt(Date.parse(d + 'T12:00:00Z')) * 1000n << 10n) | 7n, s = ''; for (let i = 0; i < 13; i++) { s = '234567abcdefghijklmnopqrstuvwxyz'[Number(n & 31n)] + s; n >>= 5n; } return s; };
+const plain = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+
+// last night's Black Sheep: the shortest question, or the next shortest once the rotation comes round again. Skips links already posted
+function fromSheep(night, used, game) {
+  const ps = game.pick(night).filter(p => !SKIP.test(p.q)).map(p => ({ p, s: slugOf(headingOf(p.q)) })).filter(x => !used(x.s)).sort((a, b) => a.p.q.length - b.p.q.length), x = ps[0];
+  if (!x) return null;
+  const n = x.p.a.length;
+  return [BS, x.s, `From last night: ${x.p.q.replace(/\.?$/, '.')} There are ${n} accepted answers. How many can you get?`, ['MedSky', PSYCH.test(x.p.topic) ? 'PsychSky' : 'NeuroSky'], headingOf(x.p.q), `${n} accepted answers and a teaching pearl.`];
+}
+// last night's Constellation, read from its sitemap (each page carries its night) and the page's own description
+async function fromStars(night, used) {
+  const map = await (await fetch(CN + '/sitemap.xml')).text();
+  const slugs = [...map.matchAll(/<loc>[^<]*\/learn\/([a-z0-9-]+)<\/loc><lastmod>(\d{4}-\d\d-\d\d)</g)].filter(m => m[2] === night && !used(m[1])).map(m => m[1]);
+  let best = null;
+  for (const s of slugs.slice(0, 5)) {
+    const m = (await (await fetch(`${CN}/learn/${s}`)).text()).match(/<meta name="description" content="The (\d+) classic features of (.+?): /);
+    if (m && !SKIP.test(m[2]) && (!best || Math.abs(m[1] - 5) < Math.abs(best.n - 5))) best = { n: +m[1], name: plain(m[2]), s }; // about five features makes the best question
+  }
+  return best && [CN, best.s, `From last night: ${best.name}. It has ${best.n} classic features. How many can you name?`, ['MedSky', 'MedEd'], best.name, `The ${best.n} classic features and a teaching pearl.`];
+}
+
+export async function choose(day, links, game) {
+  const used = s => links.some(u => u.includes('/learn/' + s + '?') || u.endsWith('/learn/' + s)), night = dayBefore(day);
+  const q = QUEUE.find(x => !used(x[1])); if (q) return q;
+  const stars = game.dayNum(day) % 2 === 1;
+  return (stars && await fromStars(night, used).catch(() => null)) || fromSheep(night, used, game) || (!stars && await fromStars(night, used).catch(() => null)) || null;
+}
+export function record([site, slug, text, tags, title, about], thumb, now) {
+  const body = `${text}\n\n${tags.map(t => '#' + t).join(' ')}`, bytes = s => new TextEncoder().encode(s).length;
+  return { $type: 'app.bsky.feed.post', text: body, createdAt: new Date(now).toISOString(), langs: ['en'],
+    facets: tags.map(t => { const i = bytes(body.slice(0, body.lastIndexOf('#' + t))); return { index: { byteStart: i, byteEnd: i + bytes('#' + t) }, features: [{ $type: 'app.bsky.richtext.facet#tag', tag: t }] }; }),
+    embed: { $type: 'app.bsky.embed.external', external: { uri: `${site}/learn/${slug}?ref=bsky`, title: `${title} | ${site === CN ? 'Constellation' : 'Black Sheep'}`, description: about, ...(thumb ? { thumb } : {}) } } };
+}
+
+// game: { pick(night), dayNum(day) }, handed over by index.js
+export async function blueskyCron(env, now, game) {
+  const t = nyTime(now);
+  if (!env.BSKY_APP_PASSWORD || t.hour < FROM || t.hour > TO) return 'off';
+  let jwt = '';
+  const call = async (name, { body, get, type } = {}) => {
+    const r = await fetch(API + name + (get ? '?' + new URLSearchParams(get) : ''), { method: get ? 'GET' : 'POST', headers: { ...(jwt ? { authorization: 'Bearer ' + jwt } : {}), ...(get ? {} : { 'content-type': type || 'application/json' }) }, body: get ? undefined : type ? body : JSON.stringify(body) });
+    if (!r.ok) throw new Error(`${name} ${r.status} ${(await r.text()).slice(0, 160)}`);
+    return r.json();
+  };
+  const me = await call('com.atproto.server.createSession', { body: { identifier: HANDLE, password: env.BSKY_APP_PASSWORD } }); jwt = me.accessJwt;
+  const mine = (await call('com.atproto.repo.listRecords', { get: { repo: me.did, collection: 'app.bsky.feed.post', limit: 100 } })).records.map(r => r.value).filter(v => !v.reply);
+  if (mine.slice(0, 10).some(v => nyTime(v.createdAt).day === t.day)) return 'already posted today'; // by this job or by hand
+  const c = await choose(t.day, mine.map(v => v.embed?.external?.uri || ''), game);
+  if (!c) return 'nothing to post';
+  let thumb = null;
+  try {
+    const img = c[0] === BS ? await env.ASSETS.fetch(new Request(BS + '/icons/share-1200x630.png')) : await fetch(CN + '/icons/share-1200x630.png');
+    if (img.ok) thumb = (await call('com.atproto.repo.uploadBlob', { body: await img.arrayBuffer(), type: 'image/png' })).blob;
+  } catch (e) { console.log('bluesky picture', String(e)); } // the post still goes out, without the picture
+  await call('com.atproto.repo.createRecord', { body: { repo: me.did, collection: 'app.bsky.feed.post', rkey: dayKey(t.day), record: record(c, thumb, now) } });
+  // Bluesky asks accounts that post by themselves to say so: add its "bot" label to the profile once
+  const p = await call('com.atproto.repo.getRecord', { get: { repo: me.did, collection: 'app.bsky.actor.profile', rkey: 'self' } }), had = p.value.labels?.values || [];
+  if (!had.some(l => l.val === 'bot')) await call('com.atproto.repo.putRecord', { body: { repo: me.did, collection: 'app.bsky.actor.profile', rkey: 'self', swapRecord: p.cid, record: { ...p.value, labels: { $type: 'com.atproto.label.defs#selfLabels', values: [...had, { val: 'bot' }] } } } });
+  return 'posted ' + c[1];
+}

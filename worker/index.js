@@ -117,6 +117,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 
 import { tickerRoute } from './ticker.js';
 import { learnRoute } from './learn.js';
+import { blueskyCron } from './bluesky.js'; // one Bluesky post a day
 import { DUEL, duelStore } from './duel.js';
 import { sharedNight, shareTags } from './share.js';
 import { Seen, dayInternal, countReturning, returningFields } from './returning.js';
@@ -364,5 +365,8 @@ export default {
     if ((path === '/' || path === '/index.html' || /^\/(privacy|terms)\/?$/.test(path)) && (req.method === 'GET' || req.method === 'HEAD')) return page(req, env);
     return env.ASSETS.fetch(req);
   },
-  async scheduled(ev, env, ctx) { ctx.waitUntil(pushCron(env)); }
+  async scheduled(ev, env, ctx) {
+    ctx.waitUntil(pushCron(env));
+    ctx.waitUntil(blueskyCron(env, ev.scheduledTime, { pick: pickDay, dayNum }).then(r => r === 'off' || console.log('bluesky', r), e => console.log('bluesky failed', String(e))));
+  }
 };

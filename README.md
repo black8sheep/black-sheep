@@ -11,6 +11,7 @@ A daily neurology and psychiatry trivia game. Rarer answers send a black sheep d
 - `/learn` and `/sitemap.xml` (`worker/learn.js`): one page per past prompt, for search engines. They build themselves from `bank.txt` and show a prompt only once its first night is over everywhere.
 - `/daily-medical-games` (`worker/learn.js`): daily medical games compared, ours and others, for search engines. Its facts carry a "checked" date.
 - `/groups` (`worker/learn.js`): how to play one round with a class or team, using a challenge link.
+- Bluesky (`worker/bluesky.js`): one post a day at 1 PM New York time, from the hourly job. Off until the secret `BSKY_APP_PASSWORD` (a Bluesky app password) is set in Cloudflare. Works through `QUEUE`, then posts one of last night's prompts or constellations. Deleting the secret stops it.
 - Live duel rooms: `worker/index.js` (one Durable Object per room, WebSockets). Links look like `/?room=ABC234&d=2026-11-28`. Static files never touch the worker; the page itself and `/api/...` do. `_headers` sets how long browsers keep fonts and icons.
 - Link challenges (`/?c=...`; older ones `/?vs=...`): the results travel inside the link. When a friend finishes one, `worker/duel.js` keeps their result for 60 days, so the sender's own link opens on the comparison. With three or more players, everyone who finished sees one shared ranking.
 
