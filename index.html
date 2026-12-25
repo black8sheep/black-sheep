@@ -1945,7 +1945,7 @@ function liveLobby(){if(LV.askName===undefined)LV.askName=!MYNAME; // a friend w
  if(focus){const i=$('vsName');i.value=val;i.focus({preventScroll:true})}
  const inp=$('vsName');let nt=0;inp?.addEventListener('input',()=>{MYNAME=cleanName(inp.value);try{localStorage.setItem('bs-name',MYNAME)}catch(e){}clearTimeout(nt);nt=setTimeout(()=>liveSend({t:'name',n:MYNAME}),400)});
  $('lvGo').onclick=()=>{sfx('blip');liveSend({t:'ready',on:!meR})};
- $('lvShare').onclick=()=>shareLink('⚔️ Black Sheep duel',liveURL(),$('lvShare'),$('vsMsg'),'sheet');
+ $('lvShare').onclick=()=>shareLink('Black Sheep live duel 🐑',liveURL(),$('lvShare'),$('vsMsg'),'sheet');
  $('lvSolo').onclick=()=>location.href=location.pathname}
 function liveCountdown(at){if(LV.cd)return;card.innerHTML='';S.phase='count';if(ROOM.bz){bzBox();$('ans').placeholder='Tap here, get ready';if(!TOUCH)$('ans').focus({preventScroll:true});meta()}liveOppBar(); // Blitz: the answer box is there during the countdown, so a phone keyboard can be up before the first prompt
 
