@@ -87,7 +87,7 @@ function cleanAns(a) {
   if (Array.isArray(a.q) && a.q.length) o.q = a.q.slice(0, 10).map(x => String(x || '').replace(/[^a-z0-9]/g, '').slice(0, 16));
   const r = ansPairs(a.r);
   if (r.length) { o.r = r; if (Array.isArray(a.t) && a.t.some(Boolean)) o.t = a.t.slice(0, 10).map(x => ansText(x, 60)); }
-  const d = (Array.isArray(a.d) ? a.d.slice(0, 10) : []).map(e => e && typeof e === 'object' ? { k: String(e.k || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 16), n: ansText(e.n, 20), m: ansPairs(e.m), o: ansPairs(e.o), s: e.s ? 1 : 0 } : null).filter(e => e && e.k && e.m.length && e.o.length);
+  const d = (Array.isArray(a.d) ? a.d.slice(0, 40) : []).map(e => e && typeof e === 'object' ? { k: String(e.k || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 16), n: ansText(e.n, 20), m: ansPairs(e.m), o: ansPairs(e.o), s: e.s ? 1 : 0 } : null).filter(e => e && e.k && e.m.length && e.o.length);
   if (d.length) o.d = d;
   return o.r || o.d ? o : null;
 }
@@ -98,7 +98,7 @@ function mergeAns(x, y) {
   if (!(o.r && o.r.length) && y.r && y.r.length) { o.r = y.r; if (y.t) o.t = y.t; else delete o.t; o.h = y.h; if (y.q) o.q = y.q; }
   if (!o.q && y.q && y.h === o.h) o.q = y.q;
   const d = [...(o.d || [])]; for (const e of y.d || []) if (!d.some(f => f.k === e.k)) d.push(e);
-  if (d.length) o.d = d.slice(0, 10);
+  if (d.length) o.d = d.slice(0, 40);
   return o;
 }
 

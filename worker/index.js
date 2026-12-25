@@ -106,7 +106,7 @@ export class Room {
   async alarm() { await this.ctx.storage.deleteAll(); }
 }
 
-// Nightly scores for the percentile curve. One Durable Object per night keeps a histogram of total points
+// Nightly scores for the ranking. One Durable Object per night keeps a histogram of total points
 // (one slot per point, 0 to 700) and the id of everyone counted, so each player counts once: their first finished night.
 const SCORES = /^\/api\/scores\/(\d{4}-\d\d-\d\d)$/;
 // one earlier night's prompts, for its review in the Sleep log (the page itself holds only tonight's)

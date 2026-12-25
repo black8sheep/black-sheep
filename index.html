@@ -219,22 +219,21 @@ html.live .ov-top{top:calc(max(6px,env(safe-area-inset-top,0px)) + 62px)!importa
 .end-r .bsfoot .coffee-big b{line-height:1.15}
 .end-r .bsfoot .coffee-big i{width:auto;margin:0}
 .end-r .endbox .vsbox-h{font-size:34px!important}.end-r .endbox .vsbtn{font-size:16px;white-space:nowrap;padding-left:8px;padding-right:8px}
-.bsfoot .cnl.res{gap:18px}
 /* v2: in Black Sheep's tall column the tiles are two wide rows, in the game's own plain panel style (dark fill, colored pixel frame) */
-.bsfoot{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:26px;padding:6px 4px 10px}
-.bsfoot>a{flex-direction:column;justify-content:center;gap:16px;padding:24px 20px;text-align:center}
-.end-r .bsfoot .coffee-big{flex-direction:column;justify-content:center;gap:16px;padding:24px 20px;text-align:center;background:var(--deep)}
-.end-r .bsfoot .coffee-big .cup{font-size:96px;line-height:1}
-.end-r .bsfoot .coffee-big .cf-t{flex:none;align-items:center;gap:8px}
-.end-r .bsfoot .coffee-big b{font-size:28px;white-space:nowrap}
-.end-r .bsfoot .coffee-big span{font-size:18px;color:var(--mute)}
-.end-r .bsfoot .coffee-big i{padding:14px 44px;font-size:19px}
-.bsfoot .cnl.res{background:var(--deep);box-shadow:0 -4px 0 var(--mint),0 4px 0 var(--mint),-4px 0 0 var(--mint),4px 0 0 var(--mint),0 10px 0 var(--shadow)}
-.bsfoot .cnl.res .cnfig{width:200px;height:200px}
+/* the coffee and Constellation cards sit side by side, picture on top, as on Constellation's results */
+.bsfoot{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:6px 4px 10px}
+.bsfoot>a,.end-r .bsfoot .coffee-big{flex-direction:column;justify-content:center;gap:14px;padding:22px 14px;text-align:center;background:var(--deep)}
+.end-r .bsfoot .coffee-big .cup{font-size:64px;line-height:1}
+.end-r .bsfoot .coffee-big .cf-t{flex:none;align-items:center;gap:6px}
+.end-r .bsfoot .coffee-big b{font-size:20px;text-wrap:balance}
+.end-r .bsfoot .coffee-big i{padding:11px 30px;font-size:16px}
+.bsfoot .cnl.res{margin:0;gap:14px;box-shadow:0 -4px 0 var(--mint),0 4px 0 var(--mint),-4px 0 0 var(--mint),4px 0 0 var(--mint),0 10px 0 var(--shadow)}
+.bsfoot .cnl.res .cnfig{width:120px;height:120px}
 .bsfoot .cnl.res .cnw{align-items:center;text-align:center;gap:6px}
-.bsfoot .cnl.res small{font-size:18px;color:var(--mute)}
-.bsfoot .cnl.res b{font-size:46px}
-@media(max-width:520px){.endbox{padding:20px 16px;gap:18px}.end-r .endbox .vsform{grid-template-columns:1fr}.bsfoot{gap:16px}.bsfoot>a,.end-r .bsfoot .coffee-big{flex-direction:row;gap:14px;padding:16px;text-align:left}.end-r .bsfoot .coffee-big .cf-t,.bsfoot .cnl.res .cnw{flex:1;align-items:flex-start;text-align:left}.end-r .bsfoot .coffee-big .cup{font-size:44px}.end-r .bsfoot .coffee-big b{font-size:17px;white-space:normal}.end-r .bsfoot .coffee-big span{font-size:14px}.end-r .bsfoot .coffee-big i{padding:10px 16px;font-size:15px}.bsfoot .cnl.res .cnfig{width:76px;height:76px}.bsfoot .cnl.res b{font-size:26px}.bsfoot .cnl.res small{font-size:14px}}
+.bsfoot .cnl.res b{font-size:32px}
+.endgrid:has(#rivals:not(:empty)) .end-r{align-self:start}
+@media(max-width:520px){.endbox{padding:20px 16px;gap:20px}.end-r .endbox .vsform{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:12px}.end-r .endbox .vsbtn{font-size:15px;line-height:1.2;white-space:normal}.bsfoot{gap:18px;padding:4px 4px 8px}.bsfoot>a,.end-r .bsfoot .coffee-big{gap:10px;padding:16px 8px}.end-r .bsfoot .coffee-big .cup{font-size:44px}.end-r .bsfoot .coffee-big b{font-size:16px}.end-r .bsfoot .coffee-big i{width:auto;padding:9px 24px;font-size:15px}.bsfoot .cnl.res .cnfig{width:84px;height:84px}.bsfoot .cnl.res b{font-size:clamp(19px,6.2vw,25px)}}
+@media(max-width:350px){.bsfoot>a,.end-r .bsfoot .coffee-big{padding:16px 5px}.end-r .bsfoot .coffee-big b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.bsfoot>a:hover{transform:none}}
 /* the pixel font's H has a notch that reads like a W in the big title: draw a plain, square H in its place */
 .pxH{display:inline-block;width:.435em;height:.642em;margin:0 .121em 0 .091em;vertical-align:-.008em;overflow:visible} /* drawn on the font's own 8x11 pixel grid, with the same drop shadow as the letters (under the crossbar too) */
@@ -651,7 +650,6 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 .cnl.res{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px;padding:10px 12px}
 .cnl.res .cnfig{width:54px;height:54px}
 .cnl.res .cnw{align-items:flex-start;text-align:left}
-.cnl.res small{font-size:12px;color:var(--mute);text-shadow:none}
 .cnl.res b{font-size:22px;text-shadow:none}
 .cnl.res:hover .cnfig,.cnl.res:focus-visible .cnfig{transform:rotate(-6deg) translateY(-3px)}
 @media(prefers-reduced-motion:reduce){.cnl.corner,.cnl .cnfig{transition:none}.cnl.corner:hover,.cnl.corner:focus-visible{transform:rotate(22deg)}.cnl.corner:hover .cnfig,.cnl.res:hover .cnfig,.cnl.corner:focus-visible .cnfig,.cnl.res:focus-visible .cnfig{transform:none}.cntw i{animation:none;opacity:.6}}
@@ -712,7 +710,26 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
 /* a challenge page: the live duel lobby's look, with a solid Start so the meadow never shows through its words */
 .intro.open.chal .row .play{background:#f0c674!important;color:#1b1430!important;text-shadow:none!important;box-shadow:0 0 0 3px #a87b2e,0 4px 0 3px rgba(10,16,28,.45)!important}.intro.open.chal .row .play:hover{background:#f6d697!important}
 .intro.open.chal .grass{gap:10px}
-.rival{margin:0 0 12px;background:var(--deep);box-shadow:inset 0 0 0 2px #5a3d63}.rival>summary{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;font:500 16px/1.2 "Pixelify Sans",system-ui,sans-serif;color:#fff}.rival>summary span{color:var(--gold)}#rivals:not(:empty){margin-bottom:16px}#rivals>div{margin-bottom:12px}
+/* group ranking */
+.rank{background:linear-gradient(165deg,#2b2a57,#161c34 62%,#1b1730);box-shadow:0 -4px 0 #f28fbd,0 4px 0 #f28fbd,-4px 0 0 #f28fbd,4px 0 0 #f28fbd,0 10px 0 var(--shadow);padding:18px 16px 14px;margin:4px 4px 22px}.rank .sc-top b{color:#f6b8d4}
+.rkh{margin:12px 0 0;font:600 clamp(22px,4.6vw,28px)/1.15 "Pixelify Sans",system-ui,sans-serif;color:#fff;text-align:center;text-wrap:balance;text-shadow:0 3px 0 rgba(5,12,26,.6)}.rkp{margin:6px 0 0;text-wrap:balance;color:var(--mute);text-align:center;font-size:16px}
+.rank button{font:inherit;color:inherit;background:none;border:0;box-shadow:none;margin:0;cursor:pointer;min-width:0;min-height:0;text-align:center;letter-spacing:0;text-transform:none;text-shadow:none}.rank button:hover,.rank button:active{transform:none}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;margin:62px 0 4px}.rank .pd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 10px;min-width:0}
+.pod{position:relative}.pod::before{content:"";position:absolute;width:2px;height:2px;left:17%;top:-22px;background:#dfe7fa;box-shadow:-34px 40px 0 #8d9fcb,52px -10px 0 #8d9fcb,186px 2px 0 #dfe7fa,232px 34px 0 #8d9fcb,150px 74px 0 #8d9fcb,70px 88px 0 #dfe7fa}
+.pda{display:flex;justify-content:center;align-items:flex-end;width:100%;height:60px;margin-bottom:-18px;position:relative;z-index:1}.pda .vs-shw{flex:none}
+.pdb{position:relative;display:block;width:82px;margin-bottom:var(--y)}.pdb img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.pdb i{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:grid;place-items:center;width:24px;height:22px;font:600 17px/1 "Pixelify Sans",system-ui,sans-serif;font-style:normal;color:#1b1430;background:var(--c)}
+.p1{--y:46px;--c:#ffd76a}.p2{--y:22px;--c:#d3dcf2}.p3{--y:2px;--c:#e79a6c}
+.pdn{max-width:100%;box-sizing:border-box;padding:0 4px;font:500 16px/1.25 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkl{margin-top:8px;border-top:2px dashed rgba(60,74,110,.8);padding-top:6px}.rank .rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;box-sizing:border-box;min-height:46px;padding:4px 12px}
+.rank button:hover,.rank [aria-expanded=true]{background:rgba(10,16,30,.45)}.rank .rk.me{background:rgba(240,198,116,.14)}.rank .me .pdn,.rk.me .rkw{color:var(--gold)}
+.rkn{font:600 18px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--mute);text-align:center}.rkw{font:500 17px/1.2 "Pixelify Sans",system-ui,sans-serif;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rks{font:600 20px/1 "Pixelify Sans",system-ui,sans-serif;color:var(--gold)}
+@media(max-width:350px){.pda .vs-shw{zoom:.85}.pdb{width:72px}}
+.rank:not(.all) .xt,.rank.all .rkall{display:none}.rank:not(.all) .rk.far:not(:first-child){margin-top:16px;position:relative}.rank:not(.all) .rk.far:not(:first-child)::before{content:"";position:absolute;top:-9px;left:10px;right:10px;border-top:2px dashed rgba(60,74,110,.8)}
+.rank .rkall{display:block;margin:8px auto 0;min-height:40px;text-decoration:underline;color:var(--mint)}.rank.all .rkall{display:none}.rkd .vs{background:none;box-shadow:none;margin:0;padding:4px 4px 16px}.rkd .vs .sc-top{display:none}
+#revBody .rank{margin:16px 4px 22px}#revBody .rkh,#revBody .rkp{font-family:"Pixelify Sans",system-ui,sans-serif!important}#revBody .rkh{font-weight:600!important;font-size:22px!important;color:#fff!important;margin:14px 0 0!important}#revBody .rkp{margin:4px 0 0!important}
+.rv-grp{display:block;margin-top:5px;color:var(--mute);font-size:14px}.rv-ev{list-style:none;margin:0 0 14px;padding:0}.rv-ev li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-top:1px solid rgba(60,74,110,.6)}.rv-ev em{grid-column:1/-1;font-style:normal;color:var(--mute);font-size:14px}.rv-ev span{color:var(--gold)}
 /* computers and tablets: larger words, and Start and Duel the same width with open sky around them; the sound button matches Menu */
 @media(min-width:700px) and (min-height:600px){
  .intro.open:has(.v1btn){width:min(calc(756px * var(--uz)),100%)!important;padding-top:clamp(38px,20vh - 102px,96px)!important}
@@ -811,7 +828,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <p class="tlab">Privacy</p>
   <p>Accounts are optional. No ads, no tracking cookies and no third-party analytics.</p>
   <p><b>On your device</b> (browser storage): a random player ID, the name you enter for duels, your music setting, your nightly streak, your stats (each night's total and, for each prompt, its topic and whether your answer was accepted), and the tag of the link you first arrived from (such as a newsletter), if any.</p>
-  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to draw that night's percentile curve and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name, score, answers and a scrambled ID made for that one night in the link itself, so anyone you send it to can see them. A shared result's link carries your score, your answers and a scrambled ID made for that one night, but no name. When you finish a friend's challenge, your score and answers, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it can see who won. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
+  <p><b>Sent to the server:</b> when you finish a night, your total score and link tag with the random ID, to rank that night's players without names and count which links bring players. The server also keeps which nights that ID finished, to count how many players come back. Scores and these records are deleted after about 60 days. In a live duel room, the name you choose and your answers are shared with the other player and kept for up to 2 days. A challenge link carries your name, score, answers and a scrambled ID made for that one night in the link itself, so anyone you send it to can see them. A shared result's link carries your score, your answers and a scrambled ID made for that one night, but no name. When you finish a friend's challenge, your score and answers, the name you typed for duels (if any) and a scrambled ID made for that one night go to the server, so the friend who sent it, and anyone else who finished the same challenge, can see the ranking. Anyone who has that challenge link could see them. They are deleted 60 days after the challenge's first result.</p>
   <p><b>If you sign in with Google</b> (optional, from Sleep log): Google sends us your name, email address and Google account ID, and we keep them with the stats you sync and the random player ID of each browser you sign in on, only to show your stats and recognize your own challenge links on any device where you sign in. We don't sell or share them. Google's sign-in script loads only when you open Your stats while signed out, and Google's privacy policy covers it. Delete your account anytime from Sleep log, which removes it and its stats from the server.</p>
   <p><b>Daily reminder</b> (optional, for any player): if you turn it on, we keep your browser's push address, the hour you picked and your time zone, and send one empty notification a day through your browser's push service (Google, Apple, Mozilla or Microsoft). Signed out, they are tied only to that push address. Turn it off, sign out or delete your account and we drop them.</p>
   <p><b>Hosting:</b> the site runs on Cloudflare, which handles standard request data such as IP addresses to deliver and protect it.</p>
@@ -1238,7 +1255,7 @@ $('homeT').onclick=e=>{e.preventDefault();if(LIVE||VS){location.href=location.pa
 const COFFEE_URL='https://buymeacoffee.com/sleepblacksheep',COFFEE=t=>`<a class="coffee" href="${COFFEE_URL}" target="_blank" rel="noopener">☕ ${t}</a>`;
 // the sibling game, Constellation: its logo (Ophiuchus, drawn from real star positions), and its signature bell on hover
 const CN_URL='https://medconstellation.org/?ref=bs',CNFIG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" class="cnfig" aria-hidden="true"><defs><radialGradient id="cnSh"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".3" stop-color="#f3d993" stop-opacity=".3"/><stop offset="1" stop-color="#f3d993" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="#8fcbb0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><polyline points="214.0,41.7 228.0,62.8 218.9,80.6 212.2,89.0 213.6,123.3 182.5,128.8 115.2,164.1 97.7,175.2 93.4,164.3 74.3,150.8 72.1,124.4 49.6,121.0 12.0,90.3"/><line x1="216.6" y1="23.2" x2="210.1" y2="29.9"/><line x1="210.1" y1="29.9" x2="203.2" y2="40.6"/><line x1="203.2" y1="40.6" x2="214.0" y2="41.7"/><line x1="214.0" y1="41.7" x2="216.6" y2="23.2"/></g><g stroke="#dcb560" stroke-width="1.5" stroke-linecap="round" opacity=".9"><line x1="100.3" y1="54.0" x2="139.8" y2="67.8"/><line x1="100.3" y1="54.0" x2="90.5" y2="88.7"/><line x1="139.8" y1="67.8" x2="169.0" y2="99.9"/><line x1="169.0" y1="99.9" x2="186.9" y2="124.4"/><line x1="186.9" y1="124.4" x2="182.5" y2="128.8"/><line x1="90.5" y1="88.7" x2="85.7" y2="96.7"/><line x1="85.7" y1="96.7" x2="74.3" y2="150.8"/><line x1="139.8" y1="67.8" x2="161.6" y2="154.2"/><line x1="161.6" y1="154.2" x2="126.1" y2="176.6"/><line x1="126.1" y1="176.6" x2="90.5" y2="88.7"/><line x1="126.1" y1="176.6" x2="115.2" y2="199.9"/><line x1="115.2" y1="199.9" x2="114.4" y2="216.8"/></g><circle cx="100.3" cy="54.0" r="10.3" fill="url(#cnSh)"/><circle cx="100.3" cy="54.0" r="3.4" fill="#fff8e6"/><circle cx="139.8" cy="67.8" r="7.2" fill="url(#cnSh)"/><circle cx="139.8" cy="67.8" r="2.4" fill="#fff8e6"/><circle cx="90.5" cy="88.7" r="8.3" fill="url(#cnSh)"/><circle cx="90.5" cy="88.7" r="2.8" fill="#fff8e6"/><circle cx="85.7" cy="96.7" r="5.5" fill="url(#cnSh)"/><circle cx="85.7" cy="96.7" r="1.8" fill="#fff8e6"/><circle cx="74.3" cy="150.8" r="6.9" fill="url(#cnSh)"/><circle cx="74.3" cy="150.8" r="2.3" fill="#fff8e6"/><circle cx="169.0" cy="99.9" r="5.5" fill="url(#cnSh)"/><circle cx="169.0" cy="99.9" r="1.8" fill="#fff8e6"/><circle cx="186.9" cy="124.4" r="8.6" fill="url(#cnSh)"/><circle cx="186.9" cy="124.4" r="2.9" fill="#fff8e6"/><circle cx="182.5" cy="128.8" r="7.2" fill="url(#cnSh)"/><circle cx="182.5" cy="128.8" r="2.4" fill="#fff8e6"/><circle cx="161.6" cy="154.2" r="8.9" fill="url(#cnSh)"/><circle cx="161.6" cy="154.2" r="3.0" fill="#fff8e6"/><circle cx="126.1" cy="176.6" r="9.4" fill="url(#cnSh)"/><circle cx="126.1" cy="176.6" r="3.1" fill="#fff8e6"/><circle cx="114.4" cy="216.8" r="6.9" fill="url(#cnSh)"/><circle cx="114.4" cy="216.8" r="2.3" fill="#fff8e6"/><circle cx="115.2" cy="199.9" r="3.8" fill="url(#cnSh)"/><circle cx="115.2" cy="199.9" r="1.3" fill="#fff8e6"/><circle cx="214.0" cy="41.7" r="5.8" fill="url(#cnSh)"/><circle cx="214.0" cy="41.7" r="1.9" fill="#fff8e6"/><circle cx="203.2" cy="40.6" r="5.2" fill="url(#cnSh)"/><circle cx="203.2" cy="40.6" r="1.7" fill="#fff8e6"/><circle cx="210.1" cy="29.9" r="4.7" fill="url(#cnSh)"/><circle cx="210.1" cy="29.9" r="1.6" fill="#fff8e6"/><circle cx="216.6" cy="23.2" r="3.5" fill="url(#cnSh)"/><circle cx="216.6" cy="23.2" r="1.2" fill="#fff8e6"/><circle cx="228.0" cy="62.8" r="5.5" fill="url(#cnSh)"/><circle cx="228.0" cy="62.8" r="1.8" fill="#fff8e6"/><circle cx="218.9" cy="80.6" r="8.9" fill="url(#cnSh)"/><circle cx="218.9" cy="80.6" r="3.0" fill="#fff8e6"/><circle cx="212.2" cy="89.0" r="5.8" fill="url(#cnSh)"/><circle cx="212.2" cy="89.0" r="1.9" fill="#fff8e6"/><circle cx="213.6" cy="123.3" r="6.4" fill="url(#cnSh)"/><circle cx="213.6" cy="123.3" r="2.1" fill="#fff8e6"/><circle cx="115.2" cy="164.1" r="4.1" fill="url(#cnSh)"/><circle cx="115.2" cy="164.1" r="1.4" fill="#fff8e6"/><circle cx="97.7" cy="175.2" r="6.4" fill="url(#cnSh)"/><circle cx="97.7" cy="175.2" r="2.1" fill="#fff8e6"/><circle cx="93.4" cy="164.3" r="4.1" fill="url(#cnSh)"/><circle cx="93.4" cy="164.3" r="1.4" fill="#fff8e6"/><circle cx="72.1" cy="124.4" r="3.3" fill="url(#cnSh)"/><circle cx="72.1" cy="124.4" r="1.1" fill="#fff8e6"/><circle cx="49.6" cy="121.0" r="6.9" fill="url(#cnSh)"/><circle cx="49.6" cy="121.0" r="2.3" fill="#fff8e6"/><circle cx="12.0" cy="90.3" r="4.7" fill="url(#cnSh)"/><circle cx="12.0" cy="90.3" r="1.6" fill="#fff8e6"/></svg>`;
-const CNL=k=>`<a class="cnl ${k}" href="${CN_URL}" target="_blank" rel="noopener" aria-label="Constellation, our sibling game: relight the night sky">${k==='corner'?'<span class="cntw" aria-hidden="true"><i></i><i></i><i></i><i></i></span>':''}${CNFIG}<span class="cnw"><small>Relight the night sky</small><b>Constellation</b></span></a>`;
+const CNL=k=>`<a class="cnl ${k}" href="${CN_URL}" target="_blank" rel="noopener" aria-label="Constellation, our sibling game: relight the night sky">${k==='corner'?'<span class="cntw" aria-hidden="true"><i></i><i></i><i></i><i></i></span>':''}${CNFIG}<span class="cnw">${k==='res'?'':'<small>Relight the night sky</small>'}<b>Constellation</b></span></a>`;
 let CNGEST=false,CNT=0;addEventListener('pointerdown',()=>CNGEST=true,{capture:true,once:true});addEventListener('keydown',()=>CNGEST=true,{capture:true,once:true});
 function cnBell(f,t0,dur,vol){const a=AC;[[1,1],[2.76,.28],[5.4,.09]].forEach(([h,v])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol*v,t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+dur/h**.5);o.connect(g).connect(SFXB);o.start(t0);o.stop(t0+dur+.1)})}
 function cnChime(){const n=performance.now();if(!CNGEST||n-CNT<700)return;CNT=n;const a=audio();if(!a||!SFXB)return;const t0=a.currentTime+.02;[523.25,659.25,783.99].forEach((f,i)=>cnBell(f,t0+i*.11,1.6,.08))}
@@ -1336,40 +1353,19 @@ function drawHyp(c,res=S.res){
   x.strokeStyle=seq[i]===4?hyRain(x,xs(i),xs(i)+sg):HYC[seq[i]];x.beginPath();x.moveTo(xs(i),y);x.lineTo(xs(i)+(i<seq.length-1||fin?sg:14),y);x.stroke()}
  const ly=Tp+ROW[now]*rh,mx=xs(seq.length-1)+(fin?sg:12);x.fillStyle='#fff';x.fillRect(mx,ly-8,16,16)}
 
-/* ---------- the flock: where tonight's total lands among everyone who played the same 7 prompts ----------
+/* ---------- the flock: my place among everyone who played the same 7 prompts ----------
    The worker keeps one histogram per night (a slot per point, 0 to 700); each player counts once, with their first night.
-   Until enough sheep have played, the curve is estimated by simulating players who answer at the bank's own rates. */
-const FLOCK_MIN=20,MAXPTS=700;
-function flockEst(){const h=new Array(MAXPTS+1).fill(0);let a=strHash(NIGHT+'flock')||1;
- const rnd=()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
- const tab=P.map(p=>{const s=p.a.reduce((t,x)=>t+x[1],0)||1;let c=0;return p.a.map(x=>[c+=x[1]/s,pts(x[1])])});
- for(let n=0;n<4000;n++){let s=0;for(const t of tab){if(rnd()<.15)continue;const u=rnd();s+=(t.find(x=>u<=x[0])||t[t.length-1])[1]}h[Math.min(MAXPTS,s)]++}
- return h}
-function flockPct(h,s){let below=0,n=0;h.forEach((c,i)=>{n+=c;if(i<s)below+=c});return n?Math.round(100*(below+(h[s]||0)/2)/n):50}
-function drawFlock(c,h,s){const x=c.getContext('2d'),W=c.width,H=c.height,B=54,Tp=54,n=h.reduce((a,b)=>a+b,0);x.clearRect(0,0,W,H);if(!n)return;
- // range: the middle 98% of the flock, always including you
- let acc=0,lo=0,hi=MAXPTS;for(let i=0;i<=MAXPTS;i++){acc+=h[i];if(acc>=n*.01){lo=i;break}}acc=0;for(let i=MAXPTS;i>=0;i--){acc+=h[i];if(acc>=n*.01){hi=i;break}}
- lo=Math.max(0,Math.min(lo,s)-30);hi=Math.min(MAXPTS,Math.max(hi,s)+30);if(hi-lo<160){const m=(hi+lo)/2;lo=Math.max(0,Math.round(m-80));hi=Math.min(MAXPTS,lo+160)}
- // smooth the histogram into a curve (Gaussian kernel), then draw it as pixel columns
- let mu=0,v=0;h.forEach((c,i)=>mu+=c*i);mu/=n;h.forEach((c,i)=>v+=c*(i-mu)**2);const sd=Math.sqrt(v/n)||30,bw=Math.max(24,.7*sd) // wide kernel: a smooth bell rather than every bump in the night;
- // smooth the histogram into one curve (Gaussian kernel), sampled finely so it draws as a clean line
- const N=240,dens=[];for(let k=0;k<=N;k++){const xv=lo+k*(hi-lo)/N;let d=0;for(let i=0;i<=MAXPTS;i++)if(h[i])d+=h[i]*Math.exp(-.5*((xv-i)/bw)**2);dens.push(d)}
- const mx=Math.max(...dens)||1,X=k=>k/N*W,Y=k=>Tp+(H-Tp-B)*(1-dens[k]/mx),base=H-B,fy=Math.max(0,Math.min(N,(s-lo)/(hi-lo)*N)),px=Math.round(fy/N*W);
- const path=()=>{x.beginPath();x.moveTo(0,base);for(let k=0;k<=N;k++)x.lineTo(X(k),Y(k));x.lineTo(W,base);x.closePath()};
- // fill: the part of the flock you slept deeper than, then the rest
- x.save();path();x.clip();
- let g=x.createLinearGradient(0,Tp,0,base);g.addColorStop(0,'rgba(134,197,190,.55)');g.addColorStop(1,'rgba(134,197,190,.08)');x.fillStyle=g;x.fillRect(0,0,px,base);
- g=x.createLinearGradient(0,Tp,0,base);g.addColorStop(0,'rgba(74,99,144,.45)');g.addColorStop(1,'rgba(74,99,144,.06)');x.fillStyle=g;x.fillRect(px,0,W-px,base);x.restore();
- // the curve itself
- x.lineWidth=6;x.lineJoin='round';x.lineCap='round';x.beginPath();for(let k=0;k<=N;k++)k?x.lineTo(X(k),Y(k)):x.moveTo(X(k),Y(k));
- g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#86c5be');g.addColorStop(Math.min(1,px/W),'#bfe6e0');g.addColorStop(Math.min(1,px/W+.001),'#6f88b6');g.addColorStop(1,'#6f88b6');x.strokeStyle=g;x.stroke();
- x.fillStyle='rgba(200,212,230,.35)';x.fillRect(0,base,W,3);
- // you: one line from the baseline up past the curve
- const ky=Math.round(fy),py=Y(ky);x.fillStyle='#f0c674';x.fillRect(px-3,Tp-6,6,base-Tp+6);x.beginPath();x.arc(px,py,11,0,Math.PI*2);x.fillStyle='#fff';x.fill();x.lineWidth=5;x.strokeStyle='#f0c674';x.stroke();
- x.fillStyle='#f0c674';
- x.font='500 38px "Pixelify Sans",system-ui,sans-serif';x.textBaseline='bottom';x.textAlign=px<80?'left':px>W-80?'right':'center';x.fillText('YOU',px<80?px-3:px>W-80?px+3:px,Tp-10);
- x.font='400 34px "Pixelify Sans",system-ui,sans-serif';x.fillStyle='rgba(200,212,230,.8)';x.textBaseline='top';
- x.textAlign='left';x.fillText(lo+' pts',0,H-B+10);x.textAlign='right';x.fillText(hi+' pts',W,H-B+10)}
+   It holds no names, so the ranking is anonymous: a flock in order, deepest sleeper first, with me as the black sheep. */
+const MAXPTS=700;
+// CROWD at most: past that, each one stands for several players
+const CROWD=60,placeOf=(h,s)=>h.reduce((t,c,i)=>i>s?t+c:t,1); // h: everyone else's scores
+function fieldGrid(W,H,n,asp,most){const N=Math.min(n,CROWD);let best=[0];for(let k=1;k<=N;k++){const w=Math.min(W/k,H/Math.ceil(N/k)*asp,most);if(w>best[0]+.01)best=[w,k]}
+ const [w,k]=best,h=w/asp,rows=Math.ceil(N/k),top=(H-rows*h)/2;return {w,at:[...Array(N)].map((_,i)=>{const r=Math.floor(i/k),inRow=r===rows-1?N-r*k:k;return [(W-inRow*w)/2+(i%k+.5)*w,top+(r+.5)*h]})}}
+const fieldMe=(rank,n)=>n<=CROWD?rank-1:Math.min(CROWD-1,Math.floor((rank-1)/n*CROWD));
+function drawFlock(c,rank,n){const x=c.getContext('2d'),W=c.width,H=c.height,mi=fieldMe(rank,n),{w,at}=fieldGrid(W,H-24,n,1.25,190);x.clearRect(0,0,W,H);
+ const sprite=skin=>spriteCanvas('flock'+skin,200,160,g=>{g.scale(4,4);withCtx(g,()=>drawSheep(ctx,23,20,{skin,legs:'stand',eyes:'closed',tw:0}))}),put=(i,skin,k)=>{const [cx,cy]=at[i],a=w*k;x.drawImage(sprite(skin),cx-a/2,cy+12-a*.4,a,a*.8)};
+ x.globalAlpha=.8;at.forEach((_,i)=>{if(i!==mi)put(i,'white',.92)});x.globalAlpha=1;
+ const [cx,cy]=at[mi],r=w*.72,g=x.createRadialGradient(cx,cy+12,r*.2,cx,cy+12,r);g.addColorStop(0,'rgba(240,198,116,.95)');g.addColorStop(.55,'rgba(240,198,116,.5)');g.addColorStop(1,'rgba(240,198,116,0)');x.fillStyle=g;x.fillRect(cx-r,cy+12-r,r*2,r*2);put(mi,'plain',1.15)}
 // ---------- coming back: a nightly streak, the time to the next set, and adding the game to the home screen ----------
 const gget=k=>{try{return localStorage.getItem('bs-'+k)}catch(e){return null}},gset=(k,v)=>{try{localStorage.setItem('bs-'+k,v)}catch(e){}};
 // the tag of the first link a player arrived from (?ref=admsep), kept for good; players with no tag count as direct
@@ -1505,22 +1501,26 @@ async function statsOpen(){LOCALVIEW=false;statsRender();$('stats').hidden=false
 //   d: [{k: friend or room, n: their name, m: my [[index, points]], o: theirs, s: 1 when their answers fit these prompts}] } }, last 90 nights
 const qh=p=>strHash(p.id).toString(36);
 const rvYou=(r,i,PP,who,me)=>r?`<span class="rv-you${r.k<0?' miss':''}${who&&!me?' them':''}"><i>${MOONS[lvl(r)]}</i><span>${who?esc(who)+' said':'You said'} <b>${yours(r,i,PP)}</b></span><em>${r.k<0?'+0':`${r.g?'Gunner':TIERS[tierOf(r.pct)][0]} · +${r.p}`}</em></span>`:'';
+// in a group (ops.all: every player): one line on how my answer compares, and inside, each answer with who gave it
+const rvGrp=(all,i)=>{const k=all.find(x=>x.me).res[i].k,n=all.filter(x=>x.res[i].k===k).length-1,got=all.filter(x=>x.res[i].k!==-1).length;return k===-1?`${got} of ${all.length} had an answer`:n?`${n} other${n===1?'':'s'} said this too`:'Only you said this'};
+const rvEv=(all,i,PP)=>{const m=new Map();[...all].sort((a,b)=>b.res[i].p-a.res[i].p).forEach(x=>{const r=x.res[i];m.has(r.k)?m.get(r.k).push(x):m.set(r.k,[x])});return `<p class="rv-lab">What everyone said</p><ul class="rv-ev">${[...m.values()].map(l=>`<li><b>${yours(l[0].res[i],i,PP)}</b><span>+${l[0].res[i].p}</span><em>${l.map(vsName).join(', ')}</em></li>`).join('')}</ul>`};
 const rvList=(res,PP=P,ops=null)=>PP.map((p,i)=>`<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(p.q)}</span>
-  ${ops?`<span class="rv-ys">${rvYou(res[i],i,PP)}${ops.map(o=>rvYou(o.res[i],i,PP,o.n,o.me)).join('')}</span>`:rvYou(res[i],i,PP)}</summary><div class="rv-body" data-i="${i}"></div></details>`).join('');
+  ${ops&&ops.all?`<span class="rv-ys">${rvYou(res[i],i,PP)}<span class="rv-grp">${rvGrp(ops.all,i)}</span></span>`:ops?`<span class="rv-ys">${rvYou(res[i],i,PP)}${ops.map(o=>rvYou(o.res[i],i,PP,o.n,o.me)).join('')}</span>`:rvYou(res[i],i,PP)}</summary><div class="rv-body" data-i="${i}"></div></details>`).join('');
 function rvWire(root,res,PP=P,ops=null){root.querySelectorAll('details.rv').forEach(d=>d.addEventListener('toggle',()=>{const bd=d.querySelector('.rv-body');if(!d.open||bd.childElementCount)return;const i=+bd.dataset.i;
-  bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(PP[i].pearl)}</p><p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(PP[i],ops?new Set([res[i],...ops.filter(o=>o.me).map(o=>o.res[i])].map(r=>r.k)):res[i]?res[i].k:-1,ops?new Set(ops.filter(o=>!o.me).map(o=>o.res[i].k)):-2)}`}))}
+  bd.innerHTML=`<p class="rv-lab">Pearl</p><p class="pearl">${esc(PP[i].pearl)}</p>${ops&&ops.all?rvEv(ops.all,i,PP):''}<p class="rv-lab">Every accepted answer <span>% of players · points</span></p>${answerList(PP[i],ops?new Set([res[i],...ops.filter(o=>o.me).map(o=>o.res[i])].map(r=>r.k)):res[i]?res[i].k:-1,ops?new Set(ops.filter(o=>!o.me).map(o=>o.res[i].k)):-2)}`}))}
 function readAns(){try{return JSON.parse(gget('ans')||'{}')||{}}catch(e){return {}}}
 function writeAns(a){const ks=Object.keys(a).sort();while(ks.length>90)delete a[ks.shift()];gset('ans',JSON.stringify(a))}
 // fold two saved copies of a night together: the first solo play stays, duels add up by key
 function mergeAns(x,y){if(!x||typeof x!=='object')return y;if(!y||typeof y!=='object')return x;const o={...x};
  if(!(Array.isArray(o.r)&&o.r.length)&&Array.isArray(y.r)&&y.r.length){o.r=y.r;o.t=y.t;o.h=y.h;o.q=y.q}if(!o.q&&y.q&&y.h===o.h)o.q=y.q;if(!o.h)o.h=y.h;
- const d=[...(Array.isArray(o.d)?o.d:[])];(Array.isArray(y.d)?y.d:[]).forEach(e=>{if(e&&!d.some(f=>f.k===e.k))d.push(e)});if(d.length)o.d=d.slice(0,10);return o}
+ const d=[...(Array.isArray(o.d)?o.d:[])];(Array.isArray(y.d)?y.d:[]).forEach(e=>{if(e&&!d.some(f=>f.k===e.k))d.push(e)});if(d.length)o.d=d.slice(0,40);return o}
 const ansBase=()=>({h:PH,q:P.map(qh)});
 function saveAns(){if(DUEL||S.res.length!==P.length)return;const a=readAns(),o=a[NIGHT];if(o&&Array.isArray(o.r)&&o.r.length)return;
  a[NIGHT]=mergeAns({...ansBase(),r:S.res.map(r=>[r.k,r.p]),t:S.res.map(r=>r.k<0&&r.t?String(r.t).slice(0,60):'')},o);writeAns(a)}
 // a duel's two sides, kept with its night so the Sleep log shows both; one entry per friend or room
-function saveDuel(k,n,m,o,same){if(!Array.isArray(m)||m.length!==P.length||!Array.isArray(o)||o.length<P.length)return;const a=readAns(),x=a[NIGHT];k=String(k).slice(0,16);
- if(x&&Array.isArray(x.d)&&x.d.some(e=>e.k===k||(e.n===n&&JSON.stringify(e.o)===JSON.stringify(o.slice(0,P.length)))))return;a[NIGHT]=mergeAns(x||ansBase(),{d:[{k,n:String(n||'').slice(0,20),m,o:o.slice(0,P.length),s:same?1:0}]});writeAns(a);
+const saveDuels=l=>{if(l.map(([k,n,m,o])=>saveDuel(k,n,m,o,true,true)).some(Boolean)){const h=readHist()[NIGHT];if(h)acctSync({[NIGHT]:h})}}; // several at once: one trip to the account
+function saveDuel(k,n,m,o,same,quiet){if(!Array.isArray(m)||m.length!==P.length||!Array.isArray(o)||o.length<P.length)return;const a=readAns(),x=a[NIGHT];k=String(k).slice(0,16);
+ if(x&&Array.isArray(x.d)&&x.d.some(e=>e.k===k||(e.n===n&&JSON.stringify(e.o)===JSON.stringify(o.slice(0,P.length)))))return;a[NIGHT]=mergeAns(x||ansBase(),{d:[{k,n:String(n||'').slice(0,20),m,o:o.slice(0,P.length),s:same?1:0}]});writeAns(a);if(quiet)return true;
  const h=readHist()[NIGHT];if(h)acctSync({[NIGHT]:h})}
 // which prompts a past night had: the saved hashes find them in the bank even after new prompts shift the rotation
 // the page holds only tonight's prompts; an earlier night's are fetched once when its review opens
@@ -1558,27 +1558,24 @@ function revOpen(d,from){if(!readAns()[d]&&!readHist()[d]&&readPlayed()[d]==null
  // A duel I played differently from my own night adds my answers in it too
  const base=secs[0].res,duels=secs.filter(x=>x.op),alike=x=>x.res.every((r,i)=>r.k===base[i].k),ops=duels.flatMap(x=>[...(alike(x)?[]:[{n:`You (vs ${x.op.n})`,res:x.res,me:1}]),x.op]),
   heads=secs.filter(x=>x.op||!duels.some(alike)).map(x=>x.h);
+ // three or more players: the ranking on top, and one line for the whole group under each question
+ const grp=duels.length>1?ranked([{n:MYNAME,res:base,me:true},...duels.map(x=>x.op)]):null;if(grp)ops.all=grp;
  $('revH').textContent=d===TODAY?"TONIGHT'S ANSWERS":`NIGHT #${dayNum(d)} ANSWERS`;
  const cap=(d===TODAY?'':new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'. ')+(a?'Tap a question for its pearl and every accepted answer.':(readHist()[d]||readPlayed()[d]!=null)?"Your answers weren't saved for this night. Tap a question to see its pearl and every accepted answer.":"Tap a question to see its pearl and every accepted answer.");
- $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+(ops.length?heads.map(h=>`<p class="revsh">${h}</p>`).join(''):'')+`<div class="revsec">${rvList(base,PP,ops.length?ops:null)}</div>`;
- rvWire($('revBody'),base,PP,ops.length?ops:null);$('revBody').scrollTop=0;revChal(d);
+ $('revBody').innerHTML=`<p class="revcap">${n?cap:"Couldn't load this night. Check your connection and try again."}</p>`+(grp?rankHtml(grp,dayNum(d),true):ops.length?heads.map(h=>`<p class="revsh">${h}</p>`).join(''):'')+`<div class="revsec">${rvList(base,PP,ops.length?ops:null)}</div>`;
+ rvWire($('revBody'),base,PP,ops.length?ops:null);if(grp){rankWire($('revBody'),grp);$('rev').hidden=false;vsSheep($('revBody'))}$('revBody').scrollTop=0;revChal(d);
  REVFROM=from||null;$('rev').hidden=false;sfx('blip');$('revX').focus({preventScroll:true})}
 function revClose(){$('rev').hidden=true;const l=REVFROM&&REVFROM.isConnected?REVFROM:$('statsX');if(l)l.focus({preventScroll:true})}
 $('revX').onclick=revClose;$('rev').addEventListener('click',e=>{if(e.target.id==='rev')revClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rev').hidden){e.stopImmediatePropagation();revClose()}});
 function statsClose(){$('stats').hidden=true;acctBtn();const l=$('menuB');if(l)l.focus({preventScroll:true})}
 $('statsX').onclick=statsClose;$('stats').addEventListener('click',e=>{if(e.target.id==='stats')statsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stats').hidden&&$('rev').hidden)statsClose()});
 async function flock(tot){const c=$('flC');if(!c)return;
- const show=(h,real,n)=>{const p=flockPct(h,tot),t=$('flT'),s=$('flS');if(!t)return;
-  t.innerHTML=`Slept deeper than <b>${Math.min(99,p)}%</b> of the flock`;
-  s.textContent=real?`${n.toLocaleString()} sheep played tonight's prompts.`:`Estimated from how often each answer is given${n?` · ${n} sheep so far`:''}.`;
-  drawFlock(c,h,tot);return p};
- const est=flockEst();show(est,false,0); // something right away; the real flock replaces it once it loads
  let d=null;try{const u='/api/scores/'+NIGHT,r=NIGHT===TODAY&&!SELF&&!readBlitz()[NIGHT]?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s:tot,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
- if(!d||!Array.isArray(d.h)||!$('flC'))return;
- const h=d.h.slice(0,MAXPTS+1);while(h.length<=MAXPTS)h.push(0);const others=d.n-(Number.isInteger(d.me)?1:0);
- if(h[d.me]>0)h[d.me]--; // compare against everyone else
- if(others<FLOCK_MIN){$('flS').textContent=`Estimated from how often each answer is given${others>0?` · ${others} other sheep so far`:''}.`;return}
- show(h,true,others)}
+ if(!$('flC'))return;if(!d||!Array.isArray(d.h)){$('flock').hidden=true;return}
+ const h=d.h.slice();if(h[d.me]>0)h[d.me]--; // everyone else
+ const n=h.reduce((a,b)=>a+b,0)+1,rank=placeOf(h,tot),when=NIGHT===TODAY?' tonight':'';
+ $('flT').innerHTML=n>1?`You're <b>${ord(rank)}</b> of ${n.toLocaleString()} sheep${when}`:`You're the first sheep in${when}`;
+ $('flS').textContent=n>1?`Deepest sleepers first. You're the black sheep.${n>CROWD?` Each sheep is about ${Math.round(n/CROWD)} player${Math.round(n/CROWD)>1?'s':''}.`:''}`:'The rest of the flock is still awake.';drawFlock(c,rank,n)}
 
 const lvl=r=>r.bz&&!r.g?[0,1,1,2,2,3,3][r.ks.length]??4:r.k===-1||!r.p?0:r.g?5:tierOf(r.pct)+1,MOONS=['🌑','🌒','🌓','🌔','🌕','🌞'];
 // prompt tracker: one moon per prompt across the top; answered ones show how rare the answer was, the current one glows
@@ -1687,7 +1684,7 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(!SOLO||LIVE?'DUEL RESULT':'YOUR NIGHT')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
  const mine=ch?{n:MYNAME,res:resOf(meP(),true),me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null;
  const side=LIVE?'':ch?(VS.back?'':vsBox('back')):SOLO?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
- card.innerHTML=`<div class="endwrap endgrid"><div class="end-l">${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':SOLO?'<div id="rivals"></div>':''}
+ card.innerHTML=`<div class="endwrap endgrid"><div class="end-l">${LIVE?'<div id="liveVs"></div>':ch||SOLO?`<div id="rivals">${ch?vsCard(mine,them):''}</div>`:''}
  <div class="sharecard ${c===4?'rem':''}">
   <div class="sc-top"><b>BLACK SHEEP #${day}</b><span>${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
   <p class="sc-big">${c===4?'REACHED REM':'REACHED '+STAGES[c].n.toUpperCase()}</p>
@@ -1701,12 +1698,12 @@ function end(){document.documentElement.classList.remove('home');wakeVis();
  <div class="bubble" id="bub">${esc(say())}</div>
  <div class="row"><button class="copybtn" id="cp">${SHARE_OK?'SHARE RESULT':'COPY RESULT'}</button><button class="ghost" id="rs">${DONE?'HOME':'WAKE UP'}</button></div>
  <p id="cpm" class="vsub" style="margin:10px 4px 0"></p><p class="revjump"><button class="howlink" id="revJump">📖 Every question and answer ▾</button></p></div>
- <div class="end-r${side?'':' solo'}"><div class="endbox">${side}<div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b><span>Keeps new prompts coming</span></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
+ <div class="end-r${side?'':' solo'}"><div class="endbox">${side}<div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${rvList(S.res)}</div>`;
  // each prompt's full answer list is built the first time it's opened: hundreds of rows nobody sees yet would stall the switch to the results
  rvWire(card,S.res);saveAns();
  $('revJump').onclick=()=>{sfx('blip');card.querySelector('.end-all').scrollIntoView({behavior:'smooth'})};
- drawHyp($('scH'));flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(!side?'':ch?'back':SOLO?'new':'reply',mine,them);if(LIVE)liveEnd();if(ch)sendDuel();if(MINE)rivals();
+ drawHyp($('scH'));flock(tot);recordStreak();if(!DUEL){const pl=readPlayed();if(pl[NIGHT]==null){pl[NIGHT]=tot;gset('played',JSON.stringify(pl))}}if(ch)saveDuel('c'+(VS.bk||VS.p[0].i),VS.p[0].n,S.res.map(r=>[r.k,r.p]),VS.p[0].r,VSSAME);recordHist(tot);comeBack();vsWire(!side?'':ch?'back':SOLO?'new':'reply',mine,them);if(LIVE)liveEnd();if(ch)sendDuel().then(rivals);else if(MINE)rivals();
  shareWire(say);
  $('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart()}
 // the share button on the results: copy, and on a phone the share sheet
@@ -1763,7 +1760,7 @@ function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('en
  const ch=VS&&VS.mode==='challenge',mine=ch?{n:MYNAME,res:S.res,me:true}:null,them=ch?{n:VS.p[0].n,res:resOf(VS.p[0],VSSAME),me:false}:null,side=LIVE?'':ch?(VS.back?'':vsBox('back')):SOLO?vsBox('new'):VS.mode==='invite'?vsBox('reply'):'';
  const say=()=>ch?wonText()+'\n'+wonLink():shareText();
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML=(!SOLO||LIVE?'DUEL RESULT':'YOUR BLITZ')+'<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
- card.innerHTML=`<div class="endwrap endgrid"><div class="end-l">${ch?vsCard(mine,them):''}${LIVE?'<div id="liveVs"></div>':SOLO?'<div id="rivals"></div>':''}<div class="sharecard ${c===4?'rem':''}">
+ card.innerHTML=`<div class="endwrap endgrid"><div class="end-l">${LIVE?'<div id="liveVs"></div>':ch||SOLO?`<div id="rivals">${ch?vsCard(mine,them):''}</div>`:''}<div class="sharecard ${c===4?'rem':''}">
   <div class="sc-top"><b>⚡ BLITZ · BLACK SHEEP #${DAYN}</b><span>${new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span></div>
   <p class="sc-big bzbig">${plu(n,'ANSWER').toUpperCase()}</p><p class="sc-pts"><b>${tot}</b> points</p>
   <p class="sc-joke">${c===4?'Reached REM.':'Reached '+STAGES[c].n+'.'} ${tot>best?(best?`New personal best, up from ${best}.`:'Your first Blitz.'):`Your best is ${best}.`}</p>
@@ -1772,14 +1769,14 @@ function bzEnd(){clearOv();pinScene();document.documentElement.classList.add('en
   <div class="sc-low"><canvas class="h" id="scH" width="1040" height="250"></canvas></div><p class="flock-t" id="bzP" hidden></p><div class="cb" id="cb"></div></div>
  <p class="bubble-cap">${ch?'The preview shows your result. Opening the link shows who won.':'What your friends will see. The link lets them play your night, then compare answers.'}</p><div class="bubble" id="bub">${esc(say())}</div>
  <div class="row"><button class="copybtn" id="cp">${SHARE_OK?'SHARE RESULT':'COPY RESULT'}</button><button class="ghost" id="rs">${DONE?'HOME':'WAKE UP'}</button></div><p id="cpm" class="vsub" style="margin:10px 4px 0"></p></div>
- <div class="end-r${side?'':' solo'}"><div class="endbox">${side}<div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b><span>Keeps new prompts coming</span></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
+ <div class="end-r${side?'':' solo'}"><div class="endbox">${side}<div class="bsfoot"><a class="coffee-big" href="${COFFEE_URL}" target="_blank" rel="noopener"><span class="cup">☕</span><div class="cf-t"><b>Buy the sheep a coffee</b></div><i>TIP</i></a>${CNL('res')}</div></div></div></div>
  <div class="px end-all"><p class="h3">Every answer, prompt by prompt</p>${P.map((p,i)=>{const r=S.res[i];return `<details class="rv"><summary><span class="rv-n">${i+1}</span><span class="rv-q">${esc(p.q)}</span><span class="bzrow"><span>${MOONS[lvl(r)]} <b>${r.ks.length}</b> of ${p.a.length}</span>${r.ks.length?`<span>${r.ks.map(k=>esc(p.a[k][0])).join(', ')}</span>`:''}</span></summary><div class="rv-body" data-i="${i}"></div></details>`}).join('')}</div>`;
- rvWire(card,S.res.map(r=>({k:new Set(r.ks)})));drawHyp($('scH'));comeBack();shareWire(say);$('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart();vsWire(!side?'':ch?'back':SOLO?'new':'reply',mine,them);bzRank(tot);if(LIVE)liveEnd();if(ch){saveBz();sendDuel()}if(MINE)rivals()}
-// tonight's Blitz players are ranked against each other only, and only once enough have played
+ rvWire(card,S.res.map(r=>({k:new Set(r.ks)})));drawHyp($('scH'));comeBack();shareWire(say);$('rs').onclick=()=>VS||LIVE?location.href=location.pathname:restart();vsWire(!side?'':ch?'back':SOLO?'new':'reply',mine,them);bzRank(tot);if(LIVE)liveEnd();if(ch){saveBz();sendDuel().then(rivals)}else if(MINE)rivals()}
+// tonight's Blitz players are ranked against each other only
 async function bzRank(tot){const u='/api/scores/'+NIGHT+'?m=blitz',s=Math.min(MAXPTS,Math.round(tot/10));let d=null;
  try{const r=NIGHT===TODAY&&!SELF?await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ME,s,r:REF})}):await fetch(u);if(r.ok)d=await r.json()}catch(e){}
- const el=$('bzP');if(!el||!d||!Array.isArray(d.h))return;const h=d.h.slice();if(h[d.me]>0)h[d.me]--;const n=h.reduce((a,b)=>a+b,0);if(n<FLOCK_MIN)return;
- while(h.length<=MAXPTS)h.push(0);el.innerHTML=`Out-blitzed <b>${Math.min(99,flockPct(h,s))}%</b> of tonight's players`;el.hidden=false}
+ const el=$('bzP');if(!el||!d||!Array.isArray(d.h))return;const h=d.h.slice();if(h[d.me]>0)h[d.me]--;const n=h.reduce((a,b)=>a+b,0);if(!n)return;
+ el.innerHTML=`You're <b>${ord(placeOf(h,s))}</b> of ${(n+1).toLocaleString()} Blitz players${NIGHT===TODAY?' tonight':''}`;el.hidden=false}
 
 /* ---------- duel ---------- */
 const SOLO=!LIVE&&(!VS||MINE); // my own night, not one played against a friend's link
@@ -1788,17 +1785,40 @@ const linkRow=a=>a[2]?[a[1],...a[2]]:[a[0],a[1]],duelAt=k=>`/api/duel/${NIGHT}/$
 function saveBz(){if(!VS||VS.back||!VSSAME)return;try{const a=JSON.parse(gget('bzd')||'{}')||{},k=NIGHT+':'+VS.p[0].i;if(a[k])return;a[k]={h:PH,r:S.res.map(r=>r.ks)};const ks=Object.keys(a).sort();while(ks.length>40)delete a[ks.shift()];gset('bzd',JSON.stringify(a))}catch(e){}}
 // a finished challenge goes to the server, so the friend who sent the link sees both nights when they open it again
 async function sendDuel(){if(!VS||VS.back||!VSSAME||VS.mode!=='challenge')return;if(await WHO){location.reload();return}const k=VS.hid?VS.p[0].i:hashId(VS.p[0].i);
- fetch(duelAt(k),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:nightId(NIGHT),n:MYNAME,r:meP().r.map(linkRow)})}).catch(()=>{})}
-// my own night's results: everyone who has finished my challenge, newest first, compared like a live duel
-async function rivals(){if(!$('rivals'))return;let d;try{const r=await fetch(duelAt(myKey()));if(!r.ok)return;d=await r.json()}catch(e){return}
+ return fetch(duelAt(k),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({i:nightId(NIGHT),n:MYNAME,r:meP().r.map(linkRow)})}).catch(()=>{})}
+// ---------- group ranking: three or more players on one night ----------
+// The top three stand on a podium, everyone else gets one plain line; tapping a name compares that night with mine. Past
+// RANKTOP players the rest wait behind a button, with my own line always in view
+const RANKTOP=5,ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const ptsAll=res=>res.reduce((t,r)=>t+r.p,0);
+function ranked(all){const s=all.map(x=>({...x,t:ptsAll(x.res)})).sort((a,b)=>b.t-a.t||!!b.me-!!a.me);s.forEach((x,i)=>{const p=s[i-1];x.rank=p&&p.t===x.t?p.rank:i+1});return s}
+// the podium: the top three stand on moons, fuller and higher for a better place (tied players get the same one)
+const PODM={};function podMoon(k){if(PODM[k])return PODM[k];const c=document.createElement('canvas');c.width=c.height=41;const x=c.getContext('2d'),R=20,lit=[0,1,.62,.3][k],sea=[[6,-6,4],[10,5,3],[2,10,3],[-8,2,4],[-4,-10,3]],half=(r,y)=>Math.floor(Math.sqrt(r*r-y*y));
+ for(let y=-R;y<=R;y++){const q=half(R,y),e=Math.round(q*(1-2*lit));x.fillStyle='#39406b';x.fillRect(R-q,R+y,q*2+1,1); // the dark side, then the lit part from its edge e outward
+  for(let a=e;a<=q;a++){x.fillStyle=sea.some(([p,o,r])=>Math.abs(y-o)<=r&&Math.abs(a-p)<=half(r,y-o))?'#dcb560':'#f3d487';x.fillRect(R+a,R+y,1,1)}}
+ return PODM[k]=c.toDataURL()}
+function rankHtml(s,night=DAYN,flat){const n=s.length,me=s.find(x=>x.me),top=s.filter(x=>x.rank===1),long=n>RANKTOP+1,bz=!flat&&s[0].res.some(r=>r.bz),nm=x=>vsName(x).toUpperCase();
+ const head=(top.length>2?`${top.length} PLAYERS`:top.map(nm).join(' AND '))+(top.length>1?bz?' TIED THE BLITZ':' TIED FOR DEEPEST SLEEP':bz?top[0].me?' WIN THE BLITZ':' WINS THE BLITZ':' SLEPT DEEPEST');
+ const ent=(x,j,cls,html)=>{const tap=me&&!x.me&&!flat;return `<${tap?'button':'div'} class="${cls}${x.me?' me':''}"${tap?` data-j="${j}" aria-expanded="false"`:''}>${html}</${tap?'button':'div'}>`},score=x=>x.t;
+ const pod=[1,0,2].map(j=>{const x=s[j];return ent(x,j,'pd p'+x.rank,`<span class="pda"><span class="vs-sh" data-skin="${vsSkin(x.res)}" data-f="${j===2?1:0}"${x.rank>1?'':' data-crown="1"'}></span></span><span class="pdb"><img src="${podMoon(x.rank)}" alt=""><i>${x.rank}</i></span><b class="pdn">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
+ const rows=s.slice(3).map((x,i)=>{const far=long&&i+3>=RANKTOP;return ent(x,i+3,'rk'+(far?x.me?' far':' xt':''),`<span class="rkn">${x.rank}</span><b class="rkw">${vsName(x)}</b><span class="rks">${score(x)}</span>`)}).join('');
+ return `<div class="rank" role="group" aria-label="Group ranking"><div class="sc-top"><b>${bz?'⚡ BLITZ':'NIGHT'} #${night} RANKING</b><span>${n} players</span></div>
+ <p class="rkh">${head}</p>${me&&(me.rank>1||!flat)?`<p class="rkp">${me.rank>1?`You're ${ord(me.rank)} of ${n}. `:''}${flat?'':'Tap to compare.'}</p>`:''}<div class="pod">${pod}</div>${rows?`<div class="rkl">${rows}</div>`:''}${long?`<button class="howlink rkall">Show all ${n}</button>`:''}</div>`}
+function rankWire(root,s){const A=s.find(x=>x.me),box=root.querySelector('.rank'),all=box.querySelector('.rkall');if(all)all.onclick=()=>{sfx('blip');box.classList.add('all')};
+ box.querySelectorAll('button[data-j]').forEach(b=>b.onclick=()=>{sfx('blip');const was=b.getAttribute('aria-expanded')==='true',old=box.querySelector('.rkd');if(old)old.remove();
+  box.querySelectorAll('[aria-expanded]').forEach(x=>x.setAttribute('aria-expanded','false'));if(was)return;b.setAttribute('aria-expanded','true');
+  const B=s[+b.dataset.j],d=document.createElement('div');d.className='rkd';d.innerHTML=vsCard(A,B);(b.closest('.pod')||b).after(d);vsPaint(A,B,d)})}
+// everyone who has finished this challenge. One friend: the two nights side by side, like a live duel. More: the ranking
+async function rivals(){const ch=VS&&/^(challenge|match)$/.test(VS.mode),fin=S.phase==='end'&&S.res.length===P.length;if(!$('rivals')||LIVE||!(MINE||ch&&VSSAME))return;
+ const kOf=p=>VS.hid?p.i:hashId(p.i);let d;try{const r=await fetch(duelAt(MINE||fin&&VS.them===1?myKey():kOf(VS.p[0])));if(!r.ok)return;d=await r.json()}catch(e){return}
  const el=$('rivals');if(!el||!Array.isArray(d.p))return;const int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
- const ps=d.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,8),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).filter(Array.isArray).map(a=>S.bz?bzRow(a[0],a.slice(1)):[int(a[0],0,59)?a[0]:-1,int(a[1],0,100)?a[1]:0])})).filter(x=>x.r.length===7&&!isMe(x.i,NIGHT));
- const key=JSON.stringify(ps);if(!ps.length||el.dataset.k===key)return;el.dataset.k=key;
- const A={n:MYNAME,res:S.bz?S.res:resOf(meP(),true),me:true},Bs=ps.map(x=>({n:x.n,res:resOf(x,true),me:false})),sum=X=>X.res.reduce((t,r)=>t+r.p,0);
- el.innerHTML=Bs.map((B,j)=>{const c=vsCard(A,B),a=sum(A),b=sum(B);return j?`<details class="rival"><summary><b>${vsName(B)}</b><span>${a>b?'You win':a<b?'They win':'Tied'}, ${a} to ${b}</span></summary><div>${c}</div></details>`:`<div>${c}</div>`}).join('');
- [...el.children].forEach((c,j)=>vsPaint(A,Bs[j],c));if(!S.bz)ps.forEach(x=>saveDuel('c'+x.i,x.n,S.res.map(r=>[r.k,r.p]),x.r,true));
- const m=$('more');if(m)m.firstChild.textContent='DUEL RESULT'}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('rivals'))rivals()}); // back from sending the link: a friend may have finished
+ const ps=d.p.map(x=>({i:String(x?.i||'').replace(/[^a-z0-9]/g,'').slice(0,8),n:cleanName(x?.n),r:(Array.isArray(x?.r)?x.r:[]).filter(Array.isArray).map(a=>VS.bz?bzRow(a[0],a.slice(1)):[int(a[0],0,59)?a[0]:-1,int(a[1],0,100)?a[1]:0])})).filter(x=>x.r.length===7);
+ if(ch)VS.p.forEach(p=>{const i=kOf(p);if(!ps.some(x=>x.i===i))ps.push({i,n:p.n,r:p.r})});
+ const mi=ps.find(x=>isMe(x.i,NIGHT)),fr=ps.filter(x=>!isMe(x.i,NIGHT)),key=JSON.stringify(ps);if(el.dataset.k===key)return;
+ const A=fin?{n:MYNAME,res:S.bz?S.res:resOf(meP(),true),me:true}:mi?{n:mi.n,res:resOf(mi,true),me:true}:null,Bs=fr.map(x=>({n:x.n,res:resOf(x,true),me:false})),s=ranked([...(A?[A]:[]),...Bs]);
+ if(s.length>2){el.innerHTML=rankHtml(s);rankWire(el,s);vsSheep()}else if(MINE&&fr.length){el.innerHTML=vsCard(A,Bs[0]);vsPaint(A,Bs[0],el)}else return;
+ el.dataset.k=key;const m=$('more');if(m)m.firstChild.textContent=s.length>2?'RANKING':'DUEL RESULT';if(fin&&!S.bz)saveDuels(fr.map(x=>['c'+x.i,x.n,S.res.map(r=>[r.k,r.p]),x.r]))}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rivals()}); // back from sending the link: a friend may have finished
 // my finished night, opened from its link
 function doneView(){S.res=resOf({r:VS.me},true);S.i=S.res.length;S.phase='end';resetScene();meta();if(VS.bz){T=TB;S.bz=true;S.got=[];bzEnd()}else end()}
 const meP=()=>({i:myKey(),n:MYNAME,r:S.res.map(r=>r.bz?[r.k,r.p,r.ks]:[r.k,r.p])});
@@ -1834,13 +1854,13 @@ function vsCard(A,B){
  ${VS&&!VSSAME?'<p class="vs-tip">The prompts changed after this challenge was made, so only the points are compared.</p>':''}</div>`}
 // after a vs card is in the page: draw both sheep and both hypnograms
 function vsPaint(A,B,root=card){vsSheep();root.querySelectorAll('.vs-hyp canvas').forEach(c=>drawHyp(c,(c.dataset.who==='a'?A:B).res))}
-function vsSheep(){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); // backing store at the screen's own pixel density, so the sprite stays crisp
- card.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',win=el.dataset.c==='1',cap=!!el.dataset.cap, // the sprite's full extent around its centre, facing right (the gunner's kit reaches further)
+function vsSheep(root=card){const k=Math.max(1,Math.round(window.devicePixelRatio||1)); // backing store at the screen's own pixel density, so the sprite stays crisp
+ root.querySelectorAll('.vs-sh').forEach(el=>{const f=el.dataset.f==='1',gun=el.dataset.skin==='gunner',win=el.dataset.c==='1',crown=win||!!el.dataset.crown,cap=!!el.dataset.cap, // the sprite's full extent around its centre, facing right (the gunner's kit reaches further)
   lose=el.dataset.c==='0',L=win?-26:gun?-38.5:-17.5,Rt=win?30:cap?30:gun?28.5:24.5,T=gun?-37.5:lose?-20:-18.5,B=win?22.5:17.5,W=Rt-L,H=B-T,sx0=-L,sy0=-T,c=document.createElement('canvas');c.width=W*2*k;c.height=H*2*k;
   const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.scale(2*k,2*k);withCtx(x,()=>{const cx=f?W-sx0:sx0;if(win)bedBack(cx,sy0);drawSheep(ctx,cx,sy0+(win?2:0),{skin:el.dataset.skin||'plain',legs:win?'none':'stand',eyes:'closed',fx:f?-1:1,tw:0,groggy:el.dataset.c==='0'});if(win)bedFront(cx,sy0);if(lose)megaphone(cx+(f?-1:1)*EAR[0],sy0+EAR[1],f?-1:1);if(el.dataset.cap)surgeon(cx,sy0,f?-1:1)});
   c.className='vs-shc';c.style.width=W*2+'px';c.style.height=H*2+'px';
   const w=document.createElement('span');w.className='vs-shw';w.appendChild(c);
-  if(el.dataset.c==='1'){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+2+CRX[1])*2+'px';w.appendChild(cr)}
+  if(crown){const cr=document.createElement('span');cr.className='vs-crown';cr.textContent='👑';cr.setAttribute('aria-label','winner');cr.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';cr.style.top=(sy0+(win?2:0)+CRX[1])*2+'px';w.appendChild(cr)}
   if(el.dataset.c==='0'){const a=document.createElement('span');a.className='vs-anger';a.textContent='💢';a.setAttribute('aria-hidden','true');a.style.left=(f?W-sx0-CRX[0]:sx0+CRX[0])*2+'px';a.style.top=(sy0+CRX[1]-3)*2+'px';w.appendChild(a)} // the loser is fuming
   if(win){const z=document.createElement('span');z.className='vs-zz happy';z.setAttribute('aria-hidden','true');z.innerHTML='<i>z</i><i>z</i><i>z</i>';z.style.left=(f?W-sx0-CRX[0]-10:sx0+CRX[0]+7)*2+'px';z.style.top=(sy0-14)*2+'px';if(f)z.style.setProperty('--zx','-10px');w.appendChild(z)}
   {const im=x.getImageData(0,0,c.width,c.height).data;let a=c.width,b=0;for(let yy=0;yy<c.height;yy+=2)for(let xx=0;xx<c.width;xx++)if(im[(yy*c.width+xx)*4+3]>40){if(xx<a)a=xx;if(xx>b)b=xx}
@@ -1861,10 +1881,10 @@ function vsIntro(){if(!VS)return '';
  if(VS.mode==='challenge'){const t=VS.p[0].r.reduce((a,x)=>a+x[1],0); // the link's preview shows their score already, so it is the one to beat
   return vsFace('your turn',`${t} pts`,`${VS.s?'':`${w} challenged you. `}Beat ${t} pts. ${same}.`)}
  return ''}
-const VSBOX={new:['⚔ Duel','Send tonight to a friend. They play the same 7 prompts, then you both see who slept deeper.','CHALLENGE A FRIEND'],
+const VSBOX={new:['⚔ Duel','Can a friend sleep deeper?','CHALLENGE A FRIEND'],
  live:['⚔ Live duel',"Send a friend the link. Same 7 prompts, same time.",'CREATE ROOM'],
- back:['Send it back','WHO sees who won when they open their challenge link again. You can also send it to them now.','SEND RESULT'],
- reply:['Your turn to send','Send your night to WHO. They play it next, then you both see who slept deeper.','SEND TO WHO']};
+ back:['Send it back','Let WHO see who won.','SEND RESULT'],
+ reply:['Your turn to send','WHO plays it next.','SEND TO WHO']};
 function vsBox(kind){const who=VS?esc(VS.p[0].n||'your friend'):'',[hd,tx,bt]=VSBOX[kind].map(x=>x.replace('WHO',kind==='reply'?(VS.p[0].n?who.toUpperCase():'FRIEND'):who));
  return `<div class="vsbox"><p class="vsbox-h">${hd}</p>
  <p class="vsbox-s">${tx}</p>
@@ -1978,9 +1998,9 @@ function matchView(){clearInterval(tick);wakeVis();clearOv();S.phase='match';
  const A={n:a.n,res:resOf(a,VSSAME),me:mi>=0},B={n:b.n,res:resOf(b,VSSAME),me:false};
  if(mi>=0&&VSSAME&&!VS.bz)saveDuel('m'+b.i,b.n,a.r,b.r,true);S.res=A.res;resetScene();meta();pinScene();document.documentElement.classList.add('ending');
  if(!$('more')){const m=document.createElement('button');m.id='more';m.className='more';m.innerHTML='DUEL RESULT<i>▾</i>';m.onclick=()=>card.scrollIntoView({behavior:'smooth'});scene.appendChild(m)}
- card.innerHTML=`<div class="endwrap solo"><div>${vsCard(A,B)}
+ card.innerHTML=`<div class="endwrap solo"><div><div id="rivals">${vsCard(A,B)}</div>
  <div class="row"><button class="copybtn" id="vsHome">${mi>=0?'PLAY BLACK SHEEP':'PLAY TONIGHT'}</button></div>${COFFEE('Enjoyed the night? Buy the sheep a coffee')}</div></div>`;
- vsPaint(A,B);$('vsHome').onclick=()=>location.href=location.pathname}
+ vsPaint(A,B);$('vsHome').onclick=()=>location.href=location.pathname;rivals()}
 
 /* ---------- sheep: drawn at double detail, body and head cached as sprites ---------- */
 const FACE={face:'#1b1922',fl:'#2e2a38',ear:'#a3587e'};
