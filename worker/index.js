@@ -149,15 +149,22 @@ export class Day {
         await this.ctx.storage.put({ h, refs, [key]: s });
         if (night && !blitz) await countReturning(this.env, this.ctx.storage, id, night);
       }
+      // a signed-in player who shows their name sends their public tag (worker/account.js of Black Sheep turns it into a name)
+      if (/^[0-9a-f]{32}$/.test(b.a)) await this.ctx.storage.put('a:' + id, { r: b.a, s: me });
     } else if (req.method !== 'GET') return json({ error: 'method' }, 405);
     else h = await this.ctx.storage.get('h');
     h = h || [];
+    // the best four scores (a player's own page leaves its own out and shows three), each with its player's tag if there is one
+    const tags = [...(await this.ctx.storage.list({ prefix: 'a:' })).values()], used = new Set(), top = [];
+    for (let s = MAXPTS; s >= 0 && top.length < 4; s--) for (let i = 0; i < (h[s] || 0) && top.length < 4; i++) {
+      const t = tags.find(x => x.s === s && !used.has(x.r)); if (t) used.add(t.r); top.push(t ? { s, a: t.r } : { s });
+    }
     const refs = (await this.ctx.storage.get('refs')) || {};
     const n = h.reduce((a, c) => a + c, 0);
     // new vs returning players (counted since the first kept night, see worker/returning.js)
     if (blitz) return json({ n, h, refs, me });
     // me: the score this player is counted with tonight (their first), so the page can leave it out of "everyone else"
-    return json({ n, h, refs, me, ...(await returningFields(this.env, this.ctx.storage, n)) });
+    return json({ n, h, refs, me, top, ...(await returningFields(this.env, this.ctx.storage, n)) });
   }
 
   async alarm() { await this.ctx.storage.deleteAll(); }
@@ -191,6 +198,14 @@ export class Group {
       .map(([i, [n, s, at]]) => ({ n, s, at, you: i === me })).sort((a, b) => b.s - a.s || a.at - b.at).map(({ at, ...r }) => r);
     return json({ d, m: await rows(d), prev: (await rows(prev)).slice(0, 1) });
   }
+}
+
+// the top scores leave here with a first name only where the player chose to show it; tags never leave the servers
+async function named(res, names) {
+  const o = await res.json(), tags = (o.top || []).map(x => x.a).filter(Boolean); let n = {};
+  if (tags.length) try { n = (await (await names('/api/names?r=' + tags.join(','))).json()).names || {}; } catch (e) {}
+  if (o.top) o.top = o.top.map(({ s, a }) => (n[a] ? { s, n: n[a] } : { s }));
+  return json(o, res.status);
 }
 
 // a score can only go into tonight's (or a neighbouring night's, across time zones) histogram
@@ -327,7 +342,7 @@ export default {
       if (req.method === 'POST' && !nearToday(sc[1])) return json({ error: 'not tonight' }, 400);
       // Blitz has a curve of its own (points in tens), kept apart from Classic's
       const blitz = new URL(req.url).searchParams.get('m') === 'blitz';
-      return env.DAYS.get(env.DAYS.idFromName(sc[1] + (blitz ? ':blitz' : ''))).fetch(req);
+      return named(await env.DAYS.get(env.DAYS.idFromName(sc[1] + (blitz ? ':blitz' : ''))).fetch(req), q => env.ACCOUNTS.get(env.ACCOUNTS.idFromName('accounts')).fetch('https://accounts' + q));
     }
     const path = new URL(req.url).pathname;
     const nq = path.match(NIGHTQ);

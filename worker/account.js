@@ -1,7 +1,8 @@
 // Optional accounts, for players who want their stats on every device and browser.
 // Sign-in is Google only for now: the page gets a Google ID token, this script checks its signature and claims,
 // and hands back a session token of our own. One Durable Object ("accounts") holds every account:
-//   u:<google sub>               -> { e: email, n: first name, made, seen }
+//   u:<google sub>               -> { e: email, n: first name, made, seen, pr: public tag, only while the player shows their name }
+//   r:<public tag>               -> google sub; a night's scores keep the tag, so turning the name off hides it everywhere at once
 //   s:<sha-256 of session token> -> { u: google sub, made }
 //   h:<sub>:<game>:<night>       -> { p: night total, r: [[topic, got, of], ...] }
 //   i:<sub>:<game>              -> [player ID of each browser signed in here, first one first], so a player's own links are theirs on all of them
@@ -139,7 +140,16 @@ export class Accounts {
       u.e = g.email; u.n = g.name; u.seen = Date.now();
       const tok = hex(crypto.getRandomValues(new Uint8Array(32)));
       await st.put({ [uk]: u, ['s:' + await sha(tok)]: { u: g.sub, made: Date.now() } });
-      return out(req, { tok, n: u.n, e: u.e });
+      return out(req, { tok, n: u.n, e: u.e, pr: u.pr || '' });
+    }
+    if (path === '/api/names') {
+      // the first names behind up to 5 public tags (asked by the score servers); a tag exists only while its player shows their name
+      const names = {};
+      for (const r of (url.searchParams.get('r') || '').split(',').slice(0, 5)) {
+        const sub = /^[0-9a-f]{32}$/.test(r) && await st.get('r:' + r), u = sub && await st.get('u:' + sub);
+        if (u && u.pr === r && u.n) names[r] = u.n;
+      }
+      return out(req, { names });
     }
     // everything else needs a session
     const auth = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
@@ -151,11 +161,17 @@ export class Accounts {
     if (path === '/api/auth/logout' && req.method === 'POST') { await st.delete(sk); return out(req, { ok: true }); }
     if (path === '/api/me' && req.method === 'DELETE') {
       // the account, every night it saved and every session it had
-      const keys = [...(await st.list({ prefix: 'h:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'p:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'i:' + sub + ':' })).keys(), 'u:' + sub];
+      const keys = [...(await st.list({ prefix: 'h:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'p:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'i:' + sub + ':' })).keys(), 'u:' + sub, ...(u.pr ? ['r:' + u.pr] : [])];
       const sess = await st.list({ prefix: 's:' });
       for (const [k, v] of sess) if (v && v.u === sub) keys.push(k);
       for (let i = 0; i < keys.length; i += 128) await st.delete(keys.slice(i, i + 128));
       return out(req, { ok: true });
+    }
+    if (path === '/api/me/public' && req.method === 'POST') {
+      // show or hide this player's first name in the public top three, in both games
+      if (b.on && !u.pr) { u.pr = hex(crypto.getRandomValues(new Uint8Array(16))); await st.put({ ['u:' + sub]: u, ['r:' + u.pr]: sub }); }
+      else if (!b.on && u.pr) { await st.delete('r:' + u.pr); delete u.pr; await st.put('u:' + sub, u); }
+      return out(req, { pr: u.pr || '' });
     }
     if (path === '/api/me/sync' && (req.method === 'POST' || req.method === 'GET')) {
       // a page sends the nights it has; nights the account already has stay as they are (a night's first play stands);
@@ -185,7 +201,7 @@ export class Accounts {
       }
       const n = {};
       for (const [k, v] of have) n[k.slice(pre.length)] = v;
-      return out(req, { n, i: ids, u: { n: u.n, e: u.e } });
+      return out(req, { n, i: ids, u: { n: u.n, e: u.e, pr: u.pr || '' } });
     }
     if (path === '/api/me/push' && req.method === 'POST') {
       // turn this device's reminder on (or change its hour) or off; up to 5 devices per game
@@ -264,7 +280,7 @@ export async function pushCron(env) {
 // routes: /api/auth/config, /api/auth/count, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key, /api/push/anon
 export async function accountRoute(req, env) {
   const path = new URL(req.url).pathname;
-  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/push)?|push\/(key|anon))$/.test(path)) return null;
+  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/push|\/public)?|names|push\/(key|anon))$/.test(path)) return null;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   const cid = env.GOOGLE_CLIENT_ID || '';
   if (path === '/api/auth/config') return out(req, { google: cid });
