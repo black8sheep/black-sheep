@@ -1673,7 +1673,7 @@ const SLEEPQ=['Lay awake replaying an awkward conversation from 2014.',
  'A respectable nap. Woke up unsure what year it is.',
  'Slept like a rock. Pillow drool achieved.',
  'Chased your unconscious desires all night. Still out of reach. Always will be.'];
-const SITE='https://sleepblacksheep.org',shareText=()=>{const c=cur();return `Black Sheep${S.bz?' Blitz':''} #${DAYN}: ${c===4?'REM':STAGES[c].n}\n${SITE}/?c=${packC()}`}; // the number and the stage reached; the link's preview picture shows the rest
+const SITE='https://sleepblacksheep.org',shareText=()=>{const c=cur();return `Black Sheep${S.bz?' Blitz':''} #${DAYN}: ${c===4?'REM':STAGES[c].n}\n${S.res.map(r=>MOONS[lvl(r)]).join('')}\n${SITE}/?c=${packC()}`}; // the number, the stage reached and a moon per prompt; the link's preview picture shows the rest
 // after a friend's challenge: nothing about how it went, the link shows who won
 const wonText=()=>VS.back?'See who won our Black Sheep duel 🐑':'I finished your Black Sheep challenge. See who won 🐑';
 function wonLink(){const me=meP(),t=VS.p[0],them={...t,i:VS.hid?t.i:hashId(t.i)};return duelLink(VS.back&&VS.them===1?[me,them]:[them,me])}
