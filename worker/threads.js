@@ -7,8 +7,9 @@ import { choose, nyTime, at, BS, CN } from './bluesky.js';
 const API = 'https://api.buffer.com', NAME = 'sleepblacksheep';
 const SLOTS = [{ site: BS, from: 13, to: 15 }, { site: CN, from: 19, to: 21 }]; // the first hour is the post's time, the others are for when that failed
 
-// Threads takes one topic a post, and further hashtags stay plain text. This one is its medical community, with 59,000 members in December 2026
-const TOPIC = 'MedThreads';
+// Threads takes one topic a post, and further hashtags stay plain text. Med Ed is where clinicians and educators post teaching points and
+// practice questions; Med School is where students post. Chosen over Med Threads, which is bigger but mostly the general public
+const TOPIC = { [BS]: 'Med Ed', [CN]: 'Med School' };
 
 export const ORGS = 'query { account { organizations { id } } }';
 export const CHANNELS = 'query ($org: OrganizationId!) { channels(input: { organizationId: $org }) { id name service } }';
@@ -22,7 +23,7 @@ export const CREATE = 'mutation ($input: CreatePostInput!) { createPost(input: $
 
 export const threadsPost = ([site, slug, text], channelId) => ({
   text, channelId, schedulingType: 'automatic', mode: 'shareNow', assets: [],
-  metadata: { threads: { type: 'post', topic: TOPIC, linkAttachment: { url: `${site}${at(slug)}?ref=threads` } } },
+  metadata: { threads: { type: 'post', topic: TOPIC[site], linkAttachment: { url: `${site}${at(slug)}?ref=threads` } } },
 });
 
 // game: { pick(night) }, handed over by index.js
