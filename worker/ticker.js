@@ -1,6 +1,6 @@
 // Private live ticker of daily players for all three games, for the maker only. In Gram Slam a player counts once a day, by dying or by finishing.
 // GET /ticker/<KEY>            the page (refreshes itself every minute)
-// GET /ticker/<KEY>/day/<DATE> that night's public counts: { bs: {...}, cn: {...}, gs: { n: players } }
+// GET /ticker/<KEY>/day/<DATE> that night's public counts: { bs: {...}, cn: {...}, gs: { n: players, w: those who finished } }
 // Only the SHA-256 of the key is kept here, so the public repo doesn't give the page away.
 // Everything shown is aggregate counts that /api/scores/<DATE> (Gram Slam: /api/runs/<DATE>) on each site already gives; no player ids.
 
@@ -26,7 +26,7 @@ export async function tickerRoute(req, env) {
   const d = m[3];
   if (d < FIRST) return new Response('{}', { status: 400, headers: PRIVATE });
   const get = async f => { try { const r = await f(); return r.ok ? pick(await r.json()) : null; } catch (e) { return null; } };
-  const runs = async () => { if (d < GS_FIRST) return null; try { const r = await fetch('https://gramslam.org/api/runs/' + d, { headers: { 'user-agent': 'black-sheep-ticker' } }); if (!r.ok) return null; return { n: (await r.json()).n | 0 }; } catch (e) { return null; } };
+  const runs = async () => { if (d < GS_FIRST) return null; try { const r = await fetch('https://gramslam.org/api/runs/' + d, { headers: { 'user-agent': 'black-sheep-ticker' } }); if (!r.ok) return null; const o = await r.json(); return { n: o.n | 0, w: o.w | 0 }; } catch (e) { return null; } };
   const [bs, cn, bz, gs] = await Promise.all([
     get(() => env.DAYS.get(env.DAYS.idFromName(d)).fetch(new Request('https://sleepblacksheep.org/api/scores/' + d))),
     get(() => fetch('https://medconstellation.org/api/scores/' + d, { headers: { 'user-agent': 'black-sheep-ticker' } })),
@@ -91,7 +91,7 @@ function card(id,g,yest,bz){
   const el=document.getElementById(id);
   el.querySelector('.big').textContent=g?g.n:'–';
   el.querySelector('.sub').textContent=(yest?'Yesterday '+yest.n:'')+(bz===undefined?'':' · Blitz today '+bz);
-  el.querySelector('.split').innerHTML=id==='c-gs'?'<div>died or finished</div>':g?'<div><b>'+g.new+'</b> new</div><div><b>'+g.ret+'</b> returning</div><div><b>'+g.back+'</b> back from yesterday</div>':'';
+  el.querySelector('.split').innerHTML=!g?'':id==='c-gs'?'<div><b>'+(g.n-g.w)+'</b> incomplete</div><div><b>'+g.w+'</b> finished</div>':g?'<div><b>'+g.new+'</b> new</div><div><b>'+g.ret+'</b> returning</div><div><b>'+g.back+'</b> back from yesterday</div>':'';
   const m={};if(g)for(const [k,v] of Object.entries(g.refs)){const n=srcName(k);m[n]=(m[n]||0)+v}
   const refs=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6);
   el.querySelector('.refs').innerHTML=refs.length?'<div class="sub" style="border:0">Top sources today</div>'+refs.map(([k,v])=>'<div><span>'+esc(k)+'</span><span>'+v+'</span></div>').join(''):'';
