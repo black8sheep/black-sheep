@@ -8,14 +8,16 @@
 //   i:<sub>:<game>              -> [player ID of each browser signed in here, first one first], so a player's own links are theirs on all of them
 //   p:<sub>:<game>:<endpoint id> -> { e: push endpoint, hr: local hour, tz: time zone, last: local date last sent }
 //   a:<game>:<endpoint id>     -> the same, for a browser that is not signed in (keyed only by its push address)
+//   g:<sub>:<game>             -> { v: version, at, d: the saved progress of a game that is not nightly (Gram Slam), as that game wrote it }
 //   vapid                        -> { pub: raw public key (base64url), jwk: private key } made on first use
-// Both games use it: Constellation (medconstellation.org) calls these routes across origins.
+// All the games use it: Constellation (medconstellation.org) and Gram Slam (gramslam.org) call these routes across origins.
 // GOOGLE_CLIENT_ID (a wrangler var) switches sign-in on; without it /api/auth/config says so and pages show no button.
 
 const GAMES = new Set(['bs', 'cn']);
+const SAVES = new Set(['gs']), SAVE_MAX = 60000; // games that keep one saved run instead of nights
 const NIGHT = /^\d{4}-\d\d-\d\d$/;
 const SESSION_DAYS = 365;
-const ORIGINS = new Set(['https://sleepblacksheep.org', 'https://www.sleepblacksheep.org', 'https://medconstellation.org', 'https://www.medconstellation.org']);
+const ORIGINS = new Set(['https://sleepblacksheep.org', 'https://www.sleepblacksheep.org', 'https://medconstellation.org', 'https://www.medconstellation.org', 'https://gramslam.org', 'https://www.gramslam.org']);
 
 const cors = req => {
   const o = req.headers.get('origin');
@@ -170,7 +172,7 @@ export class Accounts {
     if (path === '/api/auth/logout' && req.method === 'POST') { await st.delete(sk); return out(req, { ok: true }); }
     if (path === '/api/me' && req.method === 'DELETE') {
       // the account, every night it saved and every session it had
-      const keys = [...(await st.list({ prefix: 'h:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'p:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'i:' + sub + ':' })).keys(), 'u:' + sub, ...(u.pr ? ['r:' + u.pr] : [])];
+      const keys = [...(await st.list({ prefix: 'h:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'p:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'i:' + sub + ':' })).keys(), ...(await st.list({ prefix: 'g:' + sub + ':' })).keys(), 'u:' + sub, ...(u.pr ? ['r:' + u.pr] : [])];
       const sess = await st.list({ prefix: 's:' });
       for (const [k, v] of sess) if (v && v.u === sub) keys.push(k);
       for (let i = 0; i < keys.length; i += 128) await st.delete(keys.slice(i, i + 128));
@@ -220,6 +222,18 @@ export class Accounts {
       const n = {};
       for (const [k, v] of have) n[k.slice(pre.length)] = v;
       return out(req, { n, i: ids, u: { n: u.n, e: u.e, pn: u.pn || '', pr: u.pr || '' } });
+    }
+    if (path === '/api/me/save' && (req.method === 'POST' || req.method === 'GET')) {
+      // one saved run per game. A page says which version it last saw; if another device has saved since, nothing is written
+      // and the newer copy comes back, so the page can sort it out
+      const game = req.method === 'GET' ? url.searchParams.get('g') : b.g;
+      if (!SAVES.has(game)) return out(req, { error: 'bad game' }, 400);
+      const k = 'g:' + sub + ':' + game, old = (await st.get(k)) || { v: 0, at: 0, d: null }, who = { n: u.n, e: u.e, pn: u.pn || '', pr: u.pr || '' };
+      if (req.method === 'GET') return out(req, { ...old, u: who });
+      if (!b.d || typeof b.d !== 'object' || Array.isArray(b.d) || JSON.stringify(b.d).length > SAVE_MAX) return out(req, { error: 'bad save' }, 400);
+      if (Math.round(+b.v || 0) !== old.v) return out(req, { ...old, u: who, error: 'newer' }, 409);
+      const now = { v: old.v + 1, at: Date.now(), d: b.d }; await st.put(k, now);
+      return out(req, { v: now.v, at: now.at, u: who });
     }
     if (path === '/api/me/push' && req.method === 'POST') {
       // turn this device's reminder on (or change its hour) or off; up to 5 devices per game
@@ -298,7 +312,7 @@ export async function pushCron(env) {
 // routes: /api/auth/config, /api/auth/count, /api/auth/google, /api/auth/logout, /api/me, /api/me/sync, /api/me/push, /api/push/key, /api/push/anon
 export async function accountRoute(req, env) {
   const path = new URL(req.url).pathname;
-  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/push|\/public|\/name)?|names|push\/(key|anon))$/.test(path)) return null;
+  if (!/^\/api\/(auth\/(config|google|logout|count)|me(\/sync|\/save|\/push|\/public|\/name)?|names|push\/(key|anon))$/.test(path)) return null;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
   const cid = env.GOOGLE_CLIENT_ID || '';
   if (path === '/api/auth/config') return out(req, { google: cid });
