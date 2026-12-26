@@ -9,5 +9,5 @@
   // every hour on the hour: send daily reminders to players whose chosen hour it is (worker/account.js)
   "triggers": { "crons": ["0 * * * *"] },
   // the Google sign-in client ID (public, not a secret). Empty = sign-in off; stats still work on the device
-  "vars": { "GOOGLE_CLIENT_ID": "241341988439-5s9v6i7nj2p0nndfkku013kng26k9vf5.apps.googleusercontent.com" }
+  "vars": { "GOOGLE_CLIENT_ID": "241341988439-5s9v6i7nj2p0nndfkku013kng26k9vf5.apps.googleusercontent.com", "GRAM_SLAM_CLIENT_ID": "93510918083-bnpg27m9dojplckvc8gdijvehej8rvpu.apps.googleusercontent.com" }
 }

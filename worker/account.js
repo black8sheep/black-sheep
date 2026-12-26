@@ -11,6 +11,8 @@
 //   g:<sub>:<game>             -> { v: version, at, d: the saved progress of a game that is not nightly (Gram Slam), as that game wrote it }
 //   vapid                        -> { pub: raw public key (base64url), jwk: private key } made on first use
 // All the games use it: Constellation (medconstellation.org) and Gram Slam (gramslam.org) call these routes across origins.
+// Gram Slam signs in through its own Google client, GRAM_SLAM_CLIENT_ID. Google gives a player the same ID in every client, so it is
+// still one account for all three games.
 // GOOGLE_CLIENT_ID (a wrangler var) switches sign-in on; without it /api/auth/config says so and pages show no button.
 
 const GAMES = new Set(['bs', 'cn']);
@@ -39,7 +41,7 @@ async function googleKeys(kid) {
   KEYS = (await r.json()).keys || []; KEYS_AT = Date.now();
   return KEYS;
 }
-export async function verifyGoogle(token, clientId) {
+export async function verifyGoogle(token, clientIds) {
   const parts = String(token || '').split('.');
   if (parts.length !== 3) return null;
   let head, claims;
@@ -51,7 +53,7 @@ export async function verifyGoogle(token, clientId) {
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
   if (!ok) return null;
   const now = Date.now() / 1000;
-  if (claims.aud !== clientId || !['accounts.google.com', 'https://accounts.google.com'].includes(claims.iss)) return null;
+  if (!clientIds.includes(claims.aud) || !['accounts.google.com', 'https://accounts.google.com'].includes(claims.iss)) return null;
   if (!(claims.exp > now) || claims.iat > now + 300 || !claims.sub || claims.email_verified === false) return null;
   return { sub: String(claims.sub), email: String(claims.email || '').slice(0, 200), name: String(claims.given_name || claims.name || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 40) };
 }
@@ -321,7 +323,7 @@ export async function accountRoute(req, env) {
   if (path === '/api/auth/google') {
     if (!cid) return out(req, { error: 'sign-in off' }, 503);
     let b; try { b = await req.json(); } catch (e) { return out(req, { error: 'bad body' }, 400); }
-    let g = null; try { g = await verifyGoogle(b && b.credential, cid); } catch (e) { return out(req, { error: 'google unreachable' }, 502); }
+    let g = null; try { g = await verifyGoogle(b && b.credential, [cid, env.GRAM_SLAM_CLIENT_ID].filter(Boolean)); } catch (e) { return out(req, { error: 'google unreachable' }, 502); }
     if (!g) return out(req, { error: 'sign-in failed' }, 401);
     return stub.fetch(new Request(req.url, { method: 'POST', headers: req.headers, body: JSON.stringify({ g }) }));
   }
