@@ -733,7 +733,7 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <button class="mrow c2" id="logB"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 5h2v4H0zM3 2h2v7H3zM6 0h2v9H6z" fill="currentColor"/></svg><span class="mt"><b><span id="acctL">SLEEP LOG</span></b><small>Stats and past answers</small></span><i aria-hidden="true">▸</i></button>
   <button class="mrow c5" id="setB"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 1h9v1H0zM5 0h2v3H5zM0 4h9v1H0zM2 3h2v3H2zM0 7h9v1H0zM6 6h2v3H6z" fill="currentColor"/></svg><span class="mt"><b>SETTINGS</b><small>Name, reminder, account</small></span><i aria-hidden="true">▸</i></button>
   <a class="mrow c3" id="menuCN" target="_blank" rel="noopener"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h1v9H4zM0 4h9v1H0zM3 2h3v5H3zM2 3h5v3H2z" fill="currentColor"/></svg><span class="mt"><b>CONSTELLATION</b><small>Our other daily game</small></span><i aria-hidden="true">▸</i></a>
-  <a class="mrow c7" id="menuGS" href="https://gramslam.org/?ref=bs" target="_blank" rel="noopener"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 2h2v1H2zM1 3h3v3H1zM2 6h2v1H2z" fill="currentColor"/><path d="M5 2h2v1H5zM5 3h3v3H5zM5 6h2v1H5z" fill="currentColor" opacity=".55"/></svg><span class="mt"><b>GRAM SLAM</b><small>Antibiotics vs. microbes</small></span><i aria-hidden="true">▸</i></a>
+  <a class="mrow c7" id="menuGS" href="https://gramslam.org/?ref=bs" target="_blank" rel="noopener"><img src="icons/gram-slam-avatar.png" width="22" height="40" alt="" style="flex:none;width:22px;height:40px;margin:0 3px;image-rendering:pixelated;filter:none"><span class="mt"><b>GRAM SLAM</b><small>Antibiotics vs. microbes</small></span><i aria-hidden="true">▸</i></a>
   <a class="mrow c4" id="menuTip" target="_blank" rel="noopener"><svg viewBox="0 0 9 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 0h1v1H2zM4 0h1v1H4zM0 2h7v5H0zM7 3h2v1H7zM8 4h1v1H8zM7 5h2v1H7zM1 7h5v1H1z" fill="currentColor"/></svg><span class="mt"><b>BUY ME A COFFEE</b><small>Keeps new prompts coming</small></span><i aria-hidden="true">▸</i></a>
   <div class="row"><button class="ghost" id="menuX">CLOSE</button></div></div></div>
  <div id="mode" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="modeH"><div class="howbox modebox" tabindex="-1">
@@ -1113,7 +1113,10 @@ const card=$('card');
 let appW=innerWidth;const setAppH=()=>{if(isTyping()&&innerWidth===appW)return;appW=innerWidth;const h=Math.round(innerHeight)+'px';if(document.documentElement.style.getPropertyValue('--appH')!==h)document.documentElement.style.setProperty('--appH',h)};
 setAppH();addEventListener('resize',setAppH);addEventListener('orientationchange',()=>setTimeout(setAppH,250));
 // backstop: if the start page still does not fit (a very short window), shrink its two text groups a little at a time until it does
-function fitIntro(){const c=card;if(!c||!c.querySelector(':scope>.intro.open'))return;let f=1;c.style.setProperty('--fit','1');
+/* narrow buttons: the full label would spill past the border, so it reads START */
+function fitPlay(){const e=document.getElementById('play'),l=e&&e.querySelector('.pl');if(!l)return;l.textContent='START THE NIGHT';if(e.scrollWidth>e.clientWidth+1)l.textContent='START'}
+if(document.fonts)document.fonts.ready.then(()=>requestAnimationFrame(fitIntro));
+function fitIntro(){fitPlay();const c=card;if(!c||!c.querySelector(':scope>.intro.open'))return;let f=1;c.style.setProperty('--fit','1');
  while(c.scrollHeight>c.clientHeight+1&&f>.62){f=Math.round((f-.04)*100)/100;c.style.setProperty('--fit',String(f))}}
 addEventListener('resize',()=>requestAnimationFrame(fitIntro));document.fonts?.ready?.then(()=>fitIntro());
 let tick=null;
@@ -1279,7 +1282,7 @@ if(window.visualViewport){const vv=visualViewport,de=document.documentElement,kb
  vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb);addEventListener('scroll',kb,{passive:true});
  addEventListener('focusin',soon);addEventListener('focusout',soon);addEventListener('input',kb)}
 const TOP=$('top'),BOT=$('bot'),clearOv=()=>{TOP.innerHTML='';BOT.innerHTML=''};
-const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span>START THE NIGHT</span><svg class="ps" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v7H3zM0 3h7v1H0zM2 2h3v3H2z" fill="currentColor"/></svg></button>`;
+const PLAYBTN=`<button id="play" class="play"><svg class="pm" viewBox="0 0 8 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 0h3v1H5zM3 1h4v1H3zM2 2h4v1H2zM1 3h4v3H1zM2 6h4v1H2zM3 7h4v1H3zM5 8h3v1H5z" fill="currentColor"/></svg><span class="pl">START THE NIGHT</span><svg class="ps" viewBox="0 0 7 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h1v7H3zM0 3h7v1H0zM2 2h3v3H2z" fill="currentColor"/></svg></button>`;
 // sound on or off, in the corner
 const SNDTIP=`<p class="sndtip"><button class="snd homesnd" id="sndL" aria-pressed="true">♪ ON</button></p>`;
 // how to play: only reachable from the start screen, as a pop-up
