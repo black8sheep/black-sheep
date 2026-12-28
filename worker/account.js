@@ -183,6 +183,9 @@ export class Accounts {
       // the player's own name; without one there is nothing to show, so an empty name also turns the public one off
       const n = String(b.n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
       if (n && !nameOk(n)) return out(req, { error: 'name' }, 400);
+      const first = !u.pn;
+      // a first player name is public unless this player has turned it off; names chosen before this stay as they were
+      if (n && first && !u.hide && !u.pr) { u.pr = hex(crypto.getRandomValues(new Uint8Array(16))); await st.put('r:' + u.pr, sub); }
       if (n) u.pn = n; else { delete u.pn; if (u.pr) { await st.delete('r:' + u.pr); delete u.pr; } }
       await st.put('u:' + sub, u);
       return out(req, { pn: u.pn || '', pr: u.pr || '' });
@@ -190,8 +193,12 @@ export class Accounts {
     if (path === '/api/me/public' && req.method === 'POST') {
       // show or hide this player's name in the nightly ranking, in both games
       if (b.on && !u.pn) return out(req, { error: 'no name' }, 400);
+      if (b.on) delete u.hide; else u.hide = 1; // remembered, so a new name never turns it back on
       if (b.on && !u.pr) { u.pr = hex(crypto.getRandomValues(new Uint8Array(16))); await st.put({ ['u:' + sub]: u, ['r:' + u.pr]: sub }); }
-      else if (!b.on && u.pr) { await st.delete('r:' + u.pr); delete u.pr; await st.put('u:' + sub, u); }
+      else {
+        if (!b.on && u.pr) { await st.delete('r:' + u.pr); delete u.pr; }
+        await st.put('u:' + sub, u);
+      }
       return out(req, { pr: u.pr || '' });
     }
     if (path === '/api/me/sync' && (req.method === 'POST' || req.method === 'GET')) {
