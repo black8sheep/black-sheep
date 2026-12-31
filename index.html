@@ -623,8 +623,9 @@ html:not(.ending) #card.ov-card>.px.intro.open{zoom:1}
 .howbox{width:min(560px,100%);max-height:100%;overflow-y:auto;background:var(--panel);padding:20px 22px;box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold),0 10px 0 var(--shadow)}
 .howbox p{margin:0 0 12px;font-size:17px;line-height:1.5;color:#c2cde0}.howbox p b{color:var(--gold);font-weight:500}.howbox .h3{color:var(--gold);font-size:22px}
 .howbox .legend{margin:0 0 14px}.howbox .row button{flex:1}
-/* the one-time note about Gram Slam */
-.howbox.gsbox{width:min(460px,100%)}.gsbox .h3{text-align:center}#gsP img{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 14px}@media(max-height:430px){#gsP img{width:auto;max-width:100%;height:34vh;margin:0 auto 10px}.howbox.gsbox{padding:12px 20px}.gsbox p{margin-bottom:8px}}.gsbox .row{display:flex;flex-wrap:wrap;gap:8px}.howbox.gsbox .row button{flex:1 1 90px}.gsgo{flex:2 1 190px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:46px;padding:0 14px;margin:4px;border-radius:10px;background:var(--gold);color:#151d2e;font:500 16px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 0 0 4px #b48f4c,0 4px 0 4px var(--shadow)}
+/* the one-time tip note */
+.howbox.tipbox{position:relative;width:min(420px,100%);outline:none}.tipbox .h3{margin:0 44px 12px 0}.howbox .tipx{position:absolute;top:10px;right:10px;width:44px;min-height:44px;margin:0;padding:0;background:none;box-shadow:none;color:var(--mute);font-size:20px}.howbox .tipx:hover{color:var(--ink)}.howbox .tipx:active{transform:none}
+.tipbox .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.howbox.tipbox .row button{flex:1 1 110px}.tipgo{flex:2 1 190px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:46px;padding:0 14px;margin:4px;border-radius:10px;background:var(--gold);color:#151d2e;font:500 16px/1 "Pixelify Sans",system-ui,sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 0 0 4px #b48f4c,0 4px 0 4px var(--shadow)}.tipgo:hover{background:#f6d697}.tipgo:focus-visible{outline:3px solid var(--mint);outline-offset:6px}
 .endwrap{width:min(980px,100%);margin:auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .endwrap .px{background:rgba(25,37,61,.95)}
 @media(max-width:820px){.endwrap{grid-template-columns:minmax(0,1fr)}.ov-top{width:calc(100% - 24px);top:auto;bottom:auto}}
@@ -741,9 +742,11 @@ html body .intro.open .sndtip{position:fixed!important;top:max(14px,calc(env(saf
   <button class="pickc bz" id="mB"><b><svg viewBox="0 0 7 10" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h2v1H4zM3 1h3v1H3zM2 2h3v1H2zM1 3h3v1H1zM0 4h6v1H0zM3 5h3v1H3zM2 6h3v1H2zM2 7h2v1H2zM1 8h2v1H1zM1 9h1v1H1z" fill="currentColor"/></svg>BLITZ</b><span>Name all you can. Every right answer adds 5 seconds.</span></button>
   <button class="pickc gp" id="mG" hidden><b><svg viewBox="0 0 11 9" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h3v3H4zM1 2h2v2H1zM8 2h2v2H8zM3 4h5v5H3zM0 5h2v4H0zM9 5h2v4H9z" fill="currentColor"/></svg>GROUP</b><span>One link for a class or team, one shared ranking.</span></button>
   <div class="row"><button class="ghost" id="mX">CLOSE</button></div></div></div>
- <div id="gs" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="gsH"><div class="howbox gsbox" tabindex="-1">
-  <p class="h3" id="gsH">OUR NEW GAME</p><div id="gsP"></div><p>A 3D shooter inside an infected lung. Match the right antibiotic to each microbe.</p>
-  <div class="row"><a class="gsgo" id="gsGo" href="https://gramslam.org/?ref=bs" target="_blank" rel="noopener">PLAY GRAM SLAM</a><button class="ghost" id="gsX">CLOSE</button></div></div></div>
+ <div id="tip" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="tipH"><div class="howbox tipbox" tabindex="-1">
+  <button class="tipx" id="tipX" aria-label="Close">✕</button><p class="h3" id="tipH">KEEP THESE AD-FREE</p>
+  <p>I'm a med student and I make these daily games on my own. They're free, with no ads.</p>
+  <p>If you enjoy them, a tip helps keep them running and ad-free.</p>
+  <div class="row"><a class="tipgo" id="tipGo" target="_blank" rel="noopener">☕ BUY ME A COFFEE</a><button class="ghost" id="tipNo">NO THANKS</button></div></div></div>
  <div id="howto" class="howto" hidden role="dialog" aria-modal="true" aria-labelledby="howH"><div class="howbox">
   <p class="h3" id="howH">HOW TO PLAY</p>
   <p>7 neurology and psychiatry prompts, 25 seconds each. Two ways to play them:</p>
@@ -1301,11 +1304,15 @@ function pastClose(){$('past').hidden=true;menuOpen()} // every panel opened fro
 function termsOpen(){$('terms').hidden=false;sfx('blip');$('termsX').focus({preventScroll:true})}
 function termsClose(){$('terms').hidden=true;const l=$('termsL');if(l)l.focus({preventScroll:true})}
 function howClose(){$('howto').hidden=true;const p=$('play');if(p)p.focus({preventScroll:true})}
-// Gram Slam, the newest sibling game: one short note over the start page. It is marked as seen the moment it shows, so a browser never
-// gets it twice. Challenge, duel and group links skip it and leave it for a later visit
-function gsClose(){$('gs').hidden=true;$('play')?.focus({preventScroll:true})}
-function gsOnce(){if(TODAY>='2027-01-02'||VS||LIVE||GRP||ARCH||gget('gs'))return;gset('gs','1');$('gsP').innerHTML='<img src="icons/gram-slam.webp?v=3" width="960" height="504" alt="Gram Slam, beside a pixel person in a yellow suit aiming a syringe gun">';$('gs').hidden=false;$('gs').querySelector('.howbox').focus({preventScroll:true})}
-$('gsX').onclick=$('gsGo').onclick=gsClose;$('gs').addEventListener('click',e=>{if(e.target.id==='gs')gsClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gs').hidden)gsClose()});
+// The tip note: once per browser, a few seconds after a player who has finished an earlier night finishes tonight's (see recordStreak). It is
+// marked as seen the moment it shows, so no way of closing it brings it back. Duels, challenges and groups skip it and leave it for a later night;
+// it waits while another window is open, while someone is typing, or while the tab is hidden
+let TIPF=null;
+function tipClose(){$('tip').hidden=true;TIPF?.focus?.({preventScroll:true})}
+function tipSoon(){if(VS||LIVE||GRP||ARCH||gget('tip'))return;const t=()=>{if(S.phase!=='end'||gget('tip'))return;
+ if(document.hidden||document.querySelector('[role="dialog"]:not([hidden])')||document.activeElement?.matches('input,select,textarea'))return setTimeout(t,4000);
+ gset('tip','1');TIPF=document.activeElement;$('tip').hidden=false;$('tip').querySelector('.howbox').focus({preventScroll:true})};setTimeout(t,6000)}
+$('tipGo').href=COFFEE_URL;$('tipGo').onclick=$('tipNo').onclick=$('tipX').onclick=tipClose;$('tip').addEventListener('click',e=>{if(e.target.id==='tip')tipClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tip').hidden)tipClose()});
 $('howX').onclick=howClose;$('howto').addEventListener('click',e=>{if(e.target.id==='howto')howClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('howto').hidden)howClose()});
 $('pastX').onclick=pastClose;$('past').addEventListener('click',e=>{if(e.target.id==='past')pastClose()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('past').hidden)pastClose()});
 $('termsX').onclick=termsClose;$('terms').addEventListener('click',e=>{if(e.target.id==='terms')termsClose()});
@@ -1369,7 +1376,7 @@ const dayBefore=d=>shiftDay(d,-1);
 const readStreak=()=>{let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}return s&&s.d&&(s.d===TODAY||s.d===dayBefore(TODAY))?s:null};
 // finishing tonight's set (solo or in a duel) counts once per night; a missed night starts the count again
 function recordStreak(){if(NIGHT!==TODAY)return;let s=null;try{s=JSON.parse(gget('streak')||'null')}catch(e){}
- if(s&&s.d===TODAY)return;const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}));remDone()}
+ if(s&&s.d===TODAY)return;if(s&&s.d)tipSoon();const n=s&&s.d===dayBefore(TODAY)?(s.n||0)+1:1;gset('streak',JSON.stringify({d:TODAY,n,b:Math.max(n,s&&s.b||0)}));remDone()}
 const untilNext=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n),hh=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return hh?`${hh}h ${mm}m`:`${mm}m`};
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let INSTALL=null,CBT=null;
@@ -3028,7 +3035,7 @@ const whenKnown=f=>TOK()&&VS.mode==='challenge'&&!VS.back?Promise.race([WHO,new 
 function start(){resize();meta();LIVE?liveInit():DONE?whenKnown(doneView):GRP&&S.phase!=='end'&&grpMine()?doneView(grpMine()):VS&&VS.mode==='match'?matchView():S.phase==='end'?end():S.phase==='show'?show():S.phase==='start'?intro():ask();if(!still){requestAnimationFrame(loop);warmScenes()}
  // the results page's reading font loads in the background during the night, so the results never wait on it or reflow when it arrives
  setTimeout(()=>{try{document.fonts.load('400 16px "Atkinson Hyperlegible"');document.fonts.load('700 16px "Atkinson Hyperlegible"')}catch(e){}},3000)}
-start();gsOnce();
+start();gdel('gs'); // the flag of a pop-up that is gone
 // canvas text (hypnogram labels, flag, dream bubbles) needs the pixel font; redraw once it has loaded
 document.fonts?.ready?.then(()=>{meta();const c=$('scH');if(c)drawHyp(c)});
 }
